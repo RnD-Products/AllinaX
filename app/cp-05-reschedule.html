@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Reschedule · Customer portal · AllinaX</title>
+  <!-- Figma: CP-05 · Reschedule (536:83730), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-04-booking.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to booking</a>
+    <div class="page-title"><h1 class="t-title-l">Reschedule</h1><p class="t-body-m">Pick a new time for Signature facial with Maya Chen.</p></div>
+    <div class="cp-cols" data-cp-reschedule data-current="Wed 2 Dec · 10:30">
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Choose a day</h2><p class="card-head__sub">December 2026</p></div></div>
+          <div class="cp-filters" data-chip-group data-rs-days role="group" aria-label="Day"><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="Wed 2 Dec">Wed 2</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="Thu 3 Dec">Thu 3</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="true" data-value="Fri 4 Dec">Fri 4</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="Mon 7 Dec">Mon 7</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="Tue 8 Dec">Tue 8</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="Wed 9 Dec">Wed 9</button></div>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Choose a time</h2><p class="card-head__sub" data-rs-time-sub>Fri 4 Dec · times in your local time</p></div></div>
+          <div class="cp-filters" data-chip-group data-rs-times role="group" aria-label="Time"><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="09:00">09:00</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="10:30">10:30</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="true" data-value="11:00">11:00</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="13:30">13:30</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="15:00">15:00</button><button class="chip chip--no-count chip--ghost" type="button" aria-pressed="false" data-value="16:30">16:30</button></div>
+        </section>
+      </div>
+      <section class="card cp-card">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your change</h2><p class="card-head__sub">Free until Tue 1 Dec, 10:30</p></div><span class="badge badge--success">No fee</span></div>
+        <div class="cp-tile"><span class="cp-tile__label t-overline">Current</span><span class="cp-tile__value">Wed 2 Dec · 10:30</span></div>
+        <div class="cp-tile"><span class="cp-tile__label t-overline">New</span><span class="cp-tile__value" data-rs-new>Fri 4 Dec · 11:00</span></div>
+        <div class="cp-row cp-row--16">
+          <button class="btn btn--primary btn--icon-left" type="button" data-rs-confirm><span class="icon i-check" aria-hidden="true"></span>Confirm new time</button>
+          <a class="btn btn--white" href="cp-04-booking.html">Keep current time</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

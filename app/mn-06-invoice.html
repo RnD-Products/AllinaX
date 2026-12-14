@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>INV-2041 · Invoices · Money · AllinaX</title>
+  <!-- Figma: MN-06 · Invoice detail (536:90209), 1600x1143. Shared classes in css/app.css, Money parts in css/money.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money" data-sent-toast="Invoice sent · Sofia gets an email with the payment link">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" data-dialog-open="record-dialog" data-unpaid-only>Record payment</button><a class="btn btn--secondary" href="mn-10-refund.html" data-paid-only hidden>Refund</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="INV-2041.pdf downloaded"><span class="icon i-download" aria-hidden="true"></span>Download PDF</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="send-dialog"><span class="icon i-plus" aria-hidden="true"></span>Send reminder</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab is-active" href="mn-04-invoices.html" aria-current="page">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <div class="split split--460" data-invoice-detail data-invoice="INV-2041" data-total="640" data-paid="0">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Invoice INV-2041">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">INV-2041</h2><p class="card-head__sub">Issued Fri 20 Nov 2026 · Due Fri 12 Dec 2026 · Net 14</p></div><div class="row gap-5"><span class="badge badge--attention" data-inv-status>Due soon</span><span class="badge badge--info" data-delivery-status>Viewed 2×</span></div></div>
+            <div class="order-item order-item--plain"><span class="thumb-tile thumb-tile--yellow"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="order-item__text"><span class="t-body-m-medium">Consulting retainer — November</span><span class="t-body-s c-muted">Monthly strategy sessions · 4 hrs</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$480.00</span></div>
+            <div class="divider divider--inset"></div>
+            <div class="order-item order-item--plain"><span class="thumb-tile thumb-tile--orange"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="order-item__text"><span class="t-body-m-medium">Brand workshop (half-day)</span><span class="t-body-s c-muted">On-site · 25 Nov</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$160.00</span></div>
+            <div class="divider divider--inset"></div>
+            <div class="doc-totals">
+              <div class="line"><span>Subtotal</span><span class="t-medium">$640.00</span></div>
+              <div class="line"><span>Discount</span><span class="t-medium">$0.00</span></div>
+              <div class="line"><span>Tax · 0%</span><span class="t-medium">$0.00</span></div>
+              <div class="line line--total line--center"><span data-due-label>Amount due</span><span class="t-num-l" data-amount-due>$640.00</span></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Activity">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Activity</h2><p class="card-head__sub">Everything that has happened to this invoice.</p></div><span class="badge badge--attention" data-next-badge>Next: reminder</span></div>
+            <div class="fulfil"><div class="fulfil__step is-done" data-step="created"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Invoice created</span><span class="t-body-s c-muted" data-step-sub>Fri 20 Nov · 09:12 · by Maya Chen</span></div></div><div class="fulfil__step is-done" data-step="sent"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Sent to customer</span><span class="t-body-s c-muted" data-step-sub>Email to sofia.l@mail.com · Fri 20 Nov</span></div></div><div class="fulfil__step is-next" data-step="viewed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Viewed by customer</span><span class="t-body-s c-muted" data-step-sub>Opened 2× · last Mon 23 Nov</span></div><button class="btn btn--dark btn--md" type="button" data-dialog-open="send-dialog">Send reminder</button></div><div class="fulfil__step is-next" data-step="payment"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payment received</span><span class="t-body-s c-muted" data-step-sub>Waiting for Sofia to pay</span></div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-step-action data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record payment</button></div><div class="fulfil__step is-later" data-step="paid"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Paid in full</span><span class="t-body-s c-muted" data-step-sub>Due Fri 12 Dec</span></div></div></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Customer">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Customer</h2></div><span class="badge badge--info">Returning · 4 invoices</span></div>
+            <div class="row gap-6"><img class="avatar avatar--44" src="assets/img/money/sofia.png" alt=""><div class="stack gap-1"><span class="t-body-m-medium">Sofia Lindqvist</span><span class="t-body-s c-muted">sofia.l@mail.com</span><span class="t-body-s c-muted">+1 415 555 0132</span></div></div>
+            <div><a class="btn btn--ghost btn--md" href="cu-02-customer.html">View customer</a></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Payment link">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Payment link</h2></div></div>
+            <div class="text-lines"><button class="text-lines__copy" type="button" data-copy="https://allinax.app/pay/inv-2041" data-tooltip="Copy payment link">allinax.app/pay/inv-2041</button><span>Card and bank transfer accepted</span><span data-link-state>Active until Fri 12 Dec</span><span>Closes automatically once paid</span></div>
+            <div class="divider"></div>
+            <div class="line"><span>Late fee</span><span class="t-medium">1.5% per month after due date</span></div>
+            <div class="line"><span>Reminders</span><span class="t-medium" data-reminders-line>Auto · 3 days before due</span></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Payment">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Payment</h2></div><span class="badge badge--attention" data-pay-status>Unpaid</span></div>
+            <div class="line"><span>Amount due</span><span class="t-medium" data-balance-line>$640.00</span></div>
+            <div class="line"><span>Paid so far</span><span class="t-medium" data-paid-line>$0.00</span></div>
+            <div class="line line--ink"><span>Due on</span><span class="t-medium">Fri 12 Dec 2026</span></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Internal note">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
+            <div class="field"><label class="field__label" for="inv-note">Note</label><textarea class="input" id="inv-note" rows="3" data-autosave>Net 14 terms agreed on the call. Chase on 10 Dec if still unpaid.</textarea></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- MN-07 Send invoice dialog (536:90119). Self-contained: copy as-is. Hooks: dialog[data-send-dialog],
+     input[data-send-to], select[data-send-subject], toggles [data-send-pdf] [data-send-reminders], button[data-send-confirm].
+     [data-fill="invoice|first"] are filled from a [data-row] when opened with data-row-dialog="send-dialog". -->
+<dialog class="dialog" id="send-dialog" aria-labelledby="send-title" data-send-dialog data-state-open="send">
+  <span class="dialog__icon dialog__icon--orange"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="send-title">Send invoice <span data-fill="invoice">INV-2041</span></h2>
+    <p class="dialog__desc"><span data-fill="first">Sofia</span> gets an email with the invoice and a secure payment link.</p>
+  </div>
+  <div class="field"><label class="field__label" for="send-to">To</label><input class="input" id="send-to" type="email" value="sofia.l@mail.com" autocomplete="off" data-send-to><p class="field__hint" hidden></p></div>
+  <div class="field"><label class="field__label" for="send-subject">Subject</label><select class="input select" id="send-subject" data-send-subject><option data-fill="subject">Invoice INV-2041 from AllinaX · $640.00 due 12 Dec</option><option>Your invoice from AllinaX</option><option>Reminder: invoice due soon</option></select></div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Attach PDF copy" data-send-pdf><span class="toggle-row__text"><span class="toggle-row__title">Attach PDF copy</span><span class="toggle-row__sub">Adds a PDF of the invoice to the email</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Schedule reminders" data-send-reminders><span class="toggle-row__text"><span class="toggle-row__title">Schedule reminders</span><span class="toggle-row__sub">Auto · 3 days before the due date</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-send-confirm>Send invoice</button>
+  </div>
+</dialog>
+<!-- MN-18 Record offline payment dialog (536:90029). Hooks: dialog[data-record-dialog], [data-record-customer],
+     [data-record-amount], [data-record-method], [data-record-date], [data-record-apply] (options carry data-balance),
+     toggles [data-record-email] [data-record-mark], button[data-record-confirm]; texts [data-record-first] [data-record-inv]. -->
+<dialog class="dialog" id="record-dialog" aria-labelledby="record-title" data-record-dialog data-state-open="record">
+  <span class="dialog__icon dialog__icon--lilac"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="record-title">Record offline payment</h2>
+    <p class="dialog__desc">Log a cash, bank transfer or bKash payment. It lands in the same ledger as online payments.</p>
+  </div>
+  <div class="field"><label class="field__label" for="record-customer">Customer</label><select class="input select" id="record-customer" data-record-customer><option>Sofia Lindqvist</option><option>Tomás Ruiz</option><option>Hana Sato</option><option>Priya Nair</option><option>Daniel Okafor</option><option>Amina Rahman</option><option>Marcus Bell</option><option>Lucas Meyer</option></select></div>
+  <div class="form-row form-row--16">
+    <div class="field"><label class="field__label" for="record-amount">Amount</label><input class="input" id="record-amount" value="$640.00" inputmode="decimal" autocomplete="off" data-record-amount><p class="field__hint" hidden></p></div>
+    <div class="field"><label class="field__label" for="record-method">Method</label><select class="input select" id="record-method" data-record-method><option value="">Choose a method</option><option selected>Bank transfer</option><option>Cash</option><option>bKash</option><option>Cheque</option></select><p class="field__hint" hidden></p></div>
+  </div>
+  <div class="form-row form-row--16">
+    <div class="field"><label class="field__label" for="record-date">Date</label><select class="input select" id="record-date" data-record-date><option value="">Pick a date</option><option>Thu 3 Dec 2026</option><option>Fri 4 Dec 2026</option><option>Sat 5 Dec 2026</option><option>Sun 6 Dec 2026</option><option selected>Mon 7 Dec 2026</option></select><p class="field__hint" hidden></p></div>
+    <div class="field"><label class="field__label" for="record-apply">Apply to</label><select class="input select" id="record-apply" data-record-apply><option value="INV-2041" data-balance="640" selected>INV-2041 · $640.00</option><option value="INV-2046" data-balance="1160">INV-2046 · $1,160.00</option><option value="INV-2044" data-balance="890">INV-2044 · $890.00</option><option value="INV-2042" data-balance="275">INV-2042 · $275.00</option><option value="INV-2038" data-balance="1250">INV-2038 · $1,250.00</option><option value="">No invoice · on account</option></select></div>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Email a receipt" data-record-email><span class="toggle-row__text"><span class="toggle-row__title">Email a receipt</span><span class="toggle-row__sub"><span data-record-first>Sofia</span> gets a PDF receipt for this payment</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Mark invoice as paid" data-record-mark><span class="toggle-row__text"><span class="toggle-row__title">Mark invoice as paid</span><span class="toggle-row__sub">Closes <span data-record-inv>INV-2041</span> when the amount matches</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-record-confirm>Record payment</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

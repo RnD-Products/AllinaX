@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Profit and loss · Money · AllinaX</title>
+  <!-- Figma: MN-15 · Profit and loss (536:88530), 1600x1446. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <div class="dropdown" data-dropdown data-dropdown-select data-pl-period><button class="btn btn--secondary btn--icon-left" type="button" data-dropdown-trigger><span class="icon i-download" aria-hidden="true"></span>Compare periods</button><div class="dropdown__menu" role="menu" style="min-width:280px"><button class="dropdown__item" role="menuitemradio" type="button" data-value="nov" aria-checked="true">November 2026 vs October 2026</button><button class="dropdown__item" role="menuitemradio" type="button" data-value="oct" aria-checked="false">October 2026 vs September 2026</button><button class="dropdown__item" role="menuitemradio" type="button" data-value="sep" aria-checked="false">September 2026 vs August 2026</button></div></div><button class="btn btn--primary btn--icon-left" type="button" data-pl-export><span class="icon i-plus" aria-hidden="true"></span>Export report</button>
+      </div>
+    </header>
+
+    <div class="content" data-pl>
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab is-active" href="mn-16-reports.html" aria-current="page">Reports</a></nav>
+      <section class="stat-row" aria-label="Profit and loss stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Revenue</span><span class="t-num-l"><span data-pl-out="rev">$12,480</span></span><span class="stat-card__caption"><span data-pl-out="revCap">Up 8.2% vs October</span></span></div><div class="stat-graphic stat-stripes stat-stripes--thin" role="img" aria-label="Revenue against a $16k goal"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:24px"></span></div><span class="t-mono-s stat-stripes__cap" data-pl-out="tcap">12.5k / 16k</span><span class="t-mono-s stat-stripes__pct" data-pl-out="tpct">78%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Expenses</span><span class="t-num-l"><span data-pl-out="exp">$4,326</span></span><span class="stat-card__caption"><span data-pl-out="expCap">Up 5.8% vs October</span></span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label stat-bars__label--56">26% · Mon</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Net profit</span><span class="t-num-l"><span data-pl-out="net">$8,154</span></span><span class="stat-card__caption"><span data-pl-out="netCap">Up 9.5% vs October</span></span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label" data-pl-out="margin2">65%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Profit margin</span><span class="t-num-l"><span data-pl-out="margin">65%</span></span><span class="stat-card__caption"><span data-pl-out="marginCap">Up 0.8 pts</span></span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill stat-spike__pill--mid" data-pl-out="marginTip">65</span></div></div>
+      </section>
+      <div class="split split--460 split--stretch">
+        <section class="card card--p24 gap-9" aria-labelledby="pl-trend-title">
+          <div class="card-head">
+            <h2 class="t-card-title" id="pl-trend-title">Revenue vs expenses</h2>
+            <div class="chart-legend"><span class="chart-legend__item"><img src="assets/img/money/dot10-yellow.svg" alt="">Revenue</span><span class="chart-legend__item"><img src="assets/img/money/dot10-lilac.svg" alt="">Expenses</span><span class="chart-legend__item"><img src="assets/img/money/dot10-ink.svg" alt="">Net profit</span></div>
+          </div>
+          <div class="plot" style="width:788px;height:300px" role="img" aria-label="Revenue, expenses and net profit, June to November 2026"><span class="plot__label" style="left:0;top:241px">$0</span><span class="plot__label" style="left:0;top:182px">$3.5k</span><span class="plot__label" style="left:0;top:123px">$7k</span><span class="plot__label" style="left:0;top:64px">$10.5k</span><span class="plot__label" style="left:0;top:5px">$14k</span><span class="plot__label" style="left:99.67px;top:262px">Jun</span><span class="plot__label" style="left:223px;top:262px">Jul</span><span class="plot__label" style="left:346.33px;top:262px">Aug</span><span class="plot__label" style="left:469.67px;top:262px">Sep</span><span class="plot__label" style="left:593px;top:262px">Oct</span><span class="plot__label" style="left:716.33px;top:262px">Nov</span><img src="assets/img/money/pl-track-lines.svg" alt="" style="left:81px;top:11px;width:674px;height:238px"><img src="assets/img/money/pl-stripes-yellow.svg" alt="" style="left:81px;top:36.62px;width:642px;height:212.377px"><img src="assets/img/money/pl-stripes-lilac.svg" alt="" style="left:113px;top:110px;width:642px;height:139px"><img src="assets/img/money/pl-net-line.svg" alt="" style="left:108.67px;top:109.55px;width:618.66px;height:48.08px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="jun" style="left:105.17px;top:152.13px;width:9px;height:9px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="jul" style="left:228.5px;top:144.55px;width:9px;height:9px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="aug" style="left:351.83px;top:136.46px;width:9px;height:9px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="sep" style="left:475.17px;top:127.69px;width:9px;height:9px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="oct" style="left:598.5px;top:118px;width:9px;height:9px"><img class="plot__marker" src="assets/img/money/pl-marker.svg" alt="" data-month-marker="nov" style="left:721.83px;top:106.05px;width:9px;height:9px"><span class="chart-tip" data-pl-tip style="left:685.33px;top:76.55px">$8,154 net</span></div>
+        </section>
+        <section class="card card--p24 gap-8" aria-labelledby="pl-cat-title">
+          <div class="card-head"><h2 class="t-card-title" id="pl-cat-title">Where the money went</h2><span class="badge" data-pl-out="exp">$4,326</span></div>
+          <div class="cat-bars"><div class="cat-bar" data-cat="mkt"><div class="cat-bar__top"><span class="cat-bar__name">Marketing</span><span class="cat-bar__value" data-cat-value>$1,380 · 32%</span></div><span class="cat-bar__fill cat-bar__fill--orange" style="--w:379.04px" data-cat-fill></span></div><div class="cat-bar" data-cat="sw"><div class="cat-bar__top"><span class="cat-bar__name">Software</span><span class="cat-bar__value" data-cat-value>$1,142 · 26%</span></div><span class="cat-bar__fill cat-bar__fill--lilac" style="--w:313.67px" data-cat-fill></span></div><div class="cat-bar" data-cat="sup"><div class="cat-bar__top"><span class="cat-bar__name">Supplies</span><span class="cat-bar__value" data-cat-value>$800 · 18%</span></div><span class="cat-bar__fill cat-bar__fill--yellow" style="--w:219.73px" data-cat-fill></span></div><div class="cat-bar" data-cat="trv"><div class="cat-bar__top"><span class="cat-bar__name">Travel</span><span class="cat-bar__value" data-cat-value>$524 · 12%</span></div><span class="cat-bar__fill cat-bar__fill--green" style="--w:143.93px" data-cat-fill></span></div><div class="cat-bar" data-cat="rent"><div class="cat-bar__top"><span class="cat-bar__name">Rent</span><span class="cat-bar__value" data-cat-value>$480 · 11%</span></div><span class="cat-bar__fill cat-bar__fill--muted" style="--w:131.84px" data-cat-fill></span></div></div>
+        </section>
+      </div>
+      <section class="card card--p24 gap-4" aria-labelledby="pl-statement-title">
+        <div class="card-head"><h2 class="t-card-title" id="pl-statement-title">Profit and loss statement</h2><span class="t-body-s c-muted" data-pl-out="range">November 2026 vs October 2026</span></div>
+        <div class="statement" role="table" aria-labelledby="pl-statement-title">
+          <div class="statement__head" role="row"><span role="columnheader">Account</span><span role="columnheader" data-pl-out="curHead">Nov 2026</span><span role="columnheader" data-pl-out="prevHead">Oct 2026</span><span role="columnheader">Change</span></div>
+          <div class="statement__row statement__row--section" role="row" data-line="rev"><span role="cell">Revenue</span><span role="cell" data-cur>$12,480</span><span role="cell" data-prev>$11,535</span><span role="cell" class="change--good" data-chg>+8.2%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="book"><span role="cell">Bookings</span><span role="cell" data-cur>$5,840</span><span role="cell" data-prev>$5,410</span><span role="cell" class="change--good" data-chg>+7.9%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="store"><span role="cell">Store orders</span><span role="cell" data-cur>$4,120</span><span role="cell" data-prev>$3,820</span><span role="cell" class="change--good" data-chg>+7.9%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="inv"><span role="cell">Invoices</span><span role="cell" data-cur>$2,520</span><span role="cell" data-prev>$2,305</span><span role="cell" class="change--good" data-chg>+9.3%</span></div>
+          <div class="statement__row statement__row--section" role="row" data-line="exp"><span role="cell">Expenses</span><span role="cell" data-cur>$4,326</span><span role="cell" data-prev>$4,090</span><span role="cell" class="change--good" data-chg>+5.8%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="mkt"><span role="cell">Marketing</span><span role="cell" data-cur>$1,380</span><span role="cell" data-prev>$1,210</span><span role="cell" class="change--bad" data-chg>+14.0%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="sw"><span role="cell">Software</span><span role="cell" data-cur>$1,142</span><span role="cell" data-prev>$1,098</span><span role="cell" class="change--bad" data-chg>+4.0%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="sup"><span role="cell">Supplies</span><span role="cell" data-cur>$800</span><span role="cell" data-prev>$690</span><span role="cell" class="change--bad" data-chg>+15.9%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="trv"><span role="cell">Travel</span><span role="cell" data-cur>$524</span><span role="cell" data-prev>$612</span><span role="cell" class="change--good" data-chg>−14.4%</span></div>
+          <div class="statement__row statement__row--sub" role="row" data-line="rent"><span role="cell">Rent</span><span role="cell" data-cur>$480</span><span role="cell" data-prev>$480</span><span role="cell" class="change--flat" data-chg>0.0%</span></div>
+          <div class="statement__row statement__row--section statement__row--total" role="row" data-line="net"><span role="cell">Net profit</span><span role="cell" data-cur>$8,154</span><span role="cell" data-prev>$7,445</span><span role="cell" class="change--good" data-chg>+9.5%</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

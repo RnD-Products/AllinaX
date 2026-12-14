@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Compare plans and upgrade · Settings · AllinaX</title>
+  <!-- Figma: SE-09 · Compare plans and upgrade (536:99690), 1600x796. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="se-08-plan.html"><span class="icon i-download" aria-hidden="true"></span>Back to billing</a><button class="btn btn--primary" type="button" data-dialog-open="sales-dialog">Contact sales</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <div class="settings-main">
+          <div class="billing-switch" role="group" aria-label="Billing period" data-billing-switch><button class="billing-switch__tab" type="button" aria-pressed="true" data-period="monthly">Monthly</button><button class="billing-switch__tab" type="button" aria-pressed="false" data-period="yearly">Yearly · save 20%</button></div>
+          <div class="plan-grid">
+            <article class="plan-option" data-row data-plan="free" data-name="Free" data-monthly="0" data-yearly="0"><div class="plan-option__top"><div class="plan-option__head"><h2 class="t-title-m">Free</h2><div class="plan-option__price"><span class="t-num-l" data-plan-price>$0</span><span class="plan-option__per" data-plan-per>/month</span></div></div><div class="stack gap-6"><p class="plan-option__for">For getting started</p><ul class="plan-option__features"><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Bookings and store</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">50 bookings a month</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">25 products</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Basic AI credits</li></ul></div></div><a class="btn btn--white" href="se-08-plan.html" data-plan-btn>Current plan</a></article>
+            <article class="plan-option plan-option--featured" data-row data-plan="growth" data-name="Growth" data-monthly="29" data-yearly="23"><div class="plan-option__top"><div class="plan-option__head"><h2 class="t-title-m">Growth</h2><div class="plan-option__price"><span class="t-num-l" data-plan-price>$29</span><span class="plan-option__per" data-plan-per>/month</span></div></div><div class="stack gap-6"><p class="plan-option__for">For growing businesses</p><ul class="plan-option__features"><li class="plan-option__feature"><img src="assets/img/settings/bullet-ink.svg" alt="" width="8" height="8">Everything in Free</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-ink.svg" alt="" width="8" height="8">Unlimited bookings</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-ink.svg" alt="" width="8" height="8">Unlimited products</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-ink.svg" alt="" width="8" height="8">SEO and blog tools</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-ink.svg" alt="" width="8" height="8">Priority support</li></ul></div></div><button class="btn btn--dark" type="button" data-row-dialog="upgrade-dialog" data-plan-btn>Upgrade</button></article>
+            <article class="plan-option" data-row data-plan="pro" data-name="Pro" data-monthly="79" data-yearly="63"><div class="plan-option__top"><div class="plan-option__head"><h2 class="t-title-m">Pro</h2><div class="plan-option__price"><span class="t-num-l" data-plan-price>$79</span><span class="plan-option__per" data-plan-per>/month</span></div></div><div class="stack gap-6"><p class="plan-option__for">For teams and studios</p><ul class="plan-option__features"><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Everything in Growth</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Up to 10 team members</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Customer portal</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Advanced reports</li><li class="plan-option__feature"><img src="assets/img/settings/bullet-lilac.svg" alt="" width="8" height="8">Dedicated manager</li></ul></div></div><button class="btn btn--white" type="button" data-row-dialog="upgrade-dialog" data-plan-btn>Upgrade</button></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="upgrade-dialog" aria-labelledby="upgrade-title" data-state-open="upgrade" data-default-row="[data-plan=growth]">
+  <span class="dialog__icon dialog__icon--yellow"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="upgrade-title">Upgrade to <span data-fill="name">Growth</span></h2><p class="dialog__desc">Your new plan starts today. You can change or cancel it at any time from Plan and billing.</p></div>
+  <div class="inset-box inset-box--col">
+    <div class="kv"><span>Plan</span><span><span data-fill="name">Growth</span> · <span data-upgrade-period>Monthly</span></span></div>
+    <div class="kv"><span>Price</span><span data-upgrade-price>$29 per month</span></div>
+    <div class="kv"><span>Card</span><span>Visa ending 4242</span></div>
+    <div class="kv"><span>Due today</span><span data-upgrade-total>$29.00</span></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-upgrade-confirm>Confirm upgrade</button></div>
+</dialog>
+<dialog class="dialog" id="sales-dialog" aria-labelledby="sales-title" data-state-open="sales">
+  <form class="dialog__form stack" data-validate data-sales-form>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--lilac"><span class="icon i-message-24 icon--24" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="sales-title">Contact sales</h2><p class="dialog__desc">Tell us about your team. We reply within one business day.</p></div></div>
+    <div class="settings-row">
+      <div class="field"><label class="field__label" for="sales-email">Work email</label><input class="input" id="sales-email" type="email" required value="maya@allinax.studio" data-label="Work email"></div>
+      <div class="field"><label class="field__label" for="sales-size">Team size</label><select class="input select" id="sales-size"><option>1 to 5</option><option>6 to 10</option><option>11 to 50</option><option>More than 50</option></select></div>
+    </div>
+    <div class="field"><label class="field__label" for="sales-msg">What do you need?</label><textarea class="input" id="sales-msg" rows="3" required data-label="Message" placeholder="Locations, team members, custom features"></textarea></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Send message</button></div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

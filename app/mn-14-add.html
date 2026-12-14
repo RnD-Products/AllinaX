@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Add expense · Money · AllinaX</title>
+  <!-- Figma: MN-14 · Add expense (536:88967), 1600x1438. A full page in Figma (not a dialog). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary" href="mn-13-expenses.html">Cancel</a><button class="btn btn--primary btn--icon-left" type="submit" form="expense-form"><span class="icon i-plus" aria-hidden="true"></span>Save expense</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab is-active" href="mn-13-expenses.html" aria-current="page">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <form class="split split--460" id="expense-form" novalidate data-expense-form>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Receipt">
+            <div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-s">Receipt</h2><p class="card-head__sub">Upload or snap a photo — we read the details for you</p></div></div>
+            <div class="receipt-row" data-receipt>
+              <div class="scan-frame" data-receipt-drop tabindex="0" role="button" aria-label="Receipt image. Drop a file here or press Enter to choose one">
+                <img class="scan-frame__bracket" src="assets/img/money/scan-bracket-tl.svg" alt="" style="left:14.5px;top:14.5px">
+                <img class="scan-frame__bracket" src="assets/img/money/scan-bracket-tr.svg" alt="" style="left:220.5px;top:14.5px">
+                <img class="scan-frame__bracket" src="assets/img/money/scan-bracket-bl.svg" alt="" style="left:14.5px;top:300.5px">
+                <img class="scan-frame__bracket" src="assets/img/money/scan-bracket-br.svg" alt="" style="left:220.5px;top:300.5px">
+                <div class="scan-frame__paper" data-receipt-paper>
+                  <span data-paper="vendor">ADOBE SYSTEMS</span>
+                  <span class="c-muted">Creative Cloud · All apps</span>
+                  <span class="c-muted" data-paper="date">25 Nov 2026</span>
+                  <span class="scan-frame__rule"></span>
+                  <span class="scan-frame__line c-body"><span>Subscription</span><span data-paper="amount">59.99</span></span>
+                  <span class="scan-frame__line c-body"><span>Tax</span><span data-paper="tax">0.00</span></span>
+                  <span class="scan-frame__rule"></span>
+                  <span class="scan-frame__line"><span>TOTAL</span><span data-paper="total">USD 59.99</span></span>
+                  <span class="scan-frame__barcode" aria-hidden="true"><span style="width:3px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span></span>
+                </div>
+                <div class="scan-frame__drop" data-receipt-hint hidden><span class="icon i-upload-24 icon--24" aria-hidden="true"></span><span class="t-body-m-medium">Drop a receipt here</span><span class="t-body-s c-muted">JPG, PNG or PDF up to 10 MB</span></div>
+              </div>
+              <div class="file-info">
+                <div class="row gap-5"><span class="t-body-m-medium" data-receipt-name>adobe-receipt-nov.jpg</span><span class="badge badge--success" data-receipt-badge>Scanned</span></div>
+                <span class="t-body-s c-muted" data-receipt-meta>1.2 MB · uploaded just now</span>
+                <p class="t-body-m c-body" data-receipt-note>We found the vendor, date and total on this receipt and filled them in below. Check them before you save.</p>
+                <div class="row gap-4">
+                  <button class="btn btn--secondary btn--md" type="button" data-receipt-pick><span data-receipt-pick-label>Replace file</span></button>
+                  <button class="btn btn--secondary btn--md" type="button" data-receipt-rescan>Rescan</button>
+                  <button class="btn btn--ghost btn--md" type="button" data-receipt-remove hidden>Remove</button>
+                </div>
+                <input type="file" accept="image/*,.pdf" hidden data-receipt-input>
+              </div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Details">
+            <div class="row gap-6"><span class="step-num">2</span><div class="card-head__text"><h2 class="t-title-s">Details</h2><p class="card-head__sub">What was bought, when and how it was paid</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="ex-vendor">Vendor</label><input class="input" id="ex-vendor" name="vendor" value="Adobe" required data-label="Vendor" data-msg-required="Enter who you paid"></div>
+              <div class="field"><label class="field__label" for="ex-date">Date</label><select class="input select" id="ex-date" name="date" required data-msg-required="Pick the date of the expense"><option value="">Choose a date</option><option selected>Wed 25 Nov 2026</option><option>Tue 24 Nov 2026</option><option>Mon 23 Nov 2026</option><option>Sun 22 Nov 2026</option><option>Sat 21 Nov 2026</option><option>Fri 20 Nov 2026</option><option>Thu 19 Nov 2026</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="ex-category">Category</label><select class="input select" id="ex-category" name="category" required data-msg-required="Choose a category"><option value="">Choose a category</option><option selected>Software</option><option>Marketing</option><option>Travel</option><option>Supplies</option><option>Rent</option><option>Equipment</option><option>Other</option></select></div>
+              <div class="field"><label class="field__label" for="ex-amount">Amount</label><input class="input" id="ex-amount" name="amount" value="$59.99" inputmode="decimal" required data-msg-required="Enter the amount" data-expense-money></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="ex-pay">Payment method</label><select class="input select" id="ex-pay" name="payment"><option selected>Card ending 4417</option><option>Bank transfer</option><option>Cash</option></select></div>
+              <div class="field"><label class="field__label" for="ex-tax">Tax</label><input class="input" id="ex-tax" name="tax" value="$0.00" inputmode="decimal" data-expense-money></div>
+            </div>
+            <div class="field"><label class="field__label" for="ex-notes">Notes</label><textarea class="input" id="ex-notes" name="notes" rows="3">Creative Cloud subscription for the design team.</textarea></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Options">
+            <div class="row gap-6"><span class="step-num">3</span><div class="card-head__text"><h2 class="t-title-s">Options</h2><p class="card-head__sub">How this expense is tracked</p></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" name="billable" aria-label="Billable to a customer"><span class="toggle-row__text"><span class="toggle-row__title">Billable to a customer</span><span class="toggle-row__sub">Adds this cost to the next invoice for a customer</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" name="repeat" checked aria-label="Repeats every month"><span class="toggle-row__text"><span class="toggle-row__title">Repeats every month</span><span class="toggle-row__sub">We create this expense automatically each month</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" name="tax-report" checked aria-label="Include in tax report"><span class="toggle-row__text"><span class="toggle-row__title">Include in tax report</span><span class="toggle-row__sub">Counts towards deductible expenses</span></span></label>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-7" aria-label="Scan results">
+            <div class="card-head"><h2 class="t-title-s">Scan results</h2><span class="badge badge--info" data-scan-count>4 fields read</span></div>
+            <div class="scan-result"><div class="scan-result__text"><span class="t-body-s c-muted">Vendor</span><span class="t-body-m-medium" data-scan-value="vendor">Adobe</span></div><span class="badge badge--success" data-scan-badge="vendor">High confidence</span></div>
+            <div class="scan-result"><div class="scan-result__text"><span class="t-body-s c-muted">Date</span><span class="t-body-m-medium" data-scan-value="date">25 Nov 2026</span></div><span class="badge badge--success" data-scan-badge="date">High confidence</span></div>
+            <div class="scan-result"><div class="scan-result__text"><span class="t-body-s c-muted">Total</span><span class="t-body-m-medium" data-scan-value="total">$59.99</span></div><span class="badge badge--success" data-scan-badge="total">High confidence</span></div>
+            <div class="scan-result"><div class="scan-result__text"><span class="t-body-s c-muted">Category</span><span class="t-body-m-medium" data-scan-value="category">Software</span></div><span class="badge badge--attention" data-scan-badge="category">Suggested</span></div>
+            <p class="t-body-s c-muted">Anything that looks off? Edit the fields on the left.</p>
+          </section>
+          <section class="card card--p24 gap-8" aria-label="Save">
+            <div class="card-head"><h2 class="t-title-s">Total</h2><span class="t-num-l" data-expense-total>$59.99</span></div>
+            <div class="stack gap-4">
+              <button class="btn btn--primary btn--icon-left btn--block" type="submit"><span class="icon i-plus" aria-hidden="true"></span>Save expense</button>
+              <button class="btn btn--white btn--block" type="submit" data-save-another>Save and add another</button>
+            </div>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

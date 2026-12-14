@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Rescheduled · Customer portal · AllinaX</title>
+  <!-- Figma: CP-05b · Rescheduled (536:83717), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <section class="card cp-done" data-cp-rescheduled>
+      <span class="badge badge--success">Rescheduled</span>
+      <h1 class="t-title-m">You are booked for <span data-rs-day>Fri 4 Dec</span></h1>
+      <p class="cp-done__text">Signature facial with Maya Chen at <span data-rs-time>11:00</span>. A confirmation is on its way to <span data-portal-email>sofia.lindqvist@mail.com</span>.</p>
+      <div class="cp-tile"><span class="cp-tile__label t-overline">New time</span><span class="cp-tile__value"><span data-rs-day>Fri 4 Dec</span> · <span data-rs-time>11:00</span> · 60 min</span></div>
+      <div class="row gap-6">
+        <button class="btn btn--white btn--icon-left" type="button" data-toast="Calendar file downloaded (.ics)"><span class="icon i-calendar" aria-hidden="true"></span>Add to calendar</button>
+        <a class="btn btn--dark btn--icon-left" href="cp-03-my.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to my bookings</a>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

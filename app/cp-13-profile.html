@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Profile · Customer portal · AllinaX</title>
+  <!-- Figma: CP-13 · Profile and preferences (536:82978), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="profile">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">Profile</h1><p class="t-body-m">Your details and how Maya Chen’s Studio contacts you.</p></div>
+    <div class="cp-cols">
+      <div class="cp-col">
+        <form class="card cp-card" data-validate data-cp-profile>
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your details</h2><p class="card-head__sub">Used on bookings and invoices</p></div></div>
+          <div class="field"><label class="field__label" for="p-name">Full name</label><input class="input" id="p-name" value="Sofia Lindqvist" required data-label="Full name" autocomplete="name"></div>
+          <div class="field"><label class="field__label" for="p-email">Email</label><input class="input" id="p-email" type="email" value="sofia.lindqvist@mail.com" required data-label="Email" autocomplete="email"></div>
+          <div class="field"><label class="field__label" for="p-phone">Phone</label><input class="input" id="p-phone" type="tel" value="+1 503 555 0142" data-label="Phone" autocomplete="tel" data-cp-phone></div>
+          <button class="btn btn--primary btn--icon-left cp-self-start" type="submit"><span class="icon i-check" aria-hidden="true"></span>Save changes</button>
+        </form>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Notifications</h2><p class="card-head__sub">Choose how we reach you</p></div></div>
+          <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Booking reminders" data-cp-pref="Booking reminders"><span class="toggle-row__text"><span class="toggle-row__title">Booking reminders</span><span class="toggle-row__sub">24 hours before each visit</span></span></label>
+          <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Order updates" data-cp-pref="Order updates"><span class="toggle-row__text"><span class="toggle-row__title">Order updates</span><span class="toggle-row__sub">Shipping and delivery messages</span></span></label>
+          <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Offers from the studio" data-cp-pref="Offers from the studio"><span class="toggle-row__text"><span class="toggle-row__title">Offers from the studio</span><span class="toggle-row__sub">Occasional news and offers</span></span></label>
+        </section>
+      </div>
+      <section class="card cp-card">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">More</h2><p class="card-head__sub">Manage your account</p></div></div>
+        <a class="btn btn--white btn--block btn--icon-left" href="cp-10-saved.html"><span class="icon i-credit-card" aria-hidden="true"></span>Payment methods</a>
+        <a class="btn btn--white btn--block btn--icon-left" href="cp-14-privacy.html"><span class="icon i-lock" aria-hidden="true"></span>Privacy and data</a>
+        <a class="btn btn--white btn--block btn--icon-left" href="cp-01-find.html" data-cp-signout><span class="icon i-logout" aria-hidden="true"></span>Sign out</a>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

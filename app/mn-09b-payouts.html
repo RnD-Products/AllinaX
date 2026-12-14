@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Payouts region unavailable · Money · AllinaX</title>
+  <!-- Figma: MN-09b · Payouts region unavailable (536:88720), 1600x850. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: offline-payments.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-18-record.html"><span class="icon i-plus" aria-hidden="true"></span>Log manual payout</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab is-active" href="mn-09-payouts.html" aria-current="page">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="card card--p24" aria-labelledby="region-title">
+        <div class="region-notice">
+          <span class="region-notice__icon"><span class="icon i-wallet-32 icon--32" aria-hidden="true"></span></span>
+          <div class="region-notice__body">
+            <div class="region-notice__text">
+              <div class="region-notice__title-row">
+                <h2 class="t-title-l" id="region-title">Payouts aren’t available in your region yet</h2>
+                <span class="badge badge--attention">Bangladesh</span>
+              </div>
+              <p class="t-body-m c-body">AllinaX can’t send automatic payouts to bank accounts in Bangladesh right now. Your offline payments still count towards your balance, and you can log what you withdraw by hand.</p>
+            </div>
+            <div class="region-notice__actions">
+              <a class="btn btn--primary btn--icon-left" href="mn-18-record.html"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</a>
+              <button class="btn btn--secondary" type="button" data-notify-region="Bangladesh" aria-pressed="false">Notify me when available</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="option-row" aria-label="What you can use">
+        <div class="option-card">
+          <div class="option-card__head"><h3 class="option-card__title">Manual payout log</h3><span class="badge badge--success">Available</span></div>
+          <p>Record cash and bank transfers you take out of your balance.</p>
+        </div>
+        <div class="option-card">
+          <div class="option-card__head"><h3 class="option-card__title">Balance and fees</h3><span class="badge badge--success">Available</span></div>
+          <p>See your available balance, pending clearance and fees in one place.</p>
+        </div>
+        <div class="option-card">
+          <div class="option-card__head"><h3 class="option-card__title">Automatic bank payouts</h3><span class="badge">Not available</span></div>
+          <p>Scheduled payouts to your bank account, daily or weekly.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

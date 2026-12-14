@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Listings and Google Business Profile · Growth · AllinaX</title>
+  <!-- Figma: GR-07 · Listings and Google Business Profile (536:85350), 1600x869. Shared classes in css/app.css, Growth parts in css/growth.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/growth.css">
+</head>
+<body data-active="growth">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Growth</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-gr-sync><span class="icon i-download" aria-hidden="true"></span>Sync all</button><button class="btn btn--primary" type="button" data-dialog-open="connect-dialog">Connect profile</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Growth sections"><a class="tabs__tab" href="gr-01-seo.html">SEO and GEO</a><a class="tabs__tab" href="gr-03-keywords.html">Keywords</a><a class="tabs__tab" href="gr-04-ai.html">AI visibility</a><a class="tabs__tab" href="gr-05-search.html">Search performance</a><a class="tabs__tab" href="gr-06-reviews.html">Reviews</a><a class="tabs__tab is-active" href="gr-07-listings.html" aria-current="page">Listings</a><a class="tabs__tab" href="gr-08-blog.html">Blog calendar</a><a class="tabs__tab" href="gr-09-blog.html">Blog posts</a><a class="tabs__tab" href="gr-11-blog.html">Blog analytics</a></nav>
+      <section class="stat-row" aria-label="Listing stats">
+        <div class="stat-card stat-card--flat stat-card--bottom"><div class="stat-card__text"><span class="t-overline stat-card__label">Listings correct</span><span class="t-num-l" data-gr-correct>4 of 6</span><span class="stat-card__caption" data-gr-correct-cap>2 need fixing</span></div><div class="stat-graphic stat-graphic--140" data-dot-cols data-tip="4 of" aria-hidden="true"></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Profile views</span><span class="t-num-l">1,940</span><span class="stat-card__caption">Up 22% this month</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__trend" src="assets/img/growth/stat-step-trend.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Calls and directions</span><span class="t-num-l">86</span><span class="stat-card__caption">Up 9 this month</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__fill" src="assets/img/growth/stat-step-segments.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Photos added</span><span class="t-num-l">12</span><span class="stat-card__caption">Add 8 more</span></div><div class="stat-graphic stat-graphic--140" data-heat-grid aria-hidden="true"></div></div>
+      </section>
+      <div class="split split--624">
+        <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Business listings</h2><span class="card-head__sub">Keep name, address and phone the same everywhere.</span></div><span class="badge badge--attention" data-gr-correct-badge>4 of 6 correct</span></div><div class="row-table row-table--flush row-table--gap16 row-table--py16" data-gr-listings><div data-listing="Google Maps"><span class="row-table__main">Google Maps</span><span class="badge badge--success">Correct</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="view">View</button></div><div data-listing="Apple Maps"><span class="row-table__main">Apple Maps</span><span class="badge badge--success">Correct</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="view">View</button></div><div data-listing="Bing Places"><span class="row-table__main">Bing Places</span><span class="badge badge--success">Correct</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="view">View</button></div><div data-listing="Yelp"><span class="row-table__main">Yelp</span><span class="badge badge--attention">Phone differs</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="fix">Fix</button></div><div data-listing="Facebook"><span class="row-table__main">Facebook</span><span class="badge badge--neutral">Not claimed</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="fix">Fix</button></div><div data-listing="TripAdvisor"><span class="row-table__main">TripAdvisor</span><span class="badge badge--neutral">Not listed</span><button class="btn btn--secondary btn--md" type="button" data-gr-listing="fix">Fix</button></div></div></section>
+        <div class="col">
+          <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Google Business Profile</h2><span class="card-head__sub">Your listing on Google Search and Maps.</span></div><span class="badge badge--success" data-gr-gbp-badge>Connected</span></div><div class="kv-rows"><div><span>Business name</span><span data-gr-gbp-name>AllinaX Studio</span></div><div><span>Profile views (30 days)</span><span>1,940</span></div><div><span>Calls and direction requests</span><span>86</span></div></div><div class="btn-row"><button class="btn btn--secondary" type="button" data-toast="Opening your profile on Google Business">Edit on Google</button><button class="btn btn--secondary" type="button" data-gr-photos>Add photos</button><input type="file" accept="image/*" multiple hidden data-gr-photo-input></div></section>
+          <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Opening hours</h2><span class="card-head__sub">Shown on every listing.</span></div></div><label class="toggle-row"><input class="toggle" type="checkbox" checked data-gr-hours-sync><span class="toggle-row__text"><span class="toggle-row__title">Update all listings together</span><span class="toggle-row__sub">Changes here are sent to every connected listing.</span></span></label></section>
+        </div>
+      </div>
+      <section class="tip-card" aria-label="AI tip"><span class="tip-card__icon"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="tip-card__text"><h2 class="t-title-s">Fix your Yelp phone number</h2><p>Your phone number differs on Yelp, which can confuse customers and hurt local ranking. Updating it takes a minute.</p></div><button class="btn btn--dark btn--icon-left" type="button" data-gr-fix-yelp><span class="icon i-sparkles icon--flip-y" aria-hidden="true"></span>Fix on Yelp</button></section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide dialog--gr" id="connect-dialog" aria-labelledby="gbp-title" data-state-open="connect">
+  <div class="dialog__text"><h2 class="t-title-m" id="gbp-title">Connect Google Business Profile</h2><p class="dialog__desc">Choose the profile that belongs to your business. We will keep it in sync.</p></div>
+  <div class="inset-box inset-box--p14"><div class="profile-opt__text"><span class="c-muted t-body-s">Signed in with Google</span><span class="t-body-m-medium" data-gr-gbp-account>maya@allinax.studio</span></div><button class="btn btn--secondary btn--md" type="button" data-gr-gbp-switch>Switch</button></div>
+  <div class="profile-opts" role="radiogroup" aria-label="Business profile">
+    <button class="profile-opt" type="button" role="radio" aria-checked="true" data-gr-profile="AllinaX Studio" data-verified="true"><span class="profile-opt__text"><span>AllinaX Studio</span><span>214 Willow Street, Austin</span></span><span class="badge badge--success">Verified</span></button>
+    <button class="profile-opt" type="button" role="radio" aria-checked="false" data-gr-profile="AllinaX Studio (old)" data-verified="false"><span class="profile-opt__text"><span>AllinaX Studio (old)</span><span>88 Cedar Avenue, Austin</span></span><span class="badge badge--attention">Needs verification</span></button>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" data-gr-gbp-sync checked><span class="toggle-row__text"><span class="toggle-row__title">Sync opening hours and photos</span><span class="toggle-row__sub">Changes you make here update Google.</span></span></label>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="button" data-gr-gbp-connect>Connect profile</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/growth.js" defer></script>
+</body>
+</html>

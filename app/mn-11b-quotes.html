@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Quotes · Money · AllinaX</title>
+  <!-- Figma: MN-11b · Quotes empty (558:160739), 1600x850 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Nothing to export yet"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-12-quote.html"><span class="icon i-plus" aria-hidden="true"></span>Create quote</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab is-active" href="mn-11-quotes.html" aria-current="page">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="empty-state empty-state--page empty-state--lilac" aria-label="Quotes" data-figma="558:160746">
+        <span class="empty-state__icon"><span class="icon i-wallet-32 icon--32" aria-hidden="true"></span></span>
+        <div class="empty-state__copy">
+          <h2 class="t-title-l">Send your first quote</h2>
+          <p class="empty-state__text">Send a quote with line items and an expiry date. When the customer accepts it, convert it to an invoice in one click.</p>
+        </div>
+        <div class="empty-state__actions"><a class="btn btn--primary btn--icon-left" href="mn-12-quote.html"><span class="icon i-plus" aria-hidden="true"></span>Create quote</a><a class="btn btn--white" href="mn-11-quotes.html" title="Prototype: shows the list after starting from a template">Use a template</a></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

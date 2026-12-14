@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Colours · Brand · AllinaX</title>
+  <!-- Figma: BR-03 · Colours (536:99256), 1600x1000. Shared classes in css/app.css, Brand parts in css/brand.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/brand.css">
+</head>
+<body data-active="brand">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Brand</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" data-dialog-open="upload-dialog">Upload logo</button><button class="btn btn--secondary" type="button" data-download="Asset pack (9 files, ZIP)">Download assets</button><a class="btn btn--primary" href="br-07-brand.html">Export guide</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Brand sections"><a class="tabs__tab" href="br-01-brand.html">Overview</a><a class="tabs__tab" href="br-02-create.html">Logo</a><a class="tabs__tab is-active" href="br-03-colours.html" aria-current="page">Colours</a><a class="tabs__tab" href="br-04-typography.html">Typography</a><a class="tabs__tab" href="br-05-voice.html">Voice</a><a class="tabs__tab" href="br-06-asset.html">Assets</a><a class="tabs__tab" href="br-07-brand.html">Guide</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--lg" aria-label="Palette">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Palette</h2><p class="card-head__sub">Five colours drive buttons, backgrounds and highlights across your site.</p></div><span class="badge badge--info">5 colours</span></div>
+            <div class="colour-tiles" data-colour-tiles><button class="colour-tile" type="button" aria-pressed="false" data-colour="0" data-hex="#141414" aria-label="Edit Primary colour"><span class="colour-tile__chip" style="--c:var(--color-ink)" data-colour-chip></span><span class="t-body-m-medium" data-colour-name>Primary</span><span class="t-mono-s c-muted" data-colour-hex>#141414</span><span class="t-body-s c-muted">Buttons and headings</span></button><button class="colour-tile" type="button" aria-pressed="false" data-colour="1" data-hex="#FFDD2D" aria-label="Edit Accent colour"><span class="colour-tile__chip" style="--c:var(--color-yellow)" data-colour-chip></span><span class="t-body-m-medium" data-colour-name>Accent</span><span class="t-mono-s c-muted" data-colour-hex>#FFDD2D</span><span class="t-body-s c-muted">Highlights and badges</span></button><button class="colour-tile" type="button" aria-pressed="false" data-colour="2" data-hex="#FF8A4C" aria-label="Edit Warm colour"><span class="colour-tile__chip" style="--c:var(--color-orange)" data-colour-chip></span><span class="t-body-m-medium" data-colour-name>Warm</span><span class="t-mono-s c-muted" data-colour-hex>#FF8A4C</span><span class="t-body-s c-muted">Sales and alerts</span></button><button class="colour-tile" type="button" aria-pressed="false" data-colour="3" data-hex="#C9C6F4" aria-label="Edit Calm colour"><span class="colour-tile__chip" style="--c:var(--color-lilac)" data-colour-chip></span><span class="t-body-m-medium" data-colour-name>Calm</span><span class="t-mono-s c-muted" data-colour-hex>#B9A7FF</span><span class="t-body-s c-muted">Cards and tags</span></button><button class="colour-tile" type="button" aria-pressed="false" data-colour="4" data-hex="#2FA876" aria-label="Edit Fresh colour"><span class="colour-tile__chip" style="--c:var(--color-green)" data-colour-chip></span><span class="t-body-m-medium" data-colour-name>Fresh</span><span class="t-mono-s c-muted" data-colour-hex>#6BD6A1</span><span class="t-body-s c-muted">Success states</span></button></div>
+          </section>
+          <section class="card card--lg" aria-label="Contrast checks">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Contrast checks</h2><p class="card-head__sub">Text and buttons need enough contrast to stay readable.</p></div><span class="badge badge--success" data-contrast-all>All pass</span></div>
+            <div class="line line--center" data-contrast="0,1"><span>Ink on Yellow</span><span class="badge badge--success" data-contrast-badge>14.2 : 1 · AAA</span></div><div class="line line--center" data-contrast="w,0"><span>White on Ink</span><span class="badge badge--success" data-contrast-badge>17.8 : 1 · AAA</span></div><div class="line line--center" data-contrast="0,2"><span>Ink on Orange</span><span class="badge badge--success" data-contrast-badge>8.1 : 1 · AAA</span></div><div class="line line--center" data-contrast="0,3"><span>Ink on Lilac</span><span class="badge badge--success" data-contrast-badge>9.4 : 1 · AAA</span></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--lg" aria-label="AI palette suggestions">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">AI palette suggestions</h2><p class="card-head__sub">Based on your logo and mood.</p></div></div>
+            <div class="palette-option" data-palette="#141414,#FFDD2D,#FF8A4C,#C9C6F4,#2FA876" data-palette-name="Current"><img class="palette-option__dots" src="assets/img/brand/palette-current.svg" width="116" height="28" alt=""><span class="t-body-m-medium palette-option__name">Current</span><span class="badge badge--success" data-palette-current>Current</span></div><div class="palette-option" data-palette="#85857F,#C9C6F4,#FFFFFF,#FFDD2D,#2FA876" data-palette-name="Soft studio"><img class="palette-option__dots" src="assets/img/brand/palette-soft-studio.svg" width="116" height="28" alt=""><span class="t-body-m-medium palette-option__name">Soft studio</span><button class="btn btn--secondary btn--md" type="button" data-palette-apply>Apply</button></div><div class="palette-option" data-palette="#141414,#FF8A4C,#FFDD2D,#FFFFFF,#E5534B" data-palette-name="Warm clay"><img class="palette-option__dots" src="assets/img/brand/palette-warm-clay.svg" width="116" height="28" alt=""><span class="t-body-m-medium palette-option__name">Warm clay</span><button class="btn btn--secondary btn--md" type="button" data-palette-apply>Apply</button></div>
+          </section>
+          <section class="card card--lg" aria-label="Options">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Options</h2></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Match colours to logo" data-pref-toast="Colours will follow your logo|Colours stay as they are when the logo changes"><span class="toggle-row__text"><span class="toggle-row__title">Match colours to logo</span><span class="toggle-row__sub">Keep the palette in sync when you change the logo.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Soft tints for backgrounds" data-pref-toast="Soft tints on for cards and sections|Soft tints off"><span class="toggle-row__text"><span class="toggle-row__title">Soft tints for backgrounds</span><span class="toggle-row__sub">Use light versions on cards and sections.</span></span></label>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="upload-dialog" aria-labelledby="upload-title" data-state-open="upload" data-upload-dialog>
+  <!-- Figma: BR-08 Dialog (536:99410) -->
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="upload-title">Upload your logo</h2>
+    <p class="dialog__desc">PNG, SVG or JPG up to 5 MB. We can build your palette from it.</p>
+  </div>
+  <label class="logo-drop" data-logo-drop>
+    <input type="file" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg" aria-label="Choose a logo file" data-logo-file>
+    <img class="logo-drop__preview" alt="Logo preview" hidden data-logo-preview>
+    <span class="dropzone__icon" data-logo-icon><span class="icon i-upload-24 icon--24" aria-hidden="true"></span></span>
+    <span class="logo-drop__copy"><span class="t-body-m-medium" data-logo-title>Drop your logo here</span>
+    <span class="t-body-s c-muted logo-drop__hint" data-logo-hint>or browse files · PNG, SVG, JPG</span></span>
+  </label>
+  <div class="logo-drop__file" hidden data-logo-filerow>
+    <div class="logo-drop__file-text"><span class="t-body-m-medium" data-logo-filename>logo.png</span><span class="t-body-s c-muted" data-logo-filemeta>PNG · 24 KB</span></div>
+    <button class="btn btn--ghost btn--sm" type="button" data-logo-clear>Remove</button>
+  </div>
+  <div class="logo-drop__row">
+    <div class="field"><label class="field__label" for="up-use">Use as</label><select class="input select" id="up-use" data-logo-use-as><option selected>Primary logo</option><option>Secondary logo</option><option>Logo mark only</option></select></div>
+    <div class="field"><label class="field__label" for="up-bg">Background</label><select class="input select" id="up-bg" data-logo-bg><option selected>Transparent</option><option>White</option><option>Ink</option></select></div>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Remove background" data-logo-removebg><span class="toggle-row__text"><span class="toggle-row__title">Remove background</span><span class="toggle-row__sub">Clean up a white or coloured backdrop.</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Build palette from this logo" data-logo-match><span class="toggle-row__text"><span class="toggle-row__title">Build palette from this logo</span><span class="toggle-row__sub">Suggest colours that match.</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-logo-use>Upload logo</button>
+  </div>
+</dialog>
+<dialog class="dialog" id="colour-dialog" aria-labelledby="colour-title" data-colour-dialog>
+  <form class="stack dialog__form" novalidate data-colour-form>
+    <div class="dialog__text">
+      <h2 class="t-title-m" id="colour-title">Edit <span data-colour-dialog-name>Primary</span> colour</h2>
+      <p class="dialog__desc">Type a hex value or pick a colour. Contrast is checked as you go.</p>
+    </div>
+    <div class="colour-editor">
+      <span class="colour-editor__preview" data-colour-preview style="--c:#141414"></span>
+      <div class="stack gap-6">
+        <div class="field"><label class="field__label" for="colour-name">Name</label><input class="input" id="colour-name" maxlength="20" required data-msg-required="Give the colour a name" data-colour-name-input></div>
+        <div class="field"><label class="field__label" for="colour-hex">Hex value</label><div class="input"><input class="colour-editor__picker" type="color" aria-label="Pick a colour" data-colour-picker><input class="input__control t-mono-s" id="colour-hex" maxlength="7" autocomplete="off" spellcheck="false" data-colour-hex-input></div></div>
+      </div>
+    </div>
+    <div class="contrast-preview" aria-live="polite"><span class="contrast-preview__chip" data-cp-ink style="--c:#141414">Aa · <span data-cp-ink-ratio>1 : 1</span></span><span class="contrast-preview__chip" data-cp-white style="--c:#141414">Aa · <span data-cp-white-ratio>1 : 1</span></span></div>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--dark" type="submit">Save colour</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/brand.js" defer></script>
+</body>
+</html>

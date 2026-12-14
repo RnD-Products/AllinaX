@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Reports · Money · AllinaX</title>
+  <!-- Figma: MN-16 · Reports (536:88357), 1600x1036. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-report-export><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-report-schedule><span class="icon i-plus" aria-hidden="true"></span>Schedule report</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab is-active" href="mn-16-reports.html" aria-current="page">Reports</a></nav>
+      <section class="stat-row" aria-label="Sales stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Total sales</span><span class="t-num-l">$12,480</span><span class="stat-card__caption">214 transactions</span></div><div class="stat-graphic stat-stripes stat-stripes--thin" role="img" aria-label="Sales against a $16k goal, 78%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:24px"></span></div><span class="t-mono-s stat-stripes__cap">12.5k / 16k</span><span class="t-mono-s stat-stripes__pct">78%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Average sale</span><span class="t-num-l">$58</span><span class="stat-card__caption">Up from $54</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label stat-bars__label--56">22% · Thu</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Repeat customers</span><span class="t-num-l">42%</span><span class="stat-card__caption">31 of 74 customers</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label">42%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Refund rate</span><span class="t-num-l">1.5%</span><span class="stat-card__caption">3 of 214 · down 0.4 pts</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill">3</span></div></div>
+      </section>
+      <div class="split split--460 split--stretch">
+        <section class="card card--p24 gap-9" aria-labelledby="rp-source-title" data-report-source>
+          <div class="card-head">
+            <h2 class="t-card-title" id="rp-source-title">Revenue by source</h2>
+            <div class="tabs tabs--bare" role="group" aria-label="Date range"><button class="tabs__tab" type="button" data-report-range="7" aria-pressed="false">7 days</button><button class="tabs__tab is-active" type="button" data-report-range="30" aria-pressed="true">30 days</button><button class="tabs__tab" type="button" data-report-range="90" aria-pressed="false">90 days</button></div>
+          </div>
+          <div class="value-row"><span class="t-num-l" data-src-total>$12,480</span><span class="badge badge--success" data-src-change>+8.2%</span></div>
+          <div class="source-legend"><div class="source-item source-item--yellow"><div class="source-item__top"><img src="assets/img/money/dot10-yellow.svg" alt="">Bookings</div><span class="t-title-s" data-src-value="book">$5,840</span><span class="source-item__share" data-src-share="book">47% of sales</span></div><div class="source-item source-item--lilac"><div class="source-item__top"><img src="assets/img/money/dot10-lilac.svg" alt="">Store orders</div><span class="t-title-s" data-src-value="store">$4,120</span><span class="source-item__share" data-src-share="store">33% of sales</span></div><div class="source-item source-item--orange"><div class="source-item__top"><img src="assets/img/money/dot10-orange.svg" alt="">Invoices</div><span class="t-title-s" data-src-value="inv">$2,520</span><span class="source-item__share" data-src-share="inv">20% of sales</span></div></div>
+        </section>
+        <section class="card card--p24 gap-9" aria-labelledby="rp-methods-title">
+          <div class="card-head"><h2 class="t-card-title" id="rp-methods-title">Payment methods</h2><span class="badge">214 payments</span></div>
+          <div class="donut-row">
+            <div class="donut-chart" role="img" aria-label="Card 68%, bank transfer 17%, wallet 9%, cash offline 6%">
+              <img src="assets/img/money/rp-arc-card.svg" alt="" style="left:9.1px;top:0;width:158.898px;height:167.962px">
+              <img src="assets/img/money/rp-arc-bank.svg" alt="" style="left:0;top:36.69px;width:32.638px;height:80.783px">
+              <img src="assets/img/money/rp-arc-wallet.svg" alt="" style="left:17.56px;top:6.85px;width:41.84px;height:39.11px">
+              <img src="assets/img/money/rp-arc-cash.svg" alt="" style="left:55.44px;top:0;width:26.701px;height:25.507px">
+              <div class="donut-chart__center"><span class="t-title-s">$12,480</span><span class="t-body-s c-muted">Collected</span></div>
+            </div>
+            <div class="method-legend"><div class="method-legend__item"><img src="assets/img/money/dot10-yellow.svg" alt=""><span>Card</span><span>68%</span></div><div class="method-legend__item"><img src="assets/img/money/dot10-lilac.svg" alt=""><span>Bank transfer</span><span>17%</span></div><div class="method-legend__item"><img src="assets/img/money/dot10-orange.svg" alt=""><span>Wallet</span><span>9%</span></div><div class="method-legend__item"><img src="assets/img/money/dot10-green.svg" alt=""><span>Cash · offline</span><span>6%</span></div></div>
+          </div>
+        </section>
+      </div>
+      <div class="split split--460 split--stretch">
+        <section class="card card--p24 gap-9" aria-labelledby="rp-weekday-title">
+          <div class="card-head"><h2 class="t-card-title" id="rp-weekday-title">Sales by weekday</h2><span class="badge badge--info">Peak Thursday</span></div>
+          <div class="plot" style="width:788px;height:340px" role="img" aria-label="Sales by weekday, peak Thursday at $2,746 (22%)"><span class="plot__label" style="left:0;top:303px">$0</span><span class="plot__label" style="left:0;top:203.67px">$1k</span><span class="plot__label" style="left:0;top:104.33px">$2k</span><span class="plot__label" style="left:0;top:5px">$3k</span><span class="plot__label" style="left:90.86px;top:324px">Mon</span><span class="plot__label" style="left:196.57px;top:324px">Tue</span><span class="plot__label" style="left:302.29px;top:324px">Wed</span><span class="plot__label" style="left:408px;top:324px">Thu</span><span class="plot__label" style="left:513.71px;top:324px">Fri</span><span class="plot__label" style="left:619.43px;top:324px">Sat</span><span class="plot__label" style="left:725.14px;top:324px">Sun</span><img src="assets/img/money/wd-track-lines.svg" alt="" style="left:79px;top:11px;width:676px;height:300px"><img src="assets/img/money/wd-stripes-yellow.svg" alt="" style="left:79px;top:123.13px;width:676px;height:187.866px"><img src="assets/img/money/wd-stripes-ink.svg" alt="" style="left:396px;top:44px;width:42px;height:267px"><img src="assets/img/money/wd-stripes-orange.svg" alt="" style="left:502px;top:62.69px;width:42px;height:247.309px"><span class="chart-tip" style="left:370px;top:18px">$2,746 · 22%</span></div>
+        </section>
+        <section class="card card--p24 gap-9" aria-labelledby="rp-cust-title">
+          <div class="card-head"><h2 class="t-card-title" id="rp-cust-title">Top customers</h2><span class="badge">This month</span></div>
+          <div class="rank-row"><span class="avatar avatar--crop"><img src="assets/img/money/sofia.png" alt="" style="left:0;top:-1.28%;width:100%;height:133.33%"></span><div class="rank-row__text"><span class="rank-row__name">Sofia Lindqvist</span><span class="t-body-s c-muted">5 purchases</span></div><span class="rank-row__amount">$2,180</span></div><div class="rank-row"><span class="avatar avatar--initials">PN</span><div class="rank-row__text"><span class="rank-row__name">Priya Nair</span><span class="t-body-s c-muted">4 purchases</span></div><span class="rank-row__amount">$1,740</span></div><div class="rank-row"><span class="avatar avatar--initials">LM</span><div class="rank-row__text"><span class="rank-row__name">Lucas Meyer</span><span class="t-body-s c-muted">2 purchases</span></div><span class="rank-row__amount">$1,560</span></div><div class="rank-row"><img class="avatar" src="assets/img/money/amina.png" alt=""><div class="rank-row__text"><span class="rank-row__name">Amina Rahman</span><span class="t-body-s c-muted">6 purchases</span></div><span class="rank-row__amount">$1,120</span></div><div class="rank-row"><span class="avatar avatar--crop"><img src="assets/img/money/hana.png" alt="" style="left:0;top:-66.25%;width:127.5%;height:191.25%"></span><div class="rank-row__text"><span class="rank-row__name">Hana Sato</span><span class="t-body-s c-muted">7 purchases</span></div><span class="rank-row__amount">$905</span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

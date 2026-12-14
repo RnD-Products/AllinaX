@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Currency and tax · Settings · AllinaX</title>
+  <!-- Figma: SE-05 · Currency and tax (536:99938), 1600x918. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Currency</h2><p class="card__subtitle">Used for prices, invoices and reports.</p></div>
+            </div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="currency">Currency</label><select class="input select" id="currency" name="currency" data-currency><option selected>US dollar (USD)</option><option>Euro (EUR)</option><option>British pound (GBP)</option><option>Canadian dollar (CAD)</option><option>Australian dollar (AUD)</option><option>Bangladeshi taka (BDT)</option></select></div><div class="field"><label class="field__label" for="number-format">Number format</label><select class="input select" id="number-format" name="number-format" data-number-format><option selected>$1,234.50</option><option>$1.234,50</option><option>$1 234.50</option></select></div></div>
+          </section>
+          <section class="card card--lg settings-card" data-off-scope>
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Tax</h2><p class="card__subtitle">Added to bookings, orders and invoices.</p></div>
+              <span class="badge badge--success" data-tax-badge>On</span>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="charge-tax" name="charge-tax" checked data-charge-tax><span class="toggle-row__text"><span class="toggle-row__title">Charge tax</span><span class="toggle-row__sub">Add tax at checkout and on invoices.</span></span></label>
+            <div class="stack gap-9" data-off-target><div class="settings-row"><div class="field"><label class="field__label" for="tax-name">Tax name</label><input class="input" id="tax-name" name="tax-name" type="text" value="Sales tax" data-label="Tax name" required></div><div class="field"><label class="field__label" for="tax-rate">Rate</label><input class="input" id="tax-rate" name="tax-rate" type="text" value="8.5%" data-label="Rate" required inputmode="decimal" data-rate></div></div><div class="field"><label class="field__label" for="region">Region</label><select class="input select" id="region" name="region"><option selected>Texas, United States</option><option>California, United States</option><option>New York, United States</option><option>Ontario, Canada</option><option>United Kingdom</option><option>Germany</option><option>Bangladesh</option></select></div><label class="toggle-row"><input class="toggle" type="checkbox" id="tax-inclusive" name="tax-inclusive" checked><span class="toggle-row__text"><span class="toggle-row__title">Prices include tax</span><span class="toggle-row__sub">Show tax-inclusive prices on your business page.</span></span></label></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Invoice numbering</h2><p class="card__subtitle">Keep your documents in order.</p></div>
+            </div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="invoice-prefix">Prefix</label><input class="input" id="invoice-prefix" name="invoice-prefix" type="text" value="INV-" data-label="Prefix" required maxlength="8" data-prefix></div><div class="field"><label class="field__label" for="invoice-next">Next number</label><input class="input" id="invoice-next" name="invoice-next" type="text" value="2047" data-label="Next number" required inputmode="numeric" data-next-number></div></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

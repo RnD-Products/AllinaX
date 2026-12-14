@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Cancel booking · Bookings · AllinaX</title>
+  <!-- Figma: BK-16 · Cancel booking dialog (state of BK-03) (536:95737), 1600x1133. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* Figma BK-03: card header is 26px tall (the row menu button must not add height) */
+    [aria-label="Appointment"] > .card-head { height: 26px; }
+    [aria-label="Payment"] .icon-circle { background: transparent; } /* Figma: plain icon, no disc */
+  </style>
+</head>
+<body data-active="bookings" data-state="cancel">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="bk-02-bookings.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to list</a><button class="btn btn--secondary btn--icon-left" type="button" data-dialog-open="reschedule-dialog"><span class="icon i-download" aria-hidden="true"></span>Reschedule</button><button class="btn btn--primary btn--icon-left" type="button" data-toast="Daniel checked in"><span class="icon i-plus" aria-hidden="true"></span>Check in</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab is-active" href="bk-02-bookings.html" aria-current="page">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--bordered card--p24 gap-9" aria-label="Appointment">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Appointment</h2></div><div class="row gap-4"><span class="badge badge--attention" id="appt-status">Up next</span><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Booking actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-dialog-open="reschedule-dialog">Reschedule</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-dialog-open="cancel-dialog">Cancel booking</button></div></div></div></div>
+            <div class="info-grid">
+              <div class="info-item"><span class="t-overline info-item__label">Service</span><span class="info-item__value">Deep tissue massage</span><span class="info-item__sub">90 min · $140.00</span></div>
+              <div class="info-item"><span class="t-overline info-item__label">Date &amp; time</span><span class="info-item__value"><span id="appt-date">Wed 25 Nov</span></span><span class="info-item__sub"><span id="appt-time">10:30 – 12:00</span></span></div>
+              <div class="info-item flex-1"><span class="t-overline info-item__label">Staff</span><span class="info-item__value"><img class="avatar avatar--28" src="assets/img/avatar-maya.png" alt="">Maya Chen</span></div>
+              <div class="info-item"><span class="t-overline info-item__label">Location</span><span class="info-item__value">Studio 2</span><span class="info-item__sub">Bloom Studio · Austin, TX</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="info-grid">
+              <div class="info-item"><span class="t-overline info-item__label">Booked via</span><span class="info-item__value">Booking page</span><span class="info-item__sub">Created 18 Nov, 20:42</span></div>
+              <div class="info-item"><span class="t-overline info-item__label">Reminder</span><span class="info-item__value">Email sent</span><span class="info-item__sub">24 h before · opened</span></div>
+              <div class="info-item"><span class="t-overline info-item__label">Cancellation</span><span class="info-item__value">Free until 24 Nov</span><span class="info-item__sub">Policy: 24 h notice</span></div>
+              <div class="info-item"><span class="t-overline info-item__label">Booking ID</span><span class="info-item__value">BK-2418</span><span class="info-item__sub">Customer since Mar 2026</span></div>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Customer">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Customer</h2></div><a class="btn btn--secondary btn--icon-left btn--md" href="cu-02-customer.html"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>View profile</a></div>
+            <div class="row gap-8">
+              <img class="avatar avatar--56" src="assets/img/avatar-client-m.png" alt="">
+              <div class="stack gap-1 flex-1"><span class="t-body-l">Daniel Okafor</span><span class="t-body-m c-muted">daniel.okafor@mail.com · +1 512 555 0148</span></div>
+              <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-bell" aria-hidden="true"></span>Message</button>
+              <button class="btn btn--secondary" type="button" data-copy="+1 512 555 0148">Call</button>
+            </div>
+            <div class="row gap-6 items-start">
+              <div class="stat-tile"><span class="t-overline stat-tile__label">Visits</span><span class="t-body-l">6</span><span class="t-body-s c-muted">Last: 4 Nov</span></div>
+              <div class="stat-tile"><span class="t-overline stat-tile__label">Lifetime spend</span><span class="t-body-l">$780</span><span class="t-body-s c-muted">Avg $130</span></div>
+              <div class="stat-tile"><span class="t-overline stat-tile__label">No-shows</span><span class="t-body-l">0</span><span class="t-body-s c-muted">Never missed</span></div>
+              <div class="stat-tile"><span class="t-overline stat-tile__label">Marketing</span><span class="t-body-l">Subscribed</span><span class="t-body-s c-muted">Email only</span></div>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-2" aria-label="Intake answers">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake answers</h2></div><span class="badge">4 answers</span></div>
+            <div class="stack">
+              <div class="answer-row"><span>Preferred pressure</span><span>Medium to firm</span></div>
+              <div class="answer-row"><span>Any areas to avoid?</span><span>Left shoulder is sore — go lighter there, please.</span></div>
+              <div class="answer-row"><span>First time with us?</span><span>No, returning customer</span></div>
+              <div class="answer-row"><span>Anything else we should know?</span><span>Arriving 5 minutes early to fill in the form.</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--bordered card--p24 gap-9" aria-label="Payment">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Payment</h2></div><span class="badge badge--success">Paid</span></div>
+            <div class="stack gap-9">
+              <div class="line line--ink"><span>Deep tissue massage · 90 min</span><span>$140.00</span></div>
+              <div class="line c-muted"><span>Tax</span><span>$0.00</span></div>
+              <div class="line c-muted"><span>Discount</span><span>$0.00</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="line line--total"><span>Total paid</span><span class="t-body-l">$140.00</span></div>
+            <div class="inset-box"><span class="icon-circle"><span class="icon i-wallet-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Card ending 4417</span><span class="t-body-s c-muted">Paid online · 18 Nov, 20:43</span></div></div>
+            <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Receipt sent to daniel.okafor@mail.com"><span class="icon i-file-text" aria-hidden="true"></span>Send receipt</button><a class="btn btn--secondary" href="mn-10-refund.html">Refund</a></div>
+          </section>
+          <section class="card card--bordered card--p24 gap-8" aria-label="Activity">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Activity</h2></div></div>
+            <div class="timeline">
+              <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--lilac"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Reminder email opened</span><span class="t-body-s c-muted">25 Nov, 08:12</span></div></div>
+              <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Reminder email sent</span><span class="t-body-s c-muted">24 Nov, 10:30</span></div></div>
+              <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--green"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Payment received · $140.00</span><span class="t-body-s c-muted">18 Nov, 20:43</span></div></div>
+              <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--yellow"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Booking created via booking page</span><span class="t-body-s c-muted">18 Nov, 20:42</span></div></div>
+            </div>
+          </section>
+          <form class="card card--bordered card--p24 gap-6" aria-label="Internal note" data-validate data-success-toast="Note saved">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Internal note</h2></div><span class="t-body-s c-muted">Only visible to your team</span></div>
+            <div class="field"><input class="input" type="text" placeholder="Add a note about this booking…" aria-label="Internal note" required data-label="Note" data-msg-required="Write a note first."></div>
+            <div class="row justify-end"><button class="btn btn--dark btn--md" type="submit">Save note</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="cancel-dialog" aria-labelledby="cancel-title" data-state-open="cancel">
+  <div class="dialog__top">
+    <span class="dialog__icon dialog__icon--48 dialog__icon--red"><span class="icon i-alert-circle-22 icon--24 c-white" aria-hidden="true"></span></span>
+    <button class="btn btn--secondary btn--md btn--icon-left" type="button" data-dialog-close><span class="icon i-x" aria-hidden="true"></span>Close</button>
+  </div>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="cancel-title">Cancel this booking?</h2>
+    <p class="dialog__desc">Daniel Okafor · Deep tissue massage · Wed 25 Nov, 10:30 – 12:00</p>
+  </div>
+  <div class="inset-box"><span class="badge badge--success">Free window</span><span class="t-body-s c-body">Cancelled 24 h before the start, so no fee applies.</span></div>
+  <div class="field"><label class="field__label" for="cancel-reason">Reason</label><select class="input select" id="cancel-reason"><option>Customer asked to cancel</option><option>Staff unavailable</option><option>Double booking</option><option>Other</option></select></div>
+  <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Refund the $40.00 deposit</span><span class="toggle-row__sub">Goes back to the card ending 4417</span></span><input class="toggle" type="checkbox" checked aria-label="Refund the $40.00 deposit"></label>
+  <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Email Daniel about the cancellation</span><span class="toggle-row__sub">Includes a link to rebook</span></span><input class="toggle" type="checkbox" checked aria-label="Email Daniel about the cancellation"></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Keep booking</button>
+    <button class="btn btn--dark btn--icon-left" type="button" data-dialog-close data-cancel-confirm><span class="icon i-trash" aria-hidden="true"></span>Cancel booking</button>
+  </div>
+</dialog>
+<dialog class="dialog dialog--wide" id="reschedule-dialog" aria-labelledby="reschedule-title" data-state-open="reschedule">
+  <div class="dialog__top">
+    <div class="dialog__text">
+      <h2 class="t-title-m" id="reschedule-title">Reschedule booking</h2>
+      <p class="dialog__desc">Daniel Okafor · Deep tissue massage · 90 min</p>
+    </div>
+    <button class="btn btn--secondary btn--md btn--icon-left" type="button" data-dialog-close><span class="icon i-x" aria-hidden="true"></span>Close</button>
+  </div>
+  <div class="inset-box"><span class="t-overline c-muted">Current</span><span class="t-body-m-medium flex-1">Wed 25 Nov · 10:30 – 12:00</span><span class="badge badge--attention">Up next</span></div>
+  <div class="form-row">
+    <div class="field"><label class="field__label" for="rs-date">New date</label><select class="input select" id="rs-date"><option>Thu 26 Nov 2026</option><option selected>Fri 27 Nov 2026</option><option>Sat 28 Nov 2026</option><option>Mon 30 Nov 2026</option></select></div>
+    <div class="field"><label class="field__label" for="rs-staff">Staff</label><select class="input select" id="rs-staff"><option>Maya Chen</option><option>Jonas Weber</option><option>Amira Khan</option></select></div>
+  </div>
+  <div class="stack gap-5">
+    <span class="t-overline c-muted">Available times</span>
+    <div class="slot-row" data-chip-group data-chip-input="#rs-time">
+      <button class="chip chip--slot" type="button" aria-pressed="false">09:00</button><button class="chip chip--slot" type="button" aria-pressed="false">10:30</button><button class="chip chip--slot" type="button" aria-pressed="false">11:00</button><button class="chip chip--slot" type="button" aria-pressed="true">13:30</button><button class="chip chip--slot" type="button" aria-pressed="false">14:00</button><button class="chip chip--slot" type="button" aria-pressed="false">15:30</button><button class="chip chip--slot" type="button" aria-pressed="false">16:00</button>
+    </div>
+    <input type="hidden" id="rs-time" value="13:30">
+  </div>
+  <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Notify Daniel by email</span><span class="toggle-row__sub">He gets the new time and a calendar invite</span></span><input class="toggle" type="checkbox" checked aria-label="Notify Daniel by email"></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-dialog-close data-reschedule-confirm><span class="icon i-check" aria-hidden="true"></span>Confirm new time</button>
+  </div>
+</dialog>
+<script>
+  /* BK-16 / BK-17 confirm actions update the detail page in place */
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-cancel-confirm]")) {
+      var s = document.getElementById("appt-status"); s.className = "badge"; s.textContent = "Cancelled";
+      App.toast("Booking cancelled · $40.00 refund on its way");
+    }
+    if (e.target.closest("[data-reschedule-confirm]")) {
+      var d = document.getElementById("rs-date"), t = document.getElementById("rs-time").value;
+      var h = parseInt(t, 10), m = t.slice(3), end = (h + 1) + ":" + (m === "30" ? "00" : "30");
+      if (m === "30") end = (h + 2) + ":00"; else end = (h + 1) + ":30";
+      document.getElementById("appt-date").textContent = d.value.replace(" 2026", "");
+      document.getElementById("appt-time").textContent = t + " – " + end;
+      App.toast("Moved to " + d.value.replace(" 2026", "") + ", " + t);
+    }
+  });
+</script>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

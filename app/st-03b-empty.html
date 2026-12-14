@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Orders · Empty · Store · AllinaX</title>
+  <!-- Figma: ST-03b · Orders · empty (558:159521), 1600x796. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--primary btn--icon-left" href="st-03-orders.html" title="Prototype: opens the filled orders list"><span class="icon i-plus" aria-hidden="true"></span>Create order</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab" href="st-01-products.html">Products</a><a class="tabs__tab is-active" href="st-03-orders.html" aria-current="page">Orders</a><a class="tabs__tab" href="st-05-inventory.html">Inventory</a><a class="tabs__tab" href="st-06-shipping.html">Shipping</a><a class="tabs__tab" href="st-07-discounts.html">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <section class="empty-state empty-state--page" aria-label="Orders" data-figma="558:159532">
+        <span class="empty-state__icon"><span class="icon i-package-30 icon--30 icon--flip-y" aria-hidden="true"></span></span>
+        <div class="empty-state__copy">
+          <h2 class="t-title-l">No orders yet</h2>
+          <p class="empty-state__text">When a customer buys from your store, the order shows up here with payment and fulfilment status. Share your store link to get your first one.</p>
+        </div>
+        <div class="empty-state__actions"><button class="btn btn--white btn--icon-left" type="button" data-toast="Store preview opens once your first product is live"><span class="icon i-eye" aria-hidden="true"></span>Preview store</button><button class="btn btn--primary btn--icon-left" type="button" data-copy="https://bloomstudio.site/shop"><span class="icon i-link-16" aria-hidden="true"></span>Copy store link</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

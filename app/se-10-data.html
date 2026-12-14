@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Data export and privacy · Settings · AllinaX</title>
+  <!-- Figma: SE-10 · Data export and privacy (536:99577), 1600x925. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Export your data</h2><p class="card__subtitle">Download a copy of your business data.</p></div>
+            </div>
+            <div class="setting-list"><div class="setting-item" data-export="customers" data-name="Customers"><div class="setting-item__text"><span class="t-body-m-medium">Customers</span><span class="t-body-s c-muted">CSV · 214 rows</span></div><button class="btn btn--white btn--md" type="button" data-export-btn>Export</button></div><div class="setting-item" data-export="orders" data-name="Orders"><div class="setting-item__text"><span class="t-body-m-medium">Orders</span><span class="t-body-s c-muted">CSV · 86 rows</span></div><button class="btn btn--white btn--md" type="button" data-export-btn>Export</button></div><div class="setting-item" data-export="bookings" data-name="Bookings"><div class="setting-item__text"><span class="t-body-m-medium">Bookings</span><span class="t-body-s c-muted">CSV · 342 rows</span></div><button class="btn btn--white btn--md" type="button" data-export-btn>Export</button></div><div class="setting-item" data-export="everything" data-name="Everything"><div class="setting-item__text"><span class="t-body-m-medium">Everything</span><span class="t-body-s c-muted">ZIP · all data and files</span></div><button class="btn btn--white btn--md" type="button" data-export-btn>Export</button></div></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Privacy</h2><p class="card__subtitle">Control how your data is used.</p></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="pv-search" name="pv-search" checked><span class="toggle-row__text"><span class="toggle-row__title">Show my business in search results</span><span class="toggle-row__sub">Let people find your business page on Google.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="pv-usage" name="pv-usage"><span class="toggle-row__text"><span class="toggle-row__title">Share anonymous usage data</span><span class="toggle-row__sub">Help improve the product.</span></span></label>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Delete account</h2><p class="card__subtitle">Permanently remove your business and all its data.</p></div>
+              <span class="badge badge--danger">Cannot be undone</span>
+            </div>
+            <p class="t-body-m c-body">Your bookings, orders, customers and brand kit will be deleted. Export your data first if you want a copy.</p>
+            <div class="row"><button class="btn btn--white" type="button" data-dialog-open="delete-dialog">Delete account</button></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title" data-state-open="delete">
+  <span class="dialog__icon dialog__icon--red"><span class="icon i-trash-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="delete-title">Delete AllinaX Studio?</h2><p class="dialog__desc">This permanently deletes your business page, 342 bookings, 86 orders, 214 customers and your brand kit. Your team loses access. This cannot be undone.</p></div>
+  <div class="field"><label class="field__label" for="delete-confirm">Type DELETE to confirm</label><input class="input" id="delete-confirm" type="text" autocomplete="off" spellcheck="false" data-delete-input placeholder="DELETE"></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Keep my account</button><button class="btn btn--danger" type="button" data-delete-confirm disabled>Delete account</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Privacy and data · Customer portal · AllinaX</title>
+  <!-- Figma: CP-14 · Privacy and data (536:82875), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="privacy">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-13-profile.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to profile</a>
+    <div class="page-title"><h1 class="t-title-l">Privacy and data</h1><p class="t-body-m">Control what the studio keeps about you.</p></div>
+    <div class="cp-cols">
+      <section class="card cp-card">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your data</h2><p class="card-head__sub">Request a copy or remove it</p></div></div>
+        <div class="cp-list cp-list--flush">
+          <div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">Download my data</span><span class="cp-item__sub">A file with your bookings, orders and invoices</span></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="We’re preparing your file. A download link will be emailed to you."><span class="icon i-download" aria-hidden="true"></span>Request file</button></div>
+          <div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">Delete my data</span><span class="cp-item__sub">Removes your profile and saved cards. Invoices are kept for tax records.</span></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-dialog-open="delete-dialog"><span class="icon i-trash" aria-hidden="true"></span>Delete data</button></div>
+        </div>
+      </section>
+      <section class="card cp-card">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Marketing</h2><p class="card-head__sub">Choose what you receive</p></div></div>
+        <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Offers and news" data-cp-pref="Offers and news"><span class="toggle-row__text"><span class="toggle-row__title">Offers and news</span><span class="toggle-row__sub">Email from Maya Chen’s Studio</span></span></label>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide cp-dialog" id="delete-dialog" aria-labelledby="delete-title" data-state-open="delete">
+  <div class="cp-dialog__head"><h2 class="t-title-s" id="delete-title">Delete your data?</h2><p class="t-body-s c-muted">This cannot be undone</p></div>
+  <p class="cp-dialog__text">We remove your profile, saved cards and message history. Invoices stay on file for tax records. Future bookings are cancelled and refunded under the studio policy.</p>
+  <div class="field"><label class="field__label" for="delete-confirm">Type DELETE to confirm</label><input class="input" id="delete-confirm" placeholder="DELETE" autocomplete="off" data-cp-delete-input></div>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Keep my data</button>
+    <button class="btn btn--dark btn--icon-left" type="button" data-cp-delete-confirm><span class="icon i-trash" aria-hidden="true"></span>Delete my data</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Blog posts · Growth · AllinaX</title>
+  <!-- Figma: GR-09 · Blog posts (536:84628), 1600x917. Shared classes in css/app.css, Growth parts in css/growth.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/growth.css">
+</head>
+<body data-active="growth">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Blog</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-gr-import><span class="icon i-download" aria-hidden="true"></span>Import posts</button><input type="file" accept=".csv,.xml,.html,.md" hidden data-gr-import-input><a class="btn btn--primary" href="gr-10-blog.html?new=1" >New post</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Growth sections"><a class="tabs__tab" href="gr-01-seo.html">SEO and GEO</a><a class="tabs__tab" href="gr-03-keywords.html">Keywords</a><a class="tabs__tab" href="gr-04-ai.html">AI visibility</a><a class="tabs__tab" href="gr-05-search.html">Search performance</a><a class="tabs__tab" href="gr-06-reviews.html">Reviews</a><a class="tabs__tab" href="gr-07-listings.html">Listings</a><a class="tabs__tab" href="gr-08-blog.html">Blog calendar</a><a class="tabs__tab is-active" href="gr-09-blog.html" aria-current="page">Blog posts</a><a class="tabs__tab" href="gr-11-blog.html">Blog analytics</a></nav>
+      <section class="stat-row" aria-label="Blog stats">
+        <div class="stat-card stat-card--flat stat-card--bottom"><div class="stat-card__text"><span class="t-overline stat-card__label">Published</span><span class="t-num-l">18</span><span class="stat-card__caption">2 new this month</span></div><div class="stat-graphic stat-graphic--140" data-dot-cols data-tip="18" aria-hidden="true"></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Scheduled</span><span class="t-num-l">6</span><span class="stat-card__caption">Next one on Thursday</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__trend" src="assets/img/growth/stat-step-trend.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Drafts</span><span class="t-num-l">4</span><span class="stat-card__caption">2 need review</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__fill" src="assets/img/growth/stat-step-segments.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Views</span><span class="t-num-l">3.2k</span><span class="stat-card__caption">Up 14% this month</span></div><div class="stat-graphic stat-graphic--140" data-heat-grid aria-hidden="true"></div></div>
+      </section>
+      <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">All posts</h2></div></div><div class="toolbar__chips" data-filter-group="#post-list"><button class="chip chip--no-count chip--tab" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip chip--no-count chip--tab" type="button" data-filter="published" aria-pressed="false">Published</button><button class="chip chip--no-count chip--tab" type="button" data-filter="scheduled" aria-pressed="false">Scheduled</button><button class="chip chip--no-count chip--tab" type="button" data-filter="draft" aria-pressed="false">Drafts</button></div><div class="row-table row-table--flush row-table--gap16 row-table--py16" id="post-list"><div data-tags="published" data-post-title="Gentle skincare routine guide"><span class="row-table__stack"><span>Gentle skincare routine guide</span><span>Maya Chen · 3 Dec</span></span><span class="badge badge--success">Published</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Gentle%20skincare%20routine%20guide">Edit</a></div><div data-tags="scheduled" data-post-title="Winter skin care checklist"><span class="row-table__stack"><span>Winter skin care checklist</span><span>Maya Chen · 8 Dec</span></span><span class="badge badge--info">Scheduled</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Winter%20skin%20care%20checklist">Edit</a></div><div data-tags="draft" data-post-title="Face oil 101"><span class="row-table__stack"><span>Face oil 101</span><span>Sofia Lindqvist · 10 Dec</span></span><span class="badge badge--attention">Draft</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Face%20oil%20101">Edit</a></div><div data-tags="scheduled" data-post-title="Peel FAQ"><span class="row-table__stack"><span>Peel FAQ</span><span>Maya Chen · 15 Dec</span></span><span class="badge badge--info">Scheduled</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Peel%20FAQ">Edit</a></div><div data-tags="scheduled" data-post-title="Holiday gift ideas"><span class="row-table__stack"><span>Holiday gift ideas</span><span>Sofia Lindqvist · 17 Dec</span></span><span class="badge badge--info">Scheduled</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Holiday%20gift%20ideas">Edit</a></div><div data-tags="draft" data-post-title="Year in review"><span class="row-table__stack"><span>Year in review</span><span>Maya Chen · Not scheduled</span></span><span class="badge badge--attention">Draft</span><a class="btn btn--secondary btn--md" href="gr-10-blog.html?post=Year%20in%20review">Edit</a></div><p class="t-body-m c-muted" data-filter-empty hidden>No posts here yet.</p></div></section>
+      <section class="tip-card" aria-label="AI tip"><span class="tip-card__icon"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="tip-card__text"><h2 class="t-title-s">Fill the gap in your calendar</h2><p>You have nothing scheduled between 11 and 14 December. AI can draft a post on a topic your customers search for.</p></div><a class="btn btn--dark btn--icon-left" href="gr-10-blog.html?new=Gentle%20exfoliation%20guide&amp;ai=1"><span class="icon i-sparkles icon--flip-y" aria-hidden="true"></span>Draft a post</a></section>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/growth.js" defer></script>
+</body>
+</html>

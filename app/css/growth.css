@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Growth module (GR-01 .. GR-14). Loaded after css/app.css.
+   Uses app.css tokens; new tokens are declared in the block below and are
+   proposed for app.css section 1.
+   ========================================================================== */
+
+/* Tokens (blue ramp, status borders) now live in app.css :root */
+
+/* --- Shared card bits ------------------------------------------------------ */
+.row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.row-2--stretch { align-items: stretch; }
+
+/* (.row-table, .tip-card, .hbar, buttons, chips, icons: app.css section 13) */
+
+/* --- Stat graphics (140x72) ------------------------------------------------ */
+.stat-graphic--140 { width: 140px; height: 72px; }
+.stat-card--flat.stat-card--top { align-items: flex-start; }
+/* Dot columns: each column repeats the Figma dot asset every 6px */
+.dot-cols__col { position: absolute; bottom: 0.6px; width: 3.4px; background: url(../assets/img/growth/dot-series-1-tile.svg) center top / 3.4px 6px repeat-y; }
+.dot-cols__tip { position: absolute; top: -9px; height: 20px; padding: 3px 8px; border-radius: 99px; background: var(--color-chart-series-1); color: var(--color-white); font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; }
+/* Heat grid: 10 x 4 cells, yellow gradient levels 1-4, orange = issue */
+.heat-grid__cell { position: absolute; width: 11px; height: 11px; border-radius: 3px; }
+.heat-grid__cell--1 { background: linear-gradient(to right, #ffdd2d03, #ffdd2d24); }
+.heat-grid__cell--2 { background: linear-gradient(to right, #ffdd2d05, #ffdd2d3d); }
+.heat-grid__cell--3 { background: linear-gradient(to right, #ffdd2d0a, #ffdd2d5c); }
+.heat-grid__cell--4 { background: linear-gradient(to right, #ffdd2d0d, #ffdd2d7a); }
+.heat-grid__cell--x { background: var(--color-orange); }
+
+/* --- Score bar (Page scores) ---------------------------------------------- */
+.score-bar { --score: var(--color-status-success-border); flex: 1 1 0; min-width: 0; position: relative; height: 24px; border-radius: 14px; background: var(--color-white); overflow: hidden; }
+.score-bar--fair { --score: var(--color-status-warning-border); --hatch: #ffd9c6; } /* Figma GR-01: fair rows use a peach hatch, not the yellow fill */
+.score-bar--poor { --score: var(--color-status-error-border); }
+.score-bar__hatch { position: absolute; top: 0; width: 28.7071px; height: 28.7071px; background: var(--hatch, var(--score)); -webkit-mask: url(../assets/img/growth/hatch.svg) 0 0 / 100% 100% no-repeat; mask: url(../assets/img/growth/hatch.svg) 0 0 / 100% 100% no-repeat; }
+.score-bar__fill { position: absolute; left: 0; top: 0; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--score); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-ink); white-space: nowrap; transition: width var(--dur) var(--ease); }
+.score-bar--poor .score-bar__fill { color: var(--color-red-text); }
+
+/* --- Page SEO editor (GR-02) ---------------------------------------------- */
+.serp { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius-2xl); background: var(--color-inset); min-width: 0; }
+.serp__url { font-size: 12px; line-height: 16px; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.serp__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.serp__desc { font-size: 14px; line-height: 20px; color: var(--color-body); overflow-wrap: anywhere; }
+.check-rows > * { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-weight: 500; font-size: 14px; line-height: 20px; }
+.check-rows { display: flex; flex-direction: column; gap: 20px; }
+
+/* --- Layout helpers -------------------------------------------------------- */
+.card-head--py4 { padding: 4px 0; }
+.stat-graphic__trend { position: absolute; left: -1px; top: 0; width: 141px; height: 72px; }
+.stat-graphic__fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+
+/* Key-value rows with a hairline (GR-07 Google Business Profile) */
+.kv-rows > * { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; }
+.kv-rows > *:first-child { padding-top: 0; }
+
+/* --- Charts (GR-05 / GR-11) ------------------------------------------------ */
+.line-chart { position: relative; height: 290px; }
+.line-chart__legend { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; }
+.line-chart__legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--color-body); white-space: nowrap; }
+.line-chart__legend img { width: 8px; height: 8px; }
+.line-chart__plot { position: absolute; left: 0; top: 0; width: 1190px; height: 290px; }
+.line-chart__plot > img, .line-chart__plot > svg { position: absolute; left: 0; display: block; }
+.line-chart__grid { top: 0; width: 1190px; height: 1px; }
+.line-chart__ylabel { position: absolute; left: 1214px; font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.line-chart__xlabel { position: absolute; top: 266px; font-size: 12px; line-height: 16px; color: var(--color-muted); white-space: nowrap; }
+.line-chart__hit { position: absolute; left: 0; top: 30px; width: 1190px; height: 220px; cursor: crosshair; }
+.line-chart__marker { position: absolute; top: 30px; width: 1px; height: 220px; pointer-events: none; }
+.line-chart__dot { position: absolute; width: 12px; height: 12px; pointer-events: none; }
+.line-chart__tip { position: absolute; padding: 7px 12px; border-radius: 8px; background: var(--color-chart-series-1); color: var(--color-white); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.line-chart[data-period="28"] .line-chart__svg { display: none; }
+.line-chart:not([data-period="28"]) .line-chart__art { display: none; }
+
+/* --- Reviews (GR-06) ------------------------------------------------------- */
+.review-list > * { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); }
+.review-list > *:first-child { padding-top: 0; }
+.review-list > *:last-child { padding-bottom: 0; border-bottom: 0; }
+.review__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.review__who { display: flex; flex-direction: column; gap: 2px; }
+.review__who > :first-child { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.review__who > :last-child { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.review__text { font-size: 14px; line-height: 20px; color: var(--color-body); }
+.review__reply { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.review__reply-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.review__answer { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding: 12px 14px; border-radius: var(--radius-2xl); background: var(--color-inset); font-size: 14px; line-height: 20px; color: var(--color-body); }
+.review__answer > :first-child { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-ink); }
+.hbar--filter { cursor: pointer; border-radius: 8px; transition: opacity var(--dur-fast); }
+.hbar--filter:hover .hbar__label > :first-child { color: var(--color-ink); }
+.hbars.is-filtered .hbar--filter:not([aria-pressed="true"]) { opacity: 0.45; }
+
+/* --- Dialogs (GR-12/13/14: 560 wide, radius 28, body-coloured description) - */
+.dialog--gr { border-radius: 28px; } /* width: add .dialog--wide (560) */
+.dialog--gr .dialog__text { gap: 4px; }
+.dialog--gr .dialog__desc { color: var(--color-body); }
+.profile-opts { display: flex; flex-direction: column; gap: 20px; }
+.profile-opt { display: flex; align-items: center; gap: 12px; padding: 14px; border: 2px solid transparent; border-radius: var(--radius-2xl); background: var(--color-white); text-align: left; cursor: pointer; transition: border-color var(--dur-fast), background-color var(--dur-fast); }
+.profile-opt:hover { border-color: var(--color-blue-200); }
+.profile-opt[aria-checked="true"] { background: var(--color-status-info-bg); border-color: var(--color-blue-700); }
+.profile-opt__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.profile-opt .profile-opt__text > :first-child { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.profile-opt .profile-opt__text > :last-child { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+
+/* --- Blog calendar (GR-08) ------------------------------------------------- */
+.bc-toolbar { display: flex; align-items: center; gap: 12px; }
+.bc-toolbar__arrows { display: flex; gap: 8px; }
+.bc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid var(--color-inset); border-radius: 10px; background: var(--color-white); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; transition: border-color var(--dur-fast); }
+.bc-btn:hover { border-color: var(--color-border); }
+.bc-btn--icon { width: 36px; padding: 0; }
+.bc-toolbar__title { white-space: nowrap; }
+.bc-toolbar__spacer { flex: 1 1 0; }
+.bc-switch { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--color-inset); }
+.bc-switch__tab { padding: 6px 14px; border-radius: 8px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-muted); }
+.bc-switch__tab:hover { color: var(--color-ink); }
+.bc-switch__tab[aria-selected="true"] { background: var(--color-white); color: var(--color-ink); }
+.bc-grid { border: 1px solid var(--color-inset); border-radius: 16px; background: var(--color-white); overflow: hidden; }
+.bc-head, .bc-body { display: grid; grid-template-columns: 74px repeat(7, 170px); }
+.bc-head > * { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-bottom: 1px solid var(--color-inset); white-space: nowrap; }
+.bc-head > :first-child { border-bottom: 0; font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.bc-head__name { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.bc-head__num { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.bc-head > .is-today { border-bottom: 2px solid var(--color-blue-500); }
+.bc-head > .is-today span { color: var(--color-blue-700); }
+.bc-body { height: 528px; }
+.bc-times > * { height: 88px; padding-top: 8px; text-align: center; font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.bc-col { position: relative; border-left: 1px solid var(--color-inset); background: repeating-linear-gradient(to bottom, transparent 0 87px, var(--color-inset) 87px 88px); }
+.bc-col.is-today { background-color: var(--color-status-info-bg); }
+.bc-post { --bg: var(--color-status-info-bg); --bd: var(--color-blue-200); --fg: var(--color-blue-700); --av: var(--color-blue-200);
+  position: absolute; left: 3px; width: 162px; height: 124px; display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); color: var(--fg); text-align: left; cursor: pointer; transition: box-shadow var(--dur-fast), top var(--dur) var(--ease); }
+.bc-post:hover { box-shadow: 0 4px 14px rgba(20, 20, 20, 0.08); }
+.bc-post--published { --bg: var(--tint-success-bg); --bd: var(--color-status-success-border); --fg: var(--color-status-success-text); --av: var(--color-status-success-border); }
+.bc-post--draft { --bg: var(--tint-warning-bg); --bd: var(--color-status-warning-border); --fg: var(--color-status-warning-text); --av: var(--color-status-warning-border); }
+.bc-post--idea { --bg: var(--color-neutral-subtle-bg); --bd: var(--color-neutral-subtle-border); --fg: var(--color-neutral-subtle-text); --av: var(--color-neutral-subtle-border); }
+.bc-post--focus { border-width: 2px; border-color: var(--color-blue-500); }
+.bc-post--short { height: 80px; }
+.bc-post--tall { height: 168px; }
+.bc-post__time { font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.bc-post__title { font-weight: 500; font-size: 14px; line-height: 20px; }
+.bc-post__authors { margin-top: auto; display: flex; }
+.bc-post__authors span { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-white); border-radius: 11px; background: var(--av); font-family: var(--font-mono); font-size: 11px; line-height: 14px; }
+.bc-post__authors span + span { margin-left: -4px; }
+.bc-post[hidden] { display: none; }
+.bc-legend { display: flex; align-items: center; gap: 16px; }
+.bc-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.bc-legend img { width: 10px; height: 10px; }
+
+/* --- Blog post editor (GR-10) ---------------------------------------------- */
+.editor-tools { display: flex; gap: 6px; padding: 8px; border-radius: var(--radius-xl); background: var(--color-inset); }
+.editor-tools .btn { height: 36px; padding: 0 14px; }
+.editor-body { display: flex; flex-direction: column; gap: 20px; min-height: 60px; font-size: 14px; line-height: 20px; color: var(--color-body); outline: none; border-radius: 8px; }
+.editor-body:focus-visible { box-shadow: 0 0 0 3px var(--color-inset); }
+.editor-body h2 { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 22px; color: var(--color-ink); }
+.editor-body ul { padding-left: 20px; list-style: disc; }
+.editor-body a { color: var(--color-ink); text-decoration: underline; }
+.editor-body em, .editor-body i { font-style: normal; text-decoration: underline dotted; }
+.featured-img { position: relative; height: 150px; border-radius: var(--radius-2xl); overflow: hidden; background: var(--color-inset); }
+.featured-img img { position: absolute; left: 0; top: -106.5%; width: 100%; height: 216.35%; object-fit: cover; }
+.featured-img img.is-user { top: 0; height: 100%; }
+.inset-box--p14 { padding: 14px; }
+.review-list > article:last-of-type { padding-bottom: 0; border-bottom: 0; }
+.review-list > article:has(~ article:not([hidden])) { padding-bottom: 16px; border-bottom: 1px solid var(--color-inset); }
+.review-list > article:not(:has(~ article:not([hidden]))) { padding-bottom: 0; border-bottom: 0; }
+.review-list > [hidden] { display: none !important; } /* .row-table > [hidden]: app.css */
+
+
+/* ---- Visual QA overrides (Figma Final Pages) ----
+ * Proposed shared change: Figma renders Bricolage with auto optical size; app.css pins opsz 14, which makes headings ~2-5% too wide. Move to app.css when free. */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
+/* Figma GR-07 "Calls and directions": graphic sits flush after a wide label (no 12px gap) */
+.stat-card--flat { gap: 0; }
+/* Figma GR-09 filter tabs: 8px between pills (same as Money toolbars; proposed shared change) */
+.toolbar__chips { gap: 8px; }
+/* Figma GR-14: unselected profile rows have no border (66px tall, text at 14px); hover shows the ring without shifting */
+.profile-opt[aria-checked="false"] { border-width: 0; }
+.profile-opt[aria-checked="false"]:hover { box-shadow: inset 0 0 0 2px var(--color-blue-200); }

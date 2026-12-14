@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Policies · Bookings · AllinaX</title>
+  <!-- Figma: BK-08 · Policies (536:98458), 1600x1318. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    #po-text { min-height: 96px; }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="bk-09-widget.html"><span class="icon i-download" aria-hidden="true"></span>Preview as customer</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Policies saved"><span class="icon i-plus" aria-hidden="true"></span>Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab is-active" href="bk-08-policies.html" aria-current="page">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Cancellation and rescheduling">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Cancellation and rescheduling</h2><p class="card-head__sub">What happens when plans change</p></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="po-free">Free cancellation until</label><select class="input select" id="po-free" data-mirror="#pv-free" ><option>12 hours before</option><option selected>24 hours before</option><option>48 hours before</option></select></div><div class="field"><label class="field__label" for="po-late">Late cancellation fee</label><select class="input select" id="po-late" data-mirror="#pv-late"><option>No fee</option><option>25% of the price</option><option selected>50% of the price</option><option>Full price</option></select></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="po-res">Rescheduling</label><select class="input select" id="po-res"><option>Up to 2 times, 12 h before</option><option>Once, 24 h before</option><option>Not allowed</option></select></div><div class="field"><label class="field__label" for="po-noshow">No-show fee</label><select class="input select" id="po-noshow" data-mirror="#pv-noshow"><option>Deposit only</option><option>50% of the price</option><option selected>Full price</option></select></div></div>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Let customers cancel online</span><span class="toggle-row__sub">They get a link in the confirmation email</span></span><input class="toggle" type="checkbox" checked aria-label="Let customers cancel online"></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Let customers reschedule online</span><span class="toggle-row__sub">Only to slots that are open on your calendar</span></span><input class="toggle" type="checkbox" checked aria-label="Let customers reschedule online"></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Deposits and payment">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Deposits and payment</h2><p class="card-head__sub">How you get paid for a booking</p></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="po-pay">Take payment</label><select class="input select" id="po-pay"><option>Deposit when booking</option><option>Full payment when booking</option><option>Pay at the appointment</option></select></div><div class="field"><label class="field__label" for="po-dep">Deposit amount</label><select class="input select" id="po-dep" data-mirror="#pv-dep" ><option>25% of the price</option><option>50% of the price</option><option>Fixed $20</option></select></div></div>
+            <div class="form-row" style="gap:12px"><label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Accept cash or card on arrival</span><span class="toggle-row__sub">Customers can choose to pay at the studio</span></span><input class="toggle" type="checkbox" checked aria-label="Accept cash or card on arrival"></label><label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Refund deposits automatically</span><span class="toggle-row__sub">When a booking is cancelled within the free window</span></span><input class="toggle" type="checkbox" aria-label="Refund deposits automatically"></label></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Intake questions">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake questions</h2><p class="card-head__sub">Asked on the booking page, shown on every booking</p></div><button class="btn btn--ghost btn--icon-left" type="button" data-add-row="#tpl-question" data-rows="#question-rows" data-add-toast="Question added"><span class="icon i-plus" aria-hidden="true"></span>Add question</button></div>
+            <div class="row-list row-list--last" id="question-rows">
+            <div class="question-row" data-row><span class="step-num step-num--28">1</span><span class="question-row__title">Preferred pressure</span><span class="badge badge--info">Multiple choice</span><label class="question-row__req">Required<input class="toggle" type="checkbox" checked aria-label="Preferred pressure required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Preferred pressure"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div>
+            <div class="question-row" data-row><span class="step-num step-num--28">2</span><span class="question-row__title">Any areas to avoid?</span><span class="badge badge--attention">Long answer</span><label class="question-row__req">Required<input class="toggle" type="checkbox" aria-label="Any areas to avoid? required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Any areas to avoid?"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div>
+            <div class="question-row" data-row><span class="step-num step-num--28">3</span><span class="question-row__title">First time with us?</span><span class="badge badge--success">Yes / No</span><label class="question-row__req">Required<input class="toggle" type="checkbox" checked aria-label="First time with us? required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for First time with us?"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div>
+            <div class="question-row" data-row><span class="step-num step-num--28">4</span><span class="question-row__title">Allergies or skin sensitivities</span><span class="badge badge--warning">Short answer</span><label class="question-row__req">Required<input class="toggle" type="checkbox" checked aria-label="Allergies or skin sensitivities required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Allergies or skin sensitivities"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div>
+            <div class="question-row" data-row><span class="step-num step-num--28">5</span><span class="question-row__title">Anything else we should know?</span><span class="badge badge--attention">Long answer</span><label class="question-row__req">Required<input class="toggle" type="checkbox" aria-label="Anything else we should know? required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Anything else we should know?"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div>
+            <template id="tpl-question"><div class="question-row" data-row><span class="step-num step-num--28">6</span><span class="question-row__title">New question</span><span class="badge badge--warning">Short answer</span><label class="question-row__req">Required<input class="toggle" type="checkbox" aria-label="New question required"></label><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for New question"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Question editor opens here">Edit question</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Question deleted">Delete</button></div></div></div></template>
+            </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Policy text">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Policy text</h2><p class="card-head__sub">Shown on the booking page and in emails</p></div></div>
+            <div class="field"><label class="field__label" for="po-text">Policy text</label><textarea class="input" id="po-text" rows="4">Please give us 24 hours’ notice to cancel or reschedule. Late changes and no-shows may be charged. Deposits are non-refundable inside the 24-hour window.</textarea></div>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Customers must accept before booking</span><span class="toggle-row__sub">Adds a required checkbox at the last step</span></span><input class="toggle" type="checkbox" checked aria-label="Customers must accept before booking"></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="What customers see">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">What customers see</h2><p class="card-head__sub">Live preview</p></div></div>
+            <div class="inset-box inset-box--col inset-box--white">
+              <div class="kv"><span>Free cancellation</span><span>Until <span id="pv-free" data-format="{v}">24 hours before</span></span></div>
+              <div class="kv"><span>Late cancellation</span><span id="pv-late">50% of the price</span></div>
+              <div class="kv"><span>No-show</span><span id="pv-noshow">Full price</span></div>
+              <div class="kv"><span>Deposit</span><span><span id="pv-dep">25% of the price</span> when booking</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

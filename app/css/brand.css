@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Brand module (BR-01 .. BR-08). Loaded after css/app.css.
+   Uses app.css tokens only. Layout: .split.split--460 with .card.card--lg cards.
+   Sections: shared · overview · logo · colours · typography · voice · assets ·
+   guide · upload dialog · states
+   ========================================================================== */
+
+/* 1. Shared ----------------------------------------------------------------- */
+/* .card-head__text--loose now lives in app.css (section 13) */
+/* Brand mark rendered from an uploaded file (keeps the Figma mark box) */
+.brand-mark { flex: none; border-radius: 50%; object-fit: contain; }
+.brand-mark--44 { width: 44px; height: 44px; }
+.brand-mark--36 { width: 36px; height: 36px; }
+/* A glass card that can be picked (logo concepts, font pairs). Selected = 1.5px series-1 ring */
+.pick-card {
+  border: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer;
+  background: var(--color-glass-strong);
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.pick-card:hover { background: var(--color-white); }
+.pick-card[aria-pressed="true"], .pick-card[aria-checked="true"] { box-shadow: inset 0 0 0 1.5px var(--color-chart-series-1); }
+.pick-card:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+
+/* 2. Overview (BR-01 / BR-08) ---------------------------------------------- */
+.brand-hero {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+  padding: 32px; border-radius: var(--radius-3xl);
+  background: var(--tint-lilac-solid);
+}
+.brand-hero--yellow { background: var(--color-yellow); }
+.brand-hero__logo { display: flex; align-items: center; gap: 12px; }
+.brand-hero__copy { display: flex; flex-direction: column; gap: 8px; white-space: nowrap; }
+.palette-row { display: flex; align-items: center; gap: 8px; }
+.palette-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--dot); flex: none; }
+.font-pill { display: inline-flex; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--color-white); white-space: nowrap; }
+.kit-row { display: flex; gap: 16px; align-items: flex-start; }
+.kit-row > .card { flex: 1 1 0; }
+.kit-swatches { display: flex; gap: 12px; align-items: flex-start; }
+.kit-swatch { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--color-muted); }
+.kit-swatch__chip { width: 56px; height: 56px; border-radius: var(--radius-2xl); background: var(--c); transition: transform var(--dur-fast) var(--ease); }
+a.kit-swatch:hover .kit-swatch__chip { transform: translateY(-2px); }
+.type-sample { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.type-sample__names { display: flex; flex-direction: column; gap: 4px; }
+.step-list { display: flex; flex-direction: column; }
+.step__action { flex: none; }
+.step__dot .icon { color: inherit; }
+.quick-actions { display: flex; flex-direction: column; gap: 12px; }
+
+/* 3. Logo (BR-02) ----------------------------------------------------------- */
+.concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.concept { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; border-radius: var(--radius-3xl); }
+.concept__art { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 72px; }
+.concept__names { display: flex; flex-direction: column; align-items: center; gap: 8px; white-space: nowrap; }
+.concept__meta { color: var(--color-body); }
+.concepts.no-wordmark .concept__name { visibility: hidden; }
+/* Figma shapes (536:99442, 99455, 99470, 99479) */
+.shape-leaf { width: 56px; height: 56px; background: var(--color-green); border-radius: 28px 4px 28px 4px; }
+.shape-drop { width: 52px; height: 52px; background: var(--color-lilac); border-radius: 4px 26px 26px 26px; }
+.shape-bars { display: flex; align-items: flex-end; gap: 5px; }
+.shape-bars span { width: 12px; border-radius: 6px; }
+.shape-bars span:nth-child(1) { height: 28px; background: var(--color-yellow); }
+.shape-bars span:nth-child(2) { height: 52px; background: var(--color-ink); }
+.shape-bars span:nth-child(3) { height: 38px; background: var(--color-orange); }
+.shape-mono { width: 56px; height: 56px; border-radius: var(--radius-2xl); background: var(--color-ink); color: var(--color-white); display: flex; align-items: center; justify-content: center; }
+/* Generating state: art turns into a pulsing placeholder */
+.concepts.is-generating .concept { pointer-events: none; }
+.concepts.is-generating .concept__art > * { opacity: 0; }
+.concepts.is-generating .concept__art::after {
+  content: ""; position: absolute; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--color-inset); animation: brand-pulse 1s var(--ease) infinite alternate;
+}
+.concepts.is-generating .concept__names { opacity: 0.4; }
+@keyframes brand-pulse { from { opacity: 0.5; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+/* 4. Colours (BR-03) -------------------------------------------------------- */
+.colour-tiles { display: flex; gap: 12px; align-items: flex-start; }
+.colour-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; white-space: nowrap; }
+.colour-tile__chip { width: 100%; height: 120px; border-radius: var(--radius-3xl); background: var(--c); box-shadow: 0 0 0 0 transparent; transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.colour-tile:hover .colour-tile__chip { transform: translateY(-2px); }
+.colour-tile[aria-pressed="true"] .colour-tile__chip { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 4.5px var(--color-chart-series-1); }
+.colour-tile:focus-visible { outline: none; }
+.colour-tile:focus-visible .colour-tile__chip { box-shadow: var(--focus-ring); }
+.line--center { align-items: center; }
+.palette-option { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--radius-2xl); background: var(--color-inset); }
+.palette-option__dots { width: 116px; height: 28px; flex: none; display: flex; }
+.palette-option__dots .palette-dot { margin-right: -6px; box-shadow: 0 0 0 0 transparent; }
+.palette-option__name { flex: 1 1 0; min-width: 0; }
+/* Colour editor dialog (derived, no Figma frame) */
+.colour-editor { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.colour-editor__preview { border-radius: var(--radius-3xl); background: var(--c); min-height: 96px; }
+.colour-editor__input { position: relative; }
+.colour-editor__picker { width: 28px; height: 28px; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; overflow: hidden; }
+.colour-editor__picker::-webkit-color-swatch-wrapper { padding: 0; }
+.colour-editor__picker::-webkit-color-swatch { border: 1px solid var(--color-border); border-radius: 50%; }
+.colour-editor__picker::-moz-color-swatch { border: 1px solid var(--color-border); border-radius: 50%; }
+.contrast-preview { display: flex; gap: 10px; }
+.contrast-preview__chip { flex: 1 1 0; height: 44px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; background: var(--c); }
+
+/* 5. Typography (BR-04) ----------------------------------------------------- */
+.specimen { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--radius-3xl); background: var(--color-inset); white-space: nowrap; overflow: hidden; }
+.specimen__body { color: var(--color-body); }
+.scale-row { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.scale-row__label { width: 110px; flex: none; color: var(--color-muted); }
+.font-pairs { display: flex; flex-direction: column; gap: 12px; }
+.font-pair { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius-2xl); white-space: nowrap; width: 100%; }
+.font-pair__names { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* Live font families: set on [data-type-scope] by brand.js */
+[data-type-scope] { --brand-heading: var(--font-display); --brand-body: var(--font-sans); }
+[data-type-scope] .use-heading { font-family: var(--brand-heading); }
+[data-type-scope] .use-body { font-family: var(--brand-body); }
+
+/* 6. Voice (BR-05) ---------------------------------------------------------- */
+/* .field__label-row, .char-count (= .field__count): app.css section 13 */
+.textarea--96 { height: 96px; min-height: 96px; resize: none; }
+.traits { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.voice-post { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--radius-3xl); background: var(--color-inset); }
+.voice-post__head { display: flex; align-items: center; gap: 10px; }
+.voice-post__text { color: var(--color-body); }
+
+/* 7. Asset pack (BR-06) ----------------------------------------------------- */
+.asset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.asset-tile { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: var(--radius-3xl); background: var(--color-inset); min-width: 0; }
+.asset-tile__preview { height: 150px; border-radius: var(--radius-xl); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--color-white); color: var(--color-ink); white-space: nowrap; overflow: hidden; }
+.asset-tile__preview--ink { background: var(--color-ink); color: var(--color-white); }
+.asset-tile__preview--yellow { background: var(--color-yellow); }
+.asset-tile__preview--lilac { background: var(--color-lilac); }
+.asset-tile__info { display: flex; align-items: center; gap: 8px; }
+.asset-tile__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.asset-logo { display: flex; align-items: center; gap: 10px; }
+.asset-bizcard { width: 130px; height: 80px; padding: 14px; border-radius: var(--radius-md); background: var(--color-ink); color: var(--color-white); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.asset-signature { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+/* .btn.is-loading = .is-busy (app.css section 13) */
+
+/* 8. Guide (BR-07) ---------------------------------------------------------- */
+.guide-pages { display: flex; gap: 16px; }
+.guide-page { flex: 1 1 0; min-width: 0; height: 300px; padding: 20px; border-radius: var(--radius-2xl); background: var(--color-inset); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; white-space: nowrap; overflow: hidden; }
+.guide-page--cover { background: var(--color-yellow); }
+.guide-page__spacer { flex: 1 1 0; }
+.guide-page__bar { width: 100%; height: 34px; flex: none; border-radius: 10px; background: var(--c); }
+.guide-page__body { color: var(--color-body); }
+.guide-page--off { opacity: 0.35; }
+.line--center > :first-child { white-space: nowrap; }
+
+/* 9. Upload logo dialog (derived from CU-04 import dialog) ------------------- */
+.logo-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 165px; padding: 32px 24px; border: 1.5px dashed var(--color-ink); border-radius: var(--radius-2xl); background: var(--color-glass-fill); text-align: center; cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+.logo-drop:hover, .logo-drop.is-over { background: var(--color-glass-strong); }
+.logo-drop:focus-within { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.logo-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.logo-drop.is-error { border-color: var(--color-red-text); }
+.logo-drop.is-error .logo-drop__hint { color: var(--color-red-text); }
+.logo-drop.has-file { border-style: solid; border-color: var(--color-border); background: var(--color-white); }
+.logo-drop__preview { width: 96px; height: 96px; object-fit: contain; border-radius: var(--radius-lg); background: var(--color-surface); }
+.logo-drop__preview[hidden] { display: none; }
+.logo-drop__file { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-2xl); background: var(--color-white); }
+.logo-drop__file[hidden] { display: none; }
+.logo-drop__file-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; overflow: hidden; }
+.logo-drop__file-text > * { overflow: hidden; text-overflow: ellipsis; }
+
+/* 10. Small fixes ------------------------------------------------------------ */
+.line > .t-medium { font-weight: 500; color: var(--color-ink); }
+.logo-drop__copy { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.logo-drop__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* ---- Visual QA overrides (Figma Final Pages) ----
+ * Proposed shared change: Figma renders Bricolage with auto optical size; app.css pins opsz 14, which makes headings ~2-5% too wide. Move to app.css when free. */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
+/* Figma: the section tab track hugs its tabs (proposed shared change) */
+.content > .tabs { align-self: flex-start; }

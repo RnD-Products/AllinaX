@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Team · Settings · AllinaX</title>
+  <!-- Figma: SE-03 · Team (536:100016), 1600x860. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-roles-jump><span class="icon i-download" aria-hidden="true"></span>Manage roles</button><button class="btn btn--primary" type="button" data-dialog-open="invite-dialog">Invite member</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <div class="settings-main">
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Team members</h2><p class="card__subtitle">People who can sign in to your business.</p></div>
+              <span class="badge badge--info" data-member-count>4 members</span>
+            </div>
+            <div class="setting-list setting-list--gap" id="member-list">
+              <div class="setting-item" data-row data-member id="member-maya" data-name="Maya Chen" data-role="Owner"><div class="setting-item__text"><span class="cell-customer"><img class="avatar" src="assets/img/avatar-maya.png" alt=""><span class="stack gap-1"><span class="t-body-m-medium">Maya Chen</span><span class="t-body-s c-muted">maya@allinax.studio</span></span></span></div><div class="setting-item__actions"><span class="badge badge--success" data-member-badge>Owner</span><a class="btn btn--white btn--md" href="se-01-profile.html">You</a></div></div>
+              <div class="setting-item" data-row data-member id="member-sofia" data-name="Sofia Lindqvist" data-role="Manager"><div class="setting-item__text"><span class="cell-customer"><img class="avatar" src="assets/img/settings/avatar-sofia.jpg" alt=""><span class="stack gap-1"><span class="t-body-m-medium">Sofia Lindqvist</span><span class="t-body-s c-muted">sofia@allinax.studio</span></span></span></div><div class="setting-item__actions"><span class="badge badge--info" data-member-badge>Manager</span><div class="dropdown" data-dropdown><button class="btn btn--white btn--md" type="button" data-dropdown-trigger aria-label="Manage Sofia Lindqvist">Manage</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Manager">Manager</button><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Staff">Staff</button><div class="dropdown__divider"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="remove-dialog">Remove from team</button></div></div></div></div>
+              <div class="setting-item" data-row data-member id="member-tomas" data-name="Tomás Ruiz" data-role="Staff"><div class="setting-item__text"><span class="cell-customer"><img class="avatar" src="assets/img/settings/avatar-tomas.jpg" alt=""><span class="stack gap-1"><span class="t-body-m-medium">Tomás Ruiz</span><span class="t-body-s c-muted">tomas@allinax.studio</span></span></span></div><div class="setting-item__actions"><span class="badge badge--neutral" data-member-badge>Staff</span><div class="dropdown" data-dropdown><button class="btn btn--white btn--md" type="button" data-dropdown-trigger aria-label="Manage Tomás Ruiz">Manage</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Manager">Manager</button><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Staff">Staff</button><div class="dropdown__divider"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="remove-dialog">Remove from team</button></div></div></div></div>
+              <div class="setting-item" data-row data-member id="member-aisha" data-name="Aisha Patel" data-role="Staff" data-pending><div class="setting-item__text"><span class="cell-customer"><img class="avatar" src="assets/img/settings/avatar-aisha.jpg" alt=""><span class="stack gap-1"><span class="t-body-m-medium">Aisha Patel</span><span class="t-body-s c-muted">Invited · aisha@mail.com</span></span></span></div><div class="setting-item__actions"><span class="badge badge--attention" data-member-badge>Pending</span><div class="dropdown" data-dropdown><button class="btn btn--white btn--md" type="button" data-dropdown-trigger aria-label="Manage Aisha Patel">Manage</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Manager">Manager</button><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Staff">Staff</button><div class="dropdown__divider"></div><button class="dropdown__item" role="menuitem" type="button" data-member-resend>Resend invite</button><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="remove-dialog">Remove from team</button></div></div></div></div>
+            </div>
+          </section>
+          <section class="card card--lg settings-card" id="roles-card" tabindex="-1">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Roles</h2><p class="card__subtitle">What each role can do.</p></div>
+            </div>
+            <div class="role-list"><div class="role-list__row"><span>Owner</span><span>Full access, billing and team</span></div><div class="role-list__row"><span>Manager</span><span>Bookings, store, money and customers</span></div><div class="role-list__row"><span>Staff</span><span>Own calendar and assigned bookings</span></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="invite-dialog" aria-labelledby="invite-title" data-state-open="invite">
+  <form class="dialog__form stack" data-validate data-invite-form>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--lilac"><span class="icon i-user-26 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="invite-title">Invite a team member</h2><p class="dialog__desc">They get an email with a link to join AllinaX Studio.</p></div></div>
+    <div class="settings-row">
+      <div class="field"><label class="field__label" for="invite-name">Name</label><input class="input" id="invite-name" type="text" required data-label="Name" placeholder="Full name"></div>
+      <div class="field"><label class="field__label" for="invite-role">Role</label><select class="input select" id="invite-role"><option>Staff</option><option>Manager</option></select></div>
+    </div>
+    <div class="field"><label class="field__label" for="invite-email">Email</label><input class="input" id="invite-email" type="email" required data-label="Email" placeholder="name@business.com"><p class="field__hint" data-invite-role-hint>Staff: own calendar and assigned bookings</p></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Send invite</button></div>
+  </form>
+</dialog>
+<dialog class="dialog" id="remove-dialog" aria-labelledby="remove-title" data-state-open="remove" data-default-row="#member-tomas">
+  <span class="dialog__icon dialog__icon--red"><span class="icon i-trash-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="remove-title">Remove <span data-fill="name">Tomás Ruiz</span>?</h2><p class="dialog__desc">They lose access right away. Their past bookings and notes stay in your records.</p></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Keep member</button><button class="btn btn--danger" type="button" data-member-remove>Remove</button></div>
+</dialog>
+<template id="member-template"><div class="setting-item" data-row data-member id="member-new" data-name="NAME" data-role="Staff" data-pending><div class="setting-item__text"><span class="cell-customer"><span class="avatar avatar--initials" data-initials></span><span class="stack gap-1"><span class="t-body-m-medium">NAME</span><span class="t-body-s c-muted">Invited · EMAIL</span></span></span></div><div class="setting-item__actions"><span class="badge badge--attention" data-member-badge>Pending</span><div class="dropdown" data-dropdown><button class="btn btn--white btn--md" type="button" data-dropdown-trigger aria-label="Manage NAME">Manage</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Manager">Manager</button><button class="dropdown__item" role="menuitemradio" type="button" data-member-role="Staff">Staff</button><div class="dropdown__divider"></div><button class="dropdown__item" role="menuitem" type="button" data-member-resend>Resend invite</button><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="remove-dialog">Remove from team</button></div></div></div></div></template>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Bookings locked · Bookings · AllinaX</title>
+  <!-- Figma: BK-19 · Bookings locked (business page not live) (536:95415), 1600x830. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .lock-step { color: inherit; }
+    a.lock-step:hover { background: var(--color-border); }
+    .page-header__actions .is-disabled { opacity: 1; }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left is-disabled" type="button" aria-disabled="true"><span class="icon i-download" aria-hidden="true"></span>Block time</button><button class="btn btn--primary btn--icon-left is-disabled" type="button" aria-disabled="true"><span class="icon i-plus" aria-hidden="true"></span>New booking</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab is-active" href="bk-01-calendar.html" aria-current="page">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <section class="locked-card" aria-labelledby="locked-title">
+        <span class="locked-card__icon"><span class="icon i-lock-30 icon--30" aria-hidden="true"></span></span>
+        <div class="locked-card__text"><h2 class="t-title-l" id="locked-title">Bookings unlock when your business page is live</h2><p class="t-body-l">Customers need a published page to find and book you. Finish the steps below and the calendar, booking page and reminders switch on.</p></div>
+        <div class="lock-steps">
+          <a class="lock-step" href="bk-05-services.html"><span class="lock-step__dot"><span class="icon i-check-14 icon--14" aria-hidden="true"></span></span><span class="lock-step__text"><span class="t-body-m-medium">Add your services</span><span class="t-body-s c-muted">Done · 8 services</span></span></a>
+          <a class="lock-step" href="bk-07-availability.html"><span class="lock-step__dot"><span class="icon i-check-14 icon--14" aria-hidden="true"></span></span><span class="lock-step__text"><span class="t-body-m-medium">Set your opening hours</span><span class="t-body-s c-muted">Done · Mon – Sat</span></span></a>
+          <div class="lock-step lock-step--next"><span class="lock-step__dot"><span class="icon i-globe-14 icon--14" aria-hidden="true"></span></span><span class="lock-step__text"><span class="t-body-m-medium">Publish your business page</span><span class="t-body-s c-muted">Not published yet</span></span><span class="badge badge--attention">Next step</span></div>
+        </div>
+        <div class="row gap-5"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Preview opens once the page is published"><span class="icon i-eye" aria-hidden="true"></span>Preview business page</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>Publish business page</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="publish-dialog" aria-labelledby="publish-title">
+  <span class="dialog__icon"><span class="icon i-globe-20 icon--20 c-white" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="publish-title">Publish your business page?</h2>
+    <p class="dialog__desc">Customers will be able to find Bloom Studio and book with you. Bookings switch on as soon as it is live.</p>
+  </div>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <a class="btn btn--primary btn--icon-left" href="bk-01-calendar.html"><span class="icon i-check" aria-hidden="true"></span>Publish and open calendar</a>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

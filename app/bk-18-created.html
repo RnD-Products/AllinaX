@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Booking created · Bookings · AllinaX</title>
+  <!-- Figma: BK-18 · Booking created (success state of BK-04) (536:95453), 1600x1498. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="bookings" data-state="created">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary" href="bk-02-bookings.html">Cancel</a><button class="btn btn--primary btn--icon-left" type="submit" form="new-booking"><span class="icon i-plus" aria-hidden="true"></span>Create booking</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab is-active" href="bk-02-bookings.html" aria-current="page">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <form class="split split--460" id="new-booking" data-validate data-success-dialog="created-dialog" aria-label="New booking">
+        <div class="col">
+          <section class="card card--bordered card--p24 gap-9" aria-label="Customer" data-customer-picker>
+            <div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-m">Customer</h2><p class="card-head__sub">Search your customers or add a new one</p></div></div>
+            <div class="row gap-5 items-start">
+              <div class="field flex-1">
+                <label class="input"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search by name, email or phone" aria-label="Search customers" data-customer-search disabled required data-label="Customer" data-msg-required="Pick a customer or add a new one."></label>
+                <div class="dropdown__menu" data-customer-results hidden style="position:static;opacity:1;visibility:visible;transform:none;margin-top:6px">
+                  <button class="dropdown__item" type="button" data-customer-option="Priya Nair">Priya Nair · priya.nair@mail.com</button>
+                  <button class="dropdown__item" type="button" data-customer-option="Lena Fischer">Lena Fischer · lena.fischer@mail.com</button>
+                  <button class="dropdown__item" type="button" data-customer-option="Daniel Okafor">Daniel Okafor · daniel.okafor@mail.com</button>
+                </div>
+              </div>
+              <a class="btn btn--ghost btn--icon-left" href="cu-03-add.html?state=add" style="margin-top:2px"><span class="icon i-plus" aria-hidden="true"></span>New customer</a>
+            </div>
+            <input type="hidden" data-customer-value value="Priya Nair">
+            <div class="inset-box inset-box--p16" data-customer-selected>
+              <img class="avatar avatar--48" src="assets/img/avatar-client-f.png" alt="">
+              <div class="stack gap-1 flex-1"><span class="t-body-m-medium" data-customer-name>Priya Nair</span><span class="t-body-s c-muted">priya.nair@mail.com · +1 512 555 0126</span></div>
+              <span class="badge badge--info">Returning · 4 visits</span>
+              <button class="btn btn--secondary btn--md" type="button" data-customer-change>Change</button>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Service and staff">
+            <div class="row gap-6"><span class="step-num">2</span><div class="card-head__text"><h2 class="t-title-m">Service and staff</h2><p class="card-head__sub">What is being booked, and with whom</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="nb-service">Service</label><select class="input select" id="nb-service" required data-label="Service"><option></option><option selected>Hydrafacial · 60 min · $150.00</option><option>Signature facial · 60 min · $120.00</option><option>Deep tissue massage · 90 min · $140.00</option><option>Brow lamination · 45 min · $65.00</option></select></div>
+              <div class="field"><label class="field__label" for="nb-staff">Staff</label><select class="input select" id="nb-staff" data-mirror="#sum-staff"><option>Maya Chen</option><option>Jonas Weber</option><option>Amira Khan</option><option>First available</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="nb-location">Location</label><select class="input select" id="nb-location"><option>Studio 2</option><option>Studio 1</option><option>Studio 3</option></select></div>
+              <div class="field"><label class="field__label" for="nb-addons">Add-ons</label><select class="input select" id="nb-addons"><option>None</option><option>LED mask · +$25</option><option>Scalp massage · +$20</option></select></div>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Date and time">
+            <div class="row gap-6"><span class="step-num">3</span><div class="card-head__text"><h2 class="t-title-m">Date and time</h2><p class="card-head__sub">Only open slots for Maya Chen are shown</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="nb-date">Date</label><select class="input select" id="nb-date" data-mirror="#sum-date"><option>Thu 26 Nov 2026</option><option>Fri 27 Nov 2026</option><option>Sat 28 Nov 2026</option></select></div>
+              <div class="field"><label class="field__label" for="nb-duration">Duration</label><select class="input select" id="nb-duration"><option>60 min</option><option>45 min</option><option>90 min</option></select></div>
+            </div>
+            <div class="field">
+              <span class="t-overline c-muted">Available times</span>
+              <div class="slot-row" data-chip-group data-chip-input="#nb-time" style="margin-top:2px"><button class="chip chip--slot" type="button" aria-pressed="false">09:00</button><button class="chip chip--slot" type="button" aria-pressed="false">09:30</button><button class="chip chip--slot" type="button" aria-pressed="false">10:30</button><button class="chip chip--slot" type="button" aria-pressed="false">11:00</button><button class="chip chip--slot" type="button" aria-pressed="false">13:30</button><button class="chip chip--slot" type="button" aria-pressed="true">14:00</button><button class="chip chip--slot" type="button" aria-pressed="false">14:30</button><button class="chip chip--slot" type="button" aria-pressed="false">15:30</button><button class="chip chip--slot" type="button" aria-pressed="false">16:00</button><button class="chip chip--slot" type="button" aria-pressed="false">16:30</button></div>
+              <input type="hidden" id="nb-time" value="14:00" required data-label="Time" data-msg-required="Pick a time slot.">
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Allow outside working hours"><span class="toggle-row__text"><span class="toggle-row__title">Allow outside working hours</span><span class="toggle-row__sub">Book a time that is not on your availability</span></span></label>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Payment and notifications">
+            <div class="row gap-6"><span class="step-num">4</span><div class="card-head__text"><h2 class="t-title-m">Payment and notifications</h2><p class="card-head__sub">Optional</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="nb-payment">Payment</label><select class="input select" id="nb-payment"><option>Collect deposit now</option><option>Pay in full now</option><option>Pay at the appointment</option></select></div>
+              <div class="field"><label class="field__label" for="nb-deposit">Deposit</label><select class="input select" id="nb-deposit" data-mirror="#sum-deposit"><option>$40.00 · 25%</option><option>$75.00 · 50%</option><option>No deposit</option></select></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Send confirmation email"><span class="toggle-row__text"><span class="toggle-row__title">Send confirmation email</span><span class="toggle-row__sub">Priya gets the details and a calendar invite</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Send reminder 24 hours before"><span class="toggle-row__text"><span class="toggle-row__title">Send reminder 24 hours before</span><span class="toggle-row__sub">Uses your default reminder template</span></span></label>
+            <div class="field"><label class="field__label" for="nb-note">Internal note</label><input class="input" id="nb-note" type="text" placeholder="Add a note only your team can see"></div>
+          </section>
+        </div>
+        <div class="col" style="position:sticky;top:24px">
+          <section class="card card--bordered card--p24 gap-8" aria-label="Summary">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Summary</h2></div><span class="badge">Draft</span></div>
+            <div class="row gap-6"><span class="avatar" aria-hidden="true"></span><div class="stack gap-1"><span class="t-body-m-medium" data-customer-name>Priya Nair</span><span class="t-body-s c-muted">Returning customer</span></div></div>
+            <div class="divider"></div>
+            <div class="line"><span>Service</span><span id="sum-service" data-format="{v}">Hydrafacial</span></div>
+            <div class="line"><span>Date</span><span id="sum-date">Thu 26 Nov</span></div>
+            <div class="line"><span>Time</span><span id="sum-time">14:00 – 15:00</span></div>
+            <div class="line"><span>Staff</span><span><span id="sum-staff">Maya Chen</span> · Studio 2</span></div>
+            <div class="divider"></div>
+            <div class="line"><span>Price</span><span>$150.00</span></div>
+            <div class="line"><span>Deposit due now</span><span id="sum-deposit">$40.00</span></div>
+            <div class="row justify-between"><span class="t-body-m-medium">Total</span><span class="t-num-l">$150.00</span></div>
+            <div class="stack gap-4">
+              <button class="btn btn--primary btn--icon-left btn--block" type="submit"><span class="icon i-check" aria-hidden="true"></span>Create booking</button>
+              <button class="btn btn--ghost btn--block" type="button" data-toast="Draft saved">Save as draft</button>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-8" aria-label="Block time" id="block">
+            <div class="row gap-6"><span class="icon-circle icon-circle--44"><span class="icon i-lock-18 icon--18" aria-hidden="true"></span></span><div class="card-head__text"><h2 class="t-title-m">Block time</h2><p class="card-head__sub">Not a booking — keeps the calendar closed</p></div></div>
+            <div class="field"><label class="field__label" for="bt-reason">Reason</label><select class="input select" id="bt-reason"><option>Lunch break</option><option>Training</option><option>Holiday</option><option>Personal</option></select></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="bt-date">Date</label><select class="input select" id="bt-date"><option>Thu 26 Nov</option><option>Fri 27 Nov</option><option>Sat 28 Nov</option></select></div><div class="field"><label class="field__label" for="bt-staff">Staff</label><select class="input select" id="bt-staff"><option>Maya Chen</option><option>Jonas Weber</option><option>Amira Khan</option></select></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="bt-from">From</label><select class="input select" id="bt-from"><option>11:00</option><option>11:30</option><option selected>12:00</option><option>12:30</option></select></div><div class="field"><label class="field__label" for="bt-to">To</label><select class="input select" id="bt-to"><option>12:30</option><option selected>13:00</option><option>13:30</option><option>14:00</option></select></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Repeat every weekday"><span class="toggle-row__title">Repeat every weekday</span></label>
+            <button class="btn btn--dark btn--icon-left btn--block" type="button" data-toast="Time blocked on the calendar"><span class="icon i-lock" aria-hidden="true"></span>Block time</button>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="created-dialog" aria-labelledby="created-title" data-state-open="created">
+  <span class="dialog__icon"><span class="icon i-check-circle-26 icon--26 c-white" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="created-title">Booking created</h2>
+    <p class="dialog__desc"><span data-customer-name>Priya Nair</span> has been emailed a confirmation and calendar invite.</p>
+  </div>
+  <div class="inset-box inset-box--col">
+    <div class="kv"><span>Booking</span><span>BK-2431</span></div>
+    <div class="kv"><span>Service</span><span>Hydrafacial · 60 min</span></div>
+    <div class="kv"><span>When</span><span>Thu 26 Nov, <span data-created-time>14:00 – 15:00</span></span></div>
+    <div class="kv"><span>Staff</span><span>Maya Chen · Studio 2</span></div>
+    <div class="kv"><span>Deposit</span><span>$40.00 requested</span></div>
+  </div>
+  <div class="dialog__actions">
+    <a class="btn btn--white btn--icon-left" href="bk-04-new.html"><span class="icon i-plus" aria-hidden="true"></span>Add another</a>
+    <a class="btn btn--primary btn--icon-left" href="bk-03-booking.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>View booking</a>
+  </div>
+</dialog>
+<script>
+  /* Slot chips show "14:00 – 15:00" in the summary and success dialog */
+  document.getElementById("nb-service").addEventListener("change", function (e) {
+    document.getElementById("sum-service").textContent = e.target.value.split(" · ")[0] || "—";
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "nb-time" || !e.target.value) return;
+    var t = e.target.value, h = parseInt(t, 10), range = t + " – " + String(h + 1).padStart(2, "0") + t.slice(2);
+    document.getElementById("sum-time").textContent = range;
+    document.querySelector("[data-created-time]").textContent = range;
+  });
+</script>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

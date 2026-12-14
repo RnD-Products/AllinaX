@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Products · Empty · Store · AllinaX</title>
+  <!-- Figma: ST-01b · Products · empty (558:157792), 1600x796. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--primary btn--icon-left" href="st-02-product.html"><span class="icon i-plus" aria-hidden="true"></span>Add product</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab is-active" href="st-01-products.html" aria-current="page">Products</a><a class="tabs__tab" href="st-03-orders.html">Orders</a><a class="tabs__tab" href="st-05-inventory.html">Inventory</a><a class="tabs__tab" href="st-06-shipping.html">Shipping</a><a class="tabs__tab" href="st-07-discounts.html">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <section class="empty-state empty-state--page" aria-label="Products" data-figma="558:157803">
+        <span class="empty-state__icon"><span class="icon i-shopping-bag-30 icon--30" aria-hidden="true"></span></span>
+        <div class="empty-state__copy">
+          <h2 class="t-title-l">Add your first product</h2>
+          <p class="empty-state__text">Products you add here appear on your business page, in booking checkout and in your online store. Start with one and add more any time.</p>
+        </div>
+        <div class="empty-state__actions"><a class="btn btn--white btn--icon-left" href="st-01-products.html" title="Prototype: shows the list after an import"><span class="icon i-download" aria-hidden="true"></span>Import from CSV</a><a class="btn btn--primary btn--icon-left" href="st-02-product.html"><span class="icon i-plus" aria-hidden="true"></span>Add product</a></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

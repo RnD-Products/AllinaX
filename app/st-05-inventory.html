@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Inventory · Store · AllinaX</title>
+  <!-- Figma: ST-05 · Inventory (536:94427), 1600x1278. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Choose a CSV with SKU and quantity columns"><span class="icon i-download" aria-hidden="true"></span>Import CSV</button><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="adjust-dialog"><span class="icon i-plus" aria-hidden="true"></span>Receive stock</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab" href="st-01-products.html">Products</a><a class="tabs__tab" href="st-03-orders.html">Orders</a><a class="tabs__tab is-active" href="st-05-inventory.html" aria-current="page">Inventory</a><a class="tabs__tab" href="st-06-shipping.html">Shipping</a><a class="tabs__tab" href="st-07-discounts.html">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <section class="stat-row" aria-label="Inventory stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Units on hand</span><span class="t-num-l" data-units-total>1,284</span><span class="stat-card__caption">Across 48 products</span></div><div class="stat-graphic stat-stripes" role="img" aria-label="41 of 48 products in stock, 85%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:52px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:52px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:16px"></span></div><span class="t-mono-s stat-stripes__cap">41 / 48</span><span class="t-mono-s stat-stripes__pct">85%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Sold · 7 days</span><span class="t-num-l">214</span><span class="stat-card__caption">Down 6% on last week</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label">18% · Thu</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Low stock</span><span class="t-num-l" data-tag-count="low" data-of="#inv-rows">5</span><span class="stat-card__caption">3 of 5 reordered</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label">60%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Incoming</span><span class="t-num-l">3</span><span class="stat-card__caption">Arriving this week</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill">1</span></div></div>
+      </section>
+      <section class="card gap-8" aria-label="Inventory" data-select-scope data-bulk-noun="product">
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#inv-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">48</span></button><button class="chip" type="button" data-filter="low">Low stock<span class="chip__count" data-tag-count="low" data-of="#inv-rows">5</span></button><button class="chip" type="button" data-filter="out">Out of stock<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="incoming">Incoming<span class="chip__count">3</span></button></div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search product or SKU" aria-label="Search product or SKU" data-search="#inv-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by category" data-filter-attr="category" data-target="#inv-rows"><option value="all">All categories</option><option>Skincare</option><option>Lashes and brows</option><option>Tools</option><option>Hair</option></select></div><div style="width:190px"><select class="input select" aria-label="Filter by location"><option>All locations</option><option>Studio 2 · Austin</option><option>Warehouse</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-clear data-toast="Reorder drafts created">Reorder selected</button><button class="btn btn--ghost btn--sm" type="button" data-toast="Stock sheet exported">Export stock sheet</button>
+            <span class="bulk-bar__spacer"></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
+          </div>
+          <table class="table table--roomy table--spaced table--store">
+            <colgroup><col style="width:52px"><col><col style="width:110px"><col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:170px"><col style="width:130px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all products"></th><th>Product</th><th>SKU</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Stock level</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="inv-rows">
+            <tr id="row-hg-30" data-row data-tags="instock" data-category="Skincare" data-name="Hydra glow serum" data-sku="HG-30" data-onhand="124" data-reserved="6" data-max="120" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Hydra glow serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-hydra-glow.jpg" alt=""><div><span>Hydra glow serum</span><span class="table__sub">30 ml</span></div></a></td>
+              <td class="t-medium">HG-30</td>
+              <td class="t-medium" data-cell="onhand">124</td>
+              <td class="t-medium">6</td>
+              <td class="t-medium" data-cell="available">118</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill" style="width:100%"></span></span><span data-cell="pct">100%</span></div></td>
+              <td><span class="badge badge--success" data-status>In stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Hydra glow serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Hydra glow serum">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-vc-30" data-row data-tags="instock" data-category="Skincare" data-name="Vitamin C brightening serum" data-sku="VC-30" data-onhand="86" data-reserved="4" data-max="105" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Vitamin C brightening serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-vitamin-c.jpg" alt=""><div><span>Vitamin C brightening serum</span><span class="table__sub">30 ml</span></div></a></td>
+              <td class="t-medium">VC-30</td>
+              <td class="t-medium" data-cell="onhand">86</td>
+              <td class="t-medium">4</td>
+              <td class="t-medium" data-cell="available">82</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill" style="width:82%"></span></span><span data-cell="pct">82%</span></div></td>
+              <td><span class="badge badge--success" data-status>In stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Vitamin C brightening serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Vitamin C brightening serum">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-gc-150" data-row data-tags="low" data-category="Skincare" data-name="Gentle foaming cleanser" data-sku="GC-150" data-onhand="8" data-reserved="2" data-max="44" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Gentle foaming cleanser"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-cleanser.jpg" alt=""><div><span>Gentle foaming cleanser</span><span class="table__sub">150 ml</span></div></a></td>
+              <td class="t-medium">GC-150</td>
+              <td class="t-medium" data-cell="onhand">8</td>
+              <td class="t-medium">2</td>
+              <td class="t-medium" data-cell="available">6</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill level__fill--low" style="width:18%"></span></span><span data-cell="pct">18%</span></div></td>
+              <td><span class="badge badge--warning" data-status>Low stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Gentle foaming cleanser"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Gentle foaming cleanser">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-sp-50" data-row data-tags="instock" data-category="Skincare" data-name="SPF 50 daily sunscreen" data-sku="SP-50" data-onhand="212" data-reserved="12" data-max="200" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select SPF 50 daily sunscreen"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-spf.jpg" alt=""><div><span>SPF 50 daily sunscreen</span><span class="table__sub">50 ml</span></div></a></td>
+              <td class="t-medium">SP-50</td>
+              <td class="t-medium" data-cell="onhand">212</td>
+              <td class="t-medium">12</td>
+              <td class="t-medium" data-cell="available">200</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill" style="width:100%"></span></span><span data-cell="pct">100%</span></div></td>
+              <td><span class="badge badge--success" data-status>In stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for SPF 50 daily sunscreen"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for SPF 50 daily sunscreen">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-lc-05" data-row data-tags="instock" data-category="Lashes and brows" data-name="Lash conditioning serum" data-sku="LC-05" data-onhand="41" data-reserved="3" data-max="64" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Lash conditioning serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-lash-serum.jpg" alt=""><div><span>Lash conditioning serum</span><span class="table__sub">5 ml</span></div></a></td>
+              <td class="t-medium">LC-05</td>
+              <td class="t-medium" data-cell="onhand">41</td>
+              <td class="t-medium">3</td>
+              <td class="t-medium" data-cell="available">38</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill" style="width:64%"></span></span><span data-cell="pct">64%</span></div></td>
+              <td><span class="badge badge--success" data-status>In stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Lash conditioning serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Lash conditioning serum">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-gs-02" data-row data-tags="out" data-category="Tools" data-name="Rose quartz gua sha set" data-sku="GS-02" data-onhand="0" data-reserved="0" data-max="40" data-reorder="5" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Rose quartz gua sha set"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-gua-sha.jpg" alt=""><div><span>Rose quartz gua sha set</span><span class="table__sub">2 pieces</span></div></a></td>
+              <td class="t-medium">GS-02</td>
+              <td class="t-medium" data-cell="onhand">0</td>
+              <td class="t-medium">0</td>
+              <td class="t-medium" data-cell="available">0</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill level__fill--out" style="width:0%"></span></span><span data-cell="pct">0%</span></div></td>
+              <td><span class="badge badge--danger" data-status>Out of stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Rose quartz gua sha set"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Rose quartz gua sha set">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-bl-01" data-row data-tags="low" data-category="Lashes and brows" data-name="Brow lamination kit" data-sku="BL-01" data-onhand="17" data-reserved="2" data-max="47" data-reorder="20" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Brow lamination kit"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-brow-kit.jpg" alt=""><div><span>Brow lamination kit</span><span class="table__sub">Pro kit</span></div></a></td>
+              <td class="t-medium">BL-01</td>
+              <td class="t-medium" data-cell="onhand">17</td>
+              <td class="t-medium">2</td>
+              <td class="t-medium" data-cell="available">15</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill level__fill--low" style="width:36%"></span></span><span data-cell="pct">36%</span></div></td>
+              <td><span class="badge badge--warning" data-status>Low stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Brow lamination kit"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Brow lamination kit">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-ce-30" data-row data-tags="instock" data-category="Skincare" data-name="Collagen eye patches" data-sku="CE-30" data-onhand="31" data-reserved="1" data-max="53" data-reorder="10" data-incoming="0">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Collagen eye patches"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-eye-patches.jpg" alt=""><div><span>Collagen eye patches</span><span class="table__sub">30 pairs</span></div></a></td>
+              <td class="t-medium">CE-30</td>
+              <td class="t-medium" data-cell="onhand">31</td>
+              <td class="t-medium">1</td>
+              <td class="t-medium" data-cell="available">30</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill" style="width:58%"></span></span><span data-cell="pct">58%</span></div></td>
+              <td><span class="badge badge--success" data-status>In stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Collagen eye patches"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Collagen eye patches">Reorder from supplier</button></div></div></td>
+            </tr>
+            <tr id="row-ah-100" data-row data-tags="incoming" data-category="Hair" data-name="Argan hair oil" data-sku="AH-100" data-onhand="0" data-reserved="0" data-max="60" data-reorder="10" data-incoming="40">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Argan hair oil"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-argan-oil.jpg" alt=""><div><span>Argan hair oil</span><span class="table__sub">100 ml</span></div></a></td>
+              <td class="t-medium">AH-100</td>
+              <td class="t-medium" data-cell="onhand">0</td>
+              <td class="t-medium">0</td>
+              <td class="t-medium" data-cell="available">0</td>
+              <td><div class="level"><span class="level__track"><span class="level__fill level__fill--out" style="width:0%"></span></span><span data-cell="pct">0%</span></div></td>
+              <td><span class="badge badge--info" data-status>Incoming · 40</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Argan hair oil"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="adjust-dialog">Adjust stock</button><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Reorder draft created for Argan hair oil">Reorder from supplier</button></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="9" class="filter-empty">No products match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#inv-rows">9</span> of 48</span>
+          <div class="pagination__pages" data-chip-group>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="adjust-dialog" aria-labelledby="adjust-title" data-state-open="adjust" data-default-row="#row-gc-150" data-adjust>
+  <span class="dialog__icon dialog__icon--yellow"><span class="icon i-package-26 icon--26 icon--flip-y" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="adjust-title">Adjust stock</h2>
+    <p class="dialog__desc">Record received stock, returns or corrections. Changes are logged.</p>
+  </div>
+  <div class="inset-box inset-box--col">
+    <div class="kv"><span>Product</span><span data-fill="name">Gentle foaming cleanser</span></div>
+    <div class="kv"><span>SKU</span><span data-fill="sku">GC-150</span></div>
+    <div class="kv"><span>On hand now</span><span><span data-fill="onhand">8</span> units</span></div>
+  </div>
+  <div class="field"><label class="field__label" for="adjust-reason">Reason</label><select class="input select" id="adjust-reason"><option>Received stock</option><option>Customer return</option><option>Stock count correction</option><option>Damaged or expired</option></select></div>
+  <div class="field"><label class="field__label" for="adjust-units">Add or remove units</label><input class="input" id="adjust-units" type="text" inputmode="numeric" value="+40" data-adjust-units data-label="Units"></div>
+  <div class="line"><span class="t-body-s">New on hand</span><span class="t-medium"><span data-adjust-new>48</span> units</span></div>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-adjust-save><span class="icon i-check" aria-hidden="true"></span>Save adjustment</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

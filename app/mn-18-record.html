@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Record offline payment · Money · AllinaX</title>
+  <!-- Figma: MN-18 · Record offline payment dialog (536:90029), 1600x850: region overview with the dialog open. Shared classes in css/app.css, Money parts in css/money.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money" data-state="record">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: ledger-nov-2026.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab is-active" href="mn-01-money.html" aria-current="page">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <div class="stack gap-8">
+        <section class="card card--p24" aria-label="Online payments"><div class="region-notice">
+          <span class="region-notice__icon"><span class="icon i-wallet-32 icon--32" aria-hidden="true"></span></span>
+          <div class="region-notice__body">
+            <div class="region-notice__text">
+              <div class="region-notice__title-row"><h2 class="t-title-l">Online payments aren’t available in your region yet</h2><span class="badge badge--attention">Bangladesh</span></div>
+              <p class="t-body-m c-body">AllinaX can’t process card payments or payouts for accounts in Bangladesh right now. You can still record cash, bank transfer and mobile wallet payments by hand, and send invoices as PDFs. Everything lands in the same ledger.</p>
+            </div>
+            <div class="region-notice__actions"><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button><button class="btn btn--secondary" type="button" data-toast="We’ll email you when online payments reach Bangladesh">Notify me when available</button></div>
+          </div>
+        </div></section>
+        <div class="option-row"><div class="option-card"><div class="option-card__head"><span class="option-card__title">Offline payments</span><span class="badge badge--success">Available</span></div><p class="option-card__text">Log cash, bank transfer and bKash payments against an invoice or booking.</p></div><div class="option-card"><div class="option-card__head"><span class="option-card__title">Invoices and quotes</span><span class="badge badge--success">Available</span></div><p class="option-card__text">Create, send and track invoices as PDFs. Customers pay you directly.</p></div><div class="option-card"><div class="option-card__head"><span class="option-card__title">Online payments and payouts</span><span class="badge">Not available</span></div><p class="option-card__text">Card checkout, payment links and automatic payouts to your bank.</p></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- MN-18 Record offline payment dialog (536:90029). Hooks: dialog[data-record-dialog], [data-record-customer],
+     [data-record-amount], [data-record-method], [data-record-date], [data-record-apply] (options carry data-balance),
+     toggles [data-record-email] [data-record-mark], button[data-record-confirm]; texts [data-record-first] [data-record-inv]. -->
+<dialog class="dialog" id="record-dialog" aria-labelledby="record-title" data-record-dialog data-state-open="record">
+  <span class="dialog__icon dialog__icon--lilac"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="record-title">Record offline payment</h2>
+    <p class="dialog__desc">Log a cash, bank transfer or bKash payment. It lands in the same ledger as online payments.</p>
+  </div>
+  <div class="field"><label class="field__label" for="record-customer">Customer</label><select class="input select" id="record-customer" data-record-customer><option>Sofia Lindqvist</option><option>Tomás Ruiz</option><option>Hana Sato</option><option>Priya Nair</option><option>Daniel Okafor</option><option>Amina Rahman</option><option>Marcus Bell</option><option>Lucas Meyer</option></select></div>
+  <div class="form-row form-row--16">
+    <div class="field"><label class="field__label" for="record-amount">Amount</label><input class="input" id="record-amount" value="$640.00" inputmode="decimal" autocomplete="off" data-record-amount><p class="field__hint" hidden></p></div>
+    <div class="field"><label class="field__label" for="record-method">Method</label><select class="input select" id="record-method" data-record-method><option value="">Choose a method</option><option selected>Bank transfer</option><option>Cash</option><option>bKash</option><option>Cheque</option></select><p class="field__hint" hidden></p></div>
+  </div>
+  <div class="form-row form-row--16">
+    <div class="field"><label class="field__label" for="record-date">Date</label><select class="input select" id="record-date" data-record-date><option value="">Pick a date</option><option>Thu 3 Dec 2026</option><option>Fri 4 Dec 2026</option><option>Sat 5 Dec 2026</option><option>Sun 6 Dec 2026</option><option selected>Mon 7 Dec 2026</option></select><p class="field__hint" hidden></p></div>
+    <div class="field"><label class="field__label" for="record-apply">Apply to</label><select class="input select" id="record-apply" data-record-apply><option value="INV-2041" data-balance="640" selected>INV-2041 · $640.00</option><option value="INV-2046" data-balance="1160">INV-2046 · $1,160.00</option><option value="INV-2044" data-balance="890">INV-2044 · $890.00</option><option value="INV-2042" data-balance="275">INV-2042 · $275.00</option><option value="INV-2038" data-balance="1250">INV-2038 · $1,250.00</option><option value="">No invoice · on account</option></select></div>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Email a receipt" data-record-email><span class="toggle-row__text"><span class="toggle-row__title">Email a receipt</span><span class="toggle-row__sub"><span data-record-first>Sofia</span> gets a PDF receipt for this payment</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Mark invoice as paid" data-record-mark><span class="toggle-row__text"><span class="toggle-row__title">Mark invoice as paid</span><span class="toggle-row__sub">Closes <span data-record-inv>INV-2041</span> when the amount matches</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-record-confirm>Record payment</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

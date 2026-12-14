@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Settings module (SE-01 .. SE-10). Loaded after css/app.css.
+   Figma: Final Pages, frames 536:100102 .. 536:99577. Every settings page is
+   "Page header" + "Editor": a 280px settings menu and a 1fr main column of
+   surface cards (.card.card--lg, 24px padding, 20px gap).
+   ========================================================================== */
+
+/* Status tokens now live in app.css :root (--color-status-*) */
+
+/* Settings menu icons (.i-settings-*-20): app.css section 13 */
+
+/* --- Editor layout: menu 280 + main column (gap 16) ------------------------ */
+.settings-layout { display: flex; align-items: flex-start; gap: 16px; }
+.settings-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+/* --- Settings menu (Figma "Settings menu" + "Settings/Menu item") ---------- */
+.settings-menu {
+  flex: none; width: 280px; display: flex; flex-direction: column; gap: 4px;
+  padding: 12px; border-radius: var(--radius-card); background: var(--color-surface);
+}
+.settings-menu__item {
+  display: flex; align-items: center; gap: 12px; height: 40px; padding: 10px 14px;
+  border-radius: var(--radius-lg); color: var(--color-ink);
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.settings-menu__item .icon { --icon-size: 20px; color: var(--color-body); }
+.settings-menu__item:hover { background: var(--color-glass); }
+.settings-menu__item.is-active { background: var(--color-white); font-weight: 500; }
+.settings-menu__item.is-active .icon { color: var(--color-ink); }
+
+/* --- Form rows inside settings cards: 2 equal columns, gap 16 ------------- */
+.settings-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.settings-card { width: 100%; }
+
+/* Photo row (SE-01): 64 avatar + name + "Change photo" */
+.photo-row { display: flex; align-items: center; gap: 16px; }
+.photo-row__avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; background: var(--color-inset); }
+.photo-row__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+
+/* Summary line (label 14 muted / value 14 medium ink). --body: label in body colour */
+.setting-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.setting-line > :first-child { color: var(--color-muted); }
+.setting-line > :last-child { color: var(--color-ink); font-weight: 500; }
+.setting-line--body > :first-child { color: var(--color-body); }
+
+/* Plain list row (member, integration, export): divider below, 14 gap.
+   First row has no top padding when the list has no gap (SE-07, SE-10). */
+.setting-list { display: flex; flex-direction: column; }
+.setting-list--gap { gap: 12px; }
+.setting-item { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); }
+.setting-list:not(.setting-list--gap) > .setting-item:first-child { padding-top: 0; }
+.setting-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.setting-list--gap > .setting-item { padding: 14px 0; }
+.setting-list--gap > .setting-item:last-child { padding-bottom: 0; }
+.setting-item__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.setting-item__actions { display: flex; align-items: center; gap: 14px; flex: none; }
+
+/* Roles (SE-03): name medium ink / description body */
+.role-list { display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.role-list__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.role-list__row > :first-child { font-weight: 500; color: var(--color-ink); }
+.role-list__row > :last-child { color: var(--color-body); }
+.is-flash { animation: settings-flash 1.2s var(--ease); }
+@keyframes settings-flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px var(--color-yellow); } }
+
+/* Integration logo tile (SE-07): 44px, radius 14, Bricolage 18 letter */
+.logo-tile {
+  width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-xl); font-family: var(--font-display); font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 500; font-size: 18px; line-height: 22px;
+}
+.logo-tile--green { background: var(--color-status-success-border); color: var(--color-success-solid); }
+.logo-tile--lilac { background: var(--color-lilac); color: var(--color-chart-series-1); }
+.logo-tile--blue { background: var(--color-status-info-border); color: var(--color-status-info-solid); }
+.logo-tile--yellow { background: var(--color-yellow); color: var(--color-ink); }
+
+/* Usage meter .usage (SE-08): app.css section 13 */
+.plan-name { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+
+/* Billing history line with a download button revealed on hover/focus (SE-08) */
+.invoice-line__amount { display: inline-flex; align-items: center; gap: 8px; }
+.invoice-line__dl {
+  width: 28px; height: 20px; margin: 0 -4px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-ink); opacity: 0; transition: opacity var(--dur-fast), background-color var(--dur-fast);
+}
+.invoice-line:hover .invoice-line__dl, .invoice-line__dl:focus-visible { opacity: 1; }
+.invoice-line__dl:hover { background: var(--color-inset); }
+
+/* Billing switch (SE-09): two 36px pills, gap 8; selected ink, other white */
+.billing-switch { display: flex; align-items: center; gap: 8px; }
+.billing-switch__tab {
+  display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px;
+  border-radius: var(--radius-pill); background: var(--color-white); color: var(--color-body);
+  font-weight: 500; font-size: 14px; line-height: 20px; white-space: nowrap;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.billing-switch__tab:hover { color: var(--color-ink); }
+.billing-switch__tab[aria-pressed="true"] { background: var(--color-ink); color: var(--color-white); }
+
+/* Plan cards (SE-09): 3 equal cards, gap 16, surface; featured = yellow */
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plan-option {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: 24px; border-radius: var(--radius-card); background: var(--color-surface); min-width: 0;
+}
+.plan-option--featured { background: var(--color-yellow); }
+.plan-option__top { display: flex; flex-direction: column; gap: 24px; }
+.plan-option__head { display: flex; flex-direction: column; gap: 16px; }
+.plan-option__price { display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; }
+.plan-option__per { padding: 4px 0; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.plan-option__for { font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.plan-option__features { display: flex; flex-direction: column; gap: 12px; }
+.plan-option__feature { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; }
+.plan-option__feature img { width: 8px; height: 8px; flex: none; }
+.plan-option .btn { width: 100%; }
+
+/* .btn--danger: app.css section 13 */
+
+/* Card in an "off" state (SE-05 tax off, SE-07 disconnected): fields fade */
+[data-off-scope].is-off [data-off-target] { opacity: 0.45; pointer-events: none; }
+
+/* Hidden native file input for photo / logo upload */
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---- Visual QA overrides (Figma Final Pages) ----
+ * Proposed shared change: Figma renders Bricolage with auto optical size; app.css pins opsz 14, which makes headings ~2-5% too wide. Move to app.css when free. */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }

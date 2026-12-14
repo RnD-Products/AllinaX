@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Sign in · AllinaX</title>
+  <!-- Figma: AU-01 · Sign in (536:101047), 1600x900. Auth layout: see css/app.css section 9 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="auth">
+  <main class="auth__form">
+    <a href="au-01-sign-in.html" aria-label="AllinaX"><img class="auth__logo" src="assets/img/logo-mark.svg" alt="AllinaX"></a>
+    <form class="auth__card" data-validate data-success="au-03-verify-code.html?flow=signin" action="au-03-verify-code.html">
+      <div class="auth__heading">
+        <h1 class="t-title-l">Welcome back</h1>
+        <p class="t-body-m">Sign in to manage your bookings, store and money in one place.</p>
+      </div>
+      <div class="stack gap-10">
+        <div class="stack gap-6">
+          <div class="stack gap-8">
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" placeholder="you@business.com" data-label="Email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" placeholder="Enter your password" data-label="Password" required autocomplete="current-password">
+        </div>
+          </div>
+          <div class="auth__options">
+            <span>Keep me signed in on this device</span>
+            <a class="link" href="au-04-forgot-password.html">Forgot password?</a>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Sign in</button>
+        <div class="stack gap-9">
+          <div class="divider-text">or</div>
+        <div class="auth__social">
+          <a class="btn btn--white btn--icon-left" href="au-03-verify-code.html?flow=signin"><img src="assets/icons/google.svg" alt="">Continue with Google</a>
+          <a class="btn btn--white btn--icon-left" href="au-03-verify-code.html?flow=signin"><span class="icon i-apple" aria-hidden="true"></span>Continue with Apple</a>
+        </div>
+          <p class="auth__footer">New to AllinaX?<a class="link" href="au-02-sign-up.html">Create an account</a></p>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Preview panel (identical on AU-01..07) -->
+  <aside class="auth__preview" aria-label="Why AllinaX">
+    <div class="auth__art" aria-hidden="true">
+      <img class="auth__scene" src="assets/img/auth-scene.png" alt="">
+      <div class="auth__mockup"><img src="assets/img/auth-mockup-screen.png" alt=""></div>
+    </div>
+    <div class="auth__fade"></div>
+    <div class="auth__trust">
+      <p class="t-title-s">Trusted by 3,000+ businesses around the world</p>
+      <div class="auth__ratings">
+        <div class="rating"><span class="t-num-l">4.9</span><span class="rating__text"><span class="rating__stars" aria-label="5 out of 5 stars">★★★★★</span><span class="rating__label">Ease of use</span></span></div>
+        <div class="rating"><span class="t-num-l">4.8</span><span class="rating__text"><span class="rating__stars" aria-label="5 out of 5 stars">★★★★★</span><span class="rating__label" style="width:100px;white-space:normal">Customer support</span></span></div>
+        <div class="rating"><span class="t-num-l">4.7</span><span class="rating__text"><span class="rating__stars" aria-label="4 out of 5 stars">★★★★<span class="is-off">★</span></span><span class="rating__label">Value for money</span></span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<script src="js/app.js" defer></script>
+<script>
+  // After AU-05 "Reset password" the flow lands here with ?reset=1
+  document.addEventListener("DOMContentLoaded", function () {
+    if (/[?&]reset=1/.test(location.search)) App.toast("Password updated. Sign in with your new password.", { duration: 6000 });
+  });
+</script>
+</body>
+</html>

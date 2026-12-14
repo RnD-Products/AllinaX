@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Integrations · Settings · AllinaX</title>
+  <!-- Figma: SE-07 · Integrations (536:99852), 1600x984. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card" data-gcal>
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Google Calendar</h2><p class="card__subtitle">Keep bookings in sync with your calendar.</p></div>
+              <span class="badge badge--success" data-gcal-badge>Connected</span>
+            </div>
+            <div class="stack gap-9" data-gcal-on><div class="setting-line"><span>Account</span><span>maya@allinax.studio</span></div><div class="field"><label class="field__label" for="gcal-calendar">Calendar</label><select class="input select" id="gcal-calendar" name="gcal-calendar"><option selected>AllinaX bookings</option><option>Maya Chen (personal)</option><option>Studio shared</option></select></div><label class="toggle-row"><input class="toggle" type="checkbox" id="gcal-two-way" name="gcal-two-way" checked><span class="toggle-row__text"><span class="toggle-row__title">Two-way sync</span><span class="toggle-row__sub">New events in Google Calendar block your availability.</span></span></label><label class="toggle-row"><input class="toggle" type="checkbox" id="gcal-add" name="gcal-add" checked><span class="toggle-row__text"><span class="toggle-row__title">Add bookings to Google Calendar</span><span class="toggle-row__sub">Create an event for every booking.</span></span></label></div>
+            <p class="t-body-m c-body" data-gcal-off hidden>Connect your Google account to show bookings in your calendar and block busy times.</p>
+            <div class="row"><button class="btn btn--secondary" type="button" data-dialog-open="gcal-disconnect-dialog" data-gcal-on>Disconnect</button><button class="btn btn--primary" type="button" data-gcal-connect data-gcal-off hidden>Connect Google Calendar</button></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">More integrations</h2><p class="card__subtitle">Connect the tools you already use.</p></div>
+            </div>
+            <div class="setting-list" id="integration-list"><div class="setting-item" data-row data-integration id="int-zoom" data-name="Zoom"><span class="logo-tile logo-tile--green" aria-hidden="true">Z</span><div class="setting-item__text"><span class="t-body-m-medium">Zoom</span><span class="t-body-s c-muted">Add video links to online bookings.</span></div><div class="setting-item__actions"><span class="badge badge--success" data-integration-badge hidden>Connected</span><button class="btn btn--secondary btn--md" type="button" data-row-dialog="connect-dialog" data-when="off">Connect</button><button class="btn btn--secondary btn--md" type="button" data-integration-disconnect data-when="on" hidden>Disconnect</button></div></div><div class="setting-item" data-row data-integration id="int-mailchimp" data-name="Mailchimp"><span class="logo-tile logo-tile--lilac" aria-hidden="true">M</span><div class="setting-item__text"><span class="t-body-m-medium">Mailchimp</span><span class="t-body-s c-muted">Sync customers to your email lists.</span></div><div class="setting-item__actions"><span class="badge badge--success" data-integration-badge hidden>Connected</span><button class="btn btn--secondary btn--md" type="button" data-row-dialog="connect-dialog" data-when="off">Connect</button><button class="btn btn--secondary btn--md" type="button" data-integration-disconnect data-when="on" hidden>Disconnect</button></div></div><div class="setting-item" data-row data-integration id="int-ga" data-name="Google Analytics"><span class="logo-tile logo-tile--blue" aria-hidden="true">G</span><div class="setting-item__text"><span class="t-body-m-medium">Google Analytics</span><span class="t-body-s c-muted">Track visits to your business page.</span></div><div class="setting-item__actions"><span class="badge badge--success" data-integration-badge hidden>Connected</span><button class="btn btn--secondary btn--md" type="button" data-row-dialog="connect-dialog" data-when="off">Connect</button><button class="btn btn--secondary btn--md" type="button" data-integration-disconnect data-when="on" hidden>Disconnect</button></div></div></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="gcal-disconnect-dialog" aria-labelledby="gcal-dc-title" data-state-open="disconnect">
+  <span class="dialog__icon dialog__icon--orange"><span class="icon i-link-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="gcal-dc-title">Disconnect Google Calendar?</h2><p class="dialog__desc">New bookings stop appearing in your calendar and Google events no longer block your availability. Events already added stay where they are.</p></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Keep connected</button><button class="btn btn--danger" type="button" data-gcal-disconnect>Disconnect</button></div>
+</dialog>
+<dialog class="dialog" id="connect-dialog" aria-labelledby="connect-title" data-state-open="connect" data-default-row="#int-zoom">
+  <span class="dialog__icon dialog__icon--yellow"><span class="icon i-link-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="connect-title">Connect <span data-fill="name">Zoom</span></h2><p class="dialog__desc">You sign in on <span data-fill="name">Zoom</span>'s page and come straight back here. You can disconnect at any time.</p></div>
+  <div class="field"><label class="field__label" for="connect-email"><span data-fill="name">Zoom</span> account email</label><input class="input" id="connect-email" type="email" value="maya@allinax.studio" data-label="Account email" required></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary btn--icon-left" type="button" data-integration-connect><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Connect <span data-fill="name">Zoom</span></button></div>
+</dialog>
+<dialog class="dialog" id="gcal-connect-dialog" aria-labelledby="gcal-c-title">
+  <span class="dialog__icon dialog__icon--yellow"><span class="icon i-link-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="gcal-c-title">Connect Google Calendar</h2><p class="dialog__desc">Choose the Google account to sync bookings with.</p></div>
+  <div class="stack gap-4">
+    <label class="ship-option"><input class="radio" type="radio" name="gcal-account" value="maya@allinax.studio" checked><span class="ship-option__text"><span class="t-body-m-medium">maya@allinax.studio</span><span class="t-body-s c-muted">Work account</span></span></label>
+    <label class="ship-option"><input class="radio" type="radio" name="gcal-account" value="maya.chen@gmail.com"><span class="ship-option__text"><span class="t-body-m-medium">maya.chen@gmail.com</span><span class="t-body-s c-muted">Personal account</span></span></label>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-gcal-confirm>Connect</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

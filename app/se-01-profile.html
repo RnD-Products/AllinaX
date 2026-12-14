@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Profile · Settings · AllinaX</title>
+  <!-- Figma: SE-01 · Profile (536:100102), 1600x1018. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item is-active" aria-current="page" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Personal details</h2><p class="card__subtitle">How you appear to your team and customers.</p></div>
+            </div>
+            <div class="photo-row"><img class="photo-row__avatar" src="assets/img/avatar-maya.png" alt="Maya Chen" data-photo-preview><div class="photo-row__text"><span class="t-title-s" data-live-name>Maya Chen</span><span class="t-body-s c-muted">Owner · AllinaX Studio</span></div><label class="btn btn--secondary btn--md" for="photo-input">Change photo</label><input class="file-input" id="photo-input" name="photo" type="file" accept="image/png,image/jpeg,image/webp" data-photo-input></div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="first-name">First name</label><input class="input" id="first-name" name="first-name" type="text" value="Maya" data-label="First name" required autocomplete="given-name" data-live-first></div><div class="field"><label class="field__label" for="last-name">Last name</label><input class="input" id="last-name" name="last-name" type="text" value="Chen" data-label="Last name" required autocomplete="family-name" data-live-last></div></div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="email">Email</label><input class="input" id="email" name="email" type="email" value="maya@allinax.studio" data-label="Email" required autocomplete="email"></div><div class="field"><label class="field__label" for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" value="+1 512 555 0142" data-label="Phone" autocomplete="tel" data-phone></div></div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="language">Language</label><select class="input select" id="language" name="language"><option selected>English</option><option>Español</option><option>Français</option><option>Deutsch</option><option>Português</option><option>বাংলা</option></select></div><div class="field"><label class="field__label" for="timezone">Time zone</label><select class="input select" id="timezone" name="timezone"><option>Pacific Time (UTC−8)</option><option>Mountain Time (UTC−7)</option><option selected>Central Time (UTC−6)</option><option>Eastern Time (UTC−5)</option><option>London (UTC+0)</option><option>Berlin (UTC+1)</option><option>Dhaka (UTC+6)</option></select></div></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Sign-in and security</h2><p class="card__subtitle">Keep your account safe.</p></div>
+              <span class="badge badge--success" data-twostep-badge>2-step on</span>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="two-step" name="two-step" checked data-twostep><span class="toggle-row__text"><span class="toggle-row__title">Two-step verification</span><span class="toggle-row__sub">Ask for a code when you sign in on a new device.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="signin-alerts" name="signin-alerts" checked><span class="toggle-row__text"><span class="toggle-row__title">Sign-in alerts</span><span class="toggle-row__sub">Email me when a new device signs in.</span></span></label>
+            <div class="row gap-5"><button class="btn btn--white" type="button" data-dialog-open="password-dialog">Change password</button><button class="btn btn--white" type="button" data-dialog-open="signout-dialog">Sign out of all devices</button></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="password-dialog" aria-labelledby="password-title" data-state-open="password">
+  <form class="dialog__form stack" data-validate data-password-form>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--yellow"><span class="icon i-lock-30 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="password-title">Change password</h2><p class="dialog__desc">Use at least 8 characters with a number and a symbol.</p></div></div>
+    <div class="field"><label class="field__label" for="pw-current">Current password</label><input class="input" id="pw-current" type="password" autocomplete="current-password" required data-label="Current password"></div>
+    <div class="field"><label class="field__label" for="pw-new">New password</label><input class="input" id="pw-new" type="password" autocomplete="new-password" required minlength="8" data-strong data-label="New password"></div>
+    <div class="strength" data-strength="#pw-new">
+      <div class="strength__bars" aria-hidden="true"><span class="strength__bar"></span><span class="strength__bar"></span><span class="strength__bar"></span><span class="strength__bar"></span></div>
+      <div class="strength__row"><span>Password strength</span><span class="badge badge--neutral" data-strength-label aria-live="polite">Not set</span></div>
+    </div>
+    <div class="field"><label class="field__label" for="pw-confirm">Confirm new password</label><input class="input" id="pw-confirm" type="password" autocomplete="new-password" required data-match="#pw-new" data-label="Confirm password"></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Update password</button></div>
+  </form>
+</dialog>
+<dialog class="dialog" id="signout-dialog" aria-labelledby="signout-title" data-state-open="signout">
+  <span class="dialog__icon dialog__icon--orange"><span class="icon i-logout icon--20" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="signout-title">Sign out of all devices?</h2><p class="dialog__desc">You stay signed in on this browser. Everyone else using your account has to sign in again.</p></div>
+  <div class="inset-box inset-box--col">
+    <div class="kv"><span>iPhone 15 · Austin</span><span>Active now</span></div>
+    <div class="kv"><span>Chrome on Windows · Austin</span><span>2 days ago</span></div>
+    <div class="kv"><span>iPad · Dallas</span><span>Last week</span></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="button" data-signout-all>Sign out everywhere</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

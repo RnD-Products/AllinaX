@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Order #1042 · Customer portal · AllinaX</title>
+  <!-- Figma: CP-15 · Request a refund dialog (536:83344) over CP-07, 1600x956. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="orders" data-state="refund">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-06-my.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to my orders</a>
+    <div class="cp-heading"><h1 class="t-title-l">Order #1042</h1><span class="badge badge--warning">Shipped</span></div>
+    <div class="cp-cols">
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Tracking</h2><p class="card-head__sub">Carrier: Northline · tracking 8830 2291 04</p></div></div>
+          <ol class="cp-track"><li class="cp-track__step is-done"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">Order placed</span><span class="cp-item__sub">Wed 25 Nov · 09:12</span></div><span class="visually-hidden">Done</span></li><li class="cp-track__step is-done"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">Packed</span><span class="cp-item__sub">Thu 26 Nov · 11:40</span></div><span class="visually-hidden">Done</span></li><li class="cp-track__step is-done"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">Shipped</span><span class="cp-item__sub">Fri 27 Nov · 16:05</span></div><span class="visually-hidden">Done</span></li><li class="cp-track__step"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">Out for delivery</span><span class="cp-item__sub">Expected Thu 3 Dec</span></div><span class="visually-hidden">Pending</span></li><li class="cp-track__step"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">Delivered</span><span class="cp-item__sub">Expected by Thu 3 Dec</span></div><span class="visually-hidden">Pending</span></li></ol>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Items</h2><p class="card-head__sub">2 products</p></div></div>
+          <div class="stack gap-8">
+            <div class="cp-item cp-item--box"><span class="cp-thumb"><img src="assets/img/portal/item-face-oil.jpg" alt=""></span><div class="cp-item__text"><span class="cp-item__title">Face oil 30 ml</span><span class="cp-item__sub">Qty 1</span></div><span class="t-body-m-medium">$48.00</span></div>
+            <div class="cp-item cp-item--box"><span class="cp-thumb"><img src="assets/img/portal/item-gift-set.jpg" alt=""></span><div class="cp-item__text"><span class="cp-item__title">Gift set</span><span class="cp-item__sub">Qty 1</span></div><span class="t-body-m-medium">$38.00</span></div>
+          </div>
+        </section>
+      </div>
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Summary</h2><p class="card-head__sub">Paid with Visa ending 4242</p></div></div>
+          <div class="line"><span class="c-body">Subtotal</span><span>$86.00</span></div>
+          <div class="line"><span class="c-body">Shipping</span><span>$0.00</span></div>
+          <div class="line line--total"><span>Total</span><span class="t-body-m-medium">$86.00</span></div>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Delivery address</h2><p class="card-head__sub">Standard shipping</p></div></div>
+          <p class="t-body-m c-body">Sofia Lindqvist, 48 Harbor Street, Apt 5, Portland, OR 97201</p>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Need help?</h2><p class="card-head__sub">We reply within one business day</p></div></div>
+          <a class="btn btn--white btn--block btn--icon-left" href="cp-12-conversation.html"><span class="icon i-message" aria-hidden="true"></span>Message the studio</a>
+          <button class="btn btn--white btn--block btn--icon-left" type="button" data-dialog-open="refund-dialog" data-refund-open><span class="icon i-wallet" aria-hidden="true"></span><span data-label>Request a refund</span></button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide cp-dialog" id="refund-dialog" aria-labelledby="refund-title" data-state-open="refund">
+  <form class="stack gap-8" data-validate data-cp-refund>
+    <div class="cp-dialog__head"><h2 class="t-title-s" id="refund-title">Request a refund</h2><p class="t-body-s c-muted">Order #1042 · $86.00</p></div>
+    <div class="field"><label class="field__label" for="refund-reason">Reason</label><select class="input select" id="refund-reason" required data-label="Reason" data-msg-required="Choose a reason for the refund." data-refund-reason><option value="">Choose a reason</option><option selected>Item arrived damaged</option><option>Wrong item sent</option><option>Item not received</option><option>Changed my mind</option><option>Other</option></select></div>
+    <div class="field"><label class="field__label" for="refund-details">Details (optional)</label><textarea class="input" id="refund-details" rows="3" placeholder="The bottle cap was cracked." data-refund-details></textarea></div>
+    <p class="cp-note">The studio reviews requests within 2 business days. Approved refunds return to Visa ending 4242.</p>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Send request</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

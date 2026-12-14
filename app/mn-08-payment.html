@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Payment links · Money · AllinaX</title>
+  <!-- Figma: MN-08 · Payment links (536:90666), 1600x1194. Shared classes in css/app.css; editor parts in css/money.css (40-editors). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: payment-links-nov-2026.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="link-dialog"><span class="icon i-plus" aria-hidden="true"></span>Create payment link</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab is-active" href="mn-04-invoices.html" aria-current="page">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="stat-row" aria-label="Payment link stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Opened to paid</span><span class="t-num-l">38%</span><span class="stat-card__caption">23 of 61 opened</span></div><div class="stat-graphic stat-stripes" role="img" aria-label="23 of 61 opened links paid, 38%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:24px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:20px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:76px"></span></div><span class="t-mono-s stat-stripes__cap">23 / 61</span><span class="t-mono-s stat-stripes__pct">38%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Clicks this week</span><span class="t-num-l">61</span><span class="stat-card__caption">Most on Thursday</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label stat-bars__label--56">29% · Thu</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Active links</span><span class="t-num-l" data-link-active-total>6</span><span class="stat-card__caption">of 10 on your plan</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label">60%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Collected via links</span><span class="t-num-l">$4,860</span><span class="stat-card__caption">This month</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill stat-spike__pill--x66">$520</span></div></div>
+      </section>
+      <section class="card gap-8" aria-label="Payment links" data-select-scope data-bulk-noun="link">
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#link-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-link-count="all">24</span></button><button class="chip" type="button" data-filter="active">Active<span class="chip__count" data-link-count="active">6</span></button><button class="chip" type="button" data-filter="paid">Paid<span class="chip__count" data-link-count="paid">11</span></button><button class="chip" type="button" data-filter="expired">Expired<span class="chip__count" data-link-count="expired">5</span></button><button class="chip" type="button" data-filter="disabled">Disabled<span class="chip__count" data-link-count="disabled">2</span></button></div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search link or customer" aria-label="Search link or customer" data-search="#link-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by amount type" data-filter-attr="type" data-target="#link-rows"><option value="all">All types</option><option value="fixed">Fixed amount</option><option value="any">Customer chooses</option></select></div><div style="width:190px"><select class="input select" aria-label="Date range"><option>1 – 30 Nov 2026</option><option>1 – 31 Oct 2026</option><option>Last 90 days</option><option>This year</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-link-bulk="enable">Enable</button><button class="btn btn--ghost btn--sm" type="button" data-link-bulk="disable">Disable</button><button class="btn btn--ghost btn--sm" type="button" data-link-bulk="delete">Delete</button>
+            <span class="bulk-bar__spacer"></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
+          </div>
+          <table class="table table--roomy table--links">
+            <colgroup><col style="width:52px"><col style="width:200px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all payment links"></th><th>Link</th><th>Linked to</th><th>Amount type</th><th>Status</th><th>Usage</th><th>Amount</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="link-rows" data-links>
+            <tr id="row-link-brand-ws" data-row data-link data-tags="active" data-type="fixed" data-name="Brand workshop deposit">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Brand workshop deposit"></td>
+              <td><div class="cell-link"><span class="t-medium">Brand workshop deposit</span><span class="cell-link__url">allinax.app/pay/brand-ws</span></div></td>
+              <td><div class="cell-person"><img class="avatar" src="assets/img/money/sofia.png" alt=""><div><span class="t-medium">Sofia Lindqvist</span><span class="table__sub">Linked to INV-2041</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Single use</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td><span class="use-count">0 payments</span></td>
+              <td class="t-medium">$640.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Brand workshop deposit"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/brand-ws">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Disable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-group-class" data-row data-link data-tags="active" data-type="fixed" data-name="Group class drop-in">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Group class drop-in"></td>
+              <td><div class="cell-link"><span class="t-medium">Group class drop-in</span><span class="cell-link__url">allinax.app/pay/group-class</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--dash" aria-hidden="true">–</span><div><span class="t-medium">Standalone</span><span class="table__sub">Open to anyone</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Unlimited uses</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td><span class="use-count">9 payments</span></td>
+              <td class="t-medium">$35.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Group class drop-in"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/group-class">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Disable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-retainer-dec" data-row data-link data-tags="active" data-type="fixed" data-name="Consulting retainer">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Consulting retainer"></td>
+              <td><div class="cell-link"><span class="t-medium">Consulting retainer</span><span class="cell-link__url">allinax.app/pay/retainer-dec</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--initials avatar--lilac">PN</span><div><span class="t-medium">Priya Nair</span><span class="table__sub">Linked to INV-2044</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Single use</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td><span class="use-count">0 payments</span></td>
+              <td class="t-medium">$890.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Consulting retainer"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/retainer-dec">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Disable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-tip" data-row data-link data-tags="active" data-type="any" data-name="Tip jar">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Tip jar"></td>
+              <td><div class="cell-link"><span class="t-medium">Tip jar</span><span class="cell-link__url">allinax.app/pay/tip</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--dash" aria-hidden="true">–</span><div><span class="t-medium">Standalone</span><span class="table__sub">Open to anyone</span></div></div></td>
+              <td><span class="t-medium">Customer chooses</span><span class="table__sub">Unlimited uses</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td><span class="use-count">7 payments</span></td>
+              <td class="t-medium">Any amount</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Tip jar"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/tip">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Disable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-studio-dep" data-row data-link data-tags="paid" data-type="fixed" data-name="Studio deposit">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Studio deposit"></td>
+              <td><div class="cell-link"><span class="t-medium">Studio deposit</span><span class="cell-link__url">allinax.app/pay/studio-dep</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--initials avatar--lilac">DO</span><div><span class="t-medium">Daniel Okafor</span><span class="table__sub">Linked to Q-0308</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Single use</span></td>
+              <td><span class="badge badge--info" data-status>Paid</span></td>
+              <td><span class="use-count">1 payment</span></td>
+              <td class="t-medium">$260.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Studio deposit"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/studio-dep">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><a class="dropdown__item" role="menuitem" href="mn-19-quote.html">View quote</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-retreat" data-row data-link data-tags="expired" data-type="fixed" data-name="Wellness retreat">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Wellness retreat"></td>
+              <td><div class="cell-link"><span class="t-medium">Wellness retreat</span><span class="cell-link__url">allinax.app/pay/retreat</span></div></td>
+              <td><div class="cell-person"><img class="avatar" src="assets/img/money/amina.png" alt=""><div><span class="t-medium">Amina Rahman</span><span class="table__sub">Linked to Q-0307</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Single use</span></td>
+              <td><span class="badge badge--warning" data-status>Expired</span></td>
+              <td><span class="use-count">0 payments</span></td>
+              <td class="t-medium">$1,350.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Wellness retreat"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/retreat">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><a class="dropdown__item" role="menuitem" href="mn-19-quote.html">View quote</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-logo-refresh" data-row data-link data-tags="paid" data-type="fixed" data-name="Logo refresh">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Logo refresh"></td>
+              <td><div class="cell-link"><span class="t-medium">Logo refresh</span><span class="cell-link__url">allinax.app/pay/logo-refresh</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">MB</span><div><span class="t-medium">Marcus Bell</span><span class="table__sub">Linked to Q-0305</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Single use</span></td>
+              <td><span class="badge badge--info" data-status>Paid</span></td>
+              <td><span class="use-count">1 payment</span></td>
+              <td class="t-medium">$650.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Logo refresh"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/logo-refresh">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><a class="dropdown__item" role="menuitem" href="mn-19-quote.html">View quote</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+            <tr id="row-link-summer" data-row data-link data-tags="disabled" data-type="fixed" data-name="Summer promo">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Summer promo"></td>
+              <td><div class="cell-link"><span class="t-medium">Summer promo</span><span class="cell-link__url">allinax.app/pay/summer</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--dash" aria-hidden="true">–</span><div><span class="t-medium">Standalone</span><span class="table__sub">Open to anyone</span></div></div></td>
+              <td><span class="t-medium">Fixed amount</span><span class="table__sub">Unlimited uses</span></td>
+              <td><span class="badge badge--neutral" data-status>Disabled</span></td>
+              <td><span class="use-count">6 payments</span></td>
+              <td class="t-medium">$49.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Summer promo"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/summer">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Enable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No payment links match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#link-rows">8</span> of 24</span>
+          <div class="pagination__pages" data-chip-group>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<template id="link-row-template"><tr data-row data-link data-tags="active" data-type="fixed" data-name="{name}">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select {name}"></td>
+              <td><div class="cell-link"><span class="t-medium" data-cell="name">{name}</span><span class="cell-link__url" data-cell="url">allinax.app/pay/new-link</span></div></td>
+              <td><div class="cell-person"><span class="avatar avatar--dash" aria-hidden="true" data-cell="avatar">–</span><div><span class="t-medium" data-cell="person">Standalone</span><span class="table__sub" data-cell="sub">Open to anyone</span></div></div></td>
+              <td><span class="t-medium" data-cell="type">Fixed amount</span><span class="table__sub" data-cell="usage">Single use</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td><span class="use-count">0 payments</span></td>
+              <td class="t-medium" data-cell="amount">$0.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for {name}"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-copy="https://allinax.app/pay/new-link">Copy link</button><a class="dropdown__item" role="menuitem" href="mn-06b-customer.html">Preview checkout</a><button class="dropdown__item" role="menuitem" type="button" data-link-toggle>Disable link</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-link-delete>Delete link</button></div></div></td>
+            </tr></template>
+<dialog class="dialog" id="link-dialog" aria-labelledby="link-title" data-state-open="create">
+  <div class="dialog__head">
+    <span class="dialog__icon dialog__icon--yellow"><span class="icon i-link-26 icon--26" aria-hidden="true"></span></span>
+    <div class="dialog__text">
+      <h2 class="t-title-m" id="link-title">Create payment link</h2>
+      <p class="dialog__desc">Share it anywhere. Customers pay by card or bank transfer.</p>
+    </div>
+  </div>
+  <form class="stack dialog__form" data-link-form novalidate>
+    <div class="field"><label class="field__label" for="pl-name">Link name</label><input class="input" id="pl-name" type="text" placeholder="e.g. Studio deposit" data-link-name></div>
+    <div class="form-row">
+      <div class="field"><label class="field__label" for="pl-kind">Amount type</label><select class="input select" id="pl-kind" data-link-kind><option value="fixed">Fixed amount</option><option value="any">Customer chooses</option></select></div>
+      <div class="field" data-link-amount-wrap><label class="field__label" for="pl-amount">Amount</label><input class="input" id="pl-amount" type="text" inputmode="decimal" placeholder="$0.00" data-link-amount></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label class="field__label" for="pl-usage">Usage</label><select class="input select" id="pl-usage" data-link-usage><option>Single use</option><option>Unlimited uses</option></select></div>
+      <div class="field"><label class="field__label" for="pl-target">Linked to</label><select class="input select" id="pl-target" data-link-target><option>Standalone</option><option data-person="Tomás Ruiz" data-avatar="TR" data-sub="Linked to INV-2046">INV-2046 · Tomás Ruiz</option><option data-person="Sofia Lindqvist" data-avatar="SL" data-sub="Linked to Q-0312">Q-0312 · Sofia Lindqvist</option><option data-person="Lucas Meyer" data-avatar="LM" data-sub="Linked to INV-2045">INV-2045 · Lucas Meyer</option></select></div>
+    </div>
+    <div class="field"><span class="field__label">Link</span><div class="link-preview"><input class="input" type="text" readonly aria-label="Link preview" data-link-slug value="allinax.app/pay/new-link"><button class="btn btn--white btn--icon-left" type="button" data-link-slug-copy data-copy="https://allinax.app/pay/new-link"><span class="icon i-link-16" aria-hidden="true"></span>Copy</button></div></div>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--dark" type="submit">Create link</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

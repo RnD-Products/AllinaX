@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="101" height="38" viewBox="0 0 101 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Filled">
+<rect width="101" height="38" rx="12" fill="url(#paint0_linear_0_24)"/>
+<path id="Wave" d="M4 16V23" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_2" d="M8 9V30" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_3" d="M13 15V24" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_4" d="M17 14V25" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_5" d="M21 13V26" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_6" d="M26 10V29" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_7" d="M30 11V28" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_8" d="M34 14V25" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_9" d="M39 15V24" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_10" d="M43 14V25" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_11" d="M47 8V31" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_12" d="M52 15V24" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_13" d="M56 11V28" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_14" d="M60 16V23" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_15" d="M65 12V27" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_16" d="M69 13V26" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_17" d="M73 9V30" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_18" d="M78 12V27" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_19" d="M82 15V24" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_20" d="M86 14V25" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_21" d="M91 12V27" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+<path id="Wave_22" d="M95 8V31" stroke-width="1.5" stroke-linecap="round" stroke="#5B5854"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_24" x1="0" y1="19" x2="101" y2="19" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDD2D" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#FFDD2D" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>My bookings · Customer portal · AllinaX</title>
+  <!-- Figma: CP-03b · My bookings, empty (558:157625), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">My bookings</h1><p class="t-body-m">Everything you have booked with Maya Chen’s Studio.</p></div>
+    <div class="cp-filters" data-chip-group><button class="chip" type="button" aria-pressed="true">Upcoming<span class="chip__count">0</span></button><button class="chip" type="button" aria-pressed="false">Past<span class="chip__count">0</span></button><button class="chip" type="button" aria-pressed="false">Cancelled<span class="chip__count">0</span></button></div>
+    <section class="card cp-card cp-empty">
+      <span class="badge badge--info">Nothing booked yet</span>
+      <h2 class="t-title-m">No bookings yet</h2>
+      <p>When you book a service, it appears here with its time, price and reschedule options.</p>
+      <button class="btn btn--primary btn--icon-left" type="button" data-toast="Booking opens on the studio’s booking page"><span class="icon i-calendar" aria-hidden="true"></span>Book a service</button>
+    </section>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

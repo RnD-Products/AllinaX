@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Shipping · Add zone · Store · AllinaX</title>
+  <!-- Figma: ST-06b · Shipping zone dialog (536:93817), 1600x1508. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store" data-state="zone">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary" href="st-06-shipping.html">Discard</a><button class="btn btn--primary btn--icon-left" type="button" data-toast="Shipping settings saved"><span class="icon i-plus" aria-hidden="true"></span>Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab" href="st-01-products.html">Products</a><a class="tabs__tab" href="st-03-orders.html">Orders</a><a class="tabs__tab" href="st-05-inventory.html">Inventory</a><a class="tabs__tab is-active" href="st-06-shipping.html" aria-current="page">Shipping</a><a class="tabs__tab" href="st-07-discounts.html">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Shipping zones">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Shipping zones</h2><p class="card-head__sub">Where you deliver and what it costs</p></div><button class="btn btn--ghost btn--icon-left" type="button" data-dialog-open="zone-dialog"><span class="icon i-plus" aria-hidden="true"></span>Add zone</button></div>
+            <table class="table table--store">
+              <colgroup><col><col style="width:200px"><col style="width:130px"><col style="width:44px"></colgroup>
+              <thead><tr><th>Zone</th><th>Rates</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody id="zone-rows"><tr data-row><td class="t-medium">United States<span class="table__sub">All 50 states</span></td><td class="t-medium">3 rates<span class="table__sub">From $5.00</span></td><td><span class="badge badge--success">Active</span></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for United States"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-zone-edit="United States">Edit rates</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="United States zone deleted">Delete zone</button></div></div></td></tr><tr data-row><td class="t-medium">Canada<span class="table__sub">All provinces</span></td><td class="t-medium">2 rates<span class="table__sub">From $12.00</span></td><td><span class="badge badge--success">Active</span></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Canada"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-zone-edit="Canada">Edit rates</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Canada zone deleted">Delete zone</button></div></div></td></tr><tr data-row><td class="t-medium">Rest of world<span class="table__sub">42 countries</span></td><td class="t-medium">No rates yet<span class="table__sub">Add a rate</span></td><td><span class="badge badge--warning">Needs rates</span></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Rest of world"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-zone-edit="Rest of world">Edit rates</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Rest of world zone deleted">Delete zone</button></div></div></td></tr></tbody>
+            </table>
+            <template id="zone-tpl"><tr data-row><td class="t-medium">{name}<span class="table__sub">{countries}</span></td><td class="t-medium">{rates}<span class="table__sub">{ratesub}</span></td><td><span class="badge badge--{kind}">{status}</span></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for {name}"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-zone-edit="{name}">Edit rates</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="{name} zone deleted">Delete zone</button></div></div></td></tr></template>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Rates">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Rates · <span data-rates-zone>United States</span></h2><p class="card-head__sub">What customers can choose at checkout</p></div><button class="btn btn--ghost btn--icon-left" type="button" data-add-row="#rate-tpl" data-rows="#rate-rows" data-add-toast="Rate added: name it and set a price"><span class="icon i-plus" aria-hidden="true"></span>Add rate</button></div>
+            <table class="table table--store">
+              <colgroup><col><col style="width:100px"><col style="width:200px"><col style="width:44px"></colgroup>
+              <thead><tr><th>Rate</th><th>Price</th><th>Condition</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody id="rate-rows"><tr data-row><td class="t-medium">Standard<span class="table__sub">3–5 business days</span></td><td class="t-medium">$5.00</td><td class="t-medium">Any order</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Standard"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Rate removed">Remove rate</button></div></div></td></tr><tr data-row><td class="t-medium">Express<span class="table__sub">1–2 business days</span></td><td class="t-medium">$12.00</td><td class="t-medium">Any order</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Express"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Rate removed">Remove rate</button></div></div></td></tr><tr data-row data-free-row><td class="t-medium">Free shipping<span class="table__sub">3–5 business days</span></td><td class="t-medium">$0.00</td><td class="t-medium"><span data-free-cond>Orders over $75</span></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Free shipping"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Rate removed">Remove rate</button></div></div></td></tr></tbody>
+            </table>
+            <template id="rate-tpl"><tr data-row><td><input class="variant-input t-medium" placeholder="Rate name" aria-label="Rate name" value="New rate"><span class="table__sub" style="padding-left:10px">3–5 business days</span></td><td><input class="variant-input" value="$0.00" aria-label="Price"></td><td><input class="variant-input" value="Any order" aria-label="Condition"></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Rate actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Rate removed">Remove rate</button></div></div></td></tr></template>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Pickup and local delivery">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Pickup and local delivery</h2><p class="card-head__sub">For customers near your studio</p></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Local pickup"><span class="toggle-row__text"><span class="toggle-row__title">Local pickup</span><span class="toggle-row__sub">Customers collect from Studio 2, Austin</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Local delivery"><span class="toggle-row__text"><span class="toggle-row__title">Local delivery</span><span class="toggle-row__sub">Deliver within a set radius of your studio</span></span></label>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="s-ready">Pickup ready in</label><input class="input" id="s-ready" type="text" value="2 hours"></div>
+              <div class="field"><label class="field__label" for="s-location">Pickup location</label><select class="input select" id="s-location"><option>Studio 2 · Austin</option><option>Studio 1 · Round Rock</option></select></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Packing and handling">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Packing and handling</h2><p class="card-head__sub">Used for delivery estimates and labels</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="s-handling">Handling time</label><select class="input select" id="s-handling"><option>1 business day</option><option>Same day</option><option>2 business days</option><option>3 business days</option></select></div>
+              <div class="field"><label class="field__label" for="s-cutoff">Order cut-off</label><select class="input select" id="s-cutoff"><option>2:00 pm local time</option><option>12:00 pm local time</option><option>4:00 pm local time</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="s-package">Default package</label><select class="input select" id="s-package"><option>Small box · 12 × 8 × 8 cm</option><option>Medium box · 20 × 15 × 10 cm</option><option>Padded envelope · 25 × 18 cm</option></select></div>
+              <div class="field"><label class="field__label" for="s-weight">Packing weight</label><input class="input" id="s-weight" type="text" value="0.08 kg"></div>
+            </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="What customers see">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">What customers see</h2><p class="card-head__sub">Checkout preview</p></div></div>
+            <div class="stack gap-5"><label class="ship-option"><input class="radio" type="radio" name="ship-preview"><span class="ship-option__text"><span class="t-body-m-medium">Standard</span><span class="t-body-s c-muted">3–5 business days</span></span><span class="ship-option__price">$5.00</span></label><label class="ship-option"><input class="radio" type="radio" name="ship-preview" checked><span class="ship-option__text"><span class="t-body-m-medium">Express</span><span class="t-body-s c-muted">1–2 business days</span></span><span class="ship-option__price">$12.00</span></label><label class="ship-option" data-free-row><input class="radio" type="radio" name="ship-preview"><span class="ship-option__text"><span class="t-body-m-medium">Free shipping</span><span class="t-body-s c-muted"><span data-free-cond>Orders over $75</span></span></span><span class="ship-option__price">$0.00</span></label></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Free shipping">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Free shipping</h2><p class="card-head__sub">Encourage bigger baskets</p></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Offer free shipping" data-free-toggle><span class="toggle-row__text"><span class="toggle-row__title">Offer free shipping</span><span class="toggle-row__sub">Applies to the United States zone</span></span></label>
+            <div id="free-threshold"><div class="field"><label class="field__label" for="s-free">Order total over</label><input class="input" id="s-free" value="$75.00" inputmode="decimal" data-free-threshold></div></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Couriers">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Couriers</h2><p class="card-head__sub">Labels and tracking</p></div></div>
+            <div class="stack gap-9"><div class="line"><span>USPS</span><span class="t-medium">Connected</span></div><div class="line"><span>UPS</span><span class="t-medium">Not connected</span></div></div>
+            <div style="text-align:center"><a class="btn btn--ghost btn--icon-left" href="st-09-couriers.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Manage couriers</a></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="zone-dialog" aria-labelledby="zone-title" data-state-open="zone">
+  <span class="dialog__icon"><span class="icon i-globe-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="zone-title">Add shipping zone</h2>
+    <p class="dialog__desc">Group countries that share the same rates.</p>
+  </div>
+  <div class="field"><label class="field__label" for="zone-name">Zone name</label><input class="input" id="zone-name" value="Europe" data-zone-name></div>
+  <div class="field"><label class="field__label" for="zone-countries">Countries</label><select class="input select" id="zone-countries"><option>14 countries selected</option><option>27 countries selected (EU)</option><option>1 country selected</option></select></div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Add standard rate now" data-zone-rate><span class="toggle-row__text"><span class="toggle-row__title">Add standard rate now</span><span class="toggle-row__sub">You can edit rates after creating the zone</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-zone-create><span class="icon i-plus" aria-hidden="true"></span>Create zone</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

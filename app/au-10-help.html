@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Help and support · AllinaX</title>
+  <!-- Figma: AU-10 · Help and support (536:99627, section B8 Settings), 1600x900 -->
+  <meta name="viewport" content="width=1600">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .au10-cards { grid-template-columns: repeat(3, 1fr); }
+    .au10-cols { grid-template-columns: 1fr 460px; align-items: start; }
+    .au10-contact { gap: 14px; }
+    .au10-contact .field { width: 100%; }
+    .au10-send { display: flex; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body data-active="help">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <div class="content content--page">
+      <header class="page-title">
+        <h1 class="t-title-l">Help and support</h1>
+        <p class="t-body-m">Find answers fast, or talk to our team.</p>
+      </header>
+
+      <div class="field" role="search">
+        <label class="input">
+          <span class="icon i-search icon--flip-x" aria-hidden="true"></span>
+          <input class="input__control" type="search" id="help-search" placeholder="Search help articles" aria-label="Search help articles" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="stack gap-8">
+        <section class="grid au10-cards" aria-label="Support options">
+          <article class="card card--lg support-card">
+            <div class="support-card__row">
+              <span class="icon-tile icon-tile--lilac"><span class="icon icon--24 i-note-24" aria-hidden="true"></span></span>
+              <div class="support-card__text"><h2 class="t-title-s">Guides</h2><p>Step-by-step help for bookings, store and money.</p></div>
+            </div>
+            <button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Guides open in a new tab in the live product"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Browse guides</button>
+          </article>
+          <article class="card card--lg support-card">
+            <div class="support-card__row">
+              <span class="icon-tile icon-tile--warning"><span class="icon icon--24 i-message-24" aria-hidden="true"></span></span>
+              <div class="support-card__text"><h2 class="t-title-s">Chat with support</h2><p>Average reply in under 4 hours, Mon to Fri.</p></div>
+            </div>
+            <button class="btn btn--white btn--md btn--icon-left" type="button" id="start-chat"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Start a chat</button>
+          </article>
+          <article class="card card--lg support-card">
+            <div class="support-card__row">
+              <span class="icon-tile icon-tile--success"><span class="icon icon--24 i-check-24" aria-hidden="true"></span></span>
+              <div class="support-card__text"><h2 class="t-title-s">System status</h2><p>Everything is running normally right now.</p></div>
+            </div>
+            <button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="All systems operational"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>View status</button>
+          </article>
+        </section>
+
+        <div class="grid au10-cols">
+          <section class="card card--lg result-card" aria-labelledby="faq-title">
+            <div class="stack gap-1">
+              <h2 class="card__heading" id="faq-title">Popular questions</h2>
+              <p class="card__subtitle">Quick answers to what people ask most.</p>
+            </div>
+            <div class="stack" id="faq">
+              <!-- Each question links to the screen where the task is done -->
+              <a class="faq-row" href="bk-08-policies.html"><span>How do I take a deposit for a booking?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <a class="faq-row" href="se-02-business.html"><span>How do I connect my own domain?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <a class="faq-row" href="mn-09-payouts.html"><span>Where can I see my payouts?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <a class="faq-row" href="se-03-team.html"><span>How do I add a team member?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <a class="faq-row" href="se-10-data.html"><span>How do I export my customer list?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <p class="filter-empty" id="faq-empty" hidden>No articles match. Try another word, or send us a message.</p>
+            </div>
+          </section>
+
+          <form class="card card--lg au10-contact" data-validate data-success-toast="Message sent. We will reply by email." aria-labelledby="contact-title">
+            <div class="stack gap-1">
+              <h2 class="card__heading" id="contact-title">Contact support</h2>
+              <p class="card__subtitle">Tell us what you need and we will reply by email.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="topic">Topic</label>
+              <select class="input select select--placeholder" id="topic" name="topic" required data-label="Topic" data-msg-required="Choose a topic.">
+                <option value="" selected disabled>Choose a topic</option>
+                <option>Bookings</option>
+                <option>Store and orders</option>
+                <option>Money and payouts</option>
+                <option>Account and billing</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="message">Message</label>
+              <textarea class="input" id="message" name="message" rows="3" placeholder="Describe what you need help with" required data-label="Message" data-msg-required="Tell us what you need help with."></textarea>
+            </div>
+            <div class="au10-send">
+              <p class="t-body-s c-muted flex-1">Typical reply in under 4 hours</p>
+              <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Live filter for the popular questions
+    var input = document.getElementById("help-search");
+    var rows = Array.prototype.slice.call(document.querySelectorAll("#faq .faq-row"));
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) { var hit = !q || r.textContent.toLowerCase().indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
+      document.getElementById("faq-empty").hidden = n > 0;
+      var vis = rows.filter(function (r) { return !r.hidden; });
+      rows.forEach(function (r) { r.style.borderBottom = ""; r.style.paddingBottom = ""; });
+      if (vis.length) { vis[vis.length - 1].style.borderBottom = "0"; vis[vis.length - 1].style.paddingBottom = "0"; }
+    });
+    // "Start a chat" focuses the contact form (no chat frame in Figma)
+    document.getElementById("start-chat").addEventListener("click", function () {
+      document.getElementById("topic").focus();
+      App.toast("Chat is offline in this preview. Send us a message instead.");
+    });
+  });
+</script>
+</body>
+</html>

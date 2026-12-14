@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Customer portal (CP-01 .. CP-16) · module styles
+   Figma: Final Pages, frames "CP-*" (1600 wide). Loaded after css/app.css.
+   Only layout/composition lives here; colours come from app.css tokens.
+   The two Figma "status" colours below are not app tokens yet (proposed).
+   ========================================================================== */
+/* Status tokens now live in app.css :root (--color-status-*, --color-error) */
+
+/* Portal icons (.i-package, .i-invoice, ...): app.css section 13 */
+
+/* ---- Portal shell (Sidebar / Customer) ----------------------------------- */
+.sidebar--portal .nav-item { padding: 0 12px; }
+.portal-logo { display: block; position: relative; width: 135.85px; height: 44px; color: var(--color-ink); }
+.portal-logo img { position: absolute; left: 0; top: 3px; width: 42.126px; height: 38px; }
+.portal-logo span {
+  position: absolute; left: 52px; top: 2px;
+  font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 40px; letter-spacing: -0.48px;
+}
+.profile-chip--static { cursor: default; }
+.profile-chip__avatar { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+.profile-chip__avatar img { height: 100%; width: 150%; left: -29.39%; top: 0; }
+
+/* ---- Page scaffolding ----------------------------------------------------- */
+.cp-heading { display: flex; align-items: center; gap: 16px; }
+.cp-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.cp-cols--24 { gap: 24px; }
+.cp-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cp-row { display: flex; align-items: center; gap: 12px; }
+.cp-row > .btn { flex: 1 1 0; }
+.cp-card { padding: 24px; gap: 16px; }
+.cp-card--fill { flex: 1 1 auto; }
+.cp-filters { display: flex; gap: 8px; }
+.cp-note { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+
+/* Meta tiles (WHEN / DURATION ...) */
+.cp-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cp-meta + .cp-meta { margin-top: 0; }
+.cp-tile { display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: var(--radius-2xl); background: var(--color-white); min-width: 0; }
+.cp-tile__label { color: var(--color-muted); }
+.cp-tile__value { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* List rows (bookings, orders, invoices, cards) */
+.cp-list { display: flex; flex-direction: column; }
+.cp-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); }
+.cp-list--open .cp-item:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.cp-list--last-open .cp-item:last-of-type { border-bottom: 0; }
+.cp-list--flush .cp-item:first-child { padding-top: 0; }
+.cp-item[hidden] { display: none; }
+.cp-item__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.cp-item__title { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.cp-item__sub { font-size: 12px; line-height: 16px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; }
+.cp-item--box { padding: 16px; border: 0; border-radius: var(--radius-2xl); background: var(--color-white); }
+.cp-date { flex: none; width: 56px; height: 56px; border-radius: var(--radius-2xl); background: var(--color-glass-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cp-date--white { background: var(--color-white); }
+.cp-date__month { font-family: var(--font-mono); font-weight: 500; font-size: 10px; line-height: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.cp-date__day { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 22px; color: var(--color-ink); }
+.cp-thumb { flex: none; width: 56px; height: 56px; border-radius: var(--radius-2xl); background: var(--color-white); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--color-ink); }
+.cp-thumb--inset { background: var(--color-inset); }
+.cp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- CP-02 stat cards ----------------------------------------------------- */
+.cp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cp-stat { flex-direction: row; align-items: center; justify-content: space-between; height: 128px; padding: 24px; gap: 16px; }
+.cp-stat__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; white-space: nowrap; }
+.cp-stat__label { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.cp-stat__sub { font-size: 12px; line-height: 16px; color: var(--color-body); }
+.cp-graphic { position: relative; flex: none; }
+.cp-graphic svg { display: block; overflow: visible; }
+.cp-graphic__label { position: absolute; font-size: 10px; line-height: 12px; color: var(--color-muted); white-space: nowrap; }
+.cp-eq { width: 136px; height: 74px; }
+.cp-steps { width: 136px; height: 64px; }
+.cp-radial { width: 120px; height: 120px; margin: -20px 0; }
+.cp-radial__value { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-body); }
+
+/* ---- Tracking timeline (CP-07) ------------------------------------------- */
+.cp-track { display: flex; flex-direction: column; }
+.cp-track__step { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); }
+.cp-track__step:last-child { border-bottom: 0; padding-bottom: 0; }
+.cp-track__dot { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--color-inset); }
+.cp-track__step.is-done .cp-track__dot { background: var(--color-green); }
+.cp-track__step:not(.is-done) .cp-item__title { color: var(--color-muted); }
+
+/* ---- Centered result card (CP-05b, CP-09b) -------------------------------- */
+.cp-done { align-self: center; width: 560px; padding: 32px; gap: 16px; }
+.cp-done .badge { align-self: flex-start; }
+.cp-done__text { font-size: 14px; line-height: 20px; color: var(--color-body); }
+
+/* ---- Empty state (CP-03b) -------------------------------------------------- */
+.cp-empty { min-height: 718px; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.cp-empty p { max-width: 420px; font-size: 14px; line-height: 20px; color: var(--color-body); }
+
+/* ---- Dialogs -------------------------------------------------------------- */
+.dialog.cp-dialog { gap: 16px; margin-top: 180px; } /* width: .dialog--wide (560) */
+.cp-dialog__head { display: flex; flex-direction: column; gap: 4px; }
+.cp-dialog__text { font-size: 14px; line-height: 20px; color: var(--color-body); }
+.cp-dialog .dialog__actions { gap: 12px; }
+.cp-rating { display: flex; gap: 8px; }
+.cp-rating .chip { padding: 0 12px; }
+.cp-rating.is-error .chip { box-shadow: inset 0 0 0 1px var(--color-red-text); }
+.cp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ---- Messages (CP-11 / CP-12) -------------------------------------------- */
+.main--fill { height: 100vh; min-height: 900px; }
+.cp-msgs { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; }
+.cp-msgs--thread { grid-template-columns: 340px minmax(0, 1fr) 300px; }
+.cp-pane { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius-card); background: var(--color-surface); overflow: hidden; }
+.cp-pane--list { padding: 20px; gap: 16px; }
+.cp-pane--details { padding: 24px; gap: 20px; }
+.cp-pane--empty { align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.cp-pane__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--color-white); color: var(--color-lilac-text); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.cp-search .icon { color: var(--color-muted); }
+.cp-conv-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.cp-conv { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--color-inset); text-align: left; }
+.cp-conv:first-of-type { padding-top: 0; }
+.cp-conv:last-child { border-bottom: 0; padding-bottom: 0; }
+.cp-conv.is-selected { border-bottom-color: var(--color-lilac); border-bottom-width: 2px; }
+.cp-conv[hidden] { display: none; }
+.cp-conv__icon { flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--color-inset); display: flex; align-items: center; justify-content: center; color: var(--color-ink); }
+.cp-conv__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.cp-conv__line { display: flex; align-items: center; gap: 8px; width: 100%; }
+.cp-conv__title { flex: 1 1 0; min-width: 0; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.cp-conv__time, .cp-conv__preview { font-size: 12px; line-height: 16px; color: var(--color-muted); white-space: nowrap; }
+.cp-conv__preview { width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cp-conv-stack { display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: 0; }
+
+.cp-thread__head { display: flex; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--color-border); }
+.cp-thread__context { padding: 16px 24px 0; }
+.cp-context { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-2xl); background: var(--color-white); }
+.cp-icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-white); display: flex; align-items: center; justify-content: center; color: var(--color-ink); }
+.cp-icon-btn:hover { background: var(--color-inset); }
+.cp-icon-btn--surface { background: var(--color-surface); }
+.cp-thread__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.cp-day { align-self: center; font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.cp-msg { display: flex; align-items: flex-end; gap: 10px; }
+.cp-msg--out { justify-content: flex-end; }
+.cp-msg__stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 440px; }
+.cp-msg--out .cp-msg__stack { align-items: flex-end; max-width: 380px; }
+.cp-msg__from { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.cp-bubble { padding: 12px 18px; border-radius: 20px 20px 20px 6px; background: var(--color-white); font-size: 14px; line-height: 20px; color: var(--color-ink); overflow-wrap: anywhere; }
+.cp-msg--out .cp-bubble { border-radius: 20px 20px 6px 20px; background: var(--color-ink); color: var(--color-white); }
+.cp-msg__meta { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.cp-msg__avatar { width: 32px; height: 32px; }
+.cp-composer { padding: 8px 24px 24px; }
+.cp-composer__box { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: var(--radius-card); background: var(--color-white); }
+.cp-composer__input { flex: 1 1 0; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.cp-composer__input::placeholder { color: var(--color-muted); opacity: 1; }
+.cp-composer.is-error .cp-composer__box { box-shadow: inset 0 0 0 1px var(--color-red-text); }
+.cp-linked { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--radius-2xl); background: var(--color-white); }
+.cp-linked__head { display: flex; align-items: center; gap: 8px; }
+.cp-center { text-align: center; }
+.cp-row--16 { gap: 16px; }
+.cp-card .line:not(.line--total) > :first-child { color: var(--color-body); }
+.cp-self-start { align-self: flex-start; }
+.cp-bubble--380 { width: 380px; } .cp-bubble--400 { width: 400px; } .cp-bubble--440 { width: 440px; }
+
+/* ---- Visual QA overrides (Figma Final Pages) ----
+ * Proposed shared change: Figma renders Bricolage with auto optical size; app.css pins opsz 14, which makes headings ~2-5% too wide. Move to app.css when free. */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }

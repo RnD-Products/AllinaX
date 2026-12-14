@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Blog post editor · Growth · AllinaX</title>
+  <!-- Figma: GR-10 · Blog post editor (536:84593), 1600x1136. Shared classes in css/app.css, Growth parts in css/growth.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/growth.css">
+</head>
+<body data-active="growth">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Blog</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-post-save><span class="icon i-download" aria-hidden="true"></span>Save draft</button><button class="btn btn--primary" type="submit" form="post-form" data-post-publish>Publish</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Growth sections"><a class="tabs__tab" href="gr-01-seo.html">SEO and GEO</a><a class="tabs__tab" href="gr-03-keywords.html">Keywords</a><a class="tabs__tab" href="gr-04-ai.html">AI visibility</a><a class="tabs__tab" href="gr-05-search.html">Search performance</a><a class="tabs__tab" href="gr-06-reviews.html">Reviews</a><a class="tabs__tab" href="gr-07-listings.html">Listings</a><a class="tabs__tab" href="gr-08-blog.html">Blog calendar</a><a class="tabs__tab is-active" href="gr-09-blog.html" aria-current="page">Blog posts</a><a class="tabs__tab" href="gr-11-blog.html">Blog analytics</a></nav>
+      <form class="split split--480" id="post-form" data-gr-post novalidate>
+        <section class="card card--lg">
+          <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s"><span data-post-heading>Winter skin care checklist</span></h2><span class="card-head__sub"><span data-post-meta>Draft · autosaved 2 minutes ago</span></span></div><span class="badge badge--attention" data-post-badge>Draft</span></div>
+          <div class="field"><label class="field__label" for="post-title">Title</label><input class="input" id="post-title" name="title" required data-label="Title" value="Winter skin care checklist"></div>
+          <div class="editor-tools" role="toolbar" aria-label="Formatting"><button class="btn btn--secondary" type="button" data-cmd="bold">Bold</button><button class="btn btn--secondary" type="button" data-cmd="italic">Italic</button><button class="btn btn--secondary" type="button" data-cmd="h2">H2</button><button class="btn btn--secondary" type="button" data-cmd="list">List</button><button class="btn btn--secondary" type="button" data-cmd="link">Link</button><button class="btn btn--secondary" type="button" data-cmd="image">Image</button><button class="btn btn--dark" type="button" data-cmd="ai">Ask AI</button><input type="file" accept="image/*" hidden data-gr-inline-image></div>
+          <div class="editor-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Post body" data-post-body><p>Cold air and indoor heating take moisture from your skin. A few small changes to your routine keep it calm and comfortable until spring.</p><p>Start with a gentler cleanser. Foaming washes can strip the skin barrier, so swap to a cream or milk cleanser for the colder months.</p></div>
+        </section>
+        <div class="col">
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Publish</h2></div></div>
+            <div class="field"><label class="field__label" for="post-status">Status</label><select class="input select" id="post-status" name="status" data-post-status><option value="draft">Draft</option><option value="scheduled" selected>Scheduled</option><option value="published">Published</option></select></div>
+            <div class="field" data-post-date-field><label class="field__label" for="post-date">Publish date</label><input class="input" id="post-date" name="date" data-label="Publish date" value="8 Dec 2026, 9:00 AM"></div>
+            <div class="field"><label class="field__label" for="post-author">Author</label><select class="input select" id="post-author" name="author"><option selected>Maya Chen</option><option>Sofia Lindqvist</option></select></div>
+          </section>
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Search and AI</h2><span class="card-head__sub">Score for this post.</span></div><span class="badge badge--success" data-post-score>81 / 100</span></div>
+            <div class="field"><label class="field__label" for="post-kw">Focus keyword</label><input class="input" id="post-kw" name="keyword" value="winter skin care"></div>
+            <div class="field"><label class="field__label" for="post-desc">Meta description</label><textarea class="input" id="post-desc" name="desc">A simple winter skin care checklist for dry, tight skin.</textarea></div>
+          </section>
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Featured image</h2></div></div>
+            <div class="featured-img"><img src="assets/img/growth/featured-winter.png" alt="Featured image: model in green with a perfume bottle" data-post-image></div>
+            <div><button class="btn btn--white btn--icon-left" type="button" data-post-choose><span class="icon i-image" aria-hidden="true"></span>Choose image</button><input type="file" accept="image/*" hidden data-post-file></div>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/growth.js" defer></script>
+</body>
+</html>

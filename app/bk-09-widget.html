@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Booking page and widget · Bookings · AllinaX</title>
+  <!-- Figma: BK-09 · Booking page and widget (536:98341), 1600x1352. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    #bp-welcome { min-height: 96px; }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Opens bloomstudio.site/book in a new tab"><span class="icon i-download" aria-hidden="true"></span>Open booking page</button><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Booking page updated"><span class="icon i-plus" aria-hidden="true"></span>Publish changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab is-active" href="bk-09-widget.html" aria-current="page">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split split--420">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Booking page">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking page</h2><p class="card-head__sub">Your public page for customers</p></div><span class="badge badge--success" id="publish-state">Published</span></div>
+            <div class="row gap-6 items-end"><div class="field flex-1"><label class="field__label" for="bp-url">Page address</label><input class="input" id="bp-url" value="bloomstudio.site/book"></div><button class="btn btn--ghost btn--icon-left" type="button" data-copy="https://bloomstudio.site/book"><span class="icon i-link-14" aria-hidden="true"></span>Copy link</button></div>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Booking page is live</span><span class="toggle-row__sub">Turn off to pause all online bookings</span></span><input class="toggle" type="checkbox" checked aria-label="Booking page is live" data-live-toggle></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Show prices</span><span class="toggle-row__sub">Display the price next to each service</span></span><input class="toggle" type="checkbox" checked aria-label="Show prices"></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Show staff photos</span><span class="toggle-row__sub">Let customers choose who they book with</span></span><input class="toggle" type="checkbox" checked aria-label="Show staff photos"></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Show reviews</span><span class="toggle-row__sub">Display your 4.9 rating and recent reviews</span></span><input class="toggle" type="checkbox" aria-label="Show reviews"></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Appearance">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Appearance</h2><p class="card-head__sub">Match your brand</p></div></div>
+            <div class="field"><span class="field__label">Accent colour</span><div class="swatches" data-chip-group data-accent><button class="swatch" type="button" style="--swatch:#ffdd2d" aria-label="Yellow" aria-pressed="true" data-value="#ffdd2d"></button><button class="swatch" type="button" style="--swatch:#ff8a4c" aria-label="Orange" aria-pressed="false" data-value="#ff8a4c"></button><button class="swatch" type="button" style="--swatch:#2fa876" aria-label="Green" aria-pressed="false" data-value="#2fa876"></button><button class="swatch" type="button" style="--swatch:#c9c6f4" aria-label="Lilac" aria-pressed="false" data-value="#c9c6f4"></button><button class="swatch" type="button" style="--swatch:#141414" aria-label="Ink" aria-pressed="false" data-value="#141414"></button></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="bp-label">Button label</label><input class="input" id="bp-label" type="text" value="Book now"></div><div class="field"><label class="field__label" for="bp-layout">Service layout</label><select class="input select" id="bp-layout"><option>List with photos</option><option>Compact list</option><option>Grid</option></select></div></div>
+            <div class="field"><label class="field__label" for="bp-welcome">Welcome message</label><textarea class="input" id="bp-welcome" rows="3">Welcome to Bloom Studio. Pick a service and a time that suits you.</textarea></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Website widget">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Website widget</h2><p class="card-head__sub">Add booking to any website</p></div></div>
+            <div class="slot-row" data-chip-group data-widget-mode><button class="chip chip--slot" type="button" aria-pressed="true" data-value="data-mode="button"">Button</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode="inline"">Inline calendar</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode="popup"">Pop-up</button></div>
+            <pre class="code-block" id="widget-code">&lt;script src="https://allinax.app/widget.js"
+  data-business="bloom-studio"
+  <span data-snippet-mode>data-mode="button"</span>&gt;&lt;/script&gt;</pre>
+            <div class="row gap-5"><button class="btn btn--dark btn--icon-left" type="button" data-copy-code><span class="icon i-file-text" aria-hidden="true"></span>Copy code</button><a class="btn btn--ghost btn--icon-left" href="au-10-help.html"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>View install guide</a></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Live preview">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Live preview</h2><p class="card-head__sub">What customers see</p></div></div>
+            <div class="stack gap-6" style="padding:20px;border-radius:16px;background:var(--color-white)">
+              <div class="stack gap-2" style="margin-bottom:4px"><span class="t-title-s">Bloom Studio</span><span class="t-body-s c-muted">Facials &amp; massage · Austin, TX · 4.9 rating</span></div>
+              <div class="stack gap-5" id="preview-list"><div class="preview-tile"><div><span class="t-body-m-medium">Signature facial</span><span class="t-body-s c-muted">60 min · $120</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Hydrafacial</span><span class="t-body-s c-muted">60 min · $150</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Deep tissue massage</span><span class="t-body-s c-muted">90 min · $140</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Notifications to customers">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Notifications to customers</h2><p class="card-head__sub">Sent after they book</p></div></div>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Confirmation email</span><span class="toggle-row__sub">Sent straight away with a calendar invite</span></span><input class="toggle" type="checkbox" checked aria-label="Confirmation email"></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Reminder 24 hours before</span><span class="toggle-row__sub">Email with reschedule link</span></span><input class="toggle" type="checkbox" checked aria-label="Reminder 24 hours before"></label>
+            <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Text message reminder</span><span class="toggle-row__sub">Costs apply on Free plan</span></span><input class="toggle" type="checkbox" aria-label="Text message reminder"></label>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  /* Accent swatches recolour the preview buttons; button label + widget mode update live */
+  document.addEventListener("click", function (e) {
+    var sw = e.target.closest("[data-accent] .swatch");
+    if (sw) {
+      var c = sw.getAttribute("data-value"), dark = c === "#141414" || c === "#2fa876";
+      document.querySelectorAll("[data-book-btn]").forEach(function (b) { b.style.setProperty("--btn-bg", c); b.style.setProperty("--btn-fg", dark ? "#fff" : "#141414"); });
+    }
+    var m = e.target.closest("[data-widget-mode] .chip");
+    if (m) document.querySelector("[data-snippet-mode]").textContent = m.getAttribute("data-value");
+    if (e.target.closest("[data-copy-code]")) {
+      var code = document.getElementById("widget-code").textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { App.toast("Code copied"); }, function () { App.toast("Code copied"); });
+    }
+  });
+  document.getElementById("bp-label").addEventListener("input", function (e) {
+    document.querySelectorAll("[data-book-btn]").forEach(function (b) { b.textContent = e.target.value || "Book now"; });
+  });
+  document.querySelector("[data-live-toggle]").addEventListener("change", function (e) {
+    var s = document.getElementById("publish-state");
+    s.className = "badge " + (e.target.checked ? "badge--success" : "badge--warning"); s.textContent = e.target.checked ? "Published" : "Paused";
+  });
+</script>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

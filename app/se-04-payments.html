@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Payments and payouts · Settings · AllinaX</title>
+  <!-- Figma: SE-04 · Payments and payouts (536:99974), 1600x918. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Accept payments</h2><p class="card__subtitle">Choose how customers can pay you.</p></div>
+              <span class="badge badge--success" data-pay-badge>Connected</span>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="pay-card" name="pay-card" checked data-pay-method><span class="toggle-row__text"><span class="toggle-row__title">Card payments</span><span class="toggle-row__sub">Visa, Mastercard, American Express and Apple Pay.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="pay-bank" name="pay-bank" checked data-pay-method><span class="toggle-row__text"><span class="toggle-row__title">Bank transfer</span><span class="toggle-row__sub">Customers pay from their bank with a payment link.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="pay-cash" name="pay-cash" data-pay-method data-bkash><span class="toggle-row__text"><span class="toggle-row__title">Cash and bKash</span><span class="toggle-row__sub">Record offline payments in the ledger.</span></span></label>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Payout account</h2><p class="card__subtitle">Where your money is sent.</p></div>
+            </div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="bank-account">Bank account</label><select class="input select" id="bank-account" name="bank-account" data-bank-select><option selected>Chase ····4417</option><option>Wise ····0932</option><option>Add a bank account…</option></select></div><div class="field"><label class="field__label" for="payout-schedule">Payout schedule</label><select class="input select" id="payout-schedule" name="payout-schedule" data-payout-schedule><option>Daily</option><option selected>Weekly · Fridays</option><option>Monthly · 1st</option></select></div></div>
+            <div class="setting-line" data-next-payout><span>Next payout</span><span>$1,240.50 · Fri 11 Dec</span></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Fees</h2><p class="card__subtitle">What each payment costs.</p></div>
+            </div>
+            <div class="setting-line"><span>Card payments</span><span>2.9% + 30¢</span></div>
+            <div class="setting-line"><span>Bank transfer</span><span>0.8%</span></div>
+            <div class="setting-line"><span>Payouts</span><span>Free</span></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="bkash-dialog" aria-labelledby="bkash-title" data-state-open="bkash">
+  <form class="dialog__form stack" data-validate data-bkash-form>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--yellow"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="bkash-title">Turn on cash and bKash</h2><p class="dialog__desc">Offline payments are recorded in your ledger. Add the bKash number customers should send money to.</p></div></div>
+    <div class="field"><label class="field__label" for="bkash-number">bKash merchant number</label><input class="input" id="bkash-number" type="tel" required data-label="bKash number" placeholder="01XXXXXXXXX" data-bkash-number data-msg-required="Add the bKash number customers pay to."></div>
+    <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Accept cash in person"><span class="toggle-row__text"><span class="toggle-row__title">Accept cash in person</span><span class="toggle-row__sub">Mark bookings and orders as paid in cash</span></span></label>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Turn on</button></div>
+  </form>
+</dialog>
+<dialog class="dialog" id="bank-dialog" aria-labelledby="bank-title" data-state-open="bank">
+  <span class="dialog__icon dialog__icon--yellow"><span class="icon i-link-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text"><h2 class="t-title-m" id="bank-title">Add a bank account</h2><p class="dialog__desc">You connect your bank on our payments partner's secure page. We never see your login details.</p></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary btn--icon-left" type="button" data-bank-connect><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Continue to secure page</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

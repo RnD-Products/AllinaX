@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Brand guide and export · Brand · AllinaX</title>
+  <!-- Figma: BR-07 · Brand guide and export (536:99005), 1600x1000. Shared classes in css/app.css, Brand parts in css/brand.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/brand.css">
+</head>
+<body data-active="brand">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Brand</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" data-dialog-open="upload-dialog">Upload logo</button><button class="btn btn--secondary" type="button" data-download="Asset pack (9 files, ZIP)">Download assets</button><button class="btn btn--primary" type="button" data-guide-export-all>Export guide</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Brand sections"><a class="tabs__tab" href="br-01-brand.html">Overview</a><a class="tabs__tab" href="br-02-create.html">Logo</a><a class="tabs__tab" href="br-03-colours.html">Colours</a><a class="tabs__tab" href="br-04-typography.html">Typography</a><a class="tabs__tab" href="br-05-voice.html">Voice</a><a class="tabs__tab" href="br-06-asset.html">Assets</a><a class="tabs__tab is-active" href="br-07-brand.html" aria-current="page">Guide</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--lg" aria-label="Brand guide preview">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Brand guide preview</h2><p class="card-head__sub">A shareable PDF with your logo, colours, type and voice.</p></div><span class="badge badge--info"><span data-guide-pages>12</span> pages</span></div>
+            <div class="guide-pages">
+              <div class="guide-page guide-page--cover"><img src="assets/img/brand/guide-mark-40.svg" width="40" height="40" alt=""><span class="guide-page__spacer"></span><span class="t-title-l">Brand guide</span><span class="t-mono-s">AllinaX Studio · 2026</span></div>
+              <div class="guide-page" data-guide-page="colours"><span class="t-title-m">Colours</span><span class="guide-page__bar" style="--c:var(--color-ink)"></span><span class="guide-page__bar" style="--c:var(--color-yellow)"></span><span class="guide-page__bar" style="--c:var(--color-orange)"></span><span class="guide-page__bar" style="--c:var(--color-lilac)"></span><span class="guide-page__bar" style="--c:var(--color-green)"></span></div>
+              <div class="guide-page" data-guide-page="colours"><span class="t-title-m">Typography</span><span class="t-num-xl">Aa</span><span class="t-body-m-medium">Bricolage Grotesque</span><span class="t-body-m guide-page__body">Geist</span></div>
+            </div>
+            <div class="line line--center"><span>Pages 1 to 3 of <span data-guide-pages>12</span></span><button class="btn btn--white btn--md" type="button" data-toast="Full preview opens as a PDF once exported">Open full preview</button></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--lg" aria-label="Export" data-guide-export>
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Export</h2><p class="card-head__sub">Choose what goes into the download.</p></div></div>
+            <div class="field"><label class="field__label" for="gd-format">Format</label><select class="input select" id="gd-format" data-guide-format><option value="both" selected>PDF guide + asset ZIP</option><option value="pdf">PDF guide only</option><option value="zip">Asset ZIP only</option></select></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Logos" data-guide-section="logos" data-pages="3"><span class="toggle-row__text"><span class="toggle-row__title">Logos</span><span class="toggle-row__sub">All versions and file types.</span></span></label><label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Colours and typography" data-guide-section="colours" data-pages="3"><span class="toggle-row__text"><span class="toggle-row__title">Colours and typography</span><span class="toggle-row__sub">Hex values and font names.</span></span></label><label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Voice and description" data-guide-section="voice" data-pages="2"><span class="toggle-row__text"><span class="toggle-row__title">Voice and description</span><span class="toggle-row__sub">Tone, words to use and avoid.</span></span></label><label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Asset pack" data-guide-section="assets" data-pages="3"><span class="toggle-row__text"><span class="toggle-row__title">Asset pack</span><span class="toggle-row__sub">Social, print and email files.</span></span></label><label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Editable source files" data-guide-section="source" data-pages="0"><span class="toggle-row__text"><span class="toggle-row__title">Editable source files</span><span class="toggle-row__sub">SVG and Figma-ready layers.</span></span></label>
+            <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-guide-pdf>Download PDF</button><button class="btn btn--dark" type="button" data-guide-zip>Export ZIP</button></div>
+          </section>
+          <section class="card card--lg" aria-label="Share your guide">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Share your guide</h2><p class="card-head__sub">Anyone with the link can view it.</p></div></div>
+            <div class="field"><label class="field__label" for="gd-link">Share link</label><input class="input" id="gd-link" value="allinax.studio/brand" readonly></div>
+            <div class="dialog__actions"><button class="btn btn--white" type="button" data-copy="https://allinax.studio/brand">Copy link</button></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="upload-dialog" aria-labelledby="upload-title" data-state-open="upload" data-upload-dialog>
+  <!-- Figma: BR-08 Dialog (536:99410) -->
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="upload-title">Upload your logo</h2>
+    <p class="dialog__desc">PNG, SVG or JPG up to 5 MB. We can build your palette from it.</p>
+  </div>
+  <label class="logo-drop" data-logo-drop>
+    <input type="file" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg" aria-label="Choose a logo file" data-logo-file>
+    <img class="logo-drop__preview" alt="Logo preview" hidden data-logo-preview>
+    <span class="dropzone__icon" data-logo-icon><span class="icon i-upload-24 icon--24" aria-hidden="true"></span></span>
+    <span class="logo-drop__copy"><span class="t-body-m-medium" data-logo-title>Drop your logo here</span>
+    <span class="t-body-s c-muted logo-drop__hint" data-logo-hint>or browse files · PNG, SVG, JPG</span></span>
+  </label>
+  <div class="logo-drop__file" hidden data-logo-filerow>
+    <div class="logo-drop__file-text"><span class="t-body-m-medium" data-logo-filename>logo.png</span><span class="t-body-s c-muted" data-logo-filemeta>PNG · 24 KB</span></div>
+    <button class="btn btn--ghost btn--sm" type="button" data-logo-clear>Remove</button>
+  </div>
+  <div class="logo-drop__row">
+    <div class="field"><label class="field__label" for="up-use">Use as</label><select class="input select" id="up-use" data-logo-use-as><option selected>Primary logo</option><option>Secondary logo</option><option>Logo mark only</option></select></div>
+    <div class="field"><label class="field__label" for="up-bg">Background</label><select class="input select" id="up-bg" data-logo-bg><option selected>Transparent</option><option>White</option><option>Ink</option></select></div>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Remove background" data-logo-removebg><span class="toggle-row__text"><span class="toggle-row__title">Remove background</span><span class="toggle-row__sub">Clean up a white or coloured backdrop.</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Build palette from this logo" data-logo-match><span class="toggle-row__text"><span class="toggle-row__title">Build palette from this logo</span><span class="toggle-row__sub">Suggest colours that match.</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-logo-use>Upload logo</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/brand.js" defer></script>
+</body>
+</html>

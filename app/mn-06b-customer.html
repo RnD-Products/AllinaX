@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Invoice INV-2041 from Maya Chen’s Studio · AllinaX</title>
+  <!-- Figma: MN-06b · Customer invoice view (536:90075), 1600x852. Customer-facing: no owner sidebar. Shared classes in css/app.css, Money parts in css/money.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body class="pay-page">
+  <main class="pay-page__inner" data-pay-page>
+    <div class="pay-page__top"><span class="pay-page__brand">AllinaX</span><span class="t-body-s c-muted">Invoice from Maya Chen’s Studio</span></div>
+    <section class="pay-card" aria-label="Invoice INV-2041">
+      <div class="pay-card__head"><h1 class="t-card-title pay-card__title">Invoice INV-2041</h1><span class="badge badge--attention" data-pay-badge>Due Fri 12 Dec</span></div>
+      <div class="stack gap-2"><span class="t-body-s c-muted" data-pay-label>Amount due</span><span class="t-num-xl pay-card__amount">$640.00</span></div>
+      <div class="pay-meta">
+        <div class="pay-meta__item"><span class="t-overline">Billed to</span><span>Sofia Lindqvist</span></div>
+        <div class="pay-meta__item"><span class="t-overline">Issued</span><span>Fri 20 Nov 2026</span></div>
+        <div class="pay-meta__item"><span class="t-overline">Due</span><span>Fri 12 Dec 2026</span></div>
+      </div>
+      <div class="pay-lines">
+        <div class="pay-lines__line"><div class="stack gap-1"><span class="t-body-m-medium">Consulting retainer — November</span><span class="t-body-s c-muted">Monthly strategy sessions · 4 hrs</span></div><span class="t-body-m-medium">$480.00</span></div>
+        <div class="pay-lines__line"><div class="stack gap-1"><span class="t-body-m-medium">Brand workshop (half-day)</span><span class="t-body-s c-muted">On-site · 25 Nov</span></div><span class="t-body-m-medium">$160.00</span></div>
+      </div>
+      <div class="pay-totals">
+        <div class="pay-totals__line"><span>Subtotal</span><span>$640.00</span></div>
+        <div class="pay-totals__line"><span>Tax · 0%</span><span>$0.00</span></div>
+      </div>
+      <button class="btn btn--primary btn--block" type="button" data-pay-now><span data-pay-text>Pay $640.00</span></button>
+      <div class="pay-card__actions"><button class="btn btn--white btn--md" type="button" data-toast="INV-2041.pdf downloaded">Download PDF</button><button class="btn btn--white btn--md" type="button" data-toast="Maya Chen’s Studio gets your question by email">Ask a question</button></div>
+    </section>
+    <p class="t-body-s c-muted">Card and bank transfer accepted · Payments are secured by AllinaX</p>
+  </main>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

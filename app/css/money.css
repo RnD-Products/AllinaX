@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Money module (MN-01 .. MN-19). Loaded after css/app.css.
+   Uses app.css tokens only. Sections per screen group.
+   ========================================================================== */
+
+/* ---- 00-shared ---------------------------------------------------------------- */
+/* Shared Money pieces used by several screen groups (lead). Promoted primitives (icons,
+   empty-state variants, line items, chart legend/tip, cell-stack...) live in app.css section 13. */
+/* (Row menu flip near the list end now lives in app.css/app.js: closed menus are display:none) */
+
+/* ---- 10-overview ---------------------------------------------------------------- */
+/* MN-01 Money overview / MN-01b region unavailable (lead) */
+/* Revenue plot 788x268: axis labels + Figma line SVGs placed at frame coordinates */
+.rev-plot { position: relative; width: 788px; height: 268px; flex: none; }
+.rev-plot img { position: absolute; display: block; max-width: none; }
+.rev-plot__y, .rev-plot__x { position: absolute; font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--color-muted); white-space: nowrap; }
+.rev-plot__y { left: 0; }
+.rev-plot__x { top: 230px; }
+.rev-plot__tip { position: absolute; padding: 4px 8px; border-radius: 8px; background: var(--color-ink); color: var(--color-white); font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.rev-plot.is-loading { opacity: .4; transition: opacity var(--dur-fast); }
+/* Summary metrics with a 2px coloured left rule */
+.metric-rules { display: flex; gap: 12px; }
+.metric-rule { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 16px; border-left: 2px solid var(--rule, var(--color-ink)); white-space: nowrap; }
+.metric-rule__label { color: var(--color-body); }
+.metric-rule--yellow { --rule: var(--color-yellow); }
+.metric-rule--lilac { --rule: var(--color-lilac); }
+/* Recent transactions: avatar + name/meta + amount/badge (rows divided, 12px) */
+.txn-list { display: flex; flex-direction: column; gap: 6px; }
+.txn-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-border); color: inherit; }
+.txn-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.txn-row:hover .txn-row__name { text-decoration: underline; }
+.txn-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.txn-row__name { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.txn-row__meta { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.txn-row__amount { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+/* Compact flex table (Outstanding invoices): inset header + 14px rows */
+.mini-table__head, .mini-table__row { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.mini-table__head { padding-top: 10px; padding-bottom: 10px; border-radius: 12px; background: var(--color-inset); font-family: var(--font-mono); font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: .88px; text-transform: uppercase; color: var(--color-muted); }
+.mini-table__row { padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+.mini-table__row:last-child { border-bottom: 0; padding-bottom: 0; }
+.mini-table__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; color: inherit; }
+.mini-table__main:hover span:first-child { text-decoration: underline; }
+.mini-table__due { width: 110px; flex: none; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.mini-table__amount { width: 90px; flex: none; text-align: right; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.mini-table__status { width: 110px; flex: none; display: flex; }
+.mini-table__action { width: 80px; flex: none; display: flex; justify-content: flex-end; }
+/* Breakdown lines (Next payout) */
+.breakdown .line { padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+.breakdown .line > :first-child { color: var(--color-body); }
+.breakdown .line > :last-child { font-weight: 500; color: var(--color-ink); }
+/* Striped progress with 20px stripes at top 14 (MN-01 revenue stat) */
+.stat-stripes--short .stat-stripes__bar { top: 14px; height: 20px; }
+.stat-stripes--short .stat-stripes__seg { height: 20px; }
+/* MN-01b uses .region-notice / .option-row / .option-card (defined in the 60-insights part) */
+
+/* ---- 20-transactions ---------------------------------------------------------------- */
+/* Transactions list (MN-02 / 02b), transaction detail (MN-03) and refund dialogs (MN-10 / 10b / 10c) */
+
+/* Icon: 32px wallet glyph used by the page empty state (assets/icons/wallet-32.svg) */
+
+/* Table: whole row opens the detail; reference and source cells are plain-colour links */
+.table--tx tbody tr[data-href] { cursor: pointer; }
+.tx-ref { color: inherit; }
+.tx-ref:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+
+
+/* Line with a big number value (Total paid): centre the label against it */
+.line--center { align-items: center; }
+
+/* Address at 20px line height (Billing address) */
+.address--20 { font-style: normal; line-height: 20px; }
+
+/* Avatar + 3-line text aligned to the top (customer card) */
+.row--top { align-items: flex-start; }
+
+
+
+/* ---- 30-invoices ---------------------------------------------------------------- */
+/* Invoices: list (MN-04), empty (MN-04b), detail (MN-06) + send / record dialogs (MN-07, MN-18),
+   customer pay page (MN-06b). Reuses from other parts: .tx-ref, .order-item--plain, .divider--inset,
+   .doc-totals, .line--center, .stat-stripes--thin, .region-notice, .option-row/.option-card, .i-wallet-32. */
+
+/* Invoice table: 8px row padding like the Figma rows, regular cells with a medium first line */
+.table--invoices td { font-weight: 400; }
+
+/* 52px coloured item tile with a 20px icon (invoice line items, MN-06) */
+.thumb-tile { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg); background: var(--color-inset); color: var(--color-ink); }
+.thumb-tile--yellow { background: var(--color-yellow); }
+.thumb-tile--orange { background: var(--color-orange); }
+
+/* Stacked plain text lines (payment link card); the first line copies the link */
+.text-lines { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.text-lines__copy { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: copy; }
+.text-lines__copy:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+
+
+/* Option card body copy is muted in Figma (MN-18 background) */
+.option-card .option-card__text { color: var(--color-muted); }
+
+/* Customer pay page (MN-06b): no owner shell, 640px column centred on the page background */
+.pay-page { min-height: 100vh; background: var(--color-bg); }
+.pay-page__inner { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 56px 64px; }
+.pay-page__top { display: flex; align-items: center; justify-content: space-between; width: 640px; white-space: nowrap; }
+.pay-page__brand { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 26px; letter-spacing: -0.01em; color: var(--color-ink); }
+.pay-card { display: flex; flex-direction: column; gap: 24px; width: 640px; padding: 32px; border-radius: var(--radius-card); background: var(--color-surface); }
+.pay-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pay-card__title { margin: 0; color: var(--color-ink); }
+.pay-card__amount { color: var(--color-ink); }
+.pay-card__actions { display: flex; justify-content: center; gap: 8px; }
+.pay-meta { display: flex; gap: 16px; }
+.pay-meta__item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: var(--radius-2xl); background: var(--color-inset); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; }
+.pay-meta__item .t-overline { color: var(--color-muted); }
+.pay-lines { display: flex; flex-direction: column; }
+.pay-lines__line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.pay-totals { display: flex; flex-direction: column; gap: 8px; }
+.pay-totals__line { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--color-body); }
+.pay-totals__line > :last-child { font-weight: 500; color: var(--color-ink); }
+.pay-card [data-pay-now]:disabled { cursor: default; opacity: 1; }
+
+
+/* ---- 40-editors ---------------------------------------------------------------- */
+/* MN-05 invoice editor, MN-12 quote editor, MN-08 payment links (part 40-editors) */
+
+/* (.line-items and .input--line now live in app.css section 13) */
+
+/* ---- Document editor summary ---------------------------------------------------- */
+.doc-totals { display: flex; flex-direction: column; gap: 10px; }
+.doc-totals__edit { color: inherit; font-size: 14px; line-height: 20px; text-decoration: underline dashed transparent; text-underline-offset: 3px; }
+.doc-totals__edit:hover { text-decoration-color: var(--color-muted); }
+.doc-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; white-space: nowrap; }
+
+/* ---- Invoice paper preview (Figma "Invoice paper") ------------------------------- */
+.doc-paper { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: var(--color-white); }
+.doc-paper__top, .doc-paper__meta, .doc-paper__line, .doc-paper__total { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.doc-paper__top, .doc-paper__total { align-items: center; }
+.doc-paper__meta > div { display: flex; flex-direction: column; gap: 2px; }
+.doc-paper__meta > div:last-child { align-items: flex-end; }
+.doc-paper__brand { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 22px; color: var(--color-ink); }
+.doc-paper.is-unbranded .doc-paper__brand { font-family: var(--font-sans); font-size: 16px; }
+.doc-paper__lines { display: flex; flex-direction: column; gap: 14px; }
+.doc-paper__line { font-size: 12px; line-height: 16px; }
+.doc-paper__line > :first-child { color: var(--color-body); overflow: hidden; text-overflow: ellipsis; }
+.doc-paper__line > :last-child { font-weight: 500; color: var(--color-ink); }
+.doc-paper__amount { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 22px; }
+.doc-paper__pay { display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: var(--radius-pill); background: var(--color-yellow); font-weight: 600; font-size: 14px; line-height: 18px; color: var(--color-ink); }
+.doc-paper__owner { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+
+/* ---- Payment links (MN-08) -------------------------------------------------------- */
+.table--links td { font-weight: 400; }
+.table--links .t-medium { font-weight: 500; }
+.cell-link { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.cell-link__url { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.use-count { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--color-body); white-space: nowrap; }
+.use-count::before { content: ""; width: 6px; height: 6px; flex: none; background: url(../assets/icons/dot-muted.svg) center / 6px 6px no-repeat; }
+.stat-spike__pill--x66 { left: 66px; }
+.link-preview { display: flex; align-items: center; gap: 10px; }
+.link-preview .input { flex: 1 1 0; }
+.icon-btn .i-x-9 { color: var(--color-muted); }
+
+/* Preview "View tabs": two 36px pill tabs, no track */
+.view-tabs { display: flex; gap: 4px; }
+.view-tabs__tab { height: 36px; padding: 0 16px; border-radius: var(--radius-pill); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-body); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.view-tabs__tab:hover { color: var(--color-ink); }
+.view-tabs__tab.is-active { background: var(--color-ink); color: var(--color-white); }
+
+/* ---- 50-quotes-expenses ---------------------------------------------------------------- */
+/* Quotes (MN-11, 11b, 19) and expenses (MN-13, 13b, 14) */
+
+.table--quotes .cell-customer > div > :first-child { font-weight: 500; }
+.table--quotes .cell-customer > div .table__sub { margin-top: 0; }
+
+
+/* 52px coloured tile with a 20px icon (quote line items) */
+.icon-thumb { width: 52px; height: 52px; flex: none; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--color-yellow); color: var(--color-ink); }
+.icon-thumb--orange { background: var(--color-orange); }
+
+/* Quote line items on the detail card: 20px rhythm, qty 14 muted, price 80 */
+.quote-lines .order-item { gap: 14px; padding: 20px 0; }
+.quote-lines .order-item:first-child { padding-top: 0; }
+.quote-lines .order-item__qty { width: auto; font-size: 14px; line-height: 20px; }
+.quote-lines .order-item__price { width: 80px; }
+
+/* Accept link URL (copies on click) */
+.quote-link { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: copy; text-align: left; }
+.quote-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Receipt scan (MN-14): 260x340 inset frame, corner brackets, paper receipt, drop hint */
+.receipt-row { display: flex; align-items: center; gap: 24px; }
+.scan-frame { position: relative; width: 260px; height: 340px; flex: none; border-radius: 20px; background: var(--color-inset); cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.scan-frame:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.scan-frame.is-over { background: var(--color-border); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.scan-frame__bracket { position: absolute; width: 25px; height: 25px; pointer-events: none; }
+.scan-frame__paper { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 190px; padding: 18px; display: flex; flex-direction: column; gap: 10px; border-radius: 8px; background: var(--color-white); font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--color-ink); }
+.scan-frame__rule { height: 1px; background: var(--color-border); }
+.scan-frame__line { display: flex; justify-content: space-between; }
+.scan-frame__barcode { display: flex; gap: 2px; height: 26px; }
+.scan-frame__barcode > span { background: var(--color-ink); }
+.scan-frame__drop { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; }
+.scan-frame__drop[hidden], .scan-frame__paper[hidden] { display: none; }
+.file-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* Scan result row: label/value + confidence badge, bottom rule */
+.scan-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+.scan-result__text { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+
+/* ---- 60-insights ---------------------------------------------------------------- */
+/* MN-09 payouts, MN-09b region unavailable, MN-15 profit and loss, MN-16 reports, MN-17 AI money insights (part 60-insights) */
+
+/* ---- Striped progress, Money variant: Figma vectors are 20px tall at y 11.5 (Store's are 36px at y 4) ---- */
+.stat-stripes--thin .stat-stripes__bar { top: 11.5px; height: 20px; }
+.stat-stripes--thin .stat-stripes__seg { height: 20px; }
+/* Spike tip pill: Figma positions it per value (x = 88.24 - width / 2) */
+.stat-spike__pill--wide { left: 69.24px; }
+.stat-spike__pill--mid { left: 72.24px; }
+.stat-bars__label--56 { left: 56px; }
+
+/* ---- Payouts table (MN-09) ---- */
+.table--payouts .cell-person .table__sub { margin-top: 0; }
+
+/* ---- Region notice (MN-09b "Region notice" + "Option" cards) ---- */
+.region-notice { display: flex; align-items: flex-start; gap: 24px; }
+.region-notice__icon { width: 72px; height: 72px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); background: var(--color-lilac); color: var(--color-chart-series-1); }
+.region-notice__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.region-notice__text { display: flex; flex-direction: column; gap: 8px; }
+.region-notice__title-row { display: flex; align-items: center; gap: 12px; }
+.region-notice__title-row h2 { flex: 1 1 0; min-width: 0; }
+.region-notice__actions { display: flex; gap: 10px; }
+.option-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.option-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: var(--radius-card); background: var(--color-surface); }
+.option-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.option-card__title { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--color-ink); white-space: nowrap; }
+.option-card p { font-size: 14px; line-height: 20px; color: var(--color-body); }
+
+/* ---- Chart plots: Figma "Plot" frames, layers positioned at their Figma coordinates ---- */
+.plot { position: relative; flex: none; }
+.plot > img { position: absolute; display: block; max-width: none; }
+.plot__label { position: absolute; font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--color-body); white-space: nowrap; }
+.plot__label--ink { color: var(--color-ink); }
+.plot__marker { cursor: pointer; }
+
+/* ---- Category bars (MN-15 "Where the money went") ---- */
+.cat-bars { display: flex; flex-direction: column; gap: 16px; }
+.cat-bar { display: flex; flex-direction: column; gap: 8px; }
+.cat-bar__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.cat-bar__name { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.cat-bar__value { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.cat-bar__fill { width: var(--w); height: 10px; border-radius: var(--radius-pill); background: var(--fill); transition: width var(--dur) var(--ease); }
+.cat-bar__fill--orange { --fill: var(--color-orange); }
+.cat-bar__fill--lilac { --fill: var(--color-lilac); }
+.cat-bar__fill--yellow { --fill: var(--color-yellow); }
+.cat-bar__fill--green { --fill: var(--color-green); }
+.cat-bar__fill--muted { --fill: var(--color-muted); }
+
+/* ---- Statement table (MN-15 "Profit and loss statement") ---- */
+.statement { display: flex; flex-direction: column; gap: 8px; }
+.statement__head,
+.statement__row { display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px 110px; column-gap: 12px; align-items: center; padding: 13px 16px; }
+.statement__head > :not(:first-child),
+.statement__row > :not(:first-child) { text-align: right; }
+.statement__head { padding: 10px 16px; border-radius: var(--radius-lg); background: var(--color-inset); font-family: var(--font-mono); font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.statement__row { border-bottom: 1px solid var(--color-inset); font-size: 14px; line-height: 20px; color: var(--color-body); }
+.statement__row--sub > :first-child { padding-left: 21px; } /* Figma indents with six spaces */
+.statement__row--section { padding: 14px 16px; font-weight: 500; color: var(--color-ink); }
+.statement__row--total { border-bottom: 0; border-radius: var(--radius-lg); background: var(--color-inset); }
+.change--good { color: var(--color-green-text); }
+.change--bad { color: var(--color-red-text); }
+.change--flat { color: var(--color-muted); }
+
+
+/* ---- Revenue by source legend (MN-16) ---- */
+.source-legend { display: flex; gap: 16px; }
+.source-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-left: 1.5px solid var(--c); white-space: nowrap; }
+.source-item--yellow { --c: var(--color-yellow); }
+.source-item--lilac { --c: var(--color-lilac); }
+.source-item--orange { --c: var(--color-orange); }
+.source-item__top { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.source-item__top img, .method-legend__item img { width: 10px; height: 10px; flex: none; }
+.source-item__share { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+
+/* ---- Donut + legend (MN-16 "Payment methods") ---- */
+.donut-row { display: flex; align-items: center; gap: 24px; }
+.donut-chart { position: relative; width: 168px; height: 168px; flex: none; }
+.donut-chart img { position: absolute; display: block; max-width: none; }
+.donut-chart__center { position: absolute; left: 0; right: 0; top: 65px; display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.method-legend { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.method-legend__item { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+.method-legend__item span:first-of-type { flex: 1 1 0; min-width: 0; color: var(--color-body); }
+.method-legend__item span:last-child { font-weight: 500; color: var(--color-ink); }
+
+/* ---- Ranked people rows (MN-16 "Top customers") ---- */
+.rank-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.rank-row__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.rank-row__name { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.rank-row__amount { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: nowrap; }
+
+/* ---- AI insight rows (MN-17 "Insight") ---- */
+.insight { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--color-border); }
+.insight:last-child { border-bottom: 0; padding-bottom: 0; }
+.insight.is-dismissed { display: none; }
+.insight__icon { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); background: var(--c); color: var(--color-white); }
+.insight__icon--red { --c: var(--color-red); }
+.insight__icon--green { --c: var(--color-green); }
+.insight__icon--yellow { --c: var(--color-yellow); }
+.insight__icon--lilac { --c: var(--color-brand-subtle-border); }
+.insight__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.insight__title-row { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.insight__title { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.insight__body { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+
+/* ---- Ask about your money (MN-17 "Ask card") ---- */
+.chat-bubble { align-self: flex-start; max-width: 100%; padding: 12px 16px; border-radius: 18px; background: var(--color-inset); font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.chat-answer { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: var(--color-white); }
+.chat-answer__text { font-size: 14px; line-height: 20px; color: var(--color-ink); }
+.chat-answer.is-thinking .chat-answer__text { color: var(--color-muted); }
+.chat-answer.is-thinking .chat-sources { visibility: hidden; }
+.chat-sources { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chat-sources__label { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+a.badge:hover { background: var(--color-inset); }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggestion { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--color-white); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-ink); white-space: nowrap; transition: background-color var(--dur-fast); }
+.suggestion:hover { background: var(--color-inset); }
+
+/* ---- Layout helpers used by the report cards ---- */
+.value-row { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+
+/* ---- Visual QA overrides (Figma Final Pages) ----
+ * Proposed shared changes: these patch shared components for Money pages only; move them to app.css when it is free. */
+/* Figma renders Bricolage with optical size = font size (auto), not opsz 14 */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
+/* Sub navigation hugs its tabs (662px track), it does not stretch across the content column */
+.content > .tabs { align-self: flex-start; }
+/* Stepped columns: caps are children 2-6 (after the hatch image); nth-of-type counted the first cap as #1 */
+.stat-cols > .stat-cols__cap:nth-child(2) { left: 0;    top: 40px; background: var(--color-yellow); }
+.stat-cols > .stat-cols__cap:nth-child(3) { left: 24px; top: 30px; background: var(--color-yellow); }
+.stat-cols > .stat-cols__cap:nth-child(4) { left: 48px; top: 20px; background: var(--color-orange); }
+.stat-cols > .stat-cols__cap:nth-child(5) { left: 72px; top: 26px; background: var(--color-border); }
+.stat-cols > .stat-cols__cap:nth-child(6) { left: 96px; top: 12px; background: var(--color-border); }
+/* Filter toolbar: 8px between chips and between fields; fixed 24px count pill */
+.toolbar__chips, .toolbar__filters { gap: 8px; }
+.chip__count { min-width: 24px; padding: 0; }
+/* Roomy list rows: 68px row, divider, 16px gap before the next row */
+.table--roomy tbody td { height: 84px; border-top: 16px solid transparent; background-clip: padding-box; }
+/* Pagination: white pills, current page an ink pill (14px side padding) */
+.pagination__pages .btn { --btn-bg: var(--color-white); padding: 0 14px; }
+.pagination__pages .btn.is-current { --btn-bg: var(--color-ink); width: auto; padding: 0 14px; border-radius: var(--radius-pill); }
+/* Striped progress: Figma strokes sit ON both ends of each segment (lines at 0, 4 ... W, 2px wide), so the
+   CSS stripe box is 2px wider and pulled 1px out on each side */
+.stat-stripes__seg { width: calc(var(--w) + 2px); margin: 0 -1px; }
+/* Row menu: the 32px icon button sits centred in a 44px menu column (6px each side) */
+.table--roomy tbody td:last-child { padding-right: 14px; }
+/* .t-medium has no global rule; Figma sets these values in Geist Medium */
+.t-medium { font-weight: 500; }
+/* Invoice / quote summary labels are body colour, not muted */
+.doc-totals .line > :first-child { color: var(--color-body); }
+/* Stat graphics are pinned 20px from the card's right edge and centred (Figma: absolute, right 20, top 50%),
+   so a long label never pushes them out of the card */
+.stat-card--flat > .stat-graphic { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+/* Usage count is a transparent badge in Figma (24px tall, 10px side padding) */
+.use-count { height: 24px; padding: 0 10px; vertical-align: middle; }
+/* Stacked cells: 2px gap only (the generic `.table td .table__sub` margin doubled it to 4px) */
+.table td .cell-stack .table__sub { margin-top: 0; }

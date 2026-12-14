@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Calendar · Day · Bookings · AllinaX</title>
+  <!-- Figma: BK-15 · Calendar · Day view (536:96874), 1600x1002. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .cal-head__day .cal-head__staff { justify-content: center; }
+    /* Day view: staff header row is 48px with the staff block at the top (Figma BK-15) */
+    .cal-head { height: 48px; }
+    .cal-head__day { justify-content: flex-start; }
+    /* Day view events hug their content (66px) in Figma, whatever the duration; no "now" line */
+    .cal-event { height: auto !important; }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="bk-04-new.html#block"><span class="icon i-download" aria-hidden="true"></span>Block time</a><a class="btn btn--primary btn--icon-left" href="bk-04-new.html"><span class="icon i-plus" aria-hidden="true"></span>New booking</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab is-active" href="bk-01-calendar.html" aria-current="page">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split">
+        <section class="card cal-card card--bordered" aria-label="Day calendar" style="--hour:64px">
+        <div class="cal-toolbar">
+          <div class="cal-toolbar__left">
+            <button class="icon-btn icon-btn--prev" type="button" aria-label="Previous" data-toast="Showing the previous day"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
+            <button class="icon-btn" type="button" aria-label="Next" data-toast="Showing the next day"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
+            <h2 class="t-title-s cal-toolbar__title">25 Nov 2026</h2>
+            <button class="btn btn--secondary btn--md" type="button" data-toast="Jumped to today">Today</button>
+          </div>
+          <div class="cal-toolbar__right">
+            <nav class="tabs tabs--inset" aria-label="Calendar view"><a class="tabs__tab is-active" href="bk-15-day.html" aria-current="page">Day</a><a class="tabs__tab" href="bk-01-calendar.html">Week</a><a class="tabs__tab" href="bk-14-month.html">Month</a></nav>
+            <select class="input select" aria-label="Filter by service"><option>All services</option><option>Facials</option><option>Massage</option><option>Brows & lashes</option><option>Nails</option></select>
+          </div>
+        </div>
+          <div class="cal-head" style="--cols:3"><div aria-hidden="true"></div><div class="cal-head__day"><div class="cal-head__staff"><span class="avatar avatar--36 avatar--initials avatar--yellow">MC</span><div><span class="t-body-m-medium c-ink">Maya Chen</span><span class="t-body-s c-muted">6 bookings</span></div></div></div><div class="cal-head__day"><div class="cal-head__staff"><span class="avatar avatar--36 avatar--initials avatar--lilac">JW</span><div><span class="t-body-m-medium c-ink">Jonas Weber</span><span class="t-body-s c-muted">6 bookings</span></div></div></div><div class="cal-head__day"><div class="cal-head__staff"><span class="avatar avatar--36 avatar--initials avatar--orange">AK</span><div><span class="t-body-m-medium c-ink">Amira Khan</span><span class="t-body-s c-muted">6 bookings</span></div></div></div></div>
+          <div class="cal-grid" style="--cols:3"><div class="cal-grid__gutter" aria-hidden="true"><span class="cal-grid__label t-mono-s" style="top:0px">8 AM</span><span class="cal-grid__label t-mono-s" style="top:64px">9 AM</span><span class="cal-grid__label t-mono-s" style="top:128px">10 AM</span><span class="cal-grid__label t-mono-s" style="top:192px">11 AM</span><span class="cal-grid__label t-mono-s" style="top:256px">12 PM</span><span class="cal-grid__label t-mono-s" style="top:320px">1 PM</span><span class="cal-grid__label t-mono-s" style="top:384px">2 PM</span><span class="cal-grid__label t-mono-s" style="top:448px">3 PM</span><span class="cal-grid__label t-mono-s" style="top:512px">4 PM</span><span class="cal-grid__label t-mono-s" style="top:576px">5 PM</span></div><div class="cal-col" aria-label="Maya Chen"><a class="cal-event cal-event--green" style="top:65px;height:62px" href="bk-03-booking.html" aria-label="Sofia Marino, 9:00 - 10:00, Signature facial"><span class="cal-event__time">9:00 - 10:00</span><span class="cal-event__name">Sofia Marino</span><span class="cal-event__service">Signature facial</span></a><a class="cal-event cal-event--yellow" style="top:161px;height:94px" href="bk-03-booking.html" aria-label="Daniel Okafor, 10:30 - 12:00, Deep tissue massage"><span class="cal-event__time">10:30 - 12:00</span><span class="cal-event__name">Daniel Okafor</span><span class="cal-event__service">Deep tissue massage</span></a><a class="cal-event cal-event--orange" style="top:257px;height:46px" href="bk-03-booking.html" aria-label="Priya Nair, 12:00 - 12:45, Brow lamination"><span class="cal-event__time">12:00 - 12:45</span><span class="cal-event__name">Priya Nair</span><span class="cal-event__service">Brow lamination</span></a><a class="cal-event cal-event--green" style="top:385px;height:62px" href="bk-03-booking.html" aria-label="Lena Fischer, 14:00 - 15:00, Hydrafacial"><span class="cal-event__time">14:00 - 15:00</span><span class="cal-event__name">Lena Fischer</span><span class="cal-event__service">Hydrafacial</span></a></div><div class="cal-col" aria-label="Jonas Weber"><a class="cal-event cal-event--green" style="top:97px;height:94px" href="bk-03-booking.html" aria-label="Noah Patel, 9:30 - 11:00, Deep tissue massage"><span class="cal-event__time">9:30 - 11:00</span><span class="cal-event__name">Noah Patel</span><span class="cal-event__service">Deep tissue massage</span></a><div class="cal-event cal-event--lilac" style="top:257px;height:62px"><span class="cal-event__time">12:00 - 13:00</span><span class="cal-event__name">Blocked · Lunch</span><span class="cal-event__service">Not bookable</span></div><a class="cal-event cal-event--green" style="top:353px;height:62px" href="bk-03-booking.html" aria-label="Grace Liu, 13:30 - 14:30, Swedish massage"><span class="cal-event__time">13:30 - 14:30</span><span class="cal-event__name">Grace Liu</span><span class="cal-event__service">Swedish massage</span></a><a class="cal-event cal-event--green" style="top:513px;height:62px" href="bk-03-booking.html" aria-label="Tom Becker, 16:00 - 17:00, Swedish massage"><span class="cal-event__time">16:00 - 17:00</span><span class="cal-event__name">Tom Becker</span><span class="cal-event__service">Swedish massage</span></a></div><div class="cal-col" aria-label="Amira Khan"><a class="cal-event cal-event--orange" style="top:129px;height:62px" href="bk-03-booking.html" aria-label="Aisha Rahman, 10:00 - 11:00, Signature facial"><span class="cal-event__time">10:00 - 11:00</span><span class="cal-event__name">Aisha Rahman</span><span class="cal-event__service">Signature facial</span></a><a class="cal-event cal-event--green" style="top:225px;height:62px" href="bk-03-booking.html" aria-label="Emma Rossi, 11:30 - 12:30, Lash lift"><span class="cal-event__time">11:30 - 12:30</span><span class="cal-event__name">Emma Rossi</span><span class="cal-event__service">Lash lift</span></a><a class="cal-event cal-event--green" style="top:449px;height:62px" href="bk-03-booking.html" aria-label="Marcus Webb, 15:00 - 16:00, Skin consultation"><span class="cal-event__time">15:00 - 16:00</span><span class="cal-event__name">Marcus Webb</span><span class="cal-event__service">Skin consultation</span></a></div></div>
+        </section>
+        <div class="col">
+        <section class="card" aria-label="November 2026">
+          <div class="card__header">
+            <h2 class="card__title">November 2026</h2>
+            <div class="row gap-3">
+              <button class="icon-btn icon-btn--32 icon-btn--surface icon-btn--prev" type="button" aria-label="Previous month" data-toast="October 2026"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
+              <button class="icon-btn icon-btn--32 icon-btn--surface" type="button" aria-label="Next month" data-toast="December 2026"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="mini-month">
+            <div class="mini-month__row mini-month__row--head"><span class="t-mono-s">M</span><span class="t-mono-s">T</span><span class="t-mono-s">W</span><span class="t-mono-s">T</span><span class="t-mono-s">F</span><span class="t-mono-s">S</span><span class="t-mono-s">S</span></div>
+            <div class="mini-month__row"><button class="mini-month__day is-muted" type="button">26</button><button class="mini-month__day is-muted" type="button">27</button><button class="mini-month__day is-muted" type="button">28</button><button class="mini-month__day is-muted" type="button">29</button><button class="mini-month__day is-muted" type="button">30</button><button class="mini-month__day is-muted" type="button">31</button><button class="mini-month__day" type="button">1</button></div><div class="mini-month__row"><button class="mini-month__day" type="button">2</button><button class="mini-month__day" type="button">3</button><button class="mini-month__day" type="button">4</button><button class="mini-month__day" type="button">5</button><button class="mini-month__day" type="button">6</button><button class="mini-month__day" type="button">7</button><button class="mini-month__day" type="button">8</button></div><div class="mini-month__row"><button class="mini-month__day" type="button">9</button><button class="mini-month__day" type="button">10</button><button class="mini-month__day" type="button">11</button><button class="mini-month__day" type="button">12</button><button class="mini-month__day" type="button">13</button><button class="mini-month__day" type="button">14</button><button class="mini-month__day" type="button">15</button></div><div class="mini-month__row"><button class="mini-month__day" type="button">16</button><button class="mini-month__day" type="button">17</button><button class="mini-month__day" type="button">18</button><button class="mini-month__day" type="button">19</button><button class="mini-month__day" type="button">20</button><button class="mini-month__day" type="button">21</button><button class="mini-month__day" type="button">22</button></div><div class="mini-month__row is-current"><button class="mini-month__day" type="button">23</button><button class="mini-month__day" type="button">24</button><button class="mini-month__day is-today" type="button" aria-current="date">25</button><button class="mini-month__day" type="button">26</button><button class="mini-month__day" type="button">27</button><button class="mini-month__day" type="button">28</button><button class="mini-month__day" type="button">29</button></div><div class="mini-month__row"><button class="mini-month__day" type="button">30</button><button class="mini-month__day is-muted" type="button">1</button><button class="mini-month__day is-muted" type="button">2</button><button class="mini-month__day is-muted" type="button">3</button><button class="mini-month__day is-muted" type="button">4</button><button class="mini-month__day is-muted" type="button">5</button><button class="mini-month__day is-muted" type="button">6</button></div>
+          </div>
+        </section>
+        <section class="card gap-6" aria-label="Up next">
+          <div class="card__header"><h2 class="card__title">Up next</h2><span class="badge badge--attention">3 left today</span></div>
+          <div class="stack gap-5"><a class="person-row is-active" href="bk-03-booking.html"><img class="avatar avatar--36" src="assets/img/avatar-client-m.png" alt=""><span class="person-row__text"><span class="t-body-m-medium">Daniel Okafor</span><span class="t-body-s c-muted">Deep tissue massage</span></span><span class="t-body-m-medium">10:30</span></a><a class="person-row" href="bk-03-booking.html"><img class="avatar avatar--36" src="assets/img/avatar-client-f.png" alt=""><span class="person-row__text"><span class="t-body-m-medium">Priya Nair</span><span class="t-body-s c-muted">Brow lamination</span></span><span class="t-body-m-medium">12:00</span></a><a class="person-row" href="bk-03-booking.html"><img class="avatar avatar--36" src="assets/img/avatar-client-f.png" alt=""><span class="person-row__text"><span class="t-body-m-medium">Lena Fischer</span><span class="t-body-s c-muted">Hydrafacial</span></span><span class="t-body-m-medium">14:00</span></a></div>
+        </section>
+        <section class="card gap-6" aria-label="Status key">
+          <h2 class="card__title">Status key</h2>
+          <div class="legend"><span class="badge badge--success">Confirmed</span><span class="badge badge--attention">Up next</span><span class="badge badge--warning">Deposit pending</span><span class="badge">Completed</span></div>
+        </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

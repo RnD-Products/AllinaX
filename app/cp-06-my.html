@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>My orders · Customer portal · AllinaX</title>
+  <!-- Figma: CP-06 · My orders (536:83525), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="orders">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">My orders</h1><p class="t-body-m">Products you bought from Maya Chen’s Studio.</p></div>
+    <div class="cp-filters" data-filter-group="#order-list"><button class="chip" type="button" aria-pressed="true" data-filter="all">All<span class="chip__count">3</span></button><button class="chip" type="button" aria-pressed="false" data-filter="progress">In progress<span class="chip__count">1</span></button><button class="chip" type="button" aria-pressed="false" data-filter="delivered">Delivered<span class="chip__count">2</span></button></div>
+    <section class="card cp-card">
+      <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Orders</h2><p class="card-head__sub">Most recent first</p></div></div>
+      <div class="cp-list cp-list--open cp-list--flush" id="order-list"><div class="cp-item" data-tags="progress"><span class="cp-thumb"><span class="icon i-package-24 icon--24 icon--flip-y" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">Order #1042</span><span class="cp-item__sub">Wed 25 Nov · Face oil 30 ml, Gift set · $86.00</span></div><span class="badge badge--warning">Shipped</span><a class="btn btn--primary btn--md btn--icon-left" href="cp-07-order.html"><span class="icon i-package icon--flip-y" aria-hidden="true"></span>Track order</a></div><div class="cp-item" data-tags="delivered"><span class="cp-thumb"><span class="icon i-package-24 icon--24 icon--flip-y" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">Order #1031</span><span class="cp-item__sub">Sat 7 Nov · Cleansing balm · $34.00</span></div><span class="badge badge--success">Delivered</span><a class="btn btn--white btn--md" href="cp-07-order.html">View order</a></div><div class="cp-item" data-tags="delivered"><span class="cp-thumb"><span class="icon i-package-24 icon--24 icon--flip-y" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">Order #1009</span><span class="cp-item__sub">Tue 13 Oct · Sheet mask set · $22.00</span></div><span class="badge badge--success">Delivered</span><a class="btn btn--white btn--md" href="cp-07-order.html">View order</a></div><p class="cp-note" data-filter-empty hidden>No orders here.</p></div>
+    </section>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

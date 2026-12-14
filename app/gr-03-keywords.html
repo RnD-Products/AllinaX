@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Keywords · Growth · AllinaX</title>
+  <!-- Figma: GR-03 · Keywords (536:87073), 1600x829. Shared classes in css/app.css, Growth parts in css/growth.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/growth.css">
+</head>
+<body data-active="growth">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Growth</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: keywords.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary" type="button" data-dialog-open="add-keywords-dialog">Add keywords</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Growth sections"><a class="tabs__tab" href="gr-01-seo.html">SEO and GEO</a><a class="tabs__tab is-active" href="gr-03-keywords.html" aria-current="page">Keywords</a><a class="tabs__tab" href="gr-04-ai.html">AI visibility</a><a class="tabs__tab" href="gr-05-search.html">Search performance</a><a class="tabs__tab" href="gr-06-reviews.html">Reviews</a><a class="tabs__tab" href="gr-07-listings.html">Listings</a><a class="tabs__tab" href="gr-08-blog.html">Blog calendar</a><a class="tabs__tab" href="gr-09-blog.html">Blog posts</a><a class="tabs__tab" href="gr-11-blog.html">Blog analytics</a></nav>
+      <section class="stat-row" aria-label="Keyword stats">
+        <div class="stat-card stat-card--flat stat-card--bottom"><div class="stat-card__text"><span class="t-overline stat-card__label">Tracked keywords</span><span class="t-num-l" data-gr-tracked>24</span><span class="stat-card__caption">3 added this month</span></div><div class="stat-graphic stat-graphic--140" data-dot-cols data-tip="24" aria-hidden="true"></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">In top 10</span><span class="t-num-l">11</span><span class="stat-card__caption">Up from 10</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__trend" src="assets/img/growth/stat-step-trend.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">Avg. position</span><span class="t-num-l">14.2</span><span class="stat-card__caption">1.8 places better</span></div><div class="stat-graphic stat-graphic--140" aria-hidden="true"><img class="stat-graphic__fill" src="assets/img/growth/stat-step-segments.svg" alt=""></div></div>
+        <div class="stat-card stat-card--flat stat-card--top"><div class="stat-card__text"><span class="t-overline stat-card__label">In top 3</span><span class="t-num-l">5</span><span class="stat-card__caption">2 new this month</span></div><div class="stat-graphic stat-graphic--140" data-heat-grid aria-hidden="true"></div></div>
+      </section>
+      <div class="row-2 row-2--stretch">
+        <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Tracked keywords</h2><span class="card-head__sub">Ranking on Google in Austin, US.</span></div></div><div class="row-table row-table--gap16 row-table--flush" id="tracked-list"><div data-keyword="facial in Austin"><span class="row-table__main">facial in Austin</span><span class="row-table__meta">1,300 / month</span><span class="row-table__meta">Position 3</span><span class="badge badge--success">+2</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div><div data-keyword="skincare studio Austin"><span class="row-table__main">skincare studio Austin</span><span class="row-table__meta">590 / month</span><span class="row-table__meta">Position 6</span><span class="badge badge--success">+1</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div><div data-keyword="gentle skincare routine"><span class="row-table__main">gentle skincare routine</span><span class="row-table__meta">2,400 / month</span><span class="row-table__meta">Position 11</span><span class="badge badge--danger">-2</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div><div data-keyword="chemical peel near me"><span class="row-table__main">chemical peel near me</span><span class="row-table__meta">1,900 / month</span><span class="row-table__meta">Position 14</span><span class="badge badge--neutral">0</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div><div data-keyword="organic face oil"><span class="row-table__main">organic face oil</span><span class="row-table__meta">880 / month</span><span class="row-table__meta">Position 18</span><span class="badge badge--success">+4</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div><div data-keyword="best moisturiser for dry skin"><span class="row-table__main">best moisturiser for dry skin</span><span class="row-table__meta">5,400 / month</span><span class="row-table__meta">Position 27</span><span class="badge badge--danger">-3</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button></div></div></section>
+        <section class="card card--lg"><div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Suggested keywords</h2><span class="card-head__sub">Related searches your customers use.</span></div></div><div class="row-table row-table--gap16 row-table--flush" id="suggested-list"><div data-suggestion="facial packages Austin" data-volume="320"><span class="row-table__main">facial packages Austin</span><span class="row-table__meta">320 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div><div data-suggestion="sensitive skin facial" data-volume="480"><span class="row-table__main">sensitive skin facial</span><span class="row-table__meta">480 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div><div data-suggestion="facial for dry skin" data-volume="280"><span class="row-table__main">facial for dry skin</span><span class="row-table__meta">280 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div><div data-suggestion="gentle exfoliating facial" data-volume="250"><span class="row-table__main">gentle exfoliating facial</span><span class="row-table__meta">250 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div><div data-suggestion="organic skincare Austin" data-volume="120"><span class="row-table__main">organic skincare Austin</span><span class="row-table__meta">120 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div><div data-suggestion="vegan skincare Texas" data-volume="210"><span class="row-table__main">vegan skincare Texas</span><span class="row-table__meta">210 / month</span><button class="btn btn--white btn--md" type="button" data-gr-suggest-add>Add</button></div></div><p class="c-muted t-body-m" data-gr-sug-empty hidden>All suggestions added. New ideas appear after the next scan.</p></section>
+      </div>
+      <section class="tip-card" aria-label="AI tip"><span class="tip-card__icon"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="tip-card__text"><h2 class="t-title-s">Target &quot;gentle skincare routine&quot; next</h2><p>You rank 11th for this search, which 2,400 people make each month. Adding it to your blog post title could move you into the top 10.</p></div><a class="btn btn--dark btn--icon-left" href="gr-10-blog.html?keyword=gentle%20skincare%20routine"><span class="icon i-sparkles icon--flip-y" aria-hidden="true"></span>Add to blog post</a></section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide dialog--gr" id="add-keywords-dialog" aria-labelledby="add-kw-title" data-state-open="add">
+  <form class="col gap-9" data-gr-add-keywords novalidate>
+    <div class="dialog__text"><h2 class="t-title-m" id="add-kw-title">Add keywords</h2><p class="dialog__desc">Track how these searches rank on Google. Add one keyword per line.</p></div>
+    <div class="field"><label class="field__label" for="kw-lines">Keywords</label><textarea class="input" id="kw-lines" name="keywords" data-label="Keywords">gentle skincare routine
+facial packages Austin
+sensitive skin facial</textarea></div>
+    <div class="field"><label class="field__label" for="kw-loc">Search location</label><select class="input select" id="kw-loc" name="location"><option>Austin, United States</option><option>Texas, United States</option><option>United States</option></select></div>
+    <label class="toggle-row"><input class="toggle" type="checkbox" checked name="suggest"><span class="toggle-row__text"><span class="toggle-row__title">Suggest related keywords</span><span class="toggle-row__sub">We add similar searches your customers use.</span></span></label>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="submit" data-gr-add-label>Add 3 keywords</button></div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/growth.js" defer></script>
+</body>
+</html>

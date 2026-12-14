@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Invoice editor · Money · AllinaX</title>
+  <!-- Figma: MN-05 · Invoice editor (536:90285), 1600x1412. Shared classes in css/app.css; editor parts in css/money.css (40-editors). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" form="invoice-form" data-doc-save>Save draft</button><button class="btn btn--primary btn--icon-left" type="button" form="invoice-form" data-doc-send><span class="icon i-plus" aria-hidden="true"></span>Create invoice</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab is-active" href="mn-04-invoices.html" aria-current="page">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <form class="split split--460" id="invoice-form" data-doc-editor data-doc-noun="Invoice" data-send-dialog="send-dialog" novalidate aria-label="Invoice editor">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Customer and details">
+            <div class="card-head"><div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-s">Customer and details</h2><p class="card-head__sub">Who you are billing and when it is due</p></div></div></div>
+            <div class="field"><label class="field__label" for="invoice-form-customer">Customer</label><select class="input select" id="invoice-form-customer" data-doc-customer data-msg-required="Choose who this invoice is for."><option value="">Choose a customer</option><option value="Sofia Lindqvist" data-name="Sofia Lindqvist" data-email="sofia.l@mail.com" selected>Sofia Lindqvist · sofia.l@mail.com</option><option value="Daniel Okafor" data-name="Daniel Okafor" data-email="daniel.okafor@mail.com">Daniel Okafor · daniel.okafor@mail.com</option><option value="Priya Nair" data-name="Priya Nair" data-email="priya.nair@mail.com">Priya Nair · priya.nair@mail.com</option><option value="Tomás Ruiz" data-name="Tomás Ruiz" data-email="tomas.ruiz@mail.com">Tomás Ruiz · tomas.ruiz@mail.com</option><option value="Lucas Meyer" data-name="Lucas Meyer" data-email="lucas.meyer@mail.com">Lucas Meyer · lucas.meyer@mail.com</option><option value="Amina Rahman" data-name="Amina Rahman" data-email="amina.rahman@mail.com">Amina Rahman · amina.rahman@mail.com</option><option value="Marcus Bell" data-name="Marcus Bell" data-email="marcus.bell@mail.com">Marcus Bell · marcus.bell@mail.com</option><option value="Hana Sato" data-name="Hana Sato" data-email="hana.sato@mail.com">Hana Sato · hana.sato@mail.com</option></select></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="invoice-form-number">Invoice number</label><input class="input" id="invoice-form-number" type="text" value="INV-2047" data-doc-number></div>
+              <div class="field"><label class="field__label" for="invoice-form-currency">Currency</label><select class="input select" id="invoice-form-currency" data-doc-currency><option data-sym="$" selected>USD · US dollar</option><option data-sym="€">EUR · Euro</option><option data-sym="£">GBP · British pound</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="invoice-form-issue">Issue date</label><select class="input select select--plain" id="invoice-form-issue" data-doc-issue><option value="2026-11-25" selected>Wed 25 Nov 2026</option><option value="2026-11-26">Thu 26 Nov 2026</option><option value="2026-12-01">Tue 1 Dec 2026</option><option value="2026-12-10">Thu 10 Dec 2026</option></select></div>
+              <div class="field"><label class="field__label" for="invoice-form-terms">Payment terms</label><select class="input select" id="invoice-form-terms" data-doc-terms><option value="14" data-label="Net 14 · due" selected>Net 14 · due</option><option value="7" data-label="Net 7 · due">Net 7 · due</option><option value="30" data-label="Net 30 · due">Net 30 · due</option><option value="0" data-label="Due on receipt ·">Due on receipt ·</option></select></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Line items" data-line-items>
+            <div class="card-head"><div class="row gap-6"><span class="step-num">2</span><div class="card-head__text"><h2 class="t-title-s">Line items</h2><p class="card-head__sub">Services and products on this invoice</p></div></div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-line-add><span class="icon i-plus" aria-hidden="true"></span>Add line item</button></div>
+            <div class="line-items">
+              <div class="line-items__head t-overline" aria-hidden="true"><span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span></div>
+              <div class="line-items__list" data-line-list><div class="line-items__row" data-line><input class="input input--line" type="text" value="Consulting retainer — December" placeholder="Item or service" aria-label="Description" data-line-desc><input class="input input--line" type="text" value="1" inputmode="decimal" aria-label="Quantity" data-line-qty><input class="input input--line" type="text" value="$480.00" placeholder="$0.00" inputmode="decimal" aria-label="Rate" data-line-rate><input class="input input--line" type="text" value="$480.00" readonly tabindex="-1" aria-label="Amount" data-line-amount><button class="line-items__remove" type="button" aria-label="Remove line item" data-line-remove><span class="icon i-x-9" aria-hidden="true"></span></button></div><div class="line-items__row" data-line><input class="input input--line" type="text" value="Website audit" placeholder="Item or service" aria-label="Description" data-line-desc><input class="input input--line" type="text" value="2" inputmode="decimal" aria-label="Quantity" data-line-qty><input class="input input--line" type="text" value="$325.00" placeholder="$0.00" inputmode="decimal" aria-label="Rate" data-line-rate><input class="input input--line" type="text" value="$650.00" readonly tabindex="-1" aria-label="Amount" data-line-amount><button class="line-items__remove" type="button" aria-label="Remove line item" data-line-remove><span class="icon i-x-9" aria-hidden="true"></span></button></div><div class="line-items__row" data-line><input class="input input--line" type="text" value="Design review (hours)" placeholder="Item or service" aria-label="Description" data-line-desc><input class="input input--line" type="text" value="3" inputmode="decimal" aria-label="Quantity" data-line-qty><input class="input input--line" type="text" value="$60.00" placeholder="$0.00" inputmode="decimal" aria-label="Rate" data-line-rate><input class="input input--line" type="text" value="$180.00" readonly tabindex="-1" aria-label="Amount" data-line-amount><button class="line-items__remove" type="button" aria-label="Remove line item" data-line-remove><span class="icon i-x-9" aria-hidden="true"></span></button></div></div>
+              <p class="line-items__empty">No line items yet. Add one to build the invoice.</p>
+              <p class="line-items__error" data-line-error role="alert" hidden></p>
+            </div>
+            <template data-line-template><div class="line-items__row" data-line><input class="input input--line" type="text" value="" placeholder="Item or service" aria-label="Description" data-line-desc><input class="input input--line" type="text" value="1" inputmode="decimal" aria-label="Quantity" data-line-qty><input class="input input--line" type="text" value="" placeholder="$0.00" inputmode="decimal" aria-label="Rate" data-line-rate><input class="input input--line" type="text" value="" readonly tabindex="-1" aria-label="Amount" data-line-amount><button class="line-items__remove" type="button" aria-label="Remove line item" data-line-remove><span class="icon i-x-9" aria-hidden="true"></span></button></div></template>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Payment and reminders">
+            <div class="card-head"><div class="row gap-6"><span class="step-num">3</span><div class="card-head__text"><h2 class="t-title-s">Payment and reminders</h2><p class="card-head__sub">How the customer pays and when we nudge them</p></div></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Accept online payments" data-doc-toggle="pay"><span class="toggle-row__text"><span class="toggle-row__title">Accept online payments</span><span class="toggle-row__sub">Adds a payment link for card and bank transfer</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Send automatic reminders" data-doc-toggle="reminders"><span class="toggle-row__text"><span class="toggle-row__title">Send automatic reminders</span><span class="toggle-row__sub">3 days before the due date and 1 day after</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Charge late fees" data-doc-toggle="late"><span class="toggle-row__text"><span class="toggle-row__title">Charge late fees</span><span class="toggle-row__sub">1.5% per month on overdue balances</span></span></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Notes and terms">
+            <div class="card-head"><div class="row gap-6"><span class="step-num">4</span><div class="card-head__text"><h2 class="t-title-s">Notes and terms</h2><p class="card-head__sub">Shown at the bottom of the invoice</p></div></div></div>
+            <div class="field"><label class="field__label" for="invoice-form-note">Note to customer</label><textarea class="input" id="invoice-form-note" rows="3">Thank you for your business. Payment is due within 14 days of the invoice date.</textarea></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-8" aria-label="Summary">
+            <div class="card-head"><h2 class="t-title-s">Summary</h2><span class="badge" data-doc-status>Draft</span></div>
+            <div class="doc-totals">
+              <div class="line"><span>Subtotal</span><span class="t-medium" data-doc-out="subtotal">$1,310.00</span></div>
+              <div class="line"><span>Discount</span><button class="doc-totals__edit t-medium" type="button" data-dialog-open="adjust-dialog" data-tooltip="Add a discount" data-doc-out="discount">$0.00</button></div>
+              <div class="line"><span data-doc-out="taxlabel">Tax · 0%</span><button class="doc-totals__edit t-medium" type="button" data-dialog-open="adjust-dialog" data-tooltip="Set a tax rate" data-doc-out="tax">$0.00</button></div>
+            </div>
+            <div class="divider"></div>
+            <div class="doc-total"><span class="t-body-m-medium">Amount due</span><span class="t-num-l" data-doc-out="total">$1,310.00</span></div>
+            <div class="stack gap-4">
+              <button class="btn btn--primary btn--block btn--icon-left" type="button" data-doc-send><span class="icon i-plus" aria-hidden="true"></span>Create and send</button>
+              <button class="btn btn--ghost btn--block" type="button" data-doc-save>Save as draft</button>
+            </div>
+          </section>
+          <section class="card card--p24 gap-8" aria-label="Preview">
+            <div class="card-head"><h2 class="t-title-s">Preview</h2><div class="view-tabs" role="group" aria-label="Preview as"><button class="view-tabs__tab" type="button" aria-pressed="false" data-doc-view="owner">Owner</button><button class="view-tabs__tab is-active" type="button" aria-pressed="true" data-doc-view="customer">Customer</button></div></div>
+            <div class="doc-paper" aria-live="polite">
+              <div class="doc-paper__top"><span class="doc-paper__brand">AllinaX</span><span class="t-overline c-muted">Invoice</span></div>
+              <div class="doc-paper__meta">
+                <div><span class="t-overline c-muted">Bill to</span><span class="t-body-s-medium" data-doc-out="customer">Sofia Lindqvist</span></div>
+                <div><span class="t-body-s-medium" data-doc-out="number">INV-2047</span><span class="t-body-s c-muted">Due <span data-doc-out="due">Wed 9 Dec 2026</span></span></div>
+              </div>
+              <div class="doc-paper__lines" data-doc-preview-lines>
+                <div class="doc-paper__line"><span>Consulting retainer — December</span><span>$480.00</span></div>
+                <div class="doc-paper__line"><span>Website audit × 2</span><span>$650.00</span></div>
+                <div class="doc-paper__line"><span>Design review × 3 hrs</span><span>$180.00</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="doc-paper__total"><span class="t-body-s-medium">Amount due</span><span class="doc-paper__amount" data-doc-out="total">$1,310.00</span></div>
+              <div data-doc-view-only="customer"><span class="doc-paper__pay" data-doc-pay>Pay invoice</span></div>
+              <div class="doc-paper__owner" data-doc-view-only="owner" hidden><div class="kv"><span>Status</span><span>Draft</span></div><div class="kv"><span>Payment link</span><span>allinax.app/pay/inv-2047</span></div><div class="kv"><span>Reminders</span><span>3 days before due · 1 day after</span></div></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-8" aria-label="Brand kit">
+            <div class="card-head"><h2 class="t-title-s">Brand kit</h2><a class="btn btn--white btn--md" href="br-01-brand.html">Edit brand</a></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Apply brand kit" data-doc-toggle="brand"><span class="toggle-row__text"><span class="toggle-row__title">Apply brand kit</span><span class="toggle-row__sub">Logo, colours and fonts from your brand kit</span></span></label>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="adjust-dialog" aria-labelledby="adjust-title">
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="adjust-title">Discount and tax</h2>
+    <p class="dialog__desc">Applied to the whole invoice. Tax is worked out after the discount.</p>
+  </div>
+  <form class="stack dialog__form" data-doc-adjust="invoice-form" novalidate>
+    <div class="form-row">
+      <div class="field"><label class="field__label" for="adj-discount">Discount</label><input class="input" id="adj-discount" type="text" inputmode="decimal" value="0" data-adjust-discount></div>
+      <div class="field"><label class="field__label" for="adj-type">Type</label><select class="input select" id="adj-type" data-adjust-type><option value="amount">Fixed amount ($)</option><option value="percent">Percentage (%)</option></select></div>
+    </div>
+    <div class="field"><label class="field__label" for="adj-tax">Tax rate (%)</label><input class="input" id="adj-tax" type="text" inputmode="decimal" value="0" data-adjust-tax></div>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--dark" type="submit">Apply</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="dialog" id="send-dialog" aria-labelledby="send-title" data-state-open="send">
+  <span class="dialog__icon dialog__icon--orange"><span class="icon i-wallet-26 icon--26 c-white" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="send-title">Send invoice <span data-doc-out="number">INV-2047</span></h2>
+    <p class="dialog__desc"><span data-doc-out="first">Sofia</span> gets an email with the invoice and a secure payment link.</p>
+  </div>
+  <form class="stack dialog__form" data-validate data-success="mn-06-invoice.html?sent=1" novalidate>
+    <div class="field"><label class="field__label" for="send-to">To</label><input class="input" id="send-to" type="email" value="sofia.l@mail.com" required data-label="Email" data-msg-required="Add the email to send this invoice to." data-doc-out="email"></div>
+    <div class="field"><label class="field__label" for="send-subject">Subject</label><select class="input select" id="send-subject" data-send-subject><option>Invoice INV-2047 from AllinaX · $1,310.00 due 9 Dec</option><option>Your invoice INV-2047 from AllinaX</option><option>AllinaX · invoice INV-2047</option></select></div>
+    <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Attach PDF copy"><span class="toggle-row__text"><span class="toggle-row__title">Attach PDF copy</span><span class="toggle-row__sub">Adds a PDF of the invoice to the email</span></span></label>
+    <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Schedule reminders"><span class="toggle-row__text"><span class="toggle-row__title">Schedule reminders</span><span class="toggle-row__sub">Auto · 3 days before the due date</span></span></label>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--dark" type="submit">Send invoice</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Plan and billing · Settings · AllinaX</title>
+  <!-- Figma: SE-08 · Plan and billing (536:99789), 1600x1094. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-invoices-download><span class="icon i-download" aria-hidden="true"></span>View invoices</button><a class="btn btn--primary" href="se-09-compare.html">Compare plans</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <div class="settings-main">
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Current plan</h2><p class="card__subtitle">You are on the Free plan.</p></div>
+              <span class="badge badge--success">Current</span>
+            </div>
+            <div class="plan-name"><span class="t-title-l">Free plan</span><span class="t-body-m c-muted">$0 per month</span></div>
+            <div class="usage"><div class="usage__label"><span>Bookings this month</span><span>12 of 50</span></div><div class="usage__track" role="progressbar" aria-label="Bookings this month" aria-valuemin="0" aria-valuemax="50" aria-valuenow="12"><div class="usage__fill" style="width:91px"></div></div></div>
+            <div class="usage"><div class="usage__label"><span>Products</span><span>9 of 25</span></div><div class="usage__track" role="progressbar" aria-label="Products" aria-valuemin="0" aria-valuemax="25" aria-valuenow="9"><div class="usage__fill" style="width:137px"></div></div></div>
+            <div class="usage"><div class="usage__label"><span>AI credits</span><span>14 of 30</span></div><div class="usage__track" role="progressbar" aria-label="AI credits" aria-valuemin="0" aria-valuemax="30" aria-valuenow="14"><div class="usage__fill" style="width:179px"></div></div></div>
+            <div class="row"><a class="btn btn--dark" href="se-09-compare.html">Upgrade plan</a></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Payment method</h2><p class="card__subtitle">Used for plan upgrades.</p></div>
+            </div>
+            <div class="setting-line" data-card-label><span>Card</span><span>Visa ending 4242</span></div>
+            <div class="setting-line" data-card-expiry><span>Expires</span><span>08 / 2028</span></div>
+            <div class="row"><button class="btn btn--secondary" type="button" data-dialog-open="card-dialog">Update card</button></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Billing history</h2><p class="card__subtitle">Your plan invoices.</p></div>
+            </div>
+            <div class="setting-line setting-line--body invoice-line" data-invoice="dec"><span>Dec 2026 · Free plan</span><span class="invoice-line__amount"><button class="invoice-line__dl" type="button" aria-label="Download Dec 2026 invoice" data-invoice-download="Dec 2026"><span class="icon i-download" aria-hidden="true"></span></button>$0.00</span></div>
+            <div class="setting-line setting-line--body invoice-line" data-invoice="nov"><span>Nov 2026 · Free plan</span><span class="invoice-line__amount"><button class="invoice-line__dl" type="button" aria-label="Download Nov 2026 invoice" data-invoice-download="Nov 2026"><span class="icon i-download" aria-hidden="true"></span></button>$0.00</span></div>
+            <div class="setting-line setting-line--body invoice-line" data-invoice="oct"><span>Oct 2026 · Free plan</span><span class="invoice-line__amount"><button class="invoice-line__dl" type="button" aria-label="Download Oct 2026 invoice" data-invoice-download="Oct 2026"><span class="icon i-download" aria-hidden="true"></span></button>$0.00</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="card-dialog" aria-labelledby="card-title" data-state-open="card">
+  <form class="dialog__form stack" data-validate data-card-form>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--yellow"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="card-title">Update card</h2><p class="dialog__desc">Your new card is used for the next plan payment.</p></div></div>
+    <div class="field"><label class="field__label" for="card-name">Name on card</label><input class="input" id="card-name" type="text" autocomplete="cc-name" required data-label="Name on card" value="Maya Chen"></div>
+    <div class="field"><label class="field__label" for="card-number">Card number</label><input class="input" id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" required data-label="Card number" placeholder="1234 1234 1234 1234" data-card-number></div>
+    <div class="settings-row">
+      <div class="field"><label class="field__label" for="card-exp">Expiry</label><input class="input" id="card-exp" type="text" inputmode="numeric" autocomplete="cc-exp" required data-label="Expiry" placeholder="MM / YY" data-card-exp></div>
+      <div class="field"><label class="field__label" for="card-cvc">Security code</label><input class="input" id="card-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" required data-label="Security code" placeholder="CVC" data-card-cvc></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save card</button></div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

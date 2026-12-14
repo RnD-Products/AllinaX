@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="70" height="6" viewBox="0 0 70 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Chart/Dot row 1" clip-path="url(#clip0_0_122)">
+<circle id="Dot" cx="3" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_2" cx="11" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_3" cx="19" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_4" cx="27" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_5" cx="35" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_6" cx="43" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_7" cx="51" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_8" cx="59" cy="3" r="3" fill="#FFDD2D"/>
+<circle id="Dot_9" cx="67" cy="3" r="3" fill="#FFDD2D"/>
+</g>
+<defs>
+<clipPath id="clip0_0_122">
+<rect width="70" height="6" fill="white"/>
+</clipPath>
+</defs>
+</svg>

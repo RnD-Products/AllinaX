@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Products · Delete product · Store · AllinaX</title>
+  <!-- Figma: ST-01c · Delete product dialog (536:94875), 1600x1278. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store" data-state="delete">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: products.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="st-02-product.html"><span class="icon i-plus" aria-hidden="true"></span>Add product</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab is-active" href="st-01-products.html" aria-current="page">Products</a><a class="tabs__tab" href="st-03-orders.html">Orders</a><a class="tabs__tab" href="st-05-inventory.html">Inventory</a><a class="tabs__tab" href="st-06-shipping.html">Shipping</a><a class="tabs__tab" href="st-07-discounts.html">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <section class="stat-row" aria-label="Product stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Products</span><span class="t-num-l">48</span><span class="stat-card__caption">42 active · 6 draft</span></div><div class="stat-graphic stat-stripes" role="img" aria-label="42 of 48 products active, 88%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:56px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:52px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:12px"></span></div><span class="t-mono-s stat-stripes__cap">42 / 48</span><span class="t-mono-s stat-stripes__pct">88%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Orders · 7 days</span><span class="t-num-l">126</span><span class="stat-card__caption">$8,240 revenue</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label">18% · Thu</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Low stock</span><span class="t-num-l" data-tag-count="low" data-of="#product-rows">5</span><span class="stat-card__caption">3 of 5 reordered</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label">60%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Out of stock</span><span class="t-num-l">2</span><span class="stat-card__caption">Hidden from your store</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill">1</span></div></div>
+      </section>
+      <section class="card gap-8" aria-label="All products" data-select-scope data-bulk-noun="product">
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#product-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">48</span></button><button class="chip" type="button" data-filter="active">Active<span class="chip__count">42</span></button><button class="chip" type="button" data-filter="draft">Draft<span class="chip__count">6</span></button><button class="chip" type="button" data-filter="archived">Archived<span class="chip__count">4</span></button></div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search products or SKU" aria-label="Search products or SKU" data-search="#product-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by category" data-filter-attr="category" data-target="#product-rows"><option value="all">All categories</option><option>Skincare</option><option>Lashes and brows</option><option>Tools</option><option>Accessories</option><option>Gift cards</option></select></div><div style="width:190px"><select class="input select" aria-label="Filter by status"><option>All statuses</option><option>Active</option><option>Draft</option><option>Archived</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-action="Active" data-bulk-variant="success" data-bulk-toast="{n} set to active">Set active</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-action="Draft" data-bulk-variant="neutral" data-bulk-toast="{n} set to draft">Set to draft</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-action="Archived" data-bulk-variant="neutral">Archive</button>
+            <span class="bulk-bar__spacer"></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
+          </div>
+          <table class="table table--roomy table--spaced table--store">
+            <colgroup><col style="width:52px"><col><col style="width:150px"><col style="width:100px"><col style="width:140px"><col style="width:140px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all products"></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="product-rows">
+            <tr id="row-hg-30" data-row data-tags="active" data-category="Skincare" data-name="Hydra glow serum" data-sku="HG-30" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Hydra glow serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-hydra-glow.jpg" alt=""><div><span>Hydra glow serum</span><span class="table__sub">HG-30 · 30 ml</span></div></a></td>
+              <td>Skincare</td>
+              <td class="t-medium">$38.00</td>
+              <td class="t-medium">124<span class="table__sub">units</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Hydra glow serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Hydra glow serum duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-vc-30" data-row data-tags="active" data-category="Skincare" data-name="Vitamin C brightening serum" data-sku="VC-30" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Vitamin C brightening serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-vitamin-c.jpg" alt=""><div><span>Vitamin C brightening serum</span><span class="table__sub">VC-30 · 30 ml</span></div></a></td>
+              <td>Skincare</td>
+              <td class="t-medium">$44.00</td>
+              <td class="t-medium">86<span class="table__sub">units</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Vitamin C brightening serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Vitamin C brightening serum duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-gc-150" data-row data-tags="active low" data-category="Skincare" data-name="Gentle foaming cleanser" data-sku="GC-150" data-status="Low stock">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Gentle foaming cleanser"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-cleanser.jpg" alt=""><div><span>Gentle foaming cleanser</span><span class="table__sub">GC-150 · 150 ml</span></div></a></td>
+              <td>Skincare</td>
+              <td class="t-medium">$24.00</td>
+              <td class="t-medium">8<span class="table__sub">Low · reorder at 10</span></td>
+              <td><span class="badge badge--warning" data-status>Low stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Gentle foaming cleanser"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Gentle foaming cleanser duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-sp-50" data-row data-tags="active" data-category="Skincare" data-name="SPF 50 daily sunscreen" data-sku="SP-50" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select SPF 50 daily sunscreen"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-spf.jpg" alt=""><div><span>SPF 50 daily sunscreen</span><span class="table__sub">SP-50 · 50 ml</span></div></a></td>
+              <td>Skincare</td>
+              <td class="t-medium">$29.00</td>
+              <td class="t-medium">212<span class="table__sub">units</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for SPF 50 daily sunscreen"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="SPF 50 daily sunscreen duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-lc-05" data-row data-tags="active" data-category="Lashes and brows" data-name="Lash conditioning serum" data-sku="LC-05" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Lash conditioning serum"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-lash-serum.jpg" alt=""><div><span>Lash conditioning serum</span><span class="table__sub">LC-05 · 5 ml</span></div></a></td>
+              <td>Lashes and brows</td>
+              <td class="t-medium">$32.00</td>
+              <td class="t-medium">41<span class="table__sub">units</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Lash conditioning serum"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Lash conditioning serum duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-gs-02" data-row data-tags="active out" data-category="Tools" data-name="Rose quartz gua sha set" data-sku="GS-02" data-status="Out of stock">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Rose quartz gua sha set"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-gua-sha.jpg" alt=""><div><span>Rose quartz gua sha set</span><span class="table__sub">GS-02 · 2 pieces</span></div></a></td>
+              <td>Tools</td>
+              <td class="t-medium">$26.00</td>
+              <td class="t-medium">0<span class="table__sub">Out of stock</span></td>
+              <td><span class="badge badge--danger" data-status>Out of stock</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Rose quartz gua sha set"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Rose quartz gua sha set duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-bl-01" data-row data-tags="active" data-category="Lashes and brows" data-name="Brow lamination kit" data-sku="BL-01" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Brow lamination kit"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-brow-kit.jpg" alt=""><div><span>Brow lamination kit</span><span class="table__sub">BL-01 · Pro kit</span></div></a></td>
+              <td>Lashes and brows</td>
+              <td class="t-medium">$58.00</td>
+              <td class="t-medium">17<span class="table__sub">units</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Brow lamination kit"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Brow lamination kit duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-sm-01" data-row data-tags="draft" data-category="Accessories" data-name="Silk sleep mask" data-sku="SM-01" data-status="Draft">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Silk sleep mask"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-silk-mask.jpg" alt=""><div><span>Silk sleep mask</span><span class="table__sub">SM-01 · One size</span></div></a></td>
+              <td>Accessories</td>
+              <td class="t-medium">$22.00</td>
+              <td class="t-medium">—<span class="table__sub">Not published</span></td>
+              <td><span class="badge badge--neutral" data-status>Draft</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Silk sleep mask"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Silk sleep mask duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-gc-50" data-row data-tags="active" data-category="Gift cards" data-name="Gift card" data-sku="GC-50" data-status="Active">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Gift card"></td>
+              <td><a class="cell-product" href="st-02-product.html"><img class="thumb" src="assets/img/store/p-gift-card.jpg" alt=""><div><span>Gift card</span><span class="table__sub">GC-50 · Digital</span></div></a></td>
+              <td>Gift cards</td>
+              <td class="t-medium">$50.00</td>
+              <td class="t-medium">∞<span class="table__sub">Digital</span></td>
+              <td><span class="badge badge--success" data-status>Active</span></td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Gift card"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-02-product.html">Edit product</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Gift card duplicated as a draft">Duplicate</button><a class="dropdown__item" role="menuitem" href="st-05-inventory.html">Adjust stock</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-dialog="delete-dialog">Delete</button></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="7" class="filter-empty">No products match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#product-rows">9</span> of 48</span>
+          <div class="pagination__pages" data-chip-group>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title" data-state-open="delete" data-default-row="#row-sm-01">
+  <span class="dialog__icon dialog__icon--red"><span class="icon i-trash-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="delete-title">Delete <span data-fill="name">Silk sleep mask</span>?</h2>
+    <p class="dialog__desc">It will be removed from your store and hidden from new orders. Past orders keep their record. This can't be undone.</p>
+  </div>
+  <div class="inset-box inset-box--col">
+    <div class="kv"><span>Product</span><span><span data-fill="name">Silk sleep mask</span> · <span data-fill="sku">SM-01</span></span></div>
+    <div class="kv"><span>Status</span><span data-fill="status">Draft</span></div>
+    <div class="kv"><span>Open orders</span><span>None</span></div>
+  </div>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Keep product</button>
+    <button class="btn btn--dark btn--icon-left" type="button" data-dialog-close data-row-remove="{name} deleted"><span class="icon i-trash" aria-hidden="true"></span>Delete product</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

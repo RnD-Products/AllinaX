@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Home · Launch checklist · AllinaX</title>
+  <!-- Figma: HM-02 · Home · Launch checklist (536:100539), 1600x935 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .hm2-row-top { grid-template-columns: 1fr 400px; align-items: start; }
+    .hm2-row-locked { grid-template-columns: repeat(3, 1fr); }
+    .hm2-preview { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--radius-3xl); background: var(--color-white); }
+    .hm2-preview__logo { width: 135.85px; height: 44px; position: relative; }
+    .hm2-preview__logo img { position: absolute; top: 6.85%; left: 0; width: 100.42%; height: 85.01%; }
+  </style>
+</head>
+<body data-active="home">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Welcome to your Dashboard</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="mn-05-invoice.html"><span class="icon i-file-text" aria-hidden="true"></span>Create invoice</a>
+        <a class="btn btn--primary btn--icon-left" href="bk-04-new.html"><span class="icon i-plus" aria-hidden="true"></span>New booking</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="grid hm2-row-top" aria-label="Launch">
+        <!-- Launch checklist card -->
+        <article class="card card--lg">
+          <div class="card__header items-start">
+            <div class="card__title-group">
+              <h2 class="card__heading">Launch checklist</h2>
+              <p class="card__subtitle">Finish these steps to open your business to customers.</p>
+            </div>
+            <span class="badge badge--attention">4 of 7 done</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="4" aria-label="Launch progress"><div class="progress__fill" style="width:260px"></div></div>
+          <ol class="stack">
+              <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Create your account</span><span class="t-body-s c-muted">Verified with Google</span></span></li>
+              <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Brand kit ready</span><span class="t-body-s c-muted">Logo, colours and fonts set</span></span></li>
+              <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Add your first service</span><span class="t-body-s c-muted">Hydra facial · 60 min</span></span></li>
+              <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Set your availability</span><span class="t-body-s c-muted">Mon to Sat, 9 am to 6 pm</span></span></li>
+              <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Add your first product</span><span class="t-body-s c-muted">Sell skincare online or in person</span></span><a class="btn btn--dark btn--md" href="st-02-product.html">Add product</a></li>
+              <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Set up payments</span><span class="t-body-s c-muted">Get paid by card and bank transfer</span></span><a class="btn btn--dark btn--md" href="se-04-payments.html">Set up</a></li>
+              <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Publish your business page</span><span class="t-body-s c-muted">Share your link and start taking bookings</span></span><button class="btn btn--dark btn--md" type="button" data-dialog-open="publish-dialog">Publish</button></li>
+          </ol>
+        </article>
+
+        <div class="stack gap-8">
+          <article class="card card--lg">
+            <div class="card__header items-start">
+              <div class="card__title-group">
+                <h2 class="card__heading">Your business page</h2>
+                <p class="card__subtitle">Preview of what customers will see.</p>
+              </div>
+              <span class="badge badge--neutral">Not published</span>
+            </div>
+            <div class="hm2-preview">
+              <span class="hm2-preview__logo"><img src="assets/img/logo-allinax.svg" alt="AllinaX"></span>
+              <p class="t-title-l">Glow, simplified.</p>
+              <p class="t-mono-s c-ink">allinax.studio</p>
+            </div>
+            <button class="btn btn--dark btn--block" type="button" data-dialog-open="publish-dialog">Publish page</button>
+          </article>
+
+          <article class="card card--lg">
+            <div class="card__header items-start">
+              <div class="card__title-group">
+                <h2 class="card__heading">AI tip</h2>
+                <p class="card__subtitle">Next best step</p>
+              </div>
+              <span class="badge badge--info">New</span>
+            </div>
+            <p class="t-body-m c-body">Adding one product before you publish lifts first-week sales. Your AI-drafted items are ready to review.</p>
+            <a class="btn btn--secondary btn--block" href="st-01-products.html">Review drafted items</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid hm2-row-locked" aria-label="Metrics unlock after launch">
+        <article class="card card--lg card--muted" style="gap:14px" aria-label="Revenue Today (locked)"><h2 class="t-card-title">Revenue today</h2><p class="t-num-l">—</p><p class="t-body-s">Unlocks after your first sale</p></article>
+        <article class="card card--lg card--muted" style="gap:14px" aria-label="Bookings Today (locked)"><h2 class="t-card-title">Bookings today</h2><p class="t-num-l">—</p><p class="t-body-s">Unlocks after you publish</p></article>
+        <article class="card card--lg card--muted" style="gap:14px" aria-label="Business Health (locked)"><h2 class="t-card-title">Business health</h2><p class="t-num-l">—</p><p class="t-body-s">Unlocks after 7 days of data</p></article>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Derived interaction (no Figma prototype link): publish confirmation, built with the shared Dialog -->
+<dialog class="dialog" id="publish-dialog" aria-labelledby="publish-title">
+  <span class="dialog__icon"><span class="icon icon--20 i-globe-20 c-white" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="publish-title">Publish your business page?</h2>
+    <p class="dialog__desc">Customers will be able to find allinax.studio and book with you. You can unpublish at any time.</p>
+  </div>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-dialog-close data-toast="Business page published"><span class="icon i-check" aria-hidden="true"></span>Publish</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

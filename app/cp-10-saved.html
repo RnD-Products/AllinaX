@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Payment methods · Customer portal · AllinaX</title>
+  <!-- Figma: CP-10 · Saved payment methods (536:82948), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="payments">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-13-profile.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to profile</a>
+    <div class="page-title"><h1 class="t-title-l">Payment methods</h1><p class="t-body-m">Cards you saved for faster checkout and invoices.</p></div>
+    <section class="card cp-card">
+      <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Saved cards</h2><p class="card-head__sub" data-card-count>2 cards</p></div><button class="btn btn--primary btn--md btn--icon-left" type="button" data-dialog-open="card-dialog"><span class="icon i-plus" aria-hidden="true"></span>Add a card</button></div>
+      <div class="cp-list cp-list--last-open" data-cp-cards><div class="cp-item" data-card data-default data-name="Visa ending 4242"><span class="cp-thumb cp-thumb--inset"><span class="icon i-credit-card-24 icon--24" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">Visa ending 4242</span><span class="cp-item__sub">Expires 08/28</span></div><span class="cp-card-actions"></span></div><div class="cp-item" data-card data-name="Mastercard ending 1881"><span class="cp-thumb cp-thumb--inset"><span class="icon i-credit-card-24 icon--24" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">Mastercard ending 1881</span><span class="cp-item__sub">Expires 02/27</span></div><span class="cp-card-actions"></span></div></div>
+      <p class="cp-note">Card numbers are stored by our payment provider. We only keep the last four digits.</p>
+    </section>
+  </main>
+</div>
+<dialog class="dialog dialog--wide cp-dialog" id="card-dialog" aria-labelledby="card-title" data-state-open="add-card">
+  <form class="stack gap-8" data-validate data-cp-card autocomplete="off">
+    <div class="cp-dialog__head"><h2 class="t-title-s" id="card-title">Add a card</h2><p class="t-body-s c-muted">Saved securely with our payment provider</p></div>
+    <div class="field"><label class="field__label" for="card-name">Name on card</label><input class="input" id="card-name" placeholder="Sofia Lindqvist" required data-label="Name on card" autocomplete="off"></div>
+    <div class="field"><label class="field__label" for="card-number">Card number</label><input class="input" id="card-number" placeholder="4242 4242 4242 4242" inputmode="numeric" required data-label="Card number" autocomplete="off" data-card-number></div>
+    <div class="cp-two">
+      <div class="field"><label class="field__label" for="card-expiry">Expiry</label><input class="input" id="card-expiry" placeholder="08 / 28" inputmode="numeric" required data-label="Expiry" autocomplete="off" data-card-expiry></div>
+      <div class="field"><label class="field__label" for="card-cvc">CVC</label><input class="input" id="card-cvc" placeholder="123" inputmode="numeric" required data-label="CVC" autocomplete="off" data-card-cvc></div>
+    </div>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-check" aria-hidden="true"></span>Save card</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

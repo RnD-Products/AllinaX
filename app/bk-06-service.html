@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Service editor · Bookings · AllinaX</title>
+  <!-- Figma: BK-06 · Service editor (536:98753), 1600x1496. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* Figma BK-06: staff rows are 68px plus a 1px rule, 8px apart */
+    [aria-label="Who can perform this"] .row-list > label:not(:last-child) { min-height: 69px !important; }
+    .card--bordered.card--p24 { padding: 23px; } /* this frame lays out with the 1px stroke inside the 24px padding */
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="bk-05-services.html"><span class="icon i-plus" aria-hidden="true"></span>Services</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Service duplicated"><span class="icon i-download" aria-hidden="true"></span>Duplicate</button><button class="btn btn--primary btn--icon-left" type="submit" form="service-form"><span class="icon i-plus" aria-hidden="true"></span>Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab is-active" href="bk-05-services.html" aria-current="page">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <form class="split split--460" id="service-form" data-validate data-success-toast="Service saved" aria-label="Edit service">
+        <div class="col">
+          <section class="card card--bordered card--p24 gap-9" aria-label="Basics">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Basics</h2><p class="card-head__sub">Name and description customers see</p></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="sv-name">Service name</label><input class="input" id="sv-name" value="Hydrafacial" required data-label="Service name" data-mirror="#pv-name"></div><div class="field"><label class="field__label" for="sv-cat">Category</label><select class="input select" id="sv-cat"><option>Facials</option><option>Massage</option><option>Brows &amp; lashes</option><option>Nails</option></select></div></div>
+            <div class="field"><label class="field__label" for="sv-desc">Description</label><input class="input" id="sv-desc" value="Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types." data-mirror="#pv-desc"></div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Duration and pricing">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Duration and pricing</h2><p class="card-head__sub">How long it takes and what it costs</p></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="sv-dur">Duration</label><select class="input select" id="sv-dur"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option></select></div><div class="field"><label class="field__label" for="sv-buf">Buffer after</label><select class="input select" id="sv-buf"><option>None</option><option>5 min</option><option selected>10 min</option><option>15 min</option></select></div><div class="field"><label class="field__label" for="sv-price">Price</label><input class="input" id="sv-price" type="text" value="$150.00" data-mirror="#pv-price"></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="sv-dep">Deposit</label><select class="input select" id="sv-dep"><option>Fixed amount</option><option>Percentage</option><option>No deposit</option></select></div><div class="field"><label class="field__label" for="sv-depamt">Deposit amount</label><input class="input" id="sv-depamt" type="text" value="$40.00"></div><div class="field"><label class="field__label" for="sv-bal">Balance due</label><select class="input select" id="sv-bal"><option>At the appointment</option><option>24 h before</option></select></div></div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Who can perform this" data-check-scope>
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Who can perform this</h2><p class="card-head__sub">Customers can pick any selected person, or “first available”</p></div><span class="badge" data-checked-count data-format="{n} of {t} selected">2 of 3 selected</span></div>
+            <div class="row-list row-list--last" data-check-count style="margin-top:4px;gap:8px">
+              <label class="row gap-7" style="min-height:68px;cursor:pointer"><input class="checkbox checkbox--ink" type="checkbox" checked aria-label="Maya Chen"><img class="avatar" src="assets/img/avatar-maya.png" alt=""><span class="stack gap-1 flex-1"><span class="t-body-m-medium">Maya Chen</span><span class="t-body-s c-muted">Owner · Esthetician</span></span><span class="t-body-s c-muted">Uses service price</span></label>
+              <label class="row gap-7" style="min-height:68px;cursor:pointer"><input class="checkbox checkbox--ink" type="checkbox" checked aria-label="Nina Brooks"><span class="avatar avatar--initials avatar--orange">NB</span><span class="stack gap-1 flex-1"><span class="t-body-m-medium">Nina Brooks</span><span class="t-body-s c-muted">Esthetician</span></span><span class="t-body-s c-muted">Uses service price</span></label>
+              <label class="row gap-7" style="min-height:68px;cursor:pointer"><input class="checkbox checkbox--ink" type="checkbox" aria-label="Tom Alvarez"><span class="avatar avatar--initials avatar--lilac">TA</span><span class="stack gap-1 flex-1"><span class="t-body-m-medium">Tom Alvarez</span><span class="t-body-s c-muted">Massage therapist</span></span><span class="t-body-s c-muted">Not available</span></label>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-9" aria-label="Booking rules">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking rules</h2><p class="card-head__sub">Control how customers can book this service</p></div></div>
+            <div class="form-row"><div class="field"><label class="field__label" for="sv-notice">Minimum notice</label><select class="input select" id="sv-notice"><option>2 hours</option><option selected>4 hours</option><option>12 hours</option><option>24 hours</option></select></div><div class="field"><label class="field__label" for="sv-ahead">Book up to</label><select class="input select" id="sv-ahead"><option>30 days ahead</option><option selected>60 days ahead</option><option>90 days ahead</option></select></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Bookable online"><span class="toggle-row__text"><span class="toggle-row__title">Bookable online</span><span class="toggle-row__sub">Shows on your booking page and widget</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Require approval"><span class="toggle-row__text"><span class="toggle-row__title">Require approval</span><span class="toggle-row__sub">You confirm each request before it is booked</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Offer add-ons"><span class="toggle-row__text"><span class="toggle-row__title">Offer add-ons</span><span class="toggle-row__sub">Let customers add extras such as LED mask</span></span></label>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--bordered card--p24 gap-8" aria-label="Booking page preview">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking page preview</h2><p class="card-head__sub">What customers see</p></div></div>
+            <div class="inset-box" style="padding:20px">
+              <div class="stack gap-7 flex-1" style="padding:20px;border-radius:16px;background:var(--color-white)">
+                <div class="row gap-6"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-title-s" id="pv-name">Hydrafacial</span><span class="t-body-s c-muted">60 min · with Maya Chen</span></div><span class="t-title-s" id="pv-price">$150</span></div>
+                <p class="t-body-m c-muted" id="pv-desc">Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types.</p>
+                <div class="row justify-between"><span class="badge badge--warning">$40 deposit</span><button class="btn btn--dark btn--md" type="button" data-toast="This is a preview">Book now</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="card card--bordered card--p24 gap-8" aria-label="Status">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Status</h2></div><span class="badge badge--success">Live</span></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Show on booking page"><span class="toggle-row__text"><span class="toggle-row__title">Show on booking page</span><span class="toggle-row__sub">Visible to everyone with your link</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Feature at the top"><span class="toggle-row__text"><span class="toggle-row__title">Feature at the top</span><span class="toggle-row__sub">Pin to the first row</span></span></label>
+          </section>
+          <section class="card card--bordered card--p24 gap-8" aria-label="Intake questions">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake questions</h2><p class="card-head__sub">Asked when someone books this service</p></div></div>
+            <div id="intake-rows" class="stack gap-4">
+              <div class="inset-box" style="padding:14px" data-row><span class="icon-circle icon-circle--40" style="width:36px;height:36px"><span class="icon i-check-list-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-body-m-medium">Skin type and allergies</span><span class="t-body-s c-muted">2 questions · required</span></div><a class="btn btn--secondary btn--md" href="bk-08-policies.html">Edit</a></div>
+              <template id="tpl-intake"><div class="inset-box" style="padding:14px" data-row><span class="icon-circle icon-circle--40" style="width:36px;height:36px"><span class="icon i-check-list-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-body-m-medium">Preferred pressure</span><span class="t-body-s c-muted">1 question · optional</span></div><button class="btn btn--secondary btn--md" type="button" data-remove-row="Question detached">Remove</button></div></template>
+            </div>
+            <button class="btn btn--secondary btn--icon-left btn--block" type="button" data-add-row="#tpl-intake" data-add-toast="Question attached"><span class="icon i-plus" aria-hidden="true"></span>Attach another question</button>
+          </section>
+          <section class="card card--bordered card--p24 gap-6" aria-label="Archive service">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Archive service</h2><p class="card-head__sub">Hides it from booking. Past bookings stay.</p></div></div>
+            <button class="btn btn--secondary btn--icon-left btn--block" type="button" data-toast="Service archived"><span class="icon i-trash" aria-hidden="true"></span>Archive service</button>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

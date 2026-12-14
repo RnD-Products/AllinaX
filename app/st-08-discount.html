@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Discount editor · Store · AllinaX</title>
+  <!-- Figma: ST-08 · Discount editor (536:92489), 1600x1628. Generated layout; shared classes live in css/app.css (sections 10-11). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-active="store">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Store</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary" href="st-07-discounts.html">Discard</a><button class="btn btn--primary btn--icon-left" type="submit" form="discount-form"><span class="icon i-plus" aria-hidden="true"></span>Save discount</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Store sections"><a class="tabs__tab" href="st-01-products.html">Products</a><a class="tabs__tab" href="st-03-orders.html">Orders</a><a class="tabs__tab" href="st-05-inventory.html">Inventory</a><a class="tabs__tab" href="st-06-shipping.html">Shipping</a><a class="tabs__tab is-active" href="st-07-discounts.html" aria-current="page">Discounts</a><a class="tabs__tab" href="st-09-couriers.html">Couriers</a></nav>
+      <form class="split split--460" id="discount-form" data-validate data-discount-form novalidate>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Type and code">
+            <div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-s">Type and code</h2><p class="card-head__sub">How customers get this discount</p></div></div>
+            <div class="field"><label class="field__label" for="d-name">Discount name</label><input class="input" id="d-name" value="Summer glow sale" required data-label="Discount name" data-sum="name"></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="d-type">Type</label><select class="input select" id="d-type" data-sum="type"><option selected>Percentage off</option><option>Fixed amount off</option><option>Free shipping</option><option>Buy X get Y</option></select></div>
+              <div class="field"><label class="field__label" for="d-code">Discount code</label><input class="input" id="d-code" value="SUMMER20" required data-label="Discount code" data-sum="code" style="text-transform:uppercase"></div>
+            </div>
+            <div><button class="btn btn--ghost btn--icon-left" type="button" data-generate-code="#d-code"><span class="icon i-sparkles" aria-hidden="true"></span>Generate code</button></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Value">
+            <div class="row gap-6"><span class="step-num">2</span><div class="card-head__text"><h2 class="t-title-s">Value</h2><p class="card-head__sub">What the customer saves</p></div></div>
+            <div class="form-row">
+              <div class="field" data-value-field><label class="field__label" for="d-value" data-value-label>Percentage</label><input class="input" id="d-value" value="20%" inputmode="decimal" data-sum="value"></div>
+              <div class="field"><label class="field__label" for="d-applies">Applies to</label><select class="input select" id="d-applies" data-sum="applies"><option>Collection · Summer glow</option><option>All products</option><option>Product · Hydra glow serum</option><option>Collection · Bestsellers</option></select></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Combine with other discounts"><span class="toggle-row__text"><span class="toggle-row__title">Combine with other discounts</span><span class="toggle-row__sub">Can be used together with free shipping codes</span></span></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Requirements">
+            <div class="row gap-6"><span class="step-num">3</span><div class="card-head__text"><h2 class="t-title-s">Requirements</h2><p class="card-head__sub">Who can use it and when</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="d-customers">Customers</label><select class="input select" id="d-customers" data-sum="customers"><option>Everyone</option><option>Returning customers</option><option>First-time customers</option><option>Members only</option></select></div>
+              <div class="field"><label class="field__label" for="d-min">Minimum order</label><input class="input" id="d-min" type="text" value="$40.00" inputmode="decimal"></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Limit to one use per customer"><span class="toggle-row__text"><span class="toggle-row__title">Limit to one use per customer</span><span class="toggle-row__sub">Checked by email address at checkout</span></span></label>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Usage limit">
+            <div class="row gap-6"><span class="step-num">4</span><div class="card-head__text"><h2 class="t-title-s">Usage limit</h2><p class="card-head__sub">Cap total redemptions</p></div></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Limit total uses" data-reveal="#d-max-wrap"><span class="toggle-row__text"><span class="toggle-row__title">Limit total uses</span><span class="toggle-row__sub">The code stops working when the limit is reached</span></span></label>
+            <div id="d-max-wrap"><div class="field"><label class="field__label" for="d-max">Maximum uses</label><input class="input" id="d-max" type="text" value="200" inputmode="numeric"></div></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Active dates">
+            <div class="row gap-6"><span class="step-num">5</span><div class="card-head__text"><h2 class="t-title-s">Active dates</h2><p class="card-head__sub">When the discount runs</p></div></div>
+            <div class="form-row">
+              <div class="field"><label class="field__label" for="d-start">Start date</label><select class="input select" id="d-start" data-sum="dates"><option>Mon 1 Jun 2026</option><option>Mon 1 Dec 2026</option><option>Fri 27 Nov 2026</option></select></div>
+              <div class="field"><label class="field__label" for="d-start-time">Start time</label><select class="input select" id="d-start-time"><option>9:00 am</option><option>12:00 am</option><option>12:00 pm</option></select></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Set an end date" data-reveal="#d-end-wrap" data-sum="dates"><span class="toggle-row__text"><span class="toggle-row__title">Set an end date</span><span class="toggle-row__sub">The code stops working automatically</span></span></label>
+            <div class="form-row" id="d-end-wrap">
+              <div class="field"><label class="field__label" for="d-end">End date</label><select class="input select" id="d-end" data-sum="dates"><option>Mon 30 Nov 2026</option><option>Thu 31 Dec 2026</option><option>Sun 31 Jan 2027</option></select></div>
+              <div class="field"><label class="field__label" for="d-end-time">End time</label><select class="input select" id="d-end-time"><option>11:59 pm</option><option>9:00 am</option><option>12:00 pm</option></select></div>
+            </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Summary">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Summary</h2></div><span class="badge badge--neutral" data-sum-status>Draft</span></div>
+            <div class="stack gap-9"><div class="line"><span>Name</span><span class="t-medium" data-sum-out="name">Summer glow sale</span></div><div class="line"><span>Code</span><span class="t-medium" data-sum-out="code">SUMMER20</span></div><div class="line"><span>Type</span><span class="t-medium" data-sum-out="type">Percentage off</span></div><div class="line"><span>Value</span><span class="t-medium" data-sum-out="value">20%</span></div><div class="line"><span>Applies to</span><span class="t-medium" data-sum-out="applies">Summer glow</span></div><div class="line"><span>Dates</span><span class="t-medium" data-sum-out="dates">1 Jun – 30 Nov</span></div></div>
+            <div class="divider"></div>
+            <div class="line line--ink"><span>Reach</span><span class="t-medium" data-sum-out="reach">About 1,240 customers</span></div>
+            <div class="stack gap-4">
+              <button class="btn btn--primary btn--block btn--icon-left" type="submit" form="discount-form" data-activate><span class="icon i-check" aria-hidden="true"></span>Activate discount</button>
+              <button class="btn btn--ghost btn--block" type="submit" form="discount-form">Save as draft</button>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="At checkout">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">At checkout</h2><p class="card-head__sub">How customers see it</p></div></div>
+            <div class="inset-box inset-box--col inset-box--white">
+              <div class="line"><span>Subtotal</span><span class="t-medium">$82.00</span></div>
+              <div class="line"><span data-sum-out="code">SUMMER20</span><span class="t-medium" data-sum-out="saving">−$16.40</span></div>
+              <div class="divider"></div>
+              <div class="line line--ink"><span>Total</span><span class="t-medium" data-sum-out="total">$65.60</span></div>
+            </div>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

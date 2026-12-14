@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Quote Q-0311 · Money · AllinaX</title>
+  <!-- Figma: MN-19 · Quote detail (536:89586), 1600x1143 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money" data-sent-toast="Quote sent · the customer can accept it online">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" data-quote-duplicate>Duplicate</button><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Q-0311.pdf downloaded"><span class="icon i-download" aria-hidden="true"></span>Download PDF</button><button class="btn btn--primary btn--icon-left" type="button" data-quote-convert><span class="icon i-plus" aria-hidden="true"></span><span data-convert-label>Convert to invoice</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab is-active" href="mn-11-quotes.html" aria-current="page">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <div class="split split--460" data-quote-detail data-quote-id="Q-0311">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Quote Q-0311">
+            <div class="card-head"><div class="card-head__text gap-2"><h2 class="t-title-s">Q-0311</h2><p class="card-head__sub">Issued Fri 20 Nov 2026 · Expires Fri 4 Dec 2026</p></div><div class="row gap-5"><span class="badge badge--attention" data-quote-badge>Expires soon</span><span class="badge badge--info">Viewed 2×</span></div></div>
+            <div class="stack quote-lines"><div class="order-item"><span class="icon-thumb icon-thumb--yellow"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="order-item__text"><span class="t-body-m-medium">Consulting retainer — November</span><span class="t-body-s c-muted">Monthly strategy sessions · 4 hrs</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$480.00</span></div><div class="order-item"><span class="icon-thumb icon-thumb--orange"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="order-item__text"><span class="t-body-m-medium">Brand workshop (half-day)</span><span class="t-body-s c-muted">On-site · 25 Nov</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$160.00</span></div></div>
+            <div class="stack gap-5">
+              <div class="line"><span>Subtotal</span><span class="t-medium">$640.00</span></div>
+              <div class="line"><span>Discount</span><span class="t-medium">$0.00</span></div>
+              <div class="line"><span>Tax · 0%</span><span class="t-medium">$0.00</span></div>
+              <div class="line line--total" style="align-items:center"><span>Quote total</span><span class="t-num-l">$640.00</span></div>
+            </div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Activity">
+            <div class="card-head"><div class="card-head__text gap-2"><h2 class="t-title-s">Activity</h2><p class="card-head__sub">Everything that has happened to this quote.</p></div><span class="badge badge--attention" data-quote-next>Next: follow-up</span></div>
+            <div class="fulfil fulfil--timeline">
+              <div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Quote created</span><span class="t-body-s c-muted">Fri 20 Nov · 09:12 · by Maya Chen</span></div></div>
+              <div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Sent to customer</span><span class="t-body-s c-muted">Email to sofia.l@mail.com · Fri 20 Nov</span></div></div>
+              <div class="fulfil__step" data-quote-step="viewed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Viewed by customer</span><span class="t-body-s c-muted" data-step-sub>Opened 2× · last Mon 23 Nov</span></div><button class="btn btn--dark btn--md" type="button" data-quote-followup>Send follow-up</button></div>
+              <div class="fulfil__step is-due" data-quote-step="accepted"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Customer accepts</span><span class="t-body-s c-muted" data-step-sub>Waiting for Sofia to accept</span></div><button class="btn btn--secondary btn--md btn--icon-left" type="button" data-step-action data-quote-accept><span class="icon i-plus" aria-hidden="true"></span>Mark accepted</button></div>
+              <div class="fulfil__step is-goal" data-quote-step="converted"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Converted to invoice</span><span class="t-body-s c-muted" data-step-sub>Creates a draft invoice</span></div></div>
+            </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Customer">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Customer</h2></div><span class="badge badge--info">Returning · 4 invoices</span></div>
+            <div class="row gap-6" style="align-items:flex-start"><span class="avatar avatar--crop avatar--44"><img src="assets/img/money/sofia.png" alt="" style="width:100%;height:133.33%;left:0;top:-1.28%"></span><div class="stack gap-1"><span class="t-body-m-medium">Sofia Lindqvist</span><span class="t-body-s c-muted">sofia.l@mail.com</span><span class="t-body-s c-muted">+1 415 555 0132</span></div></div>
+            <div><a class="btn btn--secondary btn--md" href="cu-02-customer.html">View customer</a></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Accept link">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Accept link</h2></div></div>
+            <div class="stack gap-1 t-body-m"><button class="quote-link" type="button" data-copy="https://allinax.app/quote/q-0311" title="Copy link">allinax.app/quote/q-0311</button><span>Customer can accept or decline online</span><span data-link-state>Active until Fri 4 Dec</span><span>Closes automatically once accepted</span></div>
+            <div class="divider"></div>
+            <div class="line"><span>Deposit</span><span class="t-medium">25% on acceptance</span></div>
+            <div class="line"><span>Reminders</span><span class="t-medium">Auto · 2 days before expiry</span></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Status">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Status</h2></div><span class="badge badge--attention" data-quote-status>Awaiting reply</span></div>
+            <div class="line"><span>Quote total</span><span class="t-medium">$640.00</span></div>
+            <div class="line"><span>Deposit due</span><span class="t-medium">$160.00</span></div>
+            <div class="line line--ink"><span>Expires on</span><span class="t-medium">Fri 4 Dec 2026</span></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Internal note">
+            <div class="card-head"><div class="card-head__text gap-2"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
+            <div class="field"><label class="field__label" for="q-note">Note</label><textarea class="input" id="q-note" rows="3" data-note-save>Sofia asked about a half-day workshop add-on. Chase on 2 Dec if no reply.</textarea></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

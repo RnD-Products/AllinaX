@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>My bookings · Customer portal · AllinaX</title>
+  <!-- Figma: CP-03 · My bookings (536:83861), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">My bookings</h1><p class="t-body-m">Everything you have booked with Maya Chen’s Studio.</p></div>
+    <div class="cp-filters" data-filter-group="#booking-cards"><button class="chip" type="button" aria-pressed="true" data-filter="upcoming">Upcoming<span class="chip__count">2</span></button><button class="chip" type="button" aria-pressed="false" data-filter="past">Past<span class="chip__count">5</span></button><button class="chip" type="button" aria-pressed="false" data-filter="cancelled">Cancelled<span class="chip__count">1</span></button></div>
+    <div class="cp-cols cp-cols--24" id="booking-cards" data-filter-value="upcoming">
+      <section class="card cp-card" data-tags="upcoming">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Upcoming</h2><p class="card-head__sub">2 visits</p></div></div>
+        <div class="cp-list cp-list--open"><div class="cp-item" data-cp-cancelled-target><span class="cp-date cp-date--white"><span class="cp-date__month">DEC</span><span class="cp-date__day">2</span></span><div class="cp-item__text"><span class="cp-item__title">Signature facial</span><span class="cp-item__sub">Wed 2 Dec · 10:30 · with Maya Chen · $120</span></div><span class="badge badge--success">Confirmed</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View details</a></div><div class="cp-item"><span class="cp-date cp-date--white"><span class="cp-date__month">DEC</span><span class="cp-date__day">14</span></span><div class="cp-item__text"><span class="cp-item__title">Deep tissue massage</span><span class="cp-item__sub">Mon 14 Dec · 14:00 · with Jonas Weber · $95</span></div><span class="badge badge--info">Deposit paid</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View details</a></div></div>
+      </section>
+      <section class="card cp-card" data-tags="upcoming past">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Past visits</h2><p class="card-head__sub">Most recent first</p></div></div>
+        <div class="cp-list cp-list--open"><div class="cp-item"><span class="cp-date cp-date--white"><span class="cp-date__month">NOV</span><span class="cp-date__day">20</span></span><div class="cp-item__text"><span class="cp-item__title">Brow lamination</span><span class="cp-item__sub">Fri 20 Nov · 12:00 · with Amira Khan · $70</span></div><span class="badge badge--inset">Completed</span><button class="btn btn--primary btn--md btn--icon-left" type="button" data-dialog-open="review-dialog" data-review-open><span class="icon i-star" aria-hidden="true"></span>Leave a review</button></div><div class="cp-item"><span class="cp-date cp-date--white"><span class="cp-date__month">NOV</span><span class="cp-date__day">6</span></span><div class="cp-item__text"><span class="cp-item__title">Signature facial</span><span class="cp-item__sub">Fri 6 Nov · 10:30 · with Maya Chen · $120</span></div><span class="badge badge--inset">Completed</span><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Booking opens on the studio’s booking page"><span class="icon i-calendar" aria-hidden="true"></span>Book again</button></div></div>
+      </section>
+      <section class="card cp-card" data-tags="cancelled" hidden>
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Cancelled</h2><p class="card-head__sub">1 visit</p></div></div>
+        <div class="cp-list cp-list--open"><div class="cp-item"><span class="cp-date cp-date--white"><span class="cp-date__month">NOV</span><span class="cp-date__day">28</span></span><div class="cp-item__text"><span class="cp-item__title">Gel manicure</span><span class="cp-item__sub">Sat 28 Nov · 14:30 · with Priya Nair · $45</span></div><span class="badge badge--danger">Cancelled</span><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Booking opens on the studio’s booking page"><span class="icon i-calendar" aria-hidden="true"></span>Book again</button></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide cp-dialog" id="review-dialog" aria-labelledby="review-title" data-state-open="review">
+  <form class="stack gap-8" data-validate data-cp-review>
+    <div class="cp-dialog__head"><h2 class="t-title-s" id="review-title">How was your visit?</h2><p class="t-body-s c-muted">Brow lamination · Fri 20 Nov with Amira Khan</p></div>
+    <div class="stack gap-4"><div class="cp-rating" role="radiogroup" aria-label="Rating" data-rating><button class="chip chip--white" type="button" role="radio" aria-checked="false" aria-pressed="false" data-value="1">1 ★</button><button class="chip chip--white" type="button" role="radio" aria-checked="false" aria-pressed="false" data-value="2">2 ★</button><button class="chip chip--white" type="button" role="radio" aria-checked="false" aria-pressed="false" data-value="3">3 ★</button><button class="chip chip--white" type="button" role="radio" aria-checked="false" aria-pressed="false" data-value="4">4 ★</button><button class="chip chip--white" type="button" role="radio" aria-checked="true" aria-pressed="true" data-value="5">5 ★</button></div><p class="field__hint c-red" data-rating-hint hidden>Choose a rating from 1 to 5 stars.</p></div>
+    <div class="field"><label class="field__label" for="review-text">Your review</label><textarea class="input" id="review-text" rows="3" placeholder="Amira was careful and quick. The result looks natural." data-review-text></textarea></div>
+    <p class="cp-note">Reviews are public on the Maya Chen’s Studio page.</p>
+    <div class="dialog__actions">
+      <button class="btn btn--white" type="button" data-dialog-close>Not now</button>
+      <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-check" aria-hidden="true"></span>Post review</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

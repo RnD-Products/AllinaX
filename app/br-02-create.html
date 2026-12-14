@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Create logo · Brand · AllinaX</title>
+  <!-- Figma: BR-02 · Create logo (536:99428), 1600x1000. Shared classes in css/app.css, Brand parts in css/brand.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/brand.css">
+</head>
+<body data-active="brand">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Brand</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary" type="button" data-dialog-open="upload-dialog">Upload logo</button><button class="btn btn--secondary" type="button" data-download="Asset pack (9 files, ZIP)">Download assets</button><a class="btn btn--primary" href="br-07-brand.html">Export guide</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Brand sections"><a class="tabs__tab" href="br-01-brand.html">Overview</a><a class="tabs__tab is-active" href="br-02-create.html" aria-current="page">Logo</a><a class="tabs__tab" href="br-03-colours.html">Colours</a><a class="tabs__tab" href="br-04-typography.html">Typography</a><a class="tabs__tab" href="br-05-voice.html">Voice</a><a class="tabs__tab" href="br-06-asset.html">Assets</a><a class="tabs__tab" href="br-07-brand.html">Guide</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--lg" aria-label="Logo concepts">
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Logo concepts</h2><p class="card-head__sub">Pick the one that feels most like you. You can regenerate any time.</p></div><span class="badge badge--info" data-concept-count>6 options</span></div>
+            <div class="concepts" role="group" aria-label="Logo concepts" data-concepts aria-live="polite"><button class="concept pick-card" type="button" aria-pressed="false" data-concept="2" data-concept-name="Leaf"><span class="concept__art"><span class="shape-leaf"></span></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 2 · Leaf</span></span></button><button class="concept pick-card" type="button" aria-pressed="true" data-concept="1" data-concept-name="Orbit"><span class="concept__art"><img src="assets/img/brand/logo-orbit.svg" width="56" height="56" alt=""></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 1 · Orbit</span></span></button><button class="concept pick-card" type="button" aria-pressed="false" data-concept="3" data-concept-name="Drop"><span class="concept__art"><span class="shape-drop"></span></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 3 · Drop</span></span></button><button class="concept pick-card" type="button" aria-pressed="false" data-concept="4" data-concept-name="Overlap"><span class="concept__art"><img src="assets/img/brand/logo-overlap.svg" width="64" height="40" alt=""></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 4 · Overlap</span></span></button><button class="concept pick-card" type="button" aria-pressed="false" data-concept="5" data-concept-name="Bars"><span class="concept__art"><span class="shape-bars"><span></span><span></span><span></span></span></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 5 · Bars</span></span></button><button class="concept pick-card" type="button" aria-pressed="false" data-concept="6" data-concept-name="Monogram"><span class="concept__art"><span class="shape-mono t-title-m">A</span></span><span class="concept__names"><span class="t-title-s concept__name" data-concept-word>AllinaX</span><span class="t-mono-s concept__meta">Concept 6 · Monogram</span></span></button></div>
+          </section>
+        </div>
+        <div class="col">
+          <form class="card card--lg" aria-label="Describe your logo" data-logo-form novalidate>
+            <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Describe your logo</h2><p class="card-head__sub">The AI uses this to draft new concepts.</p></div></div>
+            <div class="field"><label class="field__label" for="lg-name">Business name</label><input class="input" id="lg-name" value="AllinaX Studio" required maxlength="40" data-msg-required="Add your business name to draft concepts" data-logo-name></div>
+            <div class="field"><label class="field__label" for="lg-style">Style</label><select class="input select" id="lg-style" data-logo-style><option selected>Minimal and friendly</option><option>Bold and modern</option><option>Elegant and calm</option><option>Playful and bright</option></select></div>
+            <div class="field"><label class="field__label" for="lg-idea">Icon idea</label><input class="input" id="lg-idea" value="Soft drop or leaf" maxlength="60" data-logo-idea></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Include wordmark" data-logo-wordmark><span class="toggle-row__text"><span class="toggle-row__title">Include wordmark</span><span class="toggle-row__sub">Show the business name next to the mark.</span></span></label>
+            <div class="dialog__actions"><button class="btn btn--white" type="button" data-logo-regenerate>Regenerate</button><button class="btn btn--dark" type="button" data-logo-apply>Use this logo</button></div>
+          </form>
+          <section class="card card--lg" aria-label="AI credits">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">AI credits</h2></div><span class="badge badge--neutral">Free plan</span></div>
+            <div class="line"><span>Regenerations today</span><span class="t-medium" data-credits>3 left</span></div>
+            <div class="line"><span>Concepts per run</span><span class="t-medium">6</span></div>
+            <div class="line"><span>Upload your own logo</span><span class="t-medium">Any time</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog" id="upload-dialog" aria-labelledby="upload-title" data-state-open="upload" data-upload-dialog>
+  <!-- Figma: BR-08 Dialog (536:99410) -->
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="upload-title">Upload your logo</h2>
+    <p class="dialog__desc">PNG, SVG or JPG up to 5 MB. We can build your palette from it.</p>
+  </div>
+  <label class="logo-drop" data-logo-drop>
+    <input type="file" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg" aria-label="Choose a logo file" data-logo-file>
+    <img class="logo-drop__preview" alt="Logo preview" hidden data-logo-preview>
+    <span class="dropzone__icon" data-logo-icon><span class="icon i-upload-24 icon--24" aria-hidden="true"></span></span>
+    <span class="logo-drop__copy"><span class="t-body-m-medium" data-logo-title>Drop your logo here</span>
+    <span class="t-body-s c-muted logo-drop__hint" data-logo-hint>or browse files · PNG, SVG, JPG</span></span>
+  </label>
+  <div class="logo-drop__file" hidden data-logo-filerow>
+    <div class="logo-drop__file-text"><span class="t-body-m-medium" data-logo-filename>logo.png</span><span class="t-body-s c-muted" data-logo-filemeta>PNG · 24 KB</span></div>
+    <button class="btn btn--ghost btn--sm" type="button" data-logo-clear>Remove</button>
+  </div>
+  <div class="logo-drop__row">
+    <div class="field"><label class="field__label" for="up-use">Use as</label><select class="input select" id="up-use" data-logo-use-as><option selected>Primary logo</option><option>Secondary logo</option><option>Logo mark only</option></select></div>
+    <div class="field"><label class="field__label" for="up-bg">Background</label><select class="input select" id="up-bg" data-logo-bg><option selected>Transparent</option><option>White</option><option>Ink</option></select></div>
+  </div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Remove background" data-logo-removebg><span class="toggle-row__text"><span class="toggle-row__title">Remove background</span><span class="toggle-row__sub">Clean up a white or coloured backdrop.</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Build palette from this logo" data-logo-match><span class="toggle-row__text"><span class="toggle-row__title">Build palette from this logo</span><span class="toggle-row__sub">Suggest colours that match.</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-logo-use>Upload logo</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/brand.js" defer></script>
+</body>
+</html>

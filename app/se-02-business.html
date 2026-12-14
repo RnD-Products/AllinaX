@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Business details · Settings · AllinaX</title>
+  <!-- Figma: SE-02 · Business details (536:100065), 1600x1126. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Business details</h2><p class="card__subtitle">Shown on your business page, invoices and receipts.</p></div>
+            </div>
+            <div class="field"><label class="field__label" for="business-name">Business name</label><input class="input" id="business-name" name="business-name" type="text" value="AllinaX Studio" data-label="Business name" required></div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="category">Category</label><select class="input select" id="category" name="category"><option selected>Skincare and beauty</option><option>Hair and barber</option><option>Health and wellness</option><option>Fitness</option><option>Food and drink</option><option>Fashion</option><option>Home services</option><option>Other</option></select></div><div class="field"><label class="field__label" for="business-type">Business type</label><select class="input select" id="business-type" name="business-type"><option selected>Studio and online store</option><option>Studio only</option><option>Online store only</option><option>Mobile service</option></select></div></div>
+            <div class="field"><label class="field__label" for="description">Description</label><textarea class="input" id="description" name="description" rows="3" maxlength="300" data-label="Description">AllinaX Studio makes simple, gentle skincare for people who want a five-minute routine.</textarea></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Contact and location</h2><p class="card__subtitle">Where customers can find you.</p></div>
+            </div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="biz-email">Email</label><input class="input" id="biz-email" name="biz-email" type="email" value="hello@allinax.studio" data-label="Email" required></div><div class="field"><label class="field__label" for="biz-phone">Phone</label><input class="input" id="biz-phone" name="biz-phone" type="tel" value="+1 512 555 0142" data-label="Phone" data-phone></div></div>
+            <div class="field"><label class="field__label" for="street">Street address</label><input class="input" id="street" name="street" type="text" value="214 Willow Street, Suite 3" data-label="Street address" autocomplete="street-address"></div>
+            <div class="settings-row"><div class="field"><label class="field__label" for="city">City</label><input class="input" id="city" name="city" type="text" value="Austin" data-label="City" required></div><div class="field"><label class="field__label" for="country">Country</label><select class="input select" id="country" name="country"><option selected>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Germany</option><option>Bangladesh</option></select></div></div>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Business page link</h2><p class="card__subtitle">Your public address.</p></div>
+              <span class="badge badge--neutral">Not published</span>
+            </div>
+            <div class="field"><label class="field__label" for="page-address">Page address</label><input class="input" id="page-address" name="page-address" type="text" value="allinax.studio" data-label="Page address" required data-domain></div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

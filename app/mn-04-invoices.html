@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Invoices · Money · AllinaX</title>
+  <!-- Figma: MN-04 · Invoices list (536:90446), 1600x1194. Shared classes in css/app.css, Money parts in css/money.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: invoices-nov-2026.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-05-invoice.html"><span class="icon i-plus" aria-hidden="true"></span>Create invoice</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab is-active" href="mn-04-invoices.html" aria-current="page">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="stat-row" aria-label="Invoice stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Billed this month</span><span class="t-num-l">$13,360</span><span class="stat-card__caption">38 invoices</span></div><div class="stat-graphic stat-stripes stat-stripes--thin" role="img" aria-label="$9.4k of $13.4k collected, 70%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:44px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:40px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:36px"></span></div><span class="t-mono-s stat-stripes__cap">$9.4k / $13.4k</span><span class="t-mono-s stat-stripes__pct">70%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Outstanding</span><span class="t-num-l">$3,940</span><span class="stat-card__caption">4 unpaid invoices</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:14px;width:2px;height:56px"><span class="t-mono-s stat-graphic__ink stat-bars__label" style="left:56px">31% · Wed</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Overdue</span><span class="t-num-l" data-tag-count="overdue" data-of="#invoice-rows">1</span><span class="stat-card__caption">of 5 open · $1,250</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label">20%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Days to get paid</span><span class="t-num-l">11</span><span class="stat-card__caption">Down from 14</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill" style="left:72.24px">11</span></div></div>
+      </section>
+      <section class="card gap-8" aria-label="All invoices" data-select-scope data-bulk-noun="invoice">
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#invoice-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-tag-count="inv" data-of="#invoice-rows">38</span></button><button class="chip" type="button" data-filter="draft">Draft<span class="chip__count" data-tag-count="draft" data-of="#invoice-rows">3</span></button><button class="chip" type="button" data-filter="sent">Sent<span class="chip__count" data-tag-count="sent" data-of="#invoice-rows">4</span></button><button class="chip" type="button" data-filter="paid">Paid<span class="chip__count" data-tag-count="paid" data-of="#invoice-rows">17</span></button><button class="chip" type="button" data-filter="overdue">Overdue<span class="chip__count" data-tag-count="overdue" data-of="#invoice-rows">1</span></button></div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search invoice or customer" aria-label="Search invoice or customer" data-search="#invoice-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by customer" data-filter-attr="customer" data-target="#invoice-rows"><option value="all">All customers</option><option>Amina Rahman</option><option>Daniel Okafor</option><option>Hana Sato</option><option>Lucas Meyer</option><option>Marcus Bell</option><option>Priya Nair</option><option>Sofia Lindqvist</option><option>Tomás Ruiz</option></select></div><div style="width:190px"><select class="input select" aria-label="Date range" data-filter-attr="range" data-target="#invoice-rows"><option value="nov">1 – 30 Nov 2026</option><option value="oct">1 – 31 Oct 2026</option><option value="90d">Last 90 days</option><option value="year">This year</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-do data-bulk-toast="Reminders sent for {n}">Send reminders</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-action="Paid" data-bulk-variant="success" data-bulk-tag="paid" data-bulk-tag-swap="draft sent paid overdue" data-bulk-toast="{n} marked as paid">Mark as paid</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do data-bulk-toast="{n} exported as PDF">Download PDFs</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do="remove" data-bulk-toast="{n} deleted">Delete</button>
+            <span class="bulk-bar__spacer"></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
+          </div>
+          <table class="table table--roomy table--customers table--invoices">
+            <colgroup><col style="width:52px"><col style="width:170px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all invoices"></th><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th>Delivery</th><th>Amount</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="invoice-rows">
+            <tr id="row-inv-2046" data-row data-tags="sent inv" data-customer="Tomás Ruiz" data-range="nov|90d|year" data-name="INV-2046" data-invoice="INV-2046" data-first="Tomás" data-email="tomas.ruiz@mail.com" data-amount="$1,160.00" data-subject="Invoice INV-2046 from AllinaX · $1,160.00 due 20 Dec">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2046"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2046</a><span class="table__sub" data-issued>Issued Wed 25 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--orange">TR</span><div><span>Tomás Ruiz</span><span class="table__sub">tomas.ruiz@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Sat 20 Dec</span><span class="table__sub" data-due-sub>In 25 days</span></td>
+              <td><span class="badge badge--neutral" data-status>Sent</span></td>
+              <td><span class="badge" data-delivery>Email · unopened</span></td>
+              <td class="t-medium">$1,160.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2046"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send again</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-remind>Send reminder</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2045" data-row data-tags="paid inv" data-customer="Hana Sato" data-range="nov|90d|year" data-name="INV-2045" data-invoice="INV-2045" data-first="Hana" data-email="hana.sato@mail.com" data-amount="$380.00" data-subject="Invoice INV-2045 from AllinaX · $380.00 due 26 Nov">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2045"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2045</a><span class="table__sub" data-issued>Issued Wed 25 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/money/hana.png" alt=""><div><span>Hana Sato</span><span class="table__sub">hana.sato@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Paid 26 Nov</span><span class="table__sub" data-due-sub>On time</span></td>
+              <td><span class="badge badge--success" data-status>Paid</span></td>
+              <td><span class="badge" data-delivery>Payment link</span></td>
+              <td class="t-medium">$380.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2045"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Receipt for INV-2045 sent to hana.sato@mail.com">Send receipt</button><a class="dropdown__item" role="menuitem" href="mn-10-refund.html">Refund</a><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2044" data-row data-tags="sent inv" data-customer="Priya Nair" data-range="nov|90d|year" data-name="INV-2044" data-invoice="INV-2044" data-first="Priya" data-email="priya.nair@mail.com" data-amount="$890.00" data-subject="Invoice INV-2044 from AllinaX · $890.00 due 14 Dec">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2044"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2044</a><span class="table__sub" data-issued>Issued Tue 24 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--lilac">PN</span><div><span>Priya Nair</span><span class="table__sub">priya.nair@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Sun 14 Dec</span><span class="table__sub" data-due-sub>In 19 days</span></td>
+              <td><span class="badge badge--info" data-status>Viewed</span></td>
+              <td><span class="badge" data-delivery>Email · opened</span></td>
+              <td class="t-medium">$890.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2044"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send again</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-remind>Send reminder</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2043" data-row data-tags="paid inv" data-customer="Daniel Okafor" data-range="nov|90d|year" data-name="INV-2043" data-invoice="INV-2043" data-first="Daniel" data-email="daniel.okafor@mail.com" data-amount="$520.00" data-subject="Invoice INV-2043 from AllinaX · $520.00 due 24 Nov">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2043"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2043</a><span class="table__sub" data-issued>Issued Mon 23 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--lilac">DO</span><div><span>Daniel Okafor</span><span class="table__sub">daniel.okafor@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Paid 24 Nov</span><span class="table__sub" data-due-sub>On time</span></td>
+              <td><span class="badge badge--success" data-status>Paid</span></td>
+              <td><span class="badge" data-delivery>Payment link</span></td>
+              <td class="t-medium">$520.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2043"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Receipt for INV-2043 sent to daniel.okafor@mail.com">Send receipt</button><a class="dropdown__item" role="menuitem" href="mn-10-refund.html">Refund</a><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2042" data-row data-tags="sent inv" data-customer="Amina Rahman" data-range="nov|90d|year" data-name="INV-2042" data-invoice="INV-2042" data-first="Amina" data-email="amina.r@mail.com" data-amount="$275.00" data-subject="Invoice INV-2042 from AllinaX · $275.00 due 7 Dec">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2042"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2042</a><span class="table__sub" data-issued>Issued Sun 22 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/money/amina.png" alt=""><div><span>Amina Rahman</span><span class="table__sub">amina.r@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Mon 7 Dec</span><span class="table__sub" data-due-sub>In 12 days</span></td>
+              <td><span class="badge badge--attention" data-status>Due soon</span></td>
+              <td><span class="badge" data-delivery>Email · opened</span></td>
+              <td class="t-medium">$275.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2042"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send again</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-remind>Send reminder</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2041" data-row data-tags="sent inv" data-customer="Sofia Lindqvist" data-range="nov|90d|year" data-name="INV-2041" data-invoice="INV-2041" data-first="Sofia" data-email="sofia.l@mail.com" data-amount="$640.00" data-subject="Invoice INV-2041 from AllinaX · $640.00 due 12 Dec">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2041"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2041</a><span class="table__sub" data-issued>Issued Fri 20 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/money/sofia.png" alt=""><div><span>Sofia Lindqvist</span><span class="table__sub">sofia.l@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>Fri 12 Dec</span><span class="table__sub" data-due-sub>In 17 days</span></td>
+              <td><span class="badge badge--attention" data-status>Due soon</span></td>
+              <td><span class="badge" data-delivery>Email · opened</span></td>
+              <td class="t-medium">$640.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2041"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send again</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-remind>Send reminder</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2040" data-row data-tags="draft inv" data-customer="Marcus Bell" data-range="nov|90d|year" data-name="INV-2040" data-invoice="INV-2040" data-first="Marcus" data-email="marcus.bell@mail.com" data-amount="$430.00" data-subject="Invoice INV-2040 from AllinaX · $430.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2040"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2040</a><span class="table__sub" data-issued>Created Thu 19 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--green">MB</span><div><span>Marcus Bell</span><span class="table__sub">marcus.bell@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>—</span><span class="table__sub" data-due-sub>Not sent yet</span></td>
+              <td><span class="badge badge--neutral" data-status>Draft</span></td>
+              <td><span class="badge" data-delivery>Not sent</span></td>
+              <td class="t-medium">$430.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2040"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send invoice</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-inv-2038" data-row data-tags="overdue inv" data-customer="Lucas Meyer" data-range="nov|90d|year" data-name="INV-2038" data-invoice="INV-2038" data-first="Lucas" data-email="lucas.m@mail.com" data-amount="$1,250.00" data-subject="Invoice INV-2038 from AllinaX · $1,250.00 due Fri 20 Nov">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select INV-2038"></td>
+              <td><a class="tx-ref t-medium" href="mn-06-invoice.html">INV-2038</a><span class="table__sub" data-issued>Issued Mon 9 Nov</span></td>
+              <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--lilac">LM</span><div><span>Lucas Meyer</span><span class="table__sub">lucas.m@mail.com</span></div></a></td>
+              <td><span class="t-medium" data-due>5 days ago</span><span class="table__sub" data-due-sub>Overdue</span></td>
+              <td><span class="badge badge--danger" data-status>Overdue</span></td>
+              <td><span class="badge" data-delivery>Reminder sent</span></td>
+              <td class="t-medium">$1,250.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for INV-2038"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-06-invoice.html">View invoice</a><a class="dropdown__item" role="menuitem" href="mn-05-invoice.html">Edit invoice</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="send-dialog">Send again</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-remind>Send reminder</button><button class="dropdown__item" role="menuitem" type="button" data-invoice-duplicate>Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete</button></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No invoices match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#invoice-rows">8</span> of 38</span>
+          <div class="pagination__pages" data-chip-group>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<!-- MN-07 Send invoice dialog (536:90119). Self-contained: copy as-is. Hooks: dialog[data-send-dialog],
+     input[data-send-to], select[data-send-subject], toggles [data-send-pdf] [data-send-reminders], button[data-send-confirm].
+     [data-fill="invoice|first"] are filled from a [data-row] when opened with data-row-dialog="send-dialog". -->
+<dialog class="dialog" id="send-dialog" aria-labelledby="send-title" data-send-dialog data-state-open="send" data-default-row="#row-inv-2040">
+  <span class="dialog__icon dialog__icon--orange"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+  <div class="dialog__text">
+    <h2 class="t-title-m" id="send-title">Send invoice <span data-fill="invoice">INV-2040</span></h2>
+    <p class="dialog__desc"><span data-fill="first">Marcus</span> gets an email with the invoice and a secure payment link.</p>
+  </div>
+  <div class="field"><label class="field__label" for="send-to">To</label><input class="input" id="send-to" type="email" value="marcus.bell@mail.com" autocomplete="off" data-send-to><p class="field__hint" hidden></p></div>
+  <div class="field"><label class="field__label" for="send-subject">Subject</label><select class="input select" id="send-subject" data-send-subject><option data-fill="subject">Invoice INV-2040 from AllinaX · $430.00</option><option>Your invoice from AllinaX</option><option>Reminder: invoice due soon</option></select></div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Attach PDF copy" data-send-pdf><span class="toggle-row__text"><span class="toggle-row__title">Attach PDF copy</span><span class="toggle-row__sub">Adds a PDF of the invoice to the email</span></span></label>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Schedule reminders" data-send-reminders><span class="toggle-row__text"><span class="toggle-row__title">Schedule reminders</span><span class="toggle-row__sub">Auto · 3 days before the due date</span></span></label>
+  <div class="dialog__actions">
+    <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
+    <button class="btn btn--dark" type="button" data-send-confirm>Send invoice</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Portal home · Customer portal · AllinaX</title>
+  <!-- Figma: CP-02 · Portal home (536:83921), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="home">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">Hi Sofia</h1><p class="t-body-m">Here’s what’s coming up with Maya Chen’s Studio.</p></div>
+    <div class="cp-stats">
+      <section class="card cp-stat" aria-label="Upcoming bookings">
+        <div class="cp-stat__text"><span class="cp-stat__label">Upcoming bookings</span><span class="t-num-l">16</span><span class="cp-stat__sub">Next: Wed 2 Dec at 10:30</span></div>
+        <div class="cp-graphic cp-eq" data-cp-graphic="eq"></div>
+      </section>
+      <section class="card cp-stat" aria-label="Open orders">
+        <div class="cp-stat__text"><span class="cp-stat__label">Open orders</span><span class="t-num-l">4</span><span class="cp-stat__sub">Order #1042 is on its way</span></div>
+        <div class="cp-graphic cp-steps" data-cp-graphic="steps"></div>
+      </section>
+      <section class="card cp-stat" aria-label="Unpaid invoices">
+        <div class="cp-stat__text"><span class="cp-stat__label">Unpaid invoices</span><span class="t-num-l">$640.00</span><span class="cp-stat__sub">1 of 2 unpaid · due Fri 12 Dec</span></div>
+        <div class="cp-graphic cp-radial" data-cp-graphic="radial" data-value="$640"></div>
+      </section>
+    </div>
+    <div class="cp-cols">
+      <section class="card cp-card">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Upcoming bookings</h2><p class="card-head__sub">Your next visits at a glance</p></div><a class="btn btn--white btn--md" href="cp-03-my.html">See all bookings</a></div>
+        <div class="cp-list"><div class="cp-item"><span class="cp-date"><span class="cp-date__month">DEC</span><span class="cp-date__day">2</span></span><div class="cp-item__text"><span class="cp-item__title">Signature facial</span><span class="cp-item__sub">Wed 2 Dec · 10:30 · with Maya Chen</span></div><span class="badge badge--success">Confirmed</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View</a></div><div class="cp-item"><span class="cp-date"><span class="cp-date__month">DEC</span><span class="cp-date__day">4</span></span><div class="cp-item__text"><span class="cp-item__title">Brow shaping</span><span class="cp-item__sub">Fri 4 Dec · 15:00 · with Maya Chen</span></div><span class="badge badge--success">Confirmed</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View</a></div><div class="cp-item"><span class="cp-date"><span class="cp-date__month">DEC</span><span class="cp-date__day">5</span></span><div class="cp-item__text"><span class="cp-item__title">Hot stone massage</span><span class="cp-item__sub">Sat 5 Dec · 11:00 · with Jonas Weber</span></div><span class="badge badge--info">Deposit paid</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View</a></div><div class="cp-item"><span class="cp-date"><span class="cp-date__month">DEC</span><span class="cp-date__day">6</span></span><div class="cp-item__text"><span class="cp-item__title">Gel manicure</span><span class="cp-item__sub">Sat 5 Dec · 14:30 · with Priya Nair</span></div><span class="badge badge--success">Confirmed</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View</a></div><div class="cp-item"><span class="cp-date"><span class="cp-date__month">DEC</span><span class="cp-date__day">12</span></span><div class="cp-item__text"><span class="cp-item__title">Deep tissue massage</span><span class="cp-item__sub">Sat 12 Dec · 14:00 · with Jonas Weber</span></div><span class="badge badge--info">Deposit paid</span><a class="btn btn--white btn--md" href="cp-04-booking.html">View</a></div></div>
+      </section>
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Latest order</h2><p class="card-head__sub">Order #1042 · ordered Wed 25 Nov</p></div><span class="badge badge--warning">Shipped</span></div>
+          <p class="t-body-m c-body">Face oil 30 ml + Gift set · arriving by Thu 3 Dec.</p>
+          <a class="btn btn--white btn--md cp-self-start btn--icon-left" href="cp-07-order.html"><span class="icon i-package icon--flip-y" aria-hidden="true"></span>Track order</a>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Unpaid invoice</h2><p class="card-head__sub">INV-2041 · due Fri 12 Dec</p></div><span class="badge badge--attention">Due soon</span></div>
+          <span class="t-num-l">$640.00</span>
+          <a class="btn btn--primary btn--md cp-self-start btn--icon-left" href="cp-09-invoice.html"><span class="icon i-credit-card" aria-hidden="true"></span>Pay now</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

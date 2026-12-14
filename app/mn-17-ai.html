@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>AI money insights · Money · AllinaX</title>
+  <!-- Figma: MN-17 · AI money insights (536:88254), 1600x1023. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: money-insights.pdf"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-ask-focus><span class="icon i-plus" aria-hidden="true"></span>Ask AI</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab is-active" href="mn-01-money.html" aria-current="page">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-labelledby="ai-forecast-title">
+            <div class="card-head"><h2 class="t-card-title" id="ai-forecast-title">Cash forecast · next 30 days</h2><span class="badge badge--info">AI forecast</span></div>
+            <div class="value-row"><span class="t-num-l">$11,020</span><span class="badge badge--success">+$2,600</span><span class="t-body-s c-muted">expected balance on 25 Dec</span></div>
+            <div class="plot" style="width:788px;height:268px" role="img" aria-label="Actual balance from 26 Nov to today ($8,420) and forecast to 25 Dec ($11,020)"><img src="assets/img/money/cf-legend-yellow.svg" alt="" style="left:56px;top:1px;width:8px;height:8px"><span class="plot__label" style="left:70px;top:-2px">Actual</span><img src="assets/img/money/cf-legend-lilac.svg" alt="" style="left:126px;top:1px;width:8px;height:8px"><span class="plot__label" style="left:140px;top:-2px">Forecast</span><span class="plot__label" style="left:0;top:205px">$0</span><span class="plot__label" style="left:0;top:158px">$3k</span><span class="plot__label" style="left:0;top:111px">$6k</span><span class="plot__label" style="left:0;top:64px">$9k</span><span class="plot__label" style="left:0;top:17px">$12k</span><span class="plot__label" style="left:48px;top:230px">26 Nov</span><span class="plot__label plot__label--ink" style="left:389.05px;top:230px">Today</span><span class="plot__label" style="left:748px;top:230px">25 Dec</span><img src="assets/img/money/cf-track-lines.svg" alt="" style="left:48px;top:23px;width:740px;height:190px"><img src="assets/img/money/cf-stripes-yellow.svg" alt="" style="left:48px;top:79.09px;width:367px;height:133.913px"><img src="assets/img/money/cf-stripes-lilac.svg" alt="" style="left:421px;top:38.35px;width:367px;height:174.647px"><img src="assets/img/money/cf-marker-today.svg" alt="" style="left:400.05px;top:66.09px;width:11px;height:11px"><span class="chart-tip" style="left:351.05px;top:38.09px">Today · $8,420</span><span class="chart-tip" style="left:725px;top:11.35px">$11,020</span></div>
+          </section>
+          <section class="card card--p24 gap-4" aria-labelledby="ai-insights-title">
+            <div class="card-head"><h2 class="t-card-title" id="ai-insights-title">This week’s insights</h2><span class="badge">4 new</span></div>
+          <div class="insight" data-insight>
+            <span class="insight__icon insight__icon--red"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+            <div class="insight__text"><div class="insight__title-row"><span class="insight__title">Lucas Meyer’s invoice is 5 days overdue</span><span class="badge badge--danger">Overdue</span></div><p class="insight__body">INV-2038 · $1,250.00. Customers who get a reminder on day 5 pay 3× faster.</p></div>
+            <button class="btn btn--secondary btn--md" type="button" data-insight-apply="Reminder sent to Lucas Meyer for INV-2038" data-applied-label="Reminder sent">Send reminder</button>
+          </div>
+          <div class="insight" data-insight>
+            <span class="insight__icon insight__icon--green"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+            <div class="insight__text"><div class="insight__title-row"><span class="insight__title">Revenue is up 8.2% on October</span><span class="badge badge--success">Good news</span></div><p class="insight__body">Bookings drove most of the rise, adding $430 more than last month.</p></div>
+            <a class="btn btn--secondary btn--md" href="mn-15-profit.html">View report</a>
+          </div>
+          <div class="insight" data-insight>
+            <span class="insight__icon insight__icon--yellow"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+            <div class="insight__text"><div class="insight__title-row"><span class="insight__title">Software spend overlaps</span><span class="badge badge--attention">Save $45/mo</span></div><p class="insight__body">3 subscriptions cover similar tools. Cancelling one could save about $45 a month.</p></div>
+            <a class="btn btn--secondary btn--md" href="mn-13-expenses.html">Review expenses</a>
+          </div>
+          <div class="insight" data-insight>
+            <span class="insight__icon insight__icon--lilac"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
+            <div class="insight__text"><div class="insight__title-row"><span class="insight__title">You can pay out $2,310 today</span><span class="badge badge--info">Payout</span></div><p class="insight__body">Your next scheduled payout is Fri 4 Dec. Paying out early has no extra fee.</p></div>
+            <a class="btn btn--secondary btn--md" href="mn-09-payouts.html">Go to payouts</a>
+          </div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-8" aria-labelledby="ai-ask-title" data-ask-card>
+            <div class="card-head"><h2 class="t-card-title" id="ai-ask-title">Ask about your money</h2><span class="badge badge--info">Beta</span></div>
+            <div class="chat-bubble" data-ask-question>Why did my profit go up in November?</div>
+            <div class="chat-answer" data-ask-answer aria-live="polite">
+              <p class="chat-answer__text" data-ask-text>Profit rose 9.5% to $8,154. Bookings added $430 and store orders $300, while expenses grew only 5.8%, mostly from marketing.</p>
+              <div class="chat-sources"><span class="chat-sources__label">Based on</span><span data-ask-sources><a class="badge" href="mn-15-profit.html">Profit and loss</a> <a class="badge" href="mn-02-transactions.html">Transactions</a></span></div>
+            </div>
+            <div class="suggestions"><button class="suggestion" type="button" data-ask="Who owes me money?">Who owes me money?</button><button class="suggestion" type="button" data-ask="Biggest expense this month">Biggest expense this month</button><button class="suggestion" type="button" data-ask="Forecast for December">Forecast for December</button></div>
+            <form data-ask-form><label class="input"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="text" placeholder="Ask anything about your money" aria-label="Ask anything about your money" data-ask-input></label></form>
+          </section>
+          <section class="card card--p24 gap-8" aria-labelledby="ai-digest-title">
+            <div class="card-head"><h2 class="t-card-title" id="ai-digest-title">Weekly digest</h2></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-digest-toggle aria-label="Email me a Monday summary"><span class="toggle-row__text"><span class="toggle-row__title">Email me a Monday summary</span><span class="toggle-row__sub">Cash in, cash out and anything that needs attention</span></span></label>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

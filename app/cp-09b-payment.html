@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Payment confirmed · Customer portal · AllinaX</title>
+  <!-- Figma: CP-09b · Payment confirmed (536:83225), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="invoices">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <section class="card cp-done">
+      <span class="badge badge--success">Payment received</span>
+      <h1 class="t-title-m">Thank you, Sofia</h1>
+      <p class="cp-done__text">We received $640.00 for INV-2041. A receipt is on its way to <span data-portal-email>sofia.lindqvist@mail.com</span>.</p>
+      <div class="cp-meta"><div class="cp-tile"><span class="cp-tile__label t-overline">Paid</span><span class="cp-tile__value">$640.00</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Method</span><span class="cp-tile__value" data-cp-paid-with>Visa 4242</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Date</span><span class="cp-tile__value">Mon 7 Dec</span></div></div>
+      <div class="row gap-6">
+        <button class="btn btn--white btn--icon-left" type="button" data-toast="Receipt INV-2041 downloaded"><span class="icon i-download" aria-hidden="true"></span>Download receipt</button>
+        <a class="btn btn--dark btn--icon-left" href="cp-08-invoices.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to invoices</a>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

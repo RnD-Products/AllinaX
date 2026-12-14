@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Bookings list · Bookings · AllinaX</title>
+  <!-- Figma: BK-02 · Bookings list (536:96483), 1600x1282. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .bulk-bar { margin-bottom: 16px; gap: 8px; padding-left: 16px; } /* Figma BK-02b: "n selected | Confirm" only */
+    .table--spaced tr.is-selected td { background-color: transparent; }
+    .cell-person { color: inherit; }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: bookings.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="bk-04-new.html"><span class="icon i-plus" aria-hidden="true"></span>New booking</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab is-active" href="bk-02-bookings.html" aria-current="page">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <section class="stat-row" aria-label="Booking stats">
+        <div class="stat-card"><div class="stat-card__text"><span class="t-overline stat-card__label">Today</span><span class="t-num-l">8</span><span class="stat-card__caption">2 more than yesterday</span></div><img src="assets/img/stat-dot-matrix.svg" alt="" width="133" height="61"></div>
+        <div class="stat-card"><div class="stat-card__text"><span class="t-overline stat-card__label">Upcoming</span><span class="t-num-l">24</span><span class="stat-card__caption">Next 7 days</span></div><div class="capsules" aria-hidden="true"><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:16.8px"></span></span><span class="t-mono-s">M</span></span><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:26.4px"></span></span><span class="t-mono-s">T</span></span><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:19.2px"></span></span><span class="t-mono-s">W</span></span><span class="capsule is-current"><span class="capsule__track"><span class="capsule__fill" style="height:43.2px"></span></span><span class="t-mono-s">T</span></span><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:28.8px"></span></span><span class="t-mono-s">F</span></span><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:14.4px"></span></span><span class="t-mono-s">S</span></span><span class="capsule"><span class="capsule__track"><span class="capsule__fill" style="height:13px"></span></span><span class="t-mono-s">S</span></span></div></div>
+        <div class="stat-card"><div class="stat-card__text"><span class="t-overline stat-card__label">Deposits pending</span><span class="t-num-l">3</span><span class="stat-card__caption">$60 outstanding</span></div>
+          <div class="donut" role="img" aria-label="60% of deposits collected"><img src="assets/img/stat-ring-track.svg" alt="" style="left:0;top:0;width:76px;height:76px"><img src="assets/img/stat-ring-value.svg" alt="" style="left:20.61%;top:0;width:60.3358px;height:76px"><img src="assets/img/stat-ring-knob.svg" alt="" style="left:12.4px;top:60.17px;width:11px;height:11px"><img src="assets/img/stat-ring-knob-dot.svg" alt="" style="left:14.4px;top:62.17px;width:7px;height:7px"><span class="donut__label t-mono-s">60%</span></div></div>
+        <div class="stat-card"><div class="stat-card__text"><span class="t-overline stat-card__label">No-shows</span><span class="t-num-l">2</span><span class="stat-card__caption">This month · 2.3%</span></div><div class="lollipop" aria-hidden="true"><span class="lollipop__stem" style="left:3.86px;height:10px"></span><span class="lollipop__stem" style="left:13.57px;height:16px"></span><span class="lollipop__stem" style="left:23.29px;height:12px"></span><span class="lollipop__stem" style="left:33.00px;height:26px"></span><span class="lollipop__stem" style="left:42.72px;height:14px"></span><span class="lollipop__stem" style="left:52.43px;height:10px"></span><span class="lollipop__stem is-hit" style="left:62.14px;height:38px"></span><span class="lollipop__stem" style="left:71.86px;height:18px"></span><span class="lollipop__stem" style="left:81.57px;height:12px"></span><span class="lollipop__stem" style="left:91.29px;height:22px"></span><span class="lollipop__stem" style="left:101.00px;height:14px"></span><span class="lollipop__stem" style="left:110.71px;height:10px"></span><span class="lollipop__stem is-hit" style="left:120.43px;height:34px"></span><span class="lollipop__stem" style="left:130.14px;height:16px"></span><span class="lollipop__pill" style="left:62.13px;top:0">1</span><span class="lollipop__pill" style="left:120.42px;top:8px">1</span></div></div>
+      </section>
+      <section class="card card--bordered gap-8" aria-label="All bookings" data-select-scope>
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#booking-rows">
+            <button class="chip chip--white" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">86</span></button>
+            <button class="chip chip--white" type="button" data-filter="upcoming">Upcoming<span class="chip__count">24</span></button>
+            <button class="chip chip--white" type="button" data-filter="pending">Pending<span class="chip__count">3</span></button>
+            <button class="chip chip--white" type="button" data-filter="completed">Completed<span class="chip__count">52</span></button>
+            <div class="dropdown" data-dropdown><button class="pill-btn" type="button" data-dropdown-trigger>More<span class="icon i-chevron-down-16" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-filter="cancelled">Cancelled</button><button class="dropdown__item" role="menuitem" type="button" data-filter="noshow">No-show</button></div></div>
+          </div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search customer or booking ID" aria-label="Search bookings" data-search="#booking-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by service" data-filter-attr="service" data-target="#booking-rows"><option value="all">All services</option><option>Deep tissue massage</option><option>Hydrafacial</option><option>Signature facial</option><option>Lash lift</option><option>Brow lamination</option><option>Skin consultation</option></select></div>
+            <div style="width:190px"><select class="input select" aria-label="Date range"><option>1 – 30 Nov 2026</option><option>1 – 31 Oct 2026</option><option>1 – 31 Dec 2026</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-action="Confirmed" data-bulk-variant="success">Confirm</button>
+          </div>
+          <table class="table table--roomy table--spaced" style="margin-top:var(--bulk-gap,0)">
+            <colgroup><col style="width:52px"><col><col style="width:230px"><col style="width:190px"><col style="width:150px"><col style="width:150px"><col style="width:100px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all bookings"></th><th>Customer</th><th>Service</th><th>Date &amp; time</th><th>Status</th><th>Payment</th><th class="text-right">Amount</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="booking-rows">
+            <tr data-tags="upcoming" data-service="Deep tissue massage">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Daniel Okafor"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><img class="avatar" src="assets/img/avatar-client-m.png" alt=""><div><span>Daniel Okafor</span><span class="table__sub">daniel.okafor@mail.com</span></div></a></td>
+              <td class="t-regular">Deep tissue massage<span class="table__sub">90 min</span></td>
+              <td class="t-regular">Wed 25 Nov<span class="table__sub">10:30 – 12:00</span></td>
+              <td><span class="badge badge--attention" data-status>Up next</span></td>
+              <td><span class="badge badge--success">Paid</span></td>
+              <td class="text-right">$140.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Daniel Okafor"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="upcoming" data-service="Hydrafacial">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Lena Fischer"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><img class="avatar" src="assets/img/client-lena.jpg" alt=""><div><span>Lena Fischer</span><span class="table__sub">lena.fischer@mail.com</span></div></a></td>
+              <td class="t-regular">Hydrafacial<span class="table__sub">60 min</span></td>
+              <td class="t-regular">Wed 25 Nov<span class="table__sub">14:00 – 15:00</span></td>
+              <td><span class="badge badge--success" data-status>Confirmed</span></td>
+              <td><span class="badge badge--info">Deposit paid</span></td>
+              <td class="text-right">$150.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Lena Fischer"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="completed" data-service="Signature facial">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Sofia Marino"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><img class="avatar" src="assets/img/client-sofia.jpg" alt=""><div><span>Sofia Marino</span><span class="table__sub">sofia.marino@mail.com</span></div></a></td>
+              <td class="t-regular">Signature facial<span class="table__sub">60 min</span></td>
+              <td class="t-regular">Wed 25 Nov<span class="table__sub">09:00 – 10:00</span></td>
+              <td><span class="badge" data-status>Completed</span></td>
+              <td><span class="badge badge--success">Paid</span></td>
+              <td class="text-right">$120.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Sofia Marino"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="pending upcoming" data-service="Signature facial">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Aisha Rahman"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><span class="avatar avatar--initials avatar--orange">AR</span><div><span>Aisha Rahman</span><span class="table__sub">aisha.rahman@mail.com</span></div></a></td>
+              <td class="t-regular">Signature facial<span class="table__sub">60 min</span></td>
+              <td class="t-regular">Thu 26 Nov<span class="table__sub">15:00 – 16:00</span></td>
+              <td><span class="badge badge--warning" data-status>Deposit pending</span></td>
+              <td><span class="badge badge--warning">Deposit due</span></td>
+              <td class="text-right">$120.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Aisha Rahman"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="completed" data-service="Lash lift">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Emma Rossi"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><span class="avatar avatar--initials avatar--lilac">ER</span><div><span>Emma Rossi</span><span class="table__sub">emma.rossi@mail.com</span></div></a></td>
+              <td class="t-regular">Lash lift<span class="table__sub">60 min</span></td>
+              <td class="t-regular">Tue 24 Nov<span class="table__sub">16:00 – 17:00</span></td>
+              <td><span class="badge" data-status>Completed</span></td>
+              <td><span class="badge badge--success">Paid</span></td>
+              <td class="text-right">$85.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Emma Rossi"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="pending upcoming" data-service="Brow lamination">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Priya Nair"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><img class="avatar" src="assets/img/client-priya.jpg" style="object-position:15% center" alt=""><div><span>Priya Nair</span><span class="table__sub">priya.nair@mail.com</span></div></a></td>
+              <td class="t-regular">Brow lamination<span class="table__sub">45 min</span></td>
+              <td class="t-regular">Wed 25 Nov<span class="table__sub">12:00 – 12:45</span></td>
+              <td><span class="badge badge--warning" data-status>Deposit pending</span></td>
+              <td><span class="badge badge--warning">Deposit due</span></td>
+              <td class="text-right">$65.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Priya Nair"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="noshow" data-service="Deep tissue massage">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Noah Patel"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><span class="avatar avatar--initials avatar--yellow">NP</span><div><span>Noah Patel</span><span class="table__sub">noah.patel@mail.com</span></div></a></td>
+              <td class="t-regular">Deep tissue massage<span class="table__sub">90 min</span></td>
+              <td class="t-regular">Tue 24 Nov<span class="table__sub">13:00 – 14:30</span></td>
+              <td><span class="badge badge--danger" data-status>No-show</span></td>
+              <td><span class="badge badge--info">Deposit kept</span></td>
+              <td class="text-right">$40.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Noah Patel"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="upcoming" data-service="Skin consultation">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Marcus Webb"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><img class="avatar" src="assets/img/client-marcus.jpg" alt=""><div><span>Marcus Webb</span><span class="table__sub">marcus.webb@mail.com</span></div></a></td>
+              <td class="t-regular">Skin consultation<span class="table__sub">30 min</span></td>
+              <td class="t-regular">Wed 25 Nov<span class="table__sub">16:30 – 17:00</span></td>
+              <td><span class="badge badge--success" data-status>Confirmed</span></td>
+              <td><span class="badge">No charge</span></td>
+              <td class="text-right">Free</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Marcus Webb"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+            <tr data-tags="cancelled" data-service="Hydrafacial">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Grace Liu"></td>
+              <td><a class="cell-person" href="bk-03-booking.html"><span class="avatar avatar--initials avatar--green">GL</span><div><span>Grace Liu</span><span class="table__sub">grace.liu@mail.com</span></div></a></td>
+              <td class="t-regular">Hydrafacial<span class="table__sub">60 min</span></td>
+              <td class="t-regular">Mon 23 Nov<span class="table__sub">14:00 – 15:00</span></td>
+              <td><span class="badge" data-status>Cancelled</span></td>
+              <td><span class="badge">Refunded</span></td>
+              <td class="text-right">$150.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Grace Liu"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-03-booking.html">View booking</a><a class="dropdown__item" role="menuitem" href="bk-17-reschedule.html">Reschedule</a><div class="dropdown__divider" role="separator"></div><a class="dropdown__item c-red" role="menuitem" href="bk-16-cancel.html">Cancel booking</a></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No bookings match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#booking-rows">9</span> of 86</span>
+          <div class="pagination__pages" data-chip-group>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

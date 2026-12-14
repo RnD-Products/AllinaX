@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Page SEO editor · Growth · AllinaX</title>
+  <!-- Figma: GR-02 · Page SEO editor (536:87358), 1600x986. Shared classes in css/app.css, Growth parts in css/growth.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/growth.css">
+</head>
+<body data-active="growth">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Growth</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="gr-01-seo.html" data-gr-discard><span class="icon i-download" aria-hidden="true"></span>Discard</a><button class="btn btn--primary" type="submit" form="seo-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Growth sections"><a class="tabs__tab is-active" href="gr-01-seo.html" aria-current="page">SEO and GEO</a><a class="tabs__tab" href="gr-03-keywords.html">Keywords</a><a class="tabs__tab" href="gr-04-ai.html">AI visibility</a><a class="tabs__tab" href="gr-05-search.html">Search performance</a><a class="tabs__tab" href="gr-06-reviews.html">Reviews</a><a class="tabs__tab" href="gr-07-listings.html">Listings</a><a class="tabs__tab" href="gr-08-blog.html">Blog calendar</a><a class="tabs__tab" href="gr-09-blog.html">Blog posts</a><a class="tabs__tab" href="gr-11-blog.html">Blog analytics</a></nav>
+      <form class="split split--520" id="seo-form" data-gr-seo novalidate>
+        <div class="col">
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Search appearance</h2><span class="card-head__sub">How this page shows up on Google.</span></div></div>
+            <div class="field"><label class="field__label" for="seo-page">Page</label><select class="input select" id="seo-page" data-gr-seo-page><option>Home</option><option selected>Services</option><option>Shop</option><option>About</option><option>Contact</option></select></div>
+            <div class="field"><div class="field__label-row"><label class="field__label" for="seo-title">Page title</label><span class="field__count" data-count-for="seo-title" data-max="60">48 / 60</span></div><input class="input" id="seo-title" name="title" required data-label="Page title" value="Skincare treatments and facials | AllinaX Studio"></div>
+            <div class="field"><div class="field__label-row"><label class="field__label" for="seo-desc">Meta description</label><span class="field__count" data-count-for="seo-desc" data-max="160">82 / 160</span></div><textarea class="input" id="seo-desc" name="desc" required data-label="Meta description">Gentle facials, peels and skincare plans in Austin. Book online in under a minute.</textarea></div>
+            <div class="field"><label class="field__label" for="seo-url">Page address</label><input class="input" id="seo-url" name="url" required data-label="Page address" value="allinax.studio/services"></div>
+            <div class="field"><label class="field__label" for="seo-kw">Focus keyword</label><input class="input" id="seo-kw" name="kw" value="facial in Austin"></div>
+          </section>
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Social sharing</h2><span class="card-head__sub">Image and text when your link is shared.</span></div></div>
+            <div class="field"><label class="field__label" for="seo-share">Share title</label><input class="input" id="seo-share" name="share" value="Skincare treatments and facials"></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked id="seo-index" data-gr-index><span class="toggle-row__text"><span class="toggle-row__title">Let search engines show this page</span><span class="toggle-row__sub">Turn off to hide this page from Google.</span></span></label>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Google preview</h2></div></div>
+            <div class="serp" aria-live="polite"><span class="serp__url" data-serp="url">allinax.studio › services</span><span class="t-title-s serp__title" data-serp="title">Skincare treatments and facials | AllinaX Studio</span><span class="serp__desc" data-serp="desc">Gentle facials, peels and skincare plans in Austin. Book online in under a minute.</span></div>
+          </section>
+          <section class="card card--lg">
+            <div class="card-head "><div class="card-head__text gap-2"><h2 class="t-title-s">Page score</h2><span class="card-head__sub"><span data-score-text>Good, 3 checks left.</span></span></div><span class="badge badge--success" data-score-badge>74 / 100</span></div>
+            <div class="check-rows"><div><span>Title length</span><span class="badge badge--success" data-check="title-len">Good</span></div><div><span>Meta description length</span><span class="badge badge--success" data-check="desc-len">Good</span></div><div><span>Focus keyword in title</span><span class="badge badge--success" data-check="kw-title">Good</span></div><div><span>Keyword in first paragraph</span><span class="badge badge--attention" data-check="kw-para">Missing</span></div><div><span>Image alt text</span><span class="badge badge--attention" data-check="alt">2 missing</span></div><div><span>Internal links</span><span class="badge badge--danger" data-check="links">Missing</span></div></div>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/growth.js" defer></script>
+</body>
+</html>

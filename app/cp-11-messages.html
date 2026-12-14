@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Messages · Customer portal · AllinaX</title>
+  <!-- Figma: CP-11 · Messages (536:83147), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="messages">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main main--fill" id="main">
+    <div class="cp-msgs">
+      <section class="cp-pane cp-pane--list" aria-label="Conversations">
+        <h1 class="t-title-m">Messages</h1>
+        <label class="input cp-search"><span class="icon i-search" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search conversations" aria-label="Search conversations" data-search="#conv-list"></label>
+        <div class="cp-filters" data-filter-group="#conv-list"><button class="chip chip--white" type="button" aria-pressed="true" data-filter="all">All<span class="chip__count">6</span></button><button class="chip chip--white" type="button" aria-pressed="false" data-filter="unread">Unread<span class="chip__count">1</span></button><button class="chip chip--white" type="button" aria-pressed="false" data-filter="closed">Closed<span class="chip__count">3</span></button></div>
+        <div class="cp-conv-stack">
+          <p class="t-overline c-muted">Recent</p>
+          <div class="cp-conv-list" id="conv-list"><a class="cp-conv" href="cp-12-conversation.html" data-tags="unread"><span class="cp-conv__icon"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Order #1042 · delivery</span><span class="cp-conv__time">10:06</span></span><span class="cp-conv__preview">Studio: Good news, it’s out for delivery and will arrive on Thursday.</span><span class="badge badge--info">New reply</span></span></a><a class="cp-conv" href="#" data-tags="replied" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1088</span><span class="cp-conv__time">Mon</span></span><span class="cp-conv__preview">Studio: Happy to add the scalp massage to your booking.</span><span class="badge badge--success">Replied</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Order #1031 · refund</span><span class="cp-conv__time">Fri</span></span><span class="cp-conv__preview">Studio: Your refund has been sent to your original payment method.</span><span class="badge badge--glass">Closed</span></span></a><a class="cp-conv" href="#" data-tags="replied" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1074</span><span class="cp-conv__time">Sun</span></span><span class="cp-conv__preview">You: Could I move my Friday appointment to the afternoon?</span><span class="badge badge--success">Replied</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1052</span><span class="cp-conv__time">Wed</span></span><span class="cp-conv__preview">You: Thanks, see you on Wednesday!</span><span class="badge badge--glass">Closed</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-receipt-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Invoice INV-2041</span><span class="cp-conv__time">Nov 28</span></span><span class="cp-conv__preview">Studio: Payment link sent. You’ll find it under Invoices.</span><span class="badge badge--glass">Closed</span></span></a><p class="cp-note" data-filter-empty hidden>No conversations match.</p></div>
+        </div>
+        <p class="cp-note">We usually reply within one business day.</p>
+      </section>
+      <section class="cp-pane cp-pane--empty" aria-label="Conversation">
+        <span class="cp-pane__icon"><span class="icon i-message-24 icon--24" aria-hidden="true"></span></span>
+        <h2 class="t-title-s">No conversation selected</h2>
+        <p class="t-body-m c-body">Choose a conversation from the list, or send the studio a new message.</p>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

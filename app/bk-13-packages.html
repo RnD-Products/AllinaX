@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Packages and memberships · Bookings · AllinaX</title>
+  <!-- Figma: BK-13 · Packages and memberships (536:97846), 1600x904. Generated layout; shared classes live in css/app.css (section 10). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* Figma BK-13: white icon tile, three equal meta tiles */
+    .service-card .icon-circle { background: var(--color-white); }
+    .meta-tiles--inset .meta-tile { flex: 1 1 0; }
+    .toolbar { margin-top: 8px; } /* Figma BK-13: 24px below the sub navigation */
+    .toolbar__chips { gap: 8px; }
+    .service-card__desc, .service-card__footer > .c-muted { color: var(--color-body); }
+  </style>
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-add-row="#tpl-package" data-add-first data-rows="#package-grid" data-add-toast="Draft membership added"><span class="icon i-download" aria-hidden="true"></span>New membership</button><button class="btn btn--secondary btn--icon-left" type="button" data-add-row="#tpl-package" data-add-first data-rows="#package-grid" data-add-toast="Draft package added"><span class="icon i-plus" aria-hidden="true"></span>New package</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab is-active" href="bk-12-classes.html" aria-current="page">Classes</a></nav>
+      <div class="toolbar">
+        <div class="toolbar__chips" data-filter-group="#package-grid">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">6</span></button>
+          <button class="chip" type="button" data-filter="package">Packages<span class="chip__count">4</span></button>
+          <button class="chip" type="button" data-filter="membership">Memberships<span class="chip__count">2</span></button>
+        </div>
+        <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search packages" aria-label="Search packages" data-search="#package-grid"></label>
+      </div>
+      <div class="grid-3" id="package-grid">
+        <article class="card card--p24 service-card" data-tags="package" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-settings-users-20 icon--20" aria-hidden="true"></span></span><span class="badge badge--info">Package</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Deep tissue 5-pack</h2><p class="service-card__desc">Five 90-minute deep tissue massages at a bundle price.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$600</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">5 sessions</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">6 months</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">14 sold</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Deep tissue 5-pack archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <article class="card card--p24 service-card" data-tags="package" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="badge badge--info">Package</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Facial glow pass</h2><p class="service-card__desc">Three Signature facials, one every few weeks.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$300</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">3 sessions</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">4 months</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">9 sold</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Facial glow pass archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <article class="card card--p24 service-card" data-tags="package" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-eye-20 icon--20" aria-hidden="true"></span></span><span class="badge badge--info">Package</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Brows and lashes duo</h2><p class="service-card__desc">One brow lamination and one lash lift.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$130</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">2 sessions</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">3 months</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">21 sold</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Brows and lashes duo archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <article class="card card--p24 service-card" data-tags="package" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="badge badge--info">Package</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Hydrafacial trio</h2><p class="service-card__desc">Three Hydrafacials with a free skin check.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$390</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">3 sessions</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">5 months</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">6 sold</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Hydrafacial trio archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <article class="card card--p24 service-card" data-tags="membership" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-star-20 icon--20" aria-hidden="true"></span></span><span class="badge badge--attention">Membership</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Glow club</h2><p class="service-card__desc">One facial every month plus 10% off everything else.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$79 / mo</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">1 facial / mo</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">Cancel anytime</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">23 members</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Glow club archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <article class="card card--p24 service-card" data-tags="membership" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-star-20 icon--20" aria-hidden="true"></span></span><span class="badge badge--attention">Membership</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">Relax and restore</h2><p class="service-card__desc">One 60-minute massage every month, priority booking.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$99 / mo</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">1 massage / mo</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">Cancel anytime</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">11 members</span><div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Package actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Editor opens here">Edit</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Duplicated">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Relax and restore archived">Archive</button></div></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Editor opens here"><span class="icon i-settings" aria-hidden="true"></span>Edit</button></div></div>
+        </article>
+        <template id="tpl-package"><article class="card card--p24 service-card" data-tags="package" data-row>
+          <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="badge">Draft</span></div>
+          <div class="service-card__text"><h2 class="t-title-s">New package</h2><p class="service-card__desc">Pick the services and sessions it includes.</p></div>
+          <div class="meta-tiles meta-tiles--inset"><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$0</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Includes</span><span class="meta-tile__value">0 sessions</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Valid</span><span class="meta-tile__value">3 months</span></div></div>
+          <div class="service-card__footer"><span class="t-body-m c-muted">Not on sale yet</span><button class="btn btn--secondary btn--md" type="button" data-remove-row="Draft package removed">Remove</button></div>
+        </article></template>
+        <p class="filter-empty" data-filter-empty hidden>No packages match your search.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

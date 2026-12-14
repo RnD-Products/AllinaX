@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>No access · AllinaX</title>
+  <!-- Figma: AU-07 · No access (536:100763), 1600x900. Auth layout: see css/app.css section 9 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="auth">
+  <main class="auth__form">
+    <a href="au-01-sign-in.html" aria-label="AllinaX"><img class="auth__logo" src="assets/img/logo-mark.svg" alt="AllinaX"></a>
+    <div class="auth__card auth__card--gap-24 auth__card--center">
+      <div class="stack gap-6 w-full">
+        <h1 class="t-title-l">You don’t have access to this page</h1>
+        <p class="t-body-m c-body">Your role (Staff) can’t open Money. Ask the account owner to give you access, or switch to another account.</p>
+      </div>
+      <div class="person-card">
+        <img class="avatar" src="assets/img/avatar-maya.png" alt="">
+        <div class="person-card__text"><span class="t-body-s c-muted">Account owner</span><span class="t-body-m-medium">Maya Chen</span></div>
+        <span class="badge badge--info">Owner</span>
+      </div>
+      <div class="auth__actions">
+        <button class="btn btn--primary btn--icon-left" type="button" id="request-access"><span class="icon i-mail" aria-hidden="true"></span>Request access</button>
+        <a class="btn btn--white btn--icon-left" href="au-01-sign-in.html"><span class="icon i-logout" aria-hidden="true"></span>Switch account</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Preview panel (identical on AU-01..07) -->
+  <aside class="auth__preview" aria-label="Why AllinaX">
+    <div class="auth__art" aria-hidden="true">
+      <img class="auth__scene" src="assets/img/auth-scene.png" alt="">
+      <div class="auth__mockup"><img src="assets/img/auth-mockup-screen.png" alt=""></div>
+    </div>
+    <div class="auth__fade"></div>
+    <div class="auth__trust">
+      <p class="t-title-s">Trusted by 3,000+ businesses around the world</p>
+      <div class="auth__ratings">
+        <div class="rating"><span class="t-num-l">4.9</span><span class="rating__text"><span class="rating__stars" aria-label="5 out of 5 stars">★★★★★</span><span class="rating__label">Ease of use</span></span></div>
+        <div class="rating"><span class="t-num-l">4.8</span><span class="rating__text"><span class="rating__stars" aria-label="5 out of 5 stars">★★★★★</span><span class="rating__label" style="width:100px;white-space:normal">Customer support</span></span></div>
+        <div class="rating"><span class="t-num-l">4.7</span><span class="rating__text"><span class="rating__stars" aria-label="4 out of 5 stars">★★★★<span class="is-off">★</span></span><span class="rating__label">Value for money</span></span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<script src="js/app.js" defer></script>
+<script>
+  // No prototype links in Figma for AU-07; Request access confirms with a toast.
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.getElementById("request-access");
+    b.addEventListener("click", function () {
+      App.toast("Request sent to Maya Chen");
+      b.setAttribute("aria-disabled", "true");
+      b.lastChild.textContent = "Request sent";
+    });
+  });
+</script>
+</body>
+</html>

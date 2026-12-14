@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>INV-2041 · Customer portal · AllinaX</title>
+  <!-- Figma: CP-09 · Invoice detail and pay (536:83245), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="invoices">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-08-invoices.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to invoices</a>
+    <div class="cp-heading"><h1 class="t-title-l">INV-2041</h1><span class="badge badge--attention">Due soon</span></div>
+    <div class="cp-cols">
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Line items</h2><p class="card-head__sub">Treatment package · issued Mon 30 Nov</p></div></div>
+          <div class="line"><span class="c-body">Signature facial × 3</span><span>$360.00</span></div>
+          <div class="line"><span class="c-body">Deep tissue massage × 2</span><span>$190.00</span></div>
+          <div class="line"><span class="c-body">Skin care kit</span><span>$120.00</span></div>
+          <div class="line"><span class="c-body">Tax</span><span>$30.00</span></div>
+          <div class="line line--total"><span>Total due</span><span class="t-body-m-medium">$640.00</span></div>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Notes from the studio</h2></div></div>
+          <p class="t-body-m c-body">Thank you, Sofia. Your package covers visits through January. Pay by Fri 12 Dec to keep your reserved times.</p>
+        </section>
+      </div>
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Pay invoice</h2><p class="card-head__sub">Due Fri 12 Dec</p></div><a class="btn btn--white btn--icon-left" href="cp-10b-add.html"><span class="icon i-plus" aria-hidden="true"></span>Add a new card</a></div>
+          <span class="t-num-l">$640.00</span>
+          <div class="field"><label class="field__label" for="pay-with">Pay with</label><select class="input select" id="pay-with" data-cp-payselect><option data-short="Visa 4242">Visa ending 4242</option><option data-short="Mastercard 1881">Mastercard ending 1881</option></select></div>
+          <button class="btn btn--primary btn--block btn--icon-left" type="button" data-cp-pay="#pay-with"><span class="icon i-credit-card" aria-hidden="true"></span>Pay $640.00</button>
+          <p class="cp-note">Payments are processed securely. A receipt is emailed to you.</p>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Download</h2><p class="card-head__sub">Keep a copy</p></div></div>
+          <button class="btn btn--white btn--block btn--icon-left" type="button" data-toast="INV-2041.pdf downloaded"><span class="icon i-download" aria-hidden="true"></span>Download PDF</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

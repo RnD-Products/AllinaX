@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Notifications · Settings · AllinaX</title>
+  <!-- Figma: SE-06 · Notifications (536:99904), 1600x1126. Shared classes in css/app.css; settings parts in css/settings.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body data-active="settings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Settings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-settings-discard><span class="icon i-download" aria-hidden="true"></span>Discard</button><button class="btn btn--primary" type="submit" form="settings-form">Save changes</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="settings-layout">
+          <nav class="settings-menu" aria-label="Settings sections">
+          <a class="settings-menu__item" href="se-01-profile.html"><span class="icon i-user-20" aria-hidden="true"></span>Profile</a>
+          <a class="settings-menu__item" href="se-02-business.html"><span class="icon i-settings-briefcase-20" aria-hidden="true"></span>Business details</a>
+          <a class="settings-menu__item" href="se-03-team.html"><span class="icon i-settings-users-20" aria-hidden="true"></span>Team</a>
+          <a class="settings-menu__item" href="se-04-payments.html"><span class="icon i-settings-wallet-20" aria-hidden="true"></span>Payments and payouts</a>
+          <a class="settings-menu__item" href="se-05-currency.html"><span class="icon i-settings-receipt-20" aria-hidden="true"></span>Currency and tax</a>
+          <a class="settings-menu__item is-active" aria-current="page" href="se-06-notifications.html"><span class="icon i-settings-bell-20" aria-hidden="true"></span>Notifications</a>
+          <a class="settings-menu__item" href="se-07-integrations.html"><span class="icon i-settings-integrations-20" aria-hidden="true"></span>Integrations</a>
+          <a class="settings-menu__item" href="se-08-plan.html"><span class="icon i-settings-plan-20" aria-hidden="true"></span>Plan and billing</a>
+          <a class="settings-menu__item" href="se-10-data.html"><span class="icon i-settings-data-20" aria-hidden="true"></span>Data and privacy</a>
+          </nav>
+          <form class="settings-main" id="settings-form" data-validate data-settings-form>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Email me when</h2><p class="card__subtitle">Sent to maya@allinax.studio.</p></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="n-new-booking" name="n-new-booking" checked><span class="toggle-row__text"><span class="toggle-row__title">New booking</span><span class="toggle-row__sub">Every time a customer books.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="n-booking-change" name="n-booking-change" checked><span class="toggle-row__text"><span class="toggle-row__title">Cancellation or reschedule</span><span class="toggle-row__sub">When a booking changes.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="n-new-order" name="n-new-order" checked><span class="toggle-row__text"><span class="toggle-row__title">New order</span><span class="toggle-row__sub">When a customer checks out.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="n-payout" name="n-payout" checked><span class="toggle-row__text"><span class="toggle-row__title">Payout sent</span><span class="toggle-row__sub">When money reaches your bank.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="n-weekly" name="n-weekly"><span class="toggle-row__text"><span class="toggle-row__title">Weekly summary</span><span class="toggle-row__sub">Revenue, bookings and customers every Monday.</span></span></label>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Push notifications</h2><p class="card__subtitle">On your phone and desktop.</p></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="p-reminders" name="p-reminders" checked><span class="toggle-row__text"><span class="toggle-row__title">Booking reminders</span><span class="toggle-row__sub">30 minutes before each appointment.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="p-low-stock" name="p-low-stock"><span class="toggle-row__text"><span class="toggle-row__title">Low stock</span><span class="toggle-row__sub">When a product runs low.</span></span></label>
+          </section>
+          <section class="card card--lg settings-card">
+            <div class="card__header">
+              <div class="card__title-group"><h2 class="card__heading">Messages to customers</h2><p class="card__subtitle">Sent automatically from your business.</p></div>
+            </div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="c-confirm" name="c-confirm" checked><span class="toggle-row__text"><span class="toggle-row__title">Booking confirmations</span><span class="toggle-row__sub">Email and SMS right after booking.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="c-reminder" name="c-reminder" checked><span class="toggle-row__text"><span class="toggle-row__title">24-hour reminders</span><span class="toggle-row__sub">Reduce no-shows.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" id="c-review" name="c-review"><span class="toggle-row__text"><span class="toggle-row__title">Review requests</span><span class="toggle-row__sub">Ask after a completed visit.</span></span></label>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/settings.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Money · AllinaX</title>
+  <!-- Figma: MN-01 · Money overview (536:91227), 1600x1000+ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: money-november.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-05-invoice.html"><span class="icon i-plus" aria-hidden="true"></span>Create invoice</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab is-active" href="mn-01-money.html" aria-current="page">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="stat-row" aria-label="Money stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Revenue this month</span><span class="t-num-l">$12,480</span><span class="stat-card__caption">Up 8.2% vs October</span></div><div class="stat-graphic stat-stripes stat-stripes--short" role="img" aria-label="$12.5k of $16k goal, 78%"><div class="stat-stripes__bar"><span class="stat-stripes__seg stat-stripes__seg--yellow" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--orange" style="--w:48px"></span><span class="stat-stripes__seg stat-stripes__seg--rest" style="--w:24px"></span></div><span class="t-mono-s stat-stripes__cap">12.5k / 16k</span><span class="t-mono-s stat-stripes__pct">78%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Paid this week</span><span class="t-num-l">$3,120</span><span class="stat-card__caption">14 payments</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/money/stat-bars-peak-58.svg" alt="" style="left:85px;top:12px;width:2px;height:58px"><span class="t-mono-s stat-graphic__ink" style="left:85px;top:0;transform:translateX(-50%)">22% · Thu</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Available to pay out</span><span class="t-num-l">$2,310</span><span class="stat-card__caption">of $3,850 balance</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink" style="left:48px;top:0">60%</span></div></div>
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Refunds</span><span class="t-num-l">3</span><span class="stat-card__caption">This month · $186</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:86.74px;top:14px;width:3px;height:46px"><span class="stat-spike__pill">3</span></div></div>
+      </section>
+
+      <div class="split split--460">
+        <section class="card card--p24 gap-9" aria-label="Revenue" data-revenue>
+          <div class="card-head"><h2 class="t-card-title">Revenue</h2>
+            <div class="tabs tabs--bare" role="tablist" aria-label="Revenue range"><button class="tabs__tab" type="button" role="tab" aria-selected="false" data-range="7">7 days</button><button class="tabs__tab" type="button" role="tab" aria-selected="true" data-range="30">30 days</button><button class="tabs__tab" type="button" role="tab" aria-selected="false" data-range="90">90 days</button></div>
+          </div>
+          <div class="row gap-6" style="align-items:center"><span class="t-display" data-rev="total">$12,480</span><span class="badge badge--success" data-rev="delta">+8.2%</span><span class="t-body-s c-muted" data-rev="period">1 – 30 Nov</span></div>
+          <div class="rev-plot" role="img" aria-label="Daily revenue, 1 to 30 November. Best day 10 November, $614." data-rev-plot>
+            <span class="rev-plot__y" style="top:205px">$0</span><span class="rev-plot__y" style="top:155px">$200</span><span class="rev-plot__y" style="top:105px">$400</span><span class="rev-plot__y" style="top:55px">$600</span><span class="rev-plot__y" style="top:5px">$800</span>
+            <span class="rev-plot__x" style="left:48px">1 Nov</span><span class="rev-plot__x" style="left:214.78px">8 Nov</span><span class="rev-plot__x" style="left:385.55px">15 Nov</span><span class="rev-plot__x" style="left:559.83px">22 Nov</span><span class="rev-plot__x" style="left:748px">30 Nov</span>
+            <img src="assets/img/money/rev-track-lines.svg" alt="" style="left:48px;top:11px;width:740px;height:202px">
+            <img src="assets/img/money/rev-lines-a.svg" alt="" style="left:48px;top:83.25px;width:665px;height:129.75px">
+            <img src="assets/img/money/rev-lines-b.svg" alt="" style="left:148px;top:112.5px;width:18px;height:100.5px">
+            <img src="assets/img/money/rev-lines-c.svg" alt="" style="left:272px;top:57.5px;width:18px;height:155.5px">
+            <img src="assets/img/money/rev-strong-lines.svg" alt="" style="left:347px;top:64px;width:441px;height:149px">
+            <img src="assets/img/money/rev-peak-lines.svg" alt="" style="left:745px;top:57.5px;width:18px;height:155.5px">
+            <span class="rev-plot__tip" style="left:234px;top:25px">$614 · 10 Nov</span>
+            <img src="assets/img/money/rev-peak-dot.svg" alt="" style="left:275px;top:52px;width:12px;height:12px">
+          </div>
+          <div class="metric-rules">
+            <div class="metric-rule metric-rule--yellow"><span class="t-overline metric-rule__label">Average per day</span><span class="t-title-m" data-rev="avg">$416</span><span class="t-body-s c-muted" data-rev="avg-sub">Up from $384</span></div>
+            <div class="metric-rule"><span class="t-overline metric-rule__label">Best day</span><span class="t-title-m" data-rev="best">$614</span><span class="t-body-s c-muted" data-rev="best-sub">10 Nov</span></div>
+            <div class="metric-rule metric-rule--lilac"><span class="t-overline metric-rule__label">Transactions</span><span class="t-title-m" data-rev="count">214</span><span class="t-body-s c-muted" data-rev="count-sub">Avg $58 each</span></div>
+          </div>
+        </section>
+        <section class="card card--p24 gap-4" aria-label="Recent transactions" style="align-self:stretch">
+          <div class="card-head"><h2 class="t-card-title">Recent transactions</h2><a class="btn btn--ghost btn--md" href="mn-02-transactions.html">View all</a></div>
+          <div class="txn-list">
+            <a class="txn-row" href="mn-03-transaction.html"><span class="avatar avatar--initials">DO</span><span class="txn-row__text"><span class="txn-row__name">Daniel Okafor</span><span class="txn-row__meta">Order #1042 · Store</span></span><span class="txn-row__amount">$82.00<span class="badge badge--success">Paid</span></span></a>
+            <a class="txn-row" href="mn-03-transaction.html"><img class="avatar" src="assets/img/money/amina.png" alt=""><span class="txn-row__text"><span class="txn-row__name">Amina Rahman</span><span class="txn-row__meta">Booking · Deep tissue 60 min</span></span><span class="txn-row__amount">$120.00<span class="badge badge--success">Paid</span></span></a>
+            <a class="txn-row" href="mn-03-transaction.html"><span class="avatar avatar--crop"><img src="assets/img/money/sofia.png" alt="" style="width:100%;height:133.33%;left:0;top:-1.28%"></span><span class="txn-row__text"><span class="txn-row__name">Sofia Lindqvist</span><span class="txn-row__meta">Invoice INV-2041</span></span><span class="txn-row__amount">$640.00<span class="badge badge--attention">Pending</span></span></a>
+            <a class="txn-row" href="mn-03-transaction.html"><span class="avatar avatar--initials avatar--green">MB</span><span class="txn-row__text"><span class="txn-row__name">Marcus Bell</span><span class="txn-row__meta">Order #1041 · Store</span></span><span class="txn-row__amount">$48.50<span class="badge badge--info">Refunded</span></span></a>
+            <a class="txn-row" href="mn-03-transaction.html"><span class="avatar avatar--crop"><img src="assets/img/money/hana.png" alt="" style="width:127.5%;height:191.25%;left:0;top:-66.25%"></span><span class="txn-row__text"><span class="txn-row__name">Hana Sato</span><span class="txn-row__meta">Booking · Consultation</span></span><span class="txn-row__amount">$90.00<span class="badge badge--success">Paid</span></span></a>
+            <a class="txn-row" href="mn-03-transaction.html"><span class="avatar avatar--initials">LM</span><span class="txn-row__text"><span class="txn-row__name">Lucas Meyer</span><span class="txn-row__meta">Invoice INV-2038</span></span><span class="txn-row__amount">$1,250.00<span class="badge badge--danger">Failed</span></span></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="split split--460" style="align-items:stretch">
+        <section class="card card--p24 gap-4" aria-label="Outstanding invoices">
+          <div class="card-head"><div class="row gap-5" style="align-items:center"><h2 class="t-card-title">Outstanding invoices</h2><span class="t-body-s c-muted">4 unpaid · $3,940</span></div><a class="btn btn--ghost btn--md" href="mn-04-invoices.html">View all</a></div>
+          <div class="mini-table__head"><span style="flex:1">Invoice</span><span style="width:110px">Due</span><span style="width:90px;text-align:right">Amount</span><span style="width:110px">Status</span><span style="width:80px"></span></div>
+            <div class="mini-table__row"><a class="mini-table__main" href="mn-06-invoice.html"><span class="t-body-m-medium">INV-2041</span><span class="t-body-s c-muted">Sofia Lindqvist</span></a><span class="mini-table__due">Fri 12 Dec</span><span class="mini-table__amount">$640.00</span><span class="mini-table__status"><span class="badge badge--attention">Due soon</span></span><span class="mini-table__action"><button class="btn btn--secondary btn--md" type="button" data-remind="Sofia Lindqvist" data-invoice="INV-2041">Remind</button></span></div>
+            <div class="mini-table__row"><a class="mini-table__main" href="mn-06-invoice.html"><span class="t-body-m-medium">INV-2038</span><span class="t-body-s c-muted">Lucas Meyer</span></a><span class="mini-table__due">5 days ago</span><span class="mini-table__amount">$1,250.00</span><span class="mini-table__status"><span class="badge badge--danger">Overdue</span></span><span class="mini-table__action"><button class="btn btn--secondary btn--md" type="button" data-remind="Lucas Meyer" data-invoice="INV-2038">Remind</button></span></div>
+            <div class="mini-table__row"><a class="mini-table__main" href="mn-06-invoice.html"><span class="t-body-m-medium">INV-2044</span><span class="t-body-s c-muted">Priya Nair</span></a><span class="mini-table__due">Sun 14 Dec</span><span class="mini-table__amount">$890.00</span><span class="mini-table__status"><span class="badge badge--info">Viewed</span></span><span class="mini-table__action"><button class="btn btn--secondary btn--md" type="button" data-remind="Priya Nair" data-invoice="INV-2044">Remind</button></span></div>
+            <div class="mini-table__row"><a class="mini-table__main" href="mn-06-invoice.html"><span class="t-body-m-medium">INV-2046</span><span class="t-body-s c-muted">Tomás Ruiz</span></a><span class="mini-table__due">Sat 20 Dec</span><span class="mini-table__amount">$1,160.00</span><span class="mini-table__status"><span class="badge badge--neutral">Sent</span></span><span class="mini-table__action"><button class="btn btn--secondary btn--md" type="button" data-remind="Tomás Ruiz" data-invoice="INV-2046">Remind</button></span></div>
+        </section>
+        <section class="card card--p24" aria-label="Next payout" style="justify-content:space-between">
+          <div class="stack gap-9">
+            <div class="card-head"><h2 class="t-card-title">Next payout</h2><span class="badge badge--attention">Scheduled</span></div>
+            <div class="stack gap-2"><span class="t-num-l">$2,310</span><span class="t-body-s c-muted">Arrives Fri 4 Dec · bank ending 4417</span></div>
+            <div class="breakdown"><div class="line"><span>Available balance</span><span>$3,850</span></div><div class="line"><span>Pending clearance</span><span>$1,540</span></div><div class="line" style="border-bottom:0"><span>Processing fees</span><span>−$86</span></div></div>
+          </div>
+          <a class="btn btn--dark btn--block" href="mn-09-payouts.html">View payouts</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

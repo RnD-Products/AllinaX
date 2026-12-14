@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Signature facial · Customer portal · AllinaX</title>
+  <!-- Figma: CP-04 · Booking detail (536:83779), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <a class="btn btn--md btn--icon-left btn--back" href="cp-03-my.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to my bookings</a>
+    <div class="cp-heading"><h1 class="t-title-l">Signature facial</h1><span class="badge badge--success" data-booking-status>Confirmed</span></div>
+    <div class="cp-cols">
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Appointment</h2><p class="card-head__sub">Booking #BK-1088</p></div></div>
+          <div class="cp-meta"><div class="cp-tile"><span class="cp-tile__label t-overline">When</span><span class="cp-tile__value">Wed 2 Dec · 10:30</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Duration</span><span class="cp-tile__value">60 min</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">With</span><span class="cp-tile__value">Maya Chen</span></div></div>
+          <div class="cp-meta"><div class="cp-tile"><span class="cp-tile__label t-overline">Where</span><span class="cp-tile__value">12 Orchard Lane, Studio 3</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Price</span><span class="cp-tile__value">$120.00</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Paid</span><span class="cp-tile__value">$30.00 deposit</span></div></div>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your answers</h2><p class="card-head__sub">Shared with Maya before your visit</p></div></div>
+          <div class="cp-meta"><div class="cp-tile"><span class="cp-tile__label t-overline">Skin type</span><span class="cp-tile__value">Combination</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Allergies</span><span class="cp-tile__value">None</span></div><div class="cp-tile"><span class="cp-tile__label t-overline">Notes</span><span class="cp-tile__value">First facial</span></div></div>
+        </section>
+      </div>
+      <div class="cp-col">
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Manage booking</h2><p class="card-head__sub" data-manage-sub>Free changes until Tue 1 Dec, 10:30</p></div></div>
+          <div class="cp-row">
+            <a class="btn btn--primary btn--icon-left" href="cp-05-reschedule.html" data-manage-action><span class="icon i-clock" aria-hidden="true"></span>Reschedule</a>
+            <button class="btn btn--white btn--icon-left" type="button" data-toast="Calendar file downloaded (.ics)"><span class="icon i-calendar" aria-hidden="true"></span>Add to calendar</button>
+            <button class="btn btn--white btn--icon-left" type="button" data-dialog-open="cancel-dialog" data-manage-action><span class="icon i-x" aria-hidden="true"></span>Cancel booking</button>
+          </div>
+        </section>
+        <section class="card cp-card">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Balance</h2><p class="card-head__sub">Pay the rest at the venue</p></div></div>
+          <span class="t-num-l">$90.00</span>
+          <p class="cp-note">Card, cash or bank transfer accepted on the day.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide cp-dialog" id="cancel-dialog" aria-labelledby="cancel-title" data-state-open="cancel">
+  <div class="cp-dialog__head"><h2 class="t-title-s" id="cancel-title">Cancel this booking?</h2><p class="t-body-s c-muted">Signature facial · Wed 2 Dec, 10:30</p></div>
+  <p class="cp-dialog__text">You are cancelling more than 24 hours ahead, so your $30.00 deposit is refunded to Visa ending 4242 within 5 business days.</p>
+  <div class="field"><label class="field__label" for="cancel-reason">Reason (optional)</label><select class="input select" id="cancel-reason"><option>Plans changed</option><option>Found another time</option><option>Feeling unwell</option><option>Other</option></select></div>
+  <div class="dialog__actions">
+    <button class="btn btn--ghost" type="button" data-dialog-close>Keep booking</button>
+    <button class="btn btn--dark btn--icon-left" type="button" data-cp-cancel-confirm><span class="icon i-x" aria-hidden="true"></span>Cancel booking</button>
+  </div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

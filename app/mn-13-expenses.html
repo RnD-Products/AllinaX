@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Expenses · Money · AllinaX</title>
+  <!-- Figma: MN-13 · Expenses list (536:89103), 1600x1194 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body data-active="money">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Money</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: expenses.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-14-add.html"><span class="icon i-plus" aria-hidden="true"></span>Add expense</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab is-active" href="mn-13-expenses.html" aria-current="page">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
+      <section class="stat-row" aria-label="Expense stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Spent this month</span><span class="t-num-l" data-expense-stat="month">$4,326</span><span class="stat-card__caption">Budget $6,000</span></div><div class="stat-graphic stat-stripes" role="img" aria-label="$4,326 of $6,000 budget spent, 72%"><img src="assets/img/money/stat-stripes-yellow-44.svg" alt="" style="left:1px;top:11.5px;width:46px;height:22px"><img src="assets/img/money/stat-stripes-orange-44.svg" alt="" style="left:49px;top:11.5px;width:46px;height:22px"><img src="assets/img/money/stat-stripes-rest-32.svg" alt="" style="left:97px;top:11.5px;width:34px;height:22px"><span class="t-mono-s stat-stripes__cap">$4.3k / $6k</span><span class="t-mono-s stat-stripes__pct">72%</span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Spent this week</span><span class="t-num-l">$1,040</span><span class="stat-card__caption">17 expenses</span></div><div class="stat-graphic stat-bars" aria-hidden="true"><img src="assets/img/store/stat-bars-grey.svg" alt="" style="left:2px;top:40px;width:140px;height:30px"><img src="assets/img/store/stat-bars-yellow.svg" alt="" style="left:58px;top:36px;width:48px;height:34px"><img src="assets/img/store/stat-bars-orange.svg" alt="" style="left:74px;top:18px;width:20px;height:52px"><img src="assets/img/store/stat-bars-peak.svg" alt="" style="left:85px;top:10px;width:2px;height:60px"><span class="t-mono-s stat-graphic__ink stat-bars__label" style="left:56px">26% · Mon</span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Receipts attached</span><span class="t-num-l" data-expense-stat="attached">8 / 10</span><span class="stat-card__caption" data-expense-stat="matched">80% matched</span></div><div class="stat-graphic stat-cols" aria-hidden="true"><img src="assets/img/store/stat-column-hatch.svg" alt="" style="left:1px;top:16px;width:112px;height:54px"><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="stat-cols__cap"></span><span class="t-mono-s stat-graphic__ink stat-cols__label" data-expense-stat="pct">80%</span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Missing receipts</span><span class="t-num-l" data-expense-stat="missing">2</span><span class="stat-card__caption">Needs review</span></div><div class="stat-graphic stat-spike" aria-hidden="true"><img src="assets/img/store/stat-spike-grey.svg" alt="" style="left:1.5px;top:32px;width:133px;height:28px"><img src="assets/img/store/stat-spike.svg" alt="" style="left:87.24px;top:14px;width:3px;height:46px"><span class="stat-spike__pill" data-expense-stat="missing-pill">2</span></div></div>
+      </section>
+      <section class="card gap-8" aria-label="All expenses" data-select-scope data-bulk-noun="expense">
+        <div class="toolbar">
+          <div class="toolbar__chips" data-filter-group="#expense-rows"><button class="chip chip--white" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-chip-total="all">47</span></button><button class="chip chip--white" type="button" data-filter="software">Software<span class="chip__count" data-chip-total="software">18</span></button><button class="chip chip--white" type="button" data-filter="marketing">Marketing<span class="chip__count" data-chip-total="marketing">9</span></button><button class="chip chip--white" type="button" data-filter="travel">Travel<span class="chip__count" data-chip-total="travel">6</span></button><button class="chip chip--white" type="button" data-filter="supplies">Supplies<span class="chip__count" data-chip-total="supplies">8</span></button></div>
+          <div class="toolbar__filters">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search vendor or expense" aria-label="Search vendor or expense" data-search="#expense-rows"></label>
+            <div style="width:190px"><select class="input select" aria-label="Filter by category" data-filter-attr="category" data-target="#expense-rows"><option value="all">All categories</option><option>Software</option><option>Marketing</option><option>Travel</option><option>Supplies</option><option>Rent</option></select></div>
+            <div style="width:190px"><select class="input select" aria-label="Date range" data-range-select><option>1 – 30 Nov 2026</option><option>1 – 31 Oct 2026</option><option>Last 90 days</option><option>This year</option></select></div>
+          </div>
+        </div>
+        <div>
+          <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
+            <span data-selected-count data-format="{n} selected">0 selected</span>
+            <span class="bulk-bar__divider" aria-hidden="true"></span>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-do="toast" data-bulk-toast="{n} exported to expenses.csv">Export</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do="remove" data-bulk-toast="{n} deleted">Delete</button>
+            <span class="bulk-bar__spacer"></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
+          </div>
+          <table class="table table--roomy table--store table--quotes">
+            <colgroup><col style="width:52px"><col style="width:170px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all expenses"></th><th>Expense</th><th>Vendor</th><th>Category</th><th>Receipt</th><th>Payment</th><th>Amount</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="expense-rows">
+            <tr id="row-exp-0218" data-row data-expense data-tags="software" data-category="Software" data-name="Adobe" data-receipt-state="added" data-amount="$59.99">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0218"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0218</span><span class="table__sub">Wed 25 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--yellow">Ad</span><div><span>Adobe</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Software</span><span class="table__sub">Subscription</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Card ·4417</span></td>
+              <td class="t-medium">$59.99</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Adobe"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0217" data-row data-expense data-tags="software" data-category="Software" data-name="Canva" data-receipt-state="added" data-amount="$15.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0217"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0217</span><span class="table__sub">Wed 25 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--lilac">Ca</span><div><span>Canva</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Software</span><span class="table__sub">Subscription</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Card ·4417</span></td>
+              <td class="t-medium">$15.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Canva"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0216" data-row data-expense data-tags="rent" data-category="Rent" data-name="Studio rent" data-receipt-state="added" data-amount="$480.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0216"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0216</span><span class="table__sub">Tue 24 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--neutral">SR</span><div><span>Studio rent</span><span class="table__sub">Dhaka · monthly</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Rent</span><span class="table__sub">Fixed cost</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Bank transfer</span></td>
+              <td class="t-medium">$480.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Studio rent"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0215" data-row data-expense data-tags="marketing" data-category="Marketing" data-name="Meta Ads" data-receipt-state="added" data-amount="$210.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0215"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0215</span><span class="table__sub">Tue 24 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--orange">Me</span><div><span>Meta Ads</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Marketing</span><span class="table__sub">Campaign · Nov</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Card ·4417</span></td>
+              <td class="t-medium">$210.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Meta Ads"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0214" data-row data-expense data-tags="travel" data-category="Travel" data-name="Uber" data-receipt-state="missing" data-amount="$18.40">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0214"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0214</span><span class="table__sub">Mon 23 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--green">Ub</span><div><span>Uber</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Travel</span><span class="table__sub">Client visit</span></div></td>
+              <td><span class="badge badge--warning" data-receipt>Missing receipt</span></td>
+              <td><span class="badge">Cash</span></td>
+              <td class="t-medium">$18.40</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Uber"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0213" data-row data-expense data-tags="supplies" data-category="Supplies" data-name="Office snacks" data-receipt-state="missing" data-amount="$42.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0213"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0213</span><span class="table__sub">Mon 23 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--neutral">OS</span><div><span>Office snacks</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Supplies</span><span class="table__sub">Studio</span></div></td>
+              <td><span class="badge badge--warning" data-receipt>Missing receipt</span></td>
+              <td><span class="badge">Cash</span></td>
+              <td class="t-medium">$42.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Office snacks"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0212" data-row data-expense data-tags="software" data-category="Software" data-name="Figma" data-receipt-state="added" data-amount="$45.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0212"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0212</span><span class="table__sub">Sun 22 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--lilac">Fi</span><div><span>Figma</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Software</span><span class="table__sub">Subscription</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Card ·4417</span></td>
+              <td class="t-medium">$45.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Figma"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+            <tr id="row-exp-0211" data-row data-expense data-tags="software" data-category="Software" data-name="Shopify apps" data-receipt-state="added" data-amount="$29.00">
+              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select EXP-0211"></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">EXP-0211</span><span class="table__sub">Sat 21 Nov</span></div></td>
+              <td><div class="cell-customer"><span class="avatar avatar--initials avatar--green">Sh</span><div><span>Shopify apps</span><span class="table__sub">Paid by Maya Chen</span></div></div></td>
+              <td><div class="cell-stack"><span class="t-body-m-medium">Software</span><span class="table__sub">Subscription</span></div></td>
+              <td><span class="badge badge--success" data-receipt>Receipt added</span></td>
+              <td><span class="badge">Card ·4417</span></td>
+              <td class="t-medium">$29.00</td>
+              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Shopify apps"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-14-add.html">Edit expense</a><button class="dropdown__item" role="menuitem" type="button" data-expense-action="receipt" data-show-for="missing">Attach receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="view" data-show-for="added">View receipt</button><button class="dropdown__item" role="menuitem" type="button" data-expense-action="duplicate">Duplicate</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-expense-action="delete">Delete</button></div></div></td>
+            </tr>
+              <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No expenses match these filters.</td></tr>
+            </tbody>
+          </table>
+          <input type="file" accept="image/*,.pdf" hidden data-expense-receipt-input>
+        </div>
+        <div class="pagination">
+          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#expense-rows">8</span> of <span data-total-count>47</span></span>
+          <div class="pagination__pages">
+            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
+            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/money.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Invoices · Customer portal · AllinaX</title>
+  <!-- Figma: CP-08 · Invoices and payments (536:83297), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-active="invoices">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">Invoices</h1><p class="t-body-m">Bills from Maya Chen’s Studio and your payment history.</p></div>
+    <div class="cp-filters" data-filter-group="#invoice-cards"><button class="chip" type="button" aria-pressed="true" data-filter="all">All<span class="chip__count">4</span></button><button class="chip" type="button" aria-pressed="false" data-filter="unpaid">Unpaid<span class="chip__count">1</span></button><button class="chip" type="button" aria-pressed="false" data-filter="paid">Paid<span class="chip__count">3</span></button></div>
+    <div class="col" id="invoice-cards">
+      <section class="card cp-card" data-tags="unpaid">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Needs payment</h2><p class="card-head__sub">1 invoice</p></div><span class="badge badge--attention">Due soon</span></div>
+        <div class="cp-item cp-item--box"><div class="cp-item__text"><span class="cp-item__title">INV-2041 · Treatment package</span><span class="cp-item__sub">Issued Mon 30 Nov · due Fri 12 Dec · $640.00</span></div><span class="badge badge--attention">Unpaid</span><a class="btn btn--primary btn--md btn--icon-left" href="cp-09-invoice.html"><span class="icon i-credit-card" aria-hidden="true"></span>Pay now</a></div>
+      </section>
+      <section class="card cp-card" data-tags="paid">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Payment history</h2><p class="card-head__sub">Receipts for everything you have paid</p></div></div>
+        <div class="cp-list cp-list--open cp-list--flush"><div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">INV-2036 · Signature facial</span><span class="cp-item__sub">Paid Fri 6 Nov · $120.00</span></div><span class="badge badge--success">Paid</span><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Receipt INV-2036 downloaded"><span class="icon i-download" aria-hidden="true"></span>Receipt</button></div><div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">INV-2029 · Brow lamination</span><span class="cp-item__sub">Paid Fri 20 Nov · $70.00</span></div><span class="badge badge--success">Paid</span><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Receipt INV-2029 downloaded"><span class="icon i-download" aria-hidden="true"></span>Receipt</button></div><div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">INV-2017 · Deep tissue massage</span><span class="cp-item__sub">Paid Tue 20 Oct · $95.00</span></div><span class="badge badge--success">Paid</span><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="Receipt INV-2017 downloaded"><span class="icon i-download" aria-hidden="true"></span>Receipt</button></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>
