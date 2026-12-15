@@ -319,8 +319,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .sidebar__collapse { width: 18px; height: 18px; color: var(--color-body); border-radius: 4px; }
 .sidebar__collapse .icon { --icon-size: 18px; }
 .sidebar__groups { display: flex; flex-direction: column; gap: 16px; }
-.nav-group { display: flex; flex-direction: column; gap: 4px; }
-.nav-group__label { color: var(--color-muted); }
+.nav-group { display: flex; flex-direction: column; gap: 6px; }
+.nav-group__label { padding: 0 12px; color: var(--color-muted); }
 .nav-group__items { display: flex; flex-direction: column; gap: 2px; }
 .nav-item {
   display: flex;
