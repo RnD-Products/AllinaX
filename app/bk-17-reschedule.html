@@ -32,7 +32,7 @@
       <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab is-active" href="bk-02-bookings.html" aria-current="page">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
       <div class="split split--460">
         <div class="col">
-          <section class="card card--bordered card--p24 gap-9" aria-label="Appointment">
+          <section class="card card--p24 gap-9" aria-label="Appointment">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Appointment</h2></div><div class="row gap-4"><span class="badge badge--attention" id="appt-status">Up next</span><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Booking actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-dialog-open="reschedule-dialog">Reschedule</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-dialog-open="cancel-dialog">Cancel booking</button></div></div></div></div>
             <div class="info-grid">
               <div class="info-item"><span class="t-overline info-item__label">Service</span><span class="info-item__value">Deep tissue massage</span><span class="info-item__sub">90 min · $140.00</span></div>
@@ -48,13 +48,13 @@
               <div class="info-item"><span class="t-overline info-item__label">Booking ID</span><span class="info-item__value">BK-2418</span><span class="info-item__sub">Customer since Mar 2026</span></div>
             </div>
           </section>
-          <section class="card card--bordered card--p24 gap-9" aria-label="Customer">
+          <section class="card card--p24 gap-9" aria-label="Customer">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Customer</h2></div><a class="btn btn--secondary btn--icon-left btn--md" href="cu-02-customer.html"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>View profile</a></div>
             <div class="row gap-8">
               <img class="avatar avatar--56" src="assets/img/avatar-client-m.png" alt="">
               <div class="stack gap-1 flex-1"><span class="t-body-l">Daniel Okafor</span><span class="t-body-m c-muted">daniel.okafor@mail.com · +1 512 555 0148</span></div>
-              <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-bell" aria-hidden="true"></span>Message</button>
-              <button class="btn btn--secondary" type="button" data-copy="+1 512 555 0148">Call</button>
+              <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-bell" aria-hidden="true"></span>Message</button>
+              <button class="btn btn--secondary" type="button" data-copy="+1 512 555 0148">Call</button></div>
             </div>
             <div class="row gap-6 items-start">
               <div class="stat-tile"><span class="t-overline stat-tile__label">Visits</span><span class="t-body-l">6</span><span class="t-body-s c-muted">Last: 4 Nov</span></div>
@@ -63,9 +63,9 @@
               <div class="stat-tile"><span class="t-overline stat-tile__label">Marketing</span><span class="t-body-l">Subscribed</span><span class="t-body-s c-muted">Email only</span></div>
             </div>
           </section>
-          <section class="card card--bordered card--p24 gap-2" aria-label="Intake answers">
+          <section class="card card--p24 gap-2" aria-label="Intake answers">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake answers</h2></div><span class="badge">4 answers</span></div>
-            <div class="stack">
+            <div class="stack gap-2">
               <div class="answer-row"><span>Preferred pressure</span><span>Medium to firm</span></div>
               <div class="answer-row"><span>Any areas to avoid?</span><span>Left shoulder is sore — go lighter there, please.</span></div>
               <div class="answer-row"><span>First time with us?</span><span>No, returning customer</span></div>
@@ -74,7 +74,7 @@
           </section>
         </div>
         <div class="col">
-          <section class="card card--bordered card--p24 gap-9" aria-label="Payment">
+          <section class="card card--p24 gap-9" aria-label="Payment">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Payment</h2></div><span class="badge badge--success">Paid</span></div>
             <div class="stack gap-9">
               <div class="line line--ink"><span>Deep tissue massage · 90 min</span><span>$140.00</span></div>
@@ -86,7 +86,7 @@
             <div class="inset-box"><span class="icon-circle"><span class="icon i-wallet-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Card ending 4417</span><span class="t-body-s c-muted">Paid online · 18 Nov, 20:43</span></div></div>
             <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Receipt sent to daniel.okafor@mail.com"><span class="icon i-file-text" aria-hidden="true"></span>Send receipt</button><a class="btn btn--secondary" href="mn-10-refund.html">Refund</a></div>
           </section>
-          <section class="card card--bordered card--p24 gap-8" aria-label="Activity">
+          <section class="card card--p24 gap-8" aria-label="Activity">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Activity</h2></div></div>
             <div class="timeline">
               <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--lilac"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Reminder email opened</span><span class="t-body-s c-muted">25 Nov, 08:12</span></div></div>
@@ -95,7 +95,7 @@
               <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--yellow"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Booking created via booking page</span><span class="t-body-s c-muted">18 Nov, 20:42</span></div></div>
             </div>
           </section>
-          <form class="card card--bordered card--p24 gap-6" aria-label="Internal note" data-validate data-success-toast="Note saved">
+          <form class="card card--p24 gap-6" aria-label="Internal note" data-validate data-success-toast="Note saved">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Internal note</h2></div><span class="t-body-s c-muted">Only visible to your team</span></div>
             <div class="field"><input class="input" type="text" placeholder="Add a note about this booking…" aria-label="Internal note" required data-label="Note" data-msg-required="Write a note first."></div>
             <div class="row justify-end"><button class="btn btn--dark btn--md" type="submit">Save note</button></div>

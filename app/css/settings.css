@@ -76,7 +76,7 @@
 .logo-tile--yellow { background: var(--color-yellow); color: var(--color-ink); }
 
 /* Usage meter .usage (SE-08): app.css section 13 */
-.plan-name { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.plan-name { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 
 /* Billing history line with a download button revealed on hover/focus (SE-08) */
 .invoice-line__amount { display: inline-flex; align-items: center; gap: 8px; }

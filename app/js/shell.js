@@ -19,6 +19,24 @@
    - Global search dialog (derived, no Figma frame): <dialog id="search-dialog">,
      opened by Cmd/Ctrl+K, "/" or the profile menu; submits to au-09-search.html?q=
    ========================================================================== */
+
+/* Chart motion (js/motion.js, loaded by app.js) starts each chart from an empty state.
+   shell.js runs before the first paint, so it hides the charts for that first frame;
+   motion.js shows them again as soon as their start state is set. Safety net: the class
+   is removed after 2.5 s whatever happens. Skipped for reduced motion and ?motion=off. */
+(function () {
+  try {
+    if (!("animate" in Element.prototype) || !window.IntersectionObserver) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]motion=off\b/.test(location.search)) return;
+    var html = document.documentElement, css = document.createElement("style");
+    css.id = "mo-pending";
+    css.textContent = "html.mo-pending :is(.bars, .dot-chart, .meter, .gauge, .stat-graphic, .rev-plot, .plot, .capsules, .lollipop, .donut, .donut-chart, .line-chart__plot, .cp-graphic, .progress__fill, .usage__fill, .hbar__fill, .bar__fill, .level__fill, .cat-bar__fill, .score-bar__fill, .guide-page__bar, img[src$='stat-dot-matrix.svg'], .stat-card .t-num-l, .cp-stat .t-num-l, .card .t-num-2xl, .card .t-num-xl) { visibility: hidden !important; }";
+    document.head.appendChild(css);
+    html.classList.add("mo-pending");
+    setTimeout(function () { html.classList.remove("mo-pending"); }, 2500);
+  } catch (e) { /* motion is optional */ }
+})();
+
 (function () {
   "use strict";
 

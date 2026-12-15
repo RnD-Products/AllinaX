@@ -317,6 +317,8 @@
 .chat-answer.is-thinking .chat-sources { visibility: hidden; }
 .chat-sources { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .chat-sources__label { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+/* Source badges sit 8px apart like the label (Figma auto-layout gap), not a text space */
+.chat-sources [data-ask-sources] { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 a.badge:hover { background: var(--color-inset); }
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
 .suggestion { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--color-white); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-ink); white-space: nowrap; transition: background-color var(--dur-fast); }
@@ -331,6 +333,14 @@ a.badge:hover { background: var(--color-inset); }
 .t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
 /* Sub navigation hugs its tabs (662px track), it does not stretch across the content column */
 .content > .tabs { align-self: flex-start; }
+/* Figma snaps each segment tab to whole pixels (94/116/87/80/96/85/84 = 662px track); Geist renders ~0.5px narrower per tab here */
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(1) { min-width: 94px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(2) { min-width: 116px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(3) { min-width: 87px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(4) { min-width: 80px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(5) { min-width: 96px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(6) { min-width: 85px; }
+.tabs[aria-label="Money sections"] .tabs__tab:nth-child(7) { min-width: 84px; }
 /* Stepped columns: caps are children 2-6 (after the hatch image); nth-of-type counted the first cap as #1 */
 .stat-cols > .stat-cols__cap:nth-child(2) { left: 0;    top: 40px; background: var(--color-yellow); }
 .stat-cols > .stat-cols__cap:nth-child(3) { left: 24px; top: 30px; background: var(--color-yellow); }
@@ -354,6 +364,9 @@ a.badge:hover { background: var(--color-inset); }
 .t-medium { font-weight: 500; }
 /* Invoice / quote summary labels are body colour, not muted */
 .doc-totals .line > :first-child { color: var(--color-body); }
+/* MN-06 invoice detail: summary labels are muted (Totals instance), unlike the MN-05 / MN-12 editor summary */
+.doc-totals--muted .line > :first-child { color: var(--color-muted); }
+.doc-totals--muted .line--total > :first-child { color: var(--color-ink); }
 /* Stat graphics are pinned 20px from the card's right edge and centred (Figma: absolute, right 20, top 50%),
    so a long label never pushes them out of the card */
 .stat-card--flat > .stat-graphic { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }

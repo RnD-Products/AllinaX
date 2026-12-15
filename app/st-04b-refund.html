@@ -10,6 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* ST-04 order lines (Figma 536:93090): 52 thumbs, 20px rhythm, quantity in body size */
+    .order-item { gap: 14px; padding: 20px 0; }
+    .order-item:first-child { padding-top: 0; }
+    .order-item__qty { width: auto; font-size: 14px; line-height: 20px; }
+    .order-item__price { width: 80px; }
+    .address { line-height: 20px; }
+    #refund-dialog .dialog__icon--orange { color: var(--color-white); } /* Figma 536:92982: white glyph */
+    /* pending steps after the next action: grey dot; the last step gets a white check (Figma 536:93113) */
+    .fulfil__step.is-next ~ .fulfil__step.is-next .fulfil__dot { background: var(--color-border); }
+    .fulfil__step.is-later .fulfil__dot { background: var(--color-border); color: var(--color-white); opacity: 1; }
+  </style>
 </head>
 <body data-active="store" data-state="refund">
 <div class="app">
@@ -28,25 +40,25 @@
       <div class="split split--460">
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Order #1042">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Order #1042</h2><p class="card-head__sub">Placed Wed 25 Nov 2026 at 10:42 · Online store</p></div><div class="row gap-5"><span class="badge badge--success" data-pay-status>Paid</span><span class="badge badge--attention" data-fulfil-status>Unfulfilled</span></div></div>
-            <div class="stack"><div class="order-item"><img class="thumb thumb--64" src="assets/img/store/p-hydra-glow.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Hydra glow serum</span><span class="t-body-s c-muted">30 ml · HG-30</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$38.00</span></div><div class="order-item"><img class="thumb thumb--64" src="assets/img/store/p-vitamin-c.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Vitamin C brightening serum</span><span class="t-body-s c-muted">30 ml · VC-30</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$44.00</span></div></div>
+            <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Order #1042</h2><p class="card-head__sub">Placed Wed 25 Nov 2026 at 10:42 · Online store</p></div><div class="row gap-5"><span class="badge badge--success" data-pay-status>Paid</span><span class="badge badge--attention" data-fulfil-status>Unfulfilled</span></div></div>
+            <div class="stack"><div class="order-item"><img class="thumb thumb--52" src="assets/img/store/p-hydra-glow.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Hydra glow serum</span><span class="t-body-s c-muted">30 ml · HG-30</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$38.00</span></div><div class="order-item"><img class="thumb thumb--52" src="assets/img/store/p-vitamin-c.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Vitamin C brightening serum</span><span class="t-body-s c-muted">30 ml · VC-30</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$44.00</span></div></div>
             <div class="stack gap-5">
               <div class="line"><span>Subtotal</span><span>$82.00</span></div>
               <div class="line"><span>Shipping · Standard</span><span>$0.00</span></div>
               <div class="line"><span>Tax · 8.5%</span><span>$6.97</span></div>
-              <div class="line line--total" style="align-items:center;margin-top:4px"><span>Total</span><span class="t-num-l">$88.97</span></div>
+              <div class="line line--total" style="align-items:center"><span>Total</span><span class="t-num-l">$88.97</span></div>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Fulfilment">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Fulfilment</h2><p class="card-head__sub">Pack the order, then add tracking so the customer is notified</p></div><span class="badge badge--attention" data-next-step>Next: pack</span></div>
-            <div class="fulfil"><div class="fulfil__step is-done" data-step="placed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Order placed</span><span class="t-body-s c-muted" data-step-sub>Wed 25 Nov · 10:42</span></div></div><div class="fulfil__step is-done" data-step="paid"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payment received</span><span class="t-body-s c-muted" data-step-sub>Visa ending 4417 · $88.97</span></div></div><div class="fulfil__step is-next" data-step="packed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Packed</span><span class="t-body-s c-muted" data-step-sub>Waiting for you</span></div><button class="btn btn--dark btn--md" type="button" data-step-action data-step-done="packed">Mark packed</button></div><div class="fulfil__step is-next" data-step="shipped"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Shipped</span><span class="t-body-s c-muted" data-step-sub>Add tracking to notify Daniel</span></div><button class="btn btn--ghost btn--icon-left" type="button" data-step-action data-dialog-open="tracking-dialog"><span class="icon i-plus" aria-hidden="true"></span>Add tracking</button></div><div class="fulfil__step is-later" data-step="delivered"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Delivered</span><span class="t-body-s c-muted" data-step-sub>Estimated Mon 30 Nov</span></div></div></div>
+            <div class="fulfil"><div class="fulfil__step is-done" data-step="placed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Order placed</span><span class="t-body-s c-muted" data-step-sub>Wed 25 Nov · 10:42</span></div></div><div class="fulfil__step is-done" data-step="paid"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payment received</span><span class="t-body-s c-muted" data-step-sub>Visa ending 4417 · $88.97</span></div></div><div class="fulfil__step is-next" data-step="packed"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Packed</span><span class="t-body-s c-muted" data-step-sub>Waiting for you</span></div><button class="btn btn--dark btn--md" type="button" data-step-action data-step-done="packed">Mark packed</button></div><div class="fulfil__step is-next" data-step="shipped"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Shipped</span><span class="t-body-s c-muted" data-step-sub>Add tracking to notify Daniel</span></div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-step-action data-dialog-open="tracking-dialog"><span class="icon i-plus" aria-hidden="true"></span>Add tracking</button></div><div class="fulfil__step is-later" data-step="delivered"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Delivered</span><span class="t-body-s c-muted" data-step-sub>Estimated Mon 30 Nov</span></div></div></div>
           </section>
         </div>
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Customer">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Customer</h2></div><span class="badge badge--info">Returning · 3 orders</span></div>
             <div class="row gap-6"><span class="avatar avatar--initials avatar--44 avatar--yellow">DO</span><div class="stack gap-1"><span class="t-body-m-medium">Daniel Okafor</span><span class="t-body-s c-muted">daniel.okafor@mail.com</span><span class="t-body-s c-muted">+1 512 555 0184</span></div></div>
-            <div><a class="btn btn--ghost" href="cu-02-customer.html">View customer</a></div>
+            <div><a class="btn btn--ghost btn--md" href="cu-02-customer.html">View customer</a></div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Shipping address">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Shipping address</h2></div></div>
@@ -59,7 +71,7 @@
             <div class="stack gap-9"><div class="line"><span>Method</span><span class="t-medium">Visa ending 4417</span></div><div class="line"><span>Paid on</span><span class="t-medium">Wed 25 Nov · 10:42</span></div><div class="line"><span>Amount</span><span class="t-medium" data-pay-amount>$88.97</span></div></div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Internal note">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
+            <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
             <div class="field"><label class="field__label" for="o-note">Note</label><textarea class="input" id="o-note" rows="3">Customer asked for a gift note. Include a handwritten card.</textarea></div>
           </section>
         </div>

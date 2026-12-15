@@ -22,7 +22,7 @@
     <div class="cp-cols">
       <section class="card cp-card">
         <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your data</h2><p class="card-head__sub">Request a copy or remove it</p></div></div>
-        <div class="cp-list cp-list--flush">
+        <div class="cp-list">
           <div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">Download my data</span><span class="cp-item__sub">A file with your bookings, orders and invoices</span></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-toast="We’re preparing your file. A download link will be emailed to you."><span class="icon i-download" aria-hidden="true"></span>Request file</button></div>
           <div class="cp-item"><div class="cp-item__text"><span class="cp-item__title">Delete my data</span><span class="cp-item__sub">Removes your profile and saved cards. Invoices are kept for tax records.</span></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-dialog-open="delete-dialog"><span class="icon i-trash" aria-hidden="true"></span>Delete data</button></div>
         </div>
@@ -37,7 +37,7 @@
 <dialog class="dialog dialog--wide cp-dialog" id="delete-dialog" aria-labelledby="delete-title" data-state-open="delete">
   <div class="cp-dialog__head"><h2 class="t-title-s" id="delete-title">Delete your data?</h2><p class="t-body-s c-muted">This cannot be undone</p></div>
   <p class="cp-dialog__text">We remove your profile, saved cards and message history. Invoices stay on file for tax records. Future bookings are cancelled and refunded under the studio policy.</p>
-  <div class="field"><label class="field__label" for="delete-confirm">Type DELETE to confirm</label><input class="input" id="delete-confirm" placeholder="DELETE" autocomplete="off" data-cp-delete-input></div>
+  <div class="field"><label class="field__label" for="delete-confirm">Type DELETE to confirm</label><input class="input" id="delete-confirm" value="DELETE" placeholder="DELETE" autocomplete="off" data-cp-delete-input></div>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Keep my data</button>
     <button class="btn btn--dark btn--icon-left" type="button" data-cp-delete-confirm><span class="icon i-trash" aria-hidden="true"></span>Delete my data</button>

@@ -1,0 +1,17 @@
+/* AllinaX dashboard: chart motion support (loaded on every page by js/app.js).
+   All chart animations are driven by js/motion.js with the Web Animations API:
+   each one starts from a start state that only exists while the animation runs,
+   then hands back to the static Figma styles. Nothing in this file hides a chart,
+   so a page without JavaScript (or with motion.js missing) shows the final look. */
+
+/* Angle used by the donut / ring "sweep" reveal (conic mask, motion.js). */
+@property --mo-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Reduced motion: motion.js does not animate; this also stops any running sweep mask. */
+@media (prefers-reduced-motion: reduce) {
+  [data-mo-sweep] { -webkit-mask: none !important; mask: none !important; }
+}

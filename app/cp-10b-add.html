@@ -29,11 +29,11 @@
 <dialog class="dialog dialog--wide cp-dialog" id="card-dialog" aria-labelledby="card-title" data-state-open="add-card">
   <form class="stack gap-8" data-validate data-cp-card autocomplete="off">
     <div class="cp-dialog__head"><h2 class="t-title-s" id="card-title">Add a card</h2><p class="t-body-s c-muted">Saved securely with our payment provider</p></div>
-    <div class="field"><label class="field__label" for="card-name">Name on card</label><input class="input" id="card-name" placeholder="Sofia Lindqvist" required data-label="Name on card" autocomplete="off"></div>
-    <div class="field"><label class="field__label" for="card-number">Card number</label><input class="input" id="card-number" placeholder="4242 4242 4242 4242" inputmode="numeric" required data-label="Card number" autocomplete="off" data-card-number></div>
+    <div class="field"><label class="field__label" for="card-name">Name on card</label><input class="input" id="card-name" value="Sofia Lindqvist" placeholder="Sofia Lindqvist" required data-label="Name on card" autocomplete="off"></div>
+    <div class="field"><label class="field__label" for="card-number">Card number</label><input class="input" id="card-number" value="4242 4242 4242 4242" placeholder="4242 4242 4242 4242" inputmode="numeric" required data-label="Card number" autocomplete="off" data-card-number></div>
     <div class="cp-two">
-      <div class="field"><label class="field__label" for="card-expiry">Expiry</label><input class="input" id="card-expiry" placeholder="08 / 28" inputmode="numeric" required data-label="Expiry" autocomplete="off" data-card-expiry></div>
-      <div class="field"><label class="field__label" for="card-cvc">CVC</label><input class="input" id="card-cvc" placeholder="123" inputmode="numeric" required data-label="CVC" autocomplete="off" data-card-cvc></div>
+      <div class="field"><label class="field__label" for="card-expiry">Expiry</label><input class="input" id="card-expiry" value="08 / 28" placeholder="08 / 28" inputmode="numeric" required data-label="Expiry" autocomplete="off" data-card-expiry></div>
+      <div class="field"><label class="field__label" for="card-cvc">CVC</label><input class="input" id="card-cvc" value="123" placeholder="123" inputmode="numeric" required data-label="CVC" autocomplete="off" data-card-cvc></div>
     </div>
     <div class="dialog__actions">
       <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>

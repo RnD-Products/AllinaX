@@ -370,3 +370,7 @@ Portal pages do not use the owner sidebar. Each has `<aside class="sidebar sideb
 6. A state of an existing screen (dialog open, row selected) is a variant: copy the base page and set `body[data-state]` (see "Page states").
 7. Check it at 1600px next to the Figma screenshot: no console errors, no horizontal scroll, no italics.
 8. Add any new component to `style-guide.html` in the right section (edited by hand).
+
+## Chart animation
+
+`js/motion.js` and `css/motion.css` animate every chart, meter, gauge and progress bar as it scrolls into view (and when tabs, periods or filters change). `js/app.js` loads them on every page, and a short block at the top of `js/shell.js` hides charts for the first paint so they don't flash. Animations always end on the static design, and reduced-motion users see the final state at once. Add `?motion=off` to any page URL to turn animation off (useful for screenshots and Figma comparisons). New chart classes need a matching entry in `motion.js`.

@@ -28,14 +28,14 @@
       <div class="split split--380">
         <div class="col">
           <div class="toolbar">
-            <div class="toolbar__chips" data-filter-group="#class-rows">
+            <div class="toolbar__chips gap-4" data-filter-group="#class-rows">
               <button class="chip" type="button" data-filter="upcoming" aria-pressed="true">Upcoming<span class="chip__count">6</span></button>
               <button class="chip" type="button" data-filter="recurring">Recurring<span class="chip__count">3</span></button>
-              <button class="chip chip--no-count" type="button" data-filter="past">Past</button>
+              <button class="chip chip--no-count" type="button" data-filter="past" style="padding:0 12px">Past</button>
             </div>
             <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search classes" aria-label="Search classes" data-search="#class-rows"></label>
           </div>
-          <section class="card card--p24 gap-2" aria-label="Upcoming classes">
+          <section class="card card--p24 gap-0" aria-label="Upcoming classes">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Upcoming classes</h2><p class="card-head__sub">Next 7 days</p></div></div>
             <div class="row-list row-list--last" id="class-rows">
             <div class="class-row" data-row data-tags="upcoming"><span class="date-tile"><span class="t-overline">Fri</span><span class="t-title-m">27</span></span><div class="class-row__text"><span class="t-body-m-medium">Glow facial workshop</span><span class="t-body-s c-muted">Amira Khan · Studio 1 · 18:00 – 19:30</span></div><div class="class-row__cap"><span>12 / 12 booked</span><div class="bar bar--8"><div class="bar__fill bar__fill--orange" style="width:100%"></div></div></div><div class="class-row__badge"><span class="badge badge--warning">Full · waitlist 3</span></div><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Glow facial workshop"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-toast="Attendee list opens here">View attendees</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Message sent to 12 attendees">Message attendees</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Glow facial workshop cancelled">Cancel class</button></div></div></div>
@@ -49,11 +49,11 @@
           </section>
         </div>
         <div class="col">
-          <section class="card card--p24 gap-2" aria-label="Waitlist">
+          <section class="card card--p24 gap-0" aria-label="Waitlist">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Waitlist</h2><p class="card-head__sub">Glow facial workshop · Fri 27, 18:00</p></div><span class="badge badge--warning">3 waiting</span></div>
             <div class="row-list row-list--last"><div class="wait-row" data-row><span class="wait-row__rank">#1</span><span class="avatar avatar--36 avatar--initials avatar--lilac">SM</span><div class="person-row__text"><span class="t-body-m-medium">Sofia Marino</span><span class="t-body-s c-muted">Waiting since Tue</span></div><button class="btn btn--ghost btn--md" type="button" data-remove-row="Spot offered to Sofia Marino">Offer spot</button></div><div class="wait-row" data-row><span class="wait-row__rank">#2</span><span class="avatar avatar--36 avatar--initials avatar--yellow">NP</span><div class="person-row__text"><span class="t-body-m-medium">Noah Patel</span><span class="t-body-s c-muted">Waiting since Wed</span></div><button class="btn btn--ghost btn--md" type="button" data-remove-row="Spot offered to Noah Patel">Offer spot</button></div><div class="wait-row" data-row><span class="wait-row__rank">#3</span><span class="avatar avatar--36 avatar--initials avatar--green">GL</span><div class="person-row__text"><span class="t-body-m-medium">Grace Liu</span><span class="t-body-s c-muted">Waiting since Wed</span></div><button class="btn btn--ghost btn--md" type="button" data-remove-row="Spot offered to Grace Liu">Offer spot</button></div></div>
           </section>
-          <section class="card card--p24 gap-8" aria-label="Waitlist rules">
+          <section class="card card--p24 gap-9" aria-label="Waitlist rules">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Waitlist rules</h2><p class="card-head__sub">Applies to every class</p></div></div>
             <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Offer spots automatically</span><span class="toggle-row__sub">When someone cancels, the first person is notified</span></span><input class="toggle" type="checkbox" checked aria-label="Offer spots automatically"></label>
             <div class="field"><label class="field__label" for="wl-exp">Offer expires after</label><select class="input select" id="wl-exp"><option>1 hour</option><option selected>2 hours</option><option>6 hours</option><option>24 hours</option></select></div>

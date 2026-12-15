@@ -10,6 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* ST-02 variants table (Figma 536:94789): rows 64, no gap under the header, text on the header grid */
+    #variant-rows td { height: 64px; }
+    #variant-rows tr:first-child td { border-top: 0; }
+    #variant-rows .variant-input { margin-left: -11px; width: calc(100% + 11px); font-weight: 500; }
+    #variant-rows td:last-child { text-align: left; }
+  </style>
 </head>
 <body data-active="store">
 <div class="app">
@@ -73,12 +80,12 @@
           <section class="card card--p24 gap-9" aria-label="Variants">
             <div class="row gap-6"><span class="step-num">5</span><div class="card-head__text"><h2 class="t-title-s">Variants</h2><p class="card-head__sub">Sizes or options with their own price and stock</p></div></div>
             <table class="table table--store">
-              <colgroup><col><col style="width:150px"><col style="width:120px"><col style="width:150px"><col style="width:44px"></colgroup>
+              <colgroup><col><col style="width:120px"><col style="width:110px"><col style="width:100px"><col style="width:48px"></colgroup>
               <thead><tr><th>Option</th><th>Price</th><th>Stock</th><th>SKU</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
               <tbody id="variant-rows"><tr data-row><td><input class="variant-input t-medium" value="30 ml" placeholder="Option" aria-label="Option"></td><td><input class="variant-input" value="$38.00" placeholder="$0.00" aria-label="Price"></td><td><input class="variant-input" value="124" placeholder="0" inputmode="numeric" aria-label="Stock"></td><td><input class="variant-input" value="HG-30" placeholder="SKU" aria-label="SKU"></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Variant actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Variant removed">Remove variant</button></div></div></td></tr><tr data-row><td><input class="variant-input t-medium" value="50 ml" placeholder="Option" aria-label="Option"></td><td><input class="variant-input" value="$54.00" placeholder="$0.00" aria-label="Price"></td><td><input class="variant-input" value="62" placeholder="0" inputmode="numeric" aria-label="Stock"></td><td><input class="variant-input" value="HG-50" placeholder="SKU" aria-label="SKU"></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Variant actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Variant removed">Remove variant</button></div></div></td></tr><tr data-row><td><input class="variant-input t-medium" value="100 ml" placeholder="Option" aria-label="Option"></td><td><input class="variant-input" value="$92.00" placeholder="$0.00" aria-label="Price"></td><td><input class="variant-input" value="18" placeholder="0" inputmode="numeric" aria-label="Stock"></td><td><input class="variant-input" value="HG-100" placeholder="SKU" aria-label="SKU"></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Variant actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Variant removed">Remove variant</button></div></div></td></tr></tbody>
             </table>
             <template id="variant-tpl"><tr data-row><td><input class="variant-input t-medium" value="" placeholder="Option" aria-label="Option"></td><td><input class="variant-input" value="" placeholder="$0.00" aria-label="Price"></td><td><input class="variant-input" value="" placeholder="0" inputmode="numeric" aria-label="Stock"></td><td><input class="variant-input" value="" placeholder="SKU" aria-label="SKU"></td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Variant actions"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item c-red" role="menuitem" type="button" data-remove-row="Variant removed">Remove variant</button></div></div></td></tr></template>
-            <div><button class="btn btn--ghost btn--icon-left" type="button" data-add-row="#variant-tpl" data-rows="#variant-rows"><span class="icon i-plus" aria-hidden="true"></span>Add variant</button></div>
+            <div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-add-row="#variant-tpl" data-rows="#variant-rows"><span class="icon i-plus" aria-hidden="true"></span>Add variant</button></div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Shipping">
             <div class="row gap-6"><span class="step-num">6</span><div class="card-head__text"><h2 class="t-title-s">Shipping</h2><p class="card-head__sub">Used to calculate rates at checkout</p></div></div>
@@ -91,12 +98,12 @@
         </div>
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Publish">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Publish</h2></div><span class="badge badge--neutral" data-product-status>Draft</span></div>
+            <div class="card-head" style="justify-content:flex-start;gap:12px"><div class="card-head__text"><h2 class="t-title-s">Publish</h2></div><span class="badge badge--neutral" data-product-status>Draft</span></div>
             <div class="field"><label class="field__label" for="p-status">Status</label><select class="input select" id="p-status"><option selected>Draft</option><option>Active</option><option>Archived</option></select></div>
             <div class="field"><label class="field__label" for="p-collection">Collection</label><select class="input select" id="p-collection"><option>Summer glow</option><option>Bestsellers</option><option>New in</option><option>None</option></select></div>
             <div class="stack gap-4">
               <button class="btn btn--primary btn--block btn--icon-left" type="submit" form="product-form" data-publish><span class="icon i-check" aria-hidden="true"></span>Publish to store</button>
-              <button class="btn btn--ghost btn--block" type="submit" form="product-form">Save as draft</button>
+              <button class="btn btn--white btn--block" type="submit" form="product-form">Save as draft</button>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Store preview">

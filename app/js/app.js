@@ -1581,3 +1581,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* ---- Chart motion loader: adds css/motion.css + js/motion.js to every page (no page edits).
+   motion.js animates charts, meters and progress bars into view; see that file. ---- */
+(function () {
+  var me = document.currentScript, src = me && me.src;
+  if (!src || window.AppMotion || document.querySelector("script[data-motion]")) return;
+  var base = src.replace(/js\/app\.js(\?.*)?$/, "");
+  var link = document.createElement("link");
+  link.rel = "stylesheet"; link.href = base + "css/motion.css"; link.setAttribute("data-motion", "");
+  document.head.appendChild(link);
+  var s = document.createElement("script");
+  s.src = base + "js/motion.js"; s.async = false; s.setAttribute("data-motion", "");
+  s.onerror = function () { document.documentElement.classList.remove("mo-pending"); }; // charts never stay hidden
+  document.head.appendChild(s);
+})();

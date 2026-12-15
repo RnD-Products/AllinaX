@@ -138,7 +138,7 @@
 .bc-post__authors span + span { margin-left: -4px; }
 .bc-post[hidden] { display: none; }
 .bc-legend { display: flex; align-items: center; gap: 16px; }
-.bc-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.bc-legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--color-body); }
 .bc-legend img { width: 10px; height: 10px; }
 
 /* --- Blog post editor (GR-10) ---------------------------------------------- */

@@ -10,6 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* CU-02 (Figma 536:92107): order lines on a 20px rhythm, quantity in body size, 20px address lines */
+    .order-item { padding: 20px 0; }
+    .order-item:first-child { padding-top: 0; }
+    .order-item__qty { width: auto; font-size: 14px; line-height: 20px; }
+    .order-item__price { width: 80px; }
+    .address { line-height: 20px; }
+  </style>
 </head>
 <body data-active="customers">
 <div class="app">
@@ -27,17 +35,17 @@
       <div class="split split--460">
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Recent orders">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Recent orders</h2><p class="card-head__sub">3 orders · last on Wed 25 Nov</p></div><div class="row gap-5"><div class="dropdown" data-dropdown><button class="badge badge--info badge--button" type="button" data-dropdown-trigger aria-label="Segment: VIP. Change segment" data-profile-segment>VIP</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="vip">VIP</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="regular">Regular</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="new">New</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="at-risk">At risk</button></div></div><button class="badge badge--success badge--button" type="button" data-profile-mkt aria-pressed="true" title="Click to change marketing consent">Subscribed</button></div></div>
+            <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Recent orders</h2><p class="card-head__sub">3 orders · last on Wed 25 Nov</p></div><div class="row gap-5"><div class="dropdown" data-dropdown><button class="badge badge--info badge--button" type="button" data-dropdown-trigger aria-label="Segment: VIP. Change segment" data-profile-segment>VIP</button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="vip">VIP</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="regular">Regular</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="new">New</button><button class="dropdown__item" role="menuitemradio" type="button" data-set-segment="at-risk">At risk</button></div></div><button class="badge badge--success badge--button" type="button" data-profile-mkt aria-pressed="true" title="Click to change marketing consent">Subscribed</button></div></div>
             <div class="stack"><div class="order-item"><img class="thumb thumb--52" src="assets/img/store/p-hydra-glow.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Hydra glow serum</span><span class="t-body-s c-muted">Order #1042 · Wed 25 Nov</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$38.00</span></div><div class="order-item"><img class="thumb thumb--52" src="assets/img/store/p-vitamin-c.jpg" alt=""><div class="order-item__text"><span class="t-body-m-medium">Vitamin C brightening serum</span><span class="t-body-s c-muted">Order #1042 · Wed 25 Nov</span></div><span class="order-item__qty">× 1</span><span class="order-item__price">$44.00</span></div></div>
             <div class="stack gap-5">
               <div class="line"><span>Bookings · 14</span><span class="t-medium">$1,680.00</span></div>
               <div class="line"><span>Store orders · 3</span><span class="t-medium">$540.00</span></div>
               <div class="line"><span>Invoices paid · 2</span><span class="t-medium">$260.00</span></div>
-              <div class="line line--total" style="align-items:center;margin-top:4px"><span>Lifetime value</span><span class="t-num-l">$2,480.00</span></div>
+              <div class="line line--total" style="align-items:center"><span>Lifetime value</span><span class="t-num-l">$2,480.00</span></div>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Activity">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Activity</h2><p class="card-head__sub">Bookings, orders and invoices in one timeline.</p></div><span class="badge badge--attention">Next: booking</span></div>
+            <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Activity</h2><p class="card-head__sub">Bookings, orders and invoices in one timeline.</p></div><span class="badge badge--attention">Next: booking</span></div>
             <div class="fulfil fulfil--timeline"><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Joined as a customer</span><span class="t-body-s c-muted">Mon 4 Mar 2024 · via booking page</span></div></div><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Order #1042 paid</span><span class="t-body-s c-muted">Wed 25 Nov · 10:42 · $88.97 · Store</span></div></div><div class="fulfil__step is-next"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Next booking</span><span class="t-body-s c-muted">Fri 4 Dec · 10:30 · Deep tissue massage · 60 min</span></div><a class="btn btn--dark btn--md" href="bk-03-booking.html">View booking</a></div><div class="fulfil__step is-due"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Invoice INV-2046 due</span><span class="t-body-s c-muted">Sat 20 Dec · $1,160.00 · Sent, unopened</span></div><a class="btn btn--white btn--md btn--icon-left" href="mn-06-invoice.html"><span class="icon i-plus" aria-hidden="true"></span>Open invoice</a></div><div class="fulfil__step is-goal"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">VIP segment</span><span class="t-body-s c-muted">Reached after $2,000 lifetime spend</span></div></div></div>
           </section>
         </div>
@@ -45,7 +53,7 @@
           <section class="card card--p24 gap-9" aria-label="Contact">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Contact</h2></div><span class="badge badge--success" data-profile-mkt-badge>Subscribed</span></div>
             <div class="row gap-6"><span class="avatar avatar--initials avatar--44 avatar--lilac">DO</span><div class="stack gap-1"><span class="t-body-m-medium">Daniel Okafor</span><span class="t-body-s c-muted">daniel.okafor@mail.com</span><span class="t-body-s c-muted">+1 512 555 0184</span></div></div>
-            <div><button class="btn btn--secondary" type="button" data-dialog-open="message-dialog">Send message</button></div>
+            <div><button class="btn btn--secondary btn--md" type="button" data-dialog-open="message-dialog">Send message</button></div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Billing address">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Billing address</h2></div></div>
@@ -58,7 +66,7 @@
             <div class="stack gap-9"><div class="line"><span>Average order</span><span class="t-medium">$88.97</span></div><div class="line"><span>Last payment</span><span class="t-medium">Wed 25 Nov</span></div><div class="line line--ink"><span>Open balance</span><span class="t-medium">$1,160.00</span></div></div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Internal note">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
+            <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
             <div class="field"><label class="field__label" for="p-note">Note</label><textarea class="input" id="p-note" rows="3" style="height:96px" data-autosave="Note saved">Prefers morning appointments. Use unscented products only — sensitive to lavender.</textarea></div>
           </section>
         </div>

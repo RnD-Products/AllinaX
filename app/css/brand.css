@@ -167,3 +167,11 @@ a.kit-swatch:hover .kit-swatch__chip { transform: translateY(-2px); }
 .t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
 /* Figma: the section tab track hugs its tabs (proposed shared change) */
 .content > .tabs { align-self: flex-start; }
+/* Figma snaps each segment tab to whole pixels (94/65/83/109/69/77/70 = 587px track); Geist renders ~0.5px narrower per tab here */
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(1) { min-width: 94px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(2) { min-width: 65px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(3) { min-width: 83px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(4) { min-width: 109px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(5) { min-width: 69px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(6) { min-width: 77px; }
+.tabs[aria-label="Brand sections"] .tabs__tab:nth-child(7) { min-width: 70px; }

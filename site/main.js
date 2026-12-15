@@ -480,6 +480,20 @@
       });
     }, { threshold: 0.3 });
     lio.observe(entries);
+
+    // source split bar: each segment grows in from the left, in turn, as the ledger card arrives
+    const split = $('#split');
+    if (split && !reduce && split.animate) {
+      const splitIO = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        splitIO.disconnect();
+        $$('i', split).forEach((seg, n) => seg.animate(
+          [{ transform: 'scaleX(0)', transformOrigin: '0 50%' }, { transform: 'scaleX(1)', transformOrigin: '0 50%' }],
+          { duration: 900, delay: 450 + n * 140, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }
+        ));
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }); // same trigger as the card's own reveal
+      splitIO.observe(split.closest('[data-reveal]') || split);
+    }
   }
 
   /* ---------- business health gauge: 48 ticks over a 270° arc ---------- */
