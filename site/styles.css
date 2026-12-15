@@ -2960,3 +2960,130 @@ form.tried .field :invalid { box-shadow: inset 0 0 0 1px rgba(214, 64, 40, 0.6),
   .price-more, .field-aside, .bl-pop-head a, .bd-crumbs a { display: inline-flex; align-items: center; min-height: 40px; }
   .bd-tags .tag { min-height: 34px; display: inline-flex; align-items: center; }
 }
+
+/* ==========================================================================
+   Home refresh (Dec 2026): brand demo, ledger spacing, who-it's-for card, module visuals
+   ========================================================================== */
+
+/* Brand demo: slim control bar over three equal surfaces */
+.bl2-frame { padding: clamp(18px, 2.2vw, 30px); }
+.brandlab.bl2 { display: flex; flex-direction: column; gap: 40px; }
+.bl2-bar.controls {
+  flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px;
+  align-self: center; padding: 10px 10px 10px 20px; border-radius: 22px;
+}
+.bl2-l { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.bl2-name, .bl2-group { display: flex; align-items: center; gap: 10px; }
+.bl2 .name-in { width: 168px; height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; }
+.bl2 .presets { display: flex; gap: 6px; }
+.bl2 .preset { height: 40px; padding: 0 13px 0 9px; gap: 8px; border-radius: 999px; font-size: 13px; }
+.bl2 .preset:hover { transform: translateY(-1px); }
+.bl2 .preset .pdots i { width: 14px; height: 14px; }
+.bl2 .seg { width: 184px; border-radius: 999px; }
+.bl2 .seg button { height: 32px; border-radius: 999px; font-size: 13px; }
+.bl2 .seg .knob { border-radius: 999px; }
+.scene-frame .bl2 .speed { margin: 0; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+.bl2 .surfaces {
+  grid-template-columns: minmax(0, 1fr) 286px minmax(0, 1fr); grid-template-rows: auto;
+  gap: clamp(24px, 3.2vw, 52px); align-items: center; min-height: 0; padding: 4px clamp(0px, 2vw, 34px) 0; overflow: visible;
+}
+.bl2 .inv, .bl2 .chk { width: 100%; max-width: 360px; }
+.bl2 .inv { justify-self: end; }
+.bl2 .chk { justify-self: start; }
+.bl2 .phone { grid-row: auto; transform: none; transition: transform 0.6s var(--ease-soft); }
+.bl2 .phone:hover, .bl2 .inv:hover, .bl2 .chk:hover { transform: translateY(-6px); }
+.bl2 .inv, .bl2 .chk { transition: transform 0.6s var(--ease-soft); }
+.bl2 .phone .surf-tag { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.bl2 .screen { min-height: 0; padding-bottom: 16px; }
+.bl2 .scr-hero h4 { font-size: 26px; }
+.bl2 .scr-img { height: 128px; }
+@media (max-width: 1100px) {
+  .bl2 .surfaces { grid-template-columns: 1fr 1fr; padding: 0; }
+  .bl2 .phone { grid-column: 1 / -1; justify-self: center; width: 286px; }
+  .bl2 .inv, .bl2 .chk { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 760px) {
+  .brandlab.bl2 { gap: 28px; }
+  .bl2-bar.controls { align-self: stretch; flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+  .bl2-name, .bl2-group { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .bl2 .name-in { width: 100%; }
+  .bl2 .presets { flex-wrap: wrap; }
+  .bl2 .seg { width: 100%; }
+  .scene-frame .bl2 .speed { justify-content: center; }
+  .bl2 .surfaces { grid-template-columns: 1fr; gap: 26px; }
+  .bl2 .phone { grid-column: auto; width: 100%; max-width: 286px; }
+}
+
+/* One ledger: the wires drawing no longer stretches the row */
+.flow { min-height: 0; }
+.wires { height: 420px; min-height: 0; align-self: center; }
+.ledger-sec .sec-head { margin-bottom: 40px; }
+.flow-foot { margin-top: 48px; }
+@media (max-width: 1120px) { .flow-foot { margin-top: 40px; } }
+
+/* Who it's for: four painted panels, one short card in the open one */
+.who-panels { height: 480px; }
+.wp-body.wp-one { grid-template-columns: 1fr; right: 20px; width: auto; }
+.wp-one .wp-copy { padding: 20px 22px; }
+.wp-one .wp-copy h3 { font-size: 24px; margin: 10px 0 6px; }
+.wp-one .wp-copy p { font-size: 14px; line-height: 1.5; }
+.wp-foot { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wp-one .wp-mods { margin-top: 0; }
+.wp-one .wp-job { margin-top: 0; padding: 6px 12px 6px 6px; }
+.wp-one .wp-job b { font-size: 14.5px; }
+@media (max-width: 1120px) { .who-panels { height: 500px; } }
+@media (max-width: 760px) {
+  .who-panels { height: auto; }
+  .wp.on { height: 500px; }
+  .wp-body.wp-one { width: auto; right: 10px; }
+  .wp-one .wp-copy h3 { font-size: 21px; }
+}
+
+/* Seven modules: shorter, calmer visuals, one height for every card */
+#modules .mod-scene { min-height: 0; height: 232px; padding: 0 18px 18px; justify-content: flex-end; }
+#modules .glass-panel { padding: 12px !important; border-radius: 14px; }
+#modules .kit { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+#modules .kit-logo { width: 56px; height: 56px; border-radius: 15px; }
+#modules .kit-logo svg { width: 28px; height: 28px; }
+#modules .kit-sw i { height: 32px; border-radius: 8px; }
+#modules .book-vis .bv-head { margin-bottom: 10px; }
+#modules .bv-days span { padding-top: 6px; padding-bottom: 6px; }
+#modules .methods, #modules .mini-ledger { gap: 6px; }
+#modules .seo-wrap { gap: 16px; }
+#modules .seo-gauge { width: 92px; height: 92px; flex: none; }
+#modules .seo-gauge svg { width: 100%; height: 100%; }
+#modules .posts { grid-template-columns: 1fr 1fr; }
+#modules .post .cv { height: 34px; }
+@media (max-width: 760px) { #modules .mod-scene { height: 210px; } }
+#modules .seo-gauge .val { font-size: 28px; }
+#modules .g-mid small { font-size: 8px; letter-spacing: 0.1em; }
+@media (max-width: 760px) { #modules .seo-gauge { width: 84px; height: 84px; } #modules .seo-gauge .val { font-size: 26px; } }
+/* One ledger: intro reads in two lines on desktop */
+.ledger-sec .sec-head .lede { max-width: 1000px; }
+/* One ledger: harbour-at-blue-hour painting, lighter shade so the sky shows */
+.ledger-sec .dark-scene { opacity: 1; object-position: 50% 70%; }
+.ledger-sec .dark-shade { background: linear-gradient(180deg, rgba(14, 16, 40, 0.55) 0%, rgba(14, 16, 40, 0.32) 30%, rgba(14, 16, 40, 0.18) 55%, rgba(14, 16, 40, 0.7) 90%); }
+.ledger-sec .sec-head .lede { color: rgba(243, 242, 238, 0.82); text-shadow: 0 1px 14px rgba(10, 14, 40, 0.6); }
+/* One ledger: darker shade over the harbour painting (heading area most) */
+.ledger-sec .dark-shade { background: linear-gradient(180deg, rgba(12, 14, 36, 0.8) 0%, rgba(12, 14, 36, 0.66) 35%, rgba(12, 14, 36, 0.5) 60%, rgba(12, 14, 36, 0.82) 92%); }
+
+/* Launch section: no outlined panel, sits on the page */
+.launch { background: transparent; box-shadow: none; border-radius: 0; margin: 0; }
+/* Brand demo is hidden for now */
+#brand[hidden] { display: none; }
+/* One ledger: full width, square edges, tighter top */
+.ledger-sec { border-radius: 0; margin: 0; padding-top: clamp(64px, 7vw, 100px); }
+@media (max-width: 760px) { .ledger-sec { border-radius: 0; } }
+.launch { padding-bottom: clamp(48px, 5vw, 80px); }
+
+/* Hero heading: let the last letter's overhang show (the reveal mask clipped the "s" of "business") */
+.hero h1 .line { padding-inline: 0.1em; margin-inline: -0.1em; }
+/* Hero cards: sit further in from the screen edges on wide screens */
+@media (min-width: 1500px) {
+  .hero-sky .p-next { left: 64px; top: 110px; }
+  .hero-sky .p-money { right: 84px; top: 270px; }
+}
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .hero-sky .p-next { left: 30px; }
+  .hero-sky .p-money { right: 30px; }
+}

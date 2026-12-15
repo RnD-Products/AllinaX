@@ -698,15 +698,14 @@
         <img src="assets/img/${PHOTOS[k]}" alt="${ALTS[k]}" loading="lazy">
         <button class="wp-tab" role="tab" id="wp-${k}" aria-controls="wpb-${k}" aria-selected="${i === 0}"><span class="wp-n">${i + 1}</span><span class="wp-name">${NAMES[k]}</span></button>
         <span class="wp-side" aria-hidden="true">${NAMES[k]}</span>
-        <div class="wp-body" id="wpb-${k}" role="tabpanel" aria-labelledby="wp-${k}">
+        <div class="wp-body wp-one" id="wpb-${k}" role="tabpanel" aria-labelledby="wp-${k}">
           <div class="wp-copy">
             <div class="wp-eyebrow">${p.eyebrow.split(' · ').map((t) => `<span>${t}</span>`).join('')}</div>
             <h3>${p.title}</h3><p>${p.body}</p>
-            <div class="wp-mods">${p.mods.map((m) => `<span class="wp-mod"><svg><use href="#${MOD_ICO[m.split(' ')[0]] || 'i-check'}"/></svg>${m}</span>`).join('')}</div>
-            <div class="wp-job"><span class="wp-job-ico"><svg><use href="#i-check"/></svg></span><div><small>The job to be done</small><b>${p.job}</b></div></div>
-          </div>
-          <div class="wp-vis">${p.vis}
-            <div class="wp-meter"><div><span>${p.meter[0]}</span><b class="mono">${p.meter[1]}</b></div><i style="--p:${p.meter[2]}%"></i></div>
+            <div class="wp-foot">
+              <div class="wp-mods">${p.mods.map((m) => `<span class="wp-mod"><svg><use href="#${MOD_ICO[m.split(' ')[0]] || 'i-check'}"/></svg>${m}</span>`).join('')}</div>
+              <div class="wp-job"><span class="wp-job-ico"><svg><use href="#i-check"/></svg></span><div><small>The job to be done</small><b>${p.job}</b></div></div>
+            </div>
           </div>
         </div>
       </div>`;

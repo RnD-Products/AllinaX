@@ -31,7 +31,8 @@ Grading lives in CSS (`.photo > img`); the pixel-dot dissolve is `pixelate()` in
 ## Feature scenes (2026-12-08) — generated with Figma AI (gpt-image-2.5-flare)
 - mod-brand.jpg, mod-booking.jpg, mod-store.jpg, mod-checkout.jpg, mod-money.jpg, mod-found.jpg, mod-posts.jpg — module bento scenes (05)
 - scene-brand.jpg — brand demo backdrop (03)
-- scene-dusk.jpg — ledger section dusk scene (04)
+- scene-dusk.jpg — dusk scene (contact page and a blog post)
+- scene-harbour.jpg — ledger section: seaside harbour town at blue hour (2026-12-15)
 - scene-lighthouse.jpg — get-found backdrop (06)
 
 - avatar-nadia.jpg, avatar-marcus.jpg, avatar-farhana-joy.jpg: story portraits, Figma AI (gpt-image-2.5-flare), hand-painted style. Placeholder people for placeholder stories.
