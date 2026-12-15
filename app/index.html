@@ -1,69 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=1600">
-  <title>Screen index · AllinaX</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/app.css">
-  <style>
-    /* Review hub only */
-    .ix { max-width: 1312px; margin: 0 auto; padding: 40px 0 64px; display: flex; flex-direction: column; gap: 24px; }
-    .ix-summary { display: flex; gap: 16px; }
-    .ix-summary .card { flex: 1; }
-    .ix-module { gap: 10px; }
-    .ix-module .card__header { margin-bottom: 4px; }
-    .ix-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
-    .ix-row { display: grid; grid-template-columns: 76px 1fr auto auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: var(--border-divider); color: var(--color-ink); }
-    .ix-row:hover .ix-name { text-decoration: underline; text-underline-offset: 3px; }
-    .ix-row--todo { color: var(--color-body); }
-    .ix-name { font-weight: 500; font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  </style>
+  <title>AllinaX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=hm-01-home.html">
+  <script>location.replace('hm-01-home.html' + location.search + location.hash);</script>
 </head>
 <body>
-  <main class="ix">
-    <header class="page-header">
-      <div class="page-header__title stack gap-2">
-        <h1 class="t-display">Screen index</h1>
-        <p class="t-body-m c-muted">All frames on the Figma page "Final Pages" (file WsSmRyLUVChI5SnSqFEHV6), grouped by module. Each row links to its file. All screens are built; variant files (a letter after the number) open their dialog or state on load.</p>
-      </div>
-      <div class="page-header__actions">
-        <a class="btn btn--secondary" href="style-guide.html">Style guide</a>
-        <a class="btn btn--primary" href="hm-01-home.html">Open dashboard</a>
-      </div>
-    </header>
-    <div class="ix-summary" id="ix-summary"></div>
-    <div class="stack gap-8" id="ix-modules"></div>
-  </main>
-  <script src="js/screens.js"></script>
-  <script>
-    (function () {
-      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-      var groups = window.SCREENS || [];
-      var total = 0, built = 0;
-      var html = groups.map(function (g) {
-        var b = g.screens.filter(function (s) { return s.built; }).length;
-        total += g.screens.length; built += b;
-        var rows = g.screens.map(function (s) {
-          return '<a class="ix-row' + (s.built ? "" : " ix-row--todo") + '" href="' + esc(s.file) + '">' +
-            '<span class="t-mono-s c-muted">' + esc(s.id) + "</span>" +
-            '<span class="ix-name">' + esc(s.name) + "</span>" +
-            '<span class="t-mono-s c-muted">' + esc(s.file) + "</span>" +
-            (s.built ? '<span class="badge badge--success">Built</span>' : '<span class="badge badge--neutral">Not built yet</span>') +
-            "</a>";
-        }).join("");
-        return '<section class="card ix-module"><div class="card__header"><h2 class="card__title">' + esc(g.module.replace("..", ".")) +
-          '</h2><span class="t-body-s c-muted">' + b + " of " + g.screens.length + ' built</span></div><div class="ix-list">' + rows + "</div></section>";
-      }).join("");
-      document.getElementById("ix-modules").innerHTML = html;
-      document.getElementById("ix-summary").innerHTML =
-        '<div class="card metric"><span class="t-num-l">' + total + '</span><span class="metric__caption">Screens in Figma</span></div>' +
-        '<div class="card metric"><span class="t-num-l">' + built + '</span><span class="metric__caption">Built</span></div>' +
-        '<div class="card metric"><span class="t-num-l">' + groups.length + '</span><span class="metric__caption">Modules</span></div>';
-    })();
-  </script>
+  <p><a href="hm-01-home.html">Go to the AllinaX dashboard</a></p>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Screen registry: all 137 Figma frames on page "Final Pages" (184:79726).
- * Generated from the Figma inventory. Single source of truth for index.html.
+ * Generated from the Figma inventory. Single source of truth for screens.html.
  * When you build a screen, set built: true. File names = lowercase id + short slug (Module 2 screens use full clear slugs). */
 window.SCREENS = [
   {

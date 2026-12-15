@@ -11,7 +11,8 @@ Preview: `python3 -m http.server 5174` in this folder (or the "app" launch confi
 
 ```
 app/
-  index.html              Review hub: all 137 Figma screens grouped by module (all "Built")
+  index.html              Opens the Home screen (hm-01-home.html)
+  screens.html            Review hub: all 137 Figma screens grouped by module (all "Built")
   style-guide.html        Every token and component, rendered live (base sections + one section per module)
   <id>-<slug>.html        One file per Figma frame, e.g. hm-01-home.html, mn-04-invoices.html, cp-03-my.html.
                           Prefixes: hm Home, au Access/global, bk Bookings, st Store, cu Customers, mn Money,
@@ -28,7 +29,7 @@ app/
   js/app.js               SHARED: all generic behaviour (dropdowns, dialogs, tabs, chips, toasts, forms, rows,
                           page states, Bookings/Store/Customers flows)
   js/money.js  js/growth.js  js/brand.js  js/settings.js  js/portal.js   module behaviour
-  js/screens.js           Screen registry (module, id, name, Figma node, size, file, built) used by index.html
+  js/screens.js           Screen registry (module, id, name, Figma node, size, file, built) used by screens.html
   assets/icons/           Figma-exported SVG icons (used as CSS masks)
   assets/img/             Logos, avatars, chart dot rows, photos (per module sub-folders)
 ```
