@@ -46,7 +46,8 @@
   function renderHatch(bar) {
     if ($(".score-bar__hatch", bar)) return;
     var w = bar.offsetWidth || 780, frag = "";
-    for (var x = -30; x < w + 8; x += 8) frag += '<span class="score-bar__hatch" style="left:' + x + 'px;top:-2.35px"></span>';
+    // +176: room for the bar to grow when the sidebar collapses (overflow is clipped)
+    for (var x = -30; x < w + 176; x += 8) frag += '<span class="score-bar__hatch" style="left:' + x + 'px;top:-2.35px"></span>';
     bar.insertAdjacentHTML("afterbegin", frag);
   }
 

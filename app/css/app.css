@@ -352,6 +352,81 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .profile-chip__name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12px; line-height: 16px; }
 
+/* --- Collapsed sidebar (Figma 699:72628, Sidebar / Owner / Collapsed 710:1568) ----
+   html.sb-collapsed is set by js/shell.js (stored per browser). 72px wide, padding 24/14,
+   everything centred: header = mark 40x44, 8px, expand button 40px; each group shows
+   "Section dots" (18px, muted) instead of its label; nav items are 40px circles with
+   18px icons (hover: border colour, current page: white); the plan card becomes a 40px
+   ink button and the profile a 44px white circle. Labels stay in the markup (visually
+   hidden) and show as Tooltip / Sidebar on hover/focus. .main is flex:1, so every page
+   takes the freed 168px and reflows while the sidebar animates. */
+.sidebar { transition: width 280ms var(--ease), padding 280ms var(--ease); }
+html.sb-instant .sidebar, html.sb-instant .sidebar * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+.sidebar__top, .sidebar__bottom { min-width: 208px; } /* expanded content never re-wraps mid-animation */
+.nav-item, .sidebar__header { white-space: nowrap; }
+.sidebar__mark, .nav-group__dots, .sidebar__plan-btn { display: none; }
+
+html.sb-collapsed { --sidebar-width: 72px; }
+html.sb-collapsed .sidebar { z-index: 20; min-width: 0; align-items: center; padding: 24px 14px; overflow: visible; }
+html.sb-collapsed .sidebar__top,
+html.sb-collapsed .sidebar__bottom { min-width: 0; align-items: center; }
+html.sb-collapsed .sidebar__header { flex-direction: column; gap: 8px; }
+html.sb-collapsed .sidebar__logo { width: 40px; }
+html.sb-collapsed .sidebar__wordmark { display: none; }
+html.sb-collapsed .sidebar__mark { display: block; top: 7.5%; left: 1.25%; width: 97.5%; height: 85%; }
+html.sb-collapsed .sidebar__collapse {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--radius-pill);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+html.sb-collapsed .sidebar__collapse:hover { background: var(--color-border); color: var(--color-ink); }
+html.sb-collapsed .sidebar__groups,
+html.sb-collapsed .nav-group,
+html.sb-collapsed .nav-group__items,
+html.sb-collapsed .sidebar__links,
+html.sb-collapsed .sidebar__bottom > .stack { align-items: center; }
+html.sb-collapsed .nav-group { gap: 2px; }
+html.sb-collapsed .nav-group__label,
+html.sb-collapsed .nav-item__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+html.sb-collapsed .nav-group__dots { display: inline-block; color: var(--color-muted); }
+html.sb-collapsed .nav-item { width: 40px; height: 40px; padding: 0; gap: 0; justify-content: center; }
+html.sb-collapsed .nav-item .icon { --icon-size: 18px; }
+html.sb-collapsed .nav-item:hover { background: var(--color-border); color: var(--color-ink); }
+html.sb-collapsed .nav-item.is-active,
+html.sb-collapsed .nav-item[aria-current="page"] { background: var(--color-white); color: var(--color-ink); }
+/* 18px Hugeicons exported from the collapsed frame (the expanded sidebar uses 16px) */
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-home { --icon: url(../assets/icons/home-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-calendar { --icon: url(../assets/icons/calendar-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-shopping-bag { --icon: url(../assets/icons/shopping-bag-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-wallet { --icon: url(../assets/icons/wallet-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-users { --icon: url(../assets/icons/users-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-palette { --icon: url(../assets/icons/palette-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-trending-up { --icon: url(../assets/icons/trending-up-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-globe { --icon: url(../assets/icons/globe-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-settings { --icon: url(../assets/icons/settings-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-help-circle { --icon: url(../assets/icons/help-circle-18.svg); }
+.i-hot-price-18 { --icon: url(../assets/icons/hot-price-18.svg); }
+/* Customer portal has no collapsed frame in Figma: same pattern, its 16px icons drawn at 18px */
+html.sb-collapsed .sidebar--portal .nav-item .icon { --icon-size: 16px; scale: 1.125; }
+html.sb-collapsed .portal-logo { width: 42.126px; }
+html.sb-collapsed .portal-logo span { display: none; }
+html.sb-collapsed .plan-card { display: none; }
+html.sb-collapsed .sidebar__plan-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--radius-pill);
+  background: var(--color-ink); color: var(--color-white);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+html.sb-collapsed .sidebar__plan-btn:hover { background: #2c2c2c; }
+html.sb-collapsed .sidebar .dropdown { width: auto; }
+html.sb-collapsed .profile-chip { width: 44px; height: 44px; padding: 4px; gap: 0; justify-content: center; overflow: hidden; }
+html.sb-collapsed .profile-chip__name,
+html.sb-collapsed .profile-chip > .icon { display: none; }
+html.sb-collapsed .sidebar .dropdown__menu { width: 240px; }
+
 /* Main column */
 .main {
   flex: 1 1 0;
@@ -780,6 +855,10 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
   transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .tooltip--floating.is-visible { opacity: 1; transform: translateY(0); }
+/* Tooltip / Sidebar (710:1566): right of a collapsed nav item. JS: data-tooltip-pos="right" */
+.tooltip--side { height: auto; padding: 6px 10px; border-radius: 8px; box-shadow: 0 4px 6px rgba(20, 20, 20, 0.14); }
+.tooltip--floating.tooltip--side { transform: translateX(-4px); }
+.tooltip--floating.tooltip--side.is-visible { transform: none; }
 
 /* Dropdown (derived: surface panel + popover shadow). JS: [data-dropdown] */
 .dropdown { position: relative; display: inline-flex; }

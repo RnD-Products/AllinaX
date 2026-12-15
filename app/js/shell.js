@@ -37,6 +37,50 @@
   } catch (e) { /* motion is optional */ }
 })();
 
+/* Collapsed sidebar (Figma 699:72628, "Sidebar / Owner / Collapsed" 710:1568).
+   The state is kept in localStorage and put on <html> before the first paint, so a page
+   opens the way the owner left it. Clicking .sidebar__collapse ([data-sidebar-toggle])
+   switches it; the content column reflows as the sidebar animates 240px <-> 72px.
+   In the collapsed state every nav item gets a tooltip on the right (Tooltip / Sidebar). */
+(function () {
+  var KEY = "allinax.sidebar", html = document.documentElement;
+  try { if (localStorage.getItem(KEY) === "collapsed") html.classList.add("sb-collapsed", "sb-instant"); } catch (e) { /* storage blocked */ }
+
+  function sync() {
+    var collapsed = html.classList.contains("sb-collapsed");
+    var items = document.querySelectorAll(".sidebar .nav-item, .sidebar [data-sidebar-tip]");
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i], label = el.getAttribute("data-sidebar-tip") || el.textContent.trim();
+      if (collapsed) { el.setAttribute("data-tooltip", label); el.setAttribute("data-tooltip-pos", "right"); }
+      else { el.removeAttribute("data-tooltip"); el.removeAttribute("data-tooltip-pos"); }
+    }
+    var toggles = document.querySelectorAll("[data-sidebar-toggle]");
+    for (var j = 0; j < toggles.length; j++) {
+      var t = toggles[j], text = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      t.setAttribute("aria-label", text); t.setAttribute("data-tooltip", text);
+      t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (collapsed) t.setAttribute("data-tooltip-pos", "right"); else t.removeAttribute("data-tooltip-pos");
+    }
+  }
+  function toggle() {
+    var collapsed = !html.classList.contains("sb-collapsed");
+    html.classList.remove("sb-instant");
+    html.classList.toggle("sb-collapsed", collapsed);
+    try { localStorage.setItem(KEY, collapsed ? "collapsed" : "expanded"); } catch (e) { /* storage blocked */ }
+    var tip = document.getElementById("app-tooltip"); if (tip) tip.classList.remove("is-visible");
+    sync();
+    // Layout-dependent page scripts (chart widths) can listen for this
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); document.dispatchEvent(new CustomEvent("sidebar:toggle", { detail: { collapsed: collapsed } })); }, 320);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-sidebar-toggle]");
+    if (t) { e.preventDefault(); toggle(); }
+  });
+  // Run after the shells below have rendered (this file is loaded at the end of <body>)
+  window.AllinaxSidebar = { sync: sync, toggle: toggle };
+  setTimeout(function () { sync(); html.classList.remove("sb-instant"); }, 0);
+})();
+
 (function () {
   "use strict";
 
@@ -128,12 +172,14 @@
       (item.href ? ' href="' + item.href + '"' : ' role="link" aria-disabled="true"');
     return '<a ' + attrs + ' data-nav="' + item.key + '">' +
       '<span class="icon ' + item.icon + '" aria-hidden="true"></span>' +
-      '<span>' + item.label + "</span></a>";
+      '<span class="nav-item__label">' + item.label + "</span></a>";
   }
 
   function group(label, items, active) {
     return '<div class="nav-group">' +
       '<p class="nav-group__label t-overline">' + label + "</p>" +
+      // Collapsed sidebar shows the section as three dots (Figma 710:1587 "Section dots")
+      '<span class="nav-group__dots icon icon--18 i-more" aria-hidden="true"></span>' +
       '<div class="nav-group__items">' + items.map(function (i) { return navItem(i, active); }).join("") + "</div>" +
       "</div>";
   }
@@ -145,9 +191,10 @@
       '<div class="sidebar__top">' +
         '<div class="sidebar__header">' +
           '<a class="sidebar__logo" href="hm-01-home.html" aria-label="AllinaX home">' +
-            '<img src="assets/img/logo-allinax.svg" alt="AllinaX">' +
+            '<img class="sidebar__wordmark" src="assets/img/logo-allinax.svg" alt="AllinaX">' +
+            '<img class="sidebar__mark" src="assets/img/logo-mark-collapsed.svg" alt="">' +
           "</a>" +
-          '<button class="sidebar__collapse" type="button" data-tooltip="Collapse sidebar" aria-label="Collapse sidebar">' +
+          '<button class="sidebar__collapse" type="button" data-sidebar-toggle data-tooltip="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">' +
             '<span class="icon i-sidebar" aria-hidden="true"></span>' +
           "</button>" +
         "</div>" +
@@ -169,9 +216,13 @@
               '<span class="icon i-hot-price icon--flip-y" aria-hidden="true"></span>See plans' +
             "</a>" +
           "</div>" +
+          // Collapsed sidebar: the plan card becomes a 40px dark button (Figma 710:1715)
+          '<a class="sidebar__plan-btn" href="se-09-compare.html" aria-label="Free plan: see plans" data-sidebar-tip="See plans">' +
+            '<span class="icon icon--18 i-hot-price-18 icon--flip-y" aria-hidden="true"></span>' +
+          "</a>" +
         "</div>" +
         '<div class="dropdown w-full" data-dropdown>' +
-          '<button class="profile-chip" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false">' +
+          '<button class="profile-chip" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Maya Chen, Owner">' +
             '<img class="avatar avatar--36" src="assets/img/avatar-maya.png" alt="">' +
             '<span class="profile-chip__name"><span class="t-body-s-medium c-ink">Maya Chen</span><span class="c-muted">Owner</span></span>' +
             '<span class="icon icon--14 i-chevron-down-14 c-body" aria-hidden="true"></span>' +
@@ -193,4 +244,5 @@
   var targets = document.querySelectorAll('[data-shell="owner"]');
   for (var i = 0; i < targets.length; i++) render(targets[i]);
   if (targets.length) { renderNotifications(); renderSearchDialog(); }
+  if (window.AllinaxSidebar) window.AllinaxSidebar.sync();
 })();

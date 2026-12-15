@@ -375,3 +375,23 @@ Portal pages do not use the owner sidebar. Each has `<aside class="sidebar sideb
 ## Chart animation
 
 `js/motion.js` and `css/motion.css` animate every chart, meter, gauge and progress bar as it scrolls into view (and when tabs, periods or filters change). `js/app.js` loads them on every page, and a short block at the top of `js/shell.js` hides charts for the first paint so they don't flash. Animations always end on the static design, and reduced-motion users see the final state at once. Add `?motion=off` to any page URL to turn animation off (useful for screenshots and Figma comparisons). New chart classes need a matching entry in `motion.js`.
+
+## Collapsed sidebar
+
+Figma: section "Collapsed" (699:72628), component `Sidebar / Owner / Collapsed` (710:1568)
+and `Tooltip / Sidebar` (710:1566).
+
+- The button at the top of the sidebar (`[data-sidebar-toggle]`) switches between the 240px
+  sidebar and the 72px icon-only sidebar. The choice is saved in `localStorage`
+  (`allinax.sidebar`) and applied as `html.sb-collapsed` before the first paint.
+- All layout comes from CSS (`app.css`, "Collapsed sidebar"): `--sidebar-width` becomes 72px,
+  and `.main` (flex: 1) takes the freed 168px, so every page reflows on its own while the
+  sidebar animates. New page layouts need nothing extra as long as they size from their
+  column (grid `fr` / flex), not from a fixed page width.
+- Collapsed details: group labels become "Section dots", nav items are 40px circles with
+  18px icons (`assets/icons/*-18.svg`), the plan card becomes a 40px dark button, the profile
+  a 44px circle (its menu still opens). Labels stay in the markup for screen readers and
+  show as a tooltip on the right on hover/focus (`data-tooltip-pos="right"`).
+- After a switch, `shell.js` fires a `resize` and a `sidebar:toggle` event for any script
+  that measures widths.
+- The customer portal uses the same pattern (no collapsed frame for it in Figma).

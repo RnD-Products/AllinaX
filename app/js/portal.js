@@ -59,10 +59,11 @@
     el.classList.add("sidebar", "sidebar--portal");
     el.setAttribute("aria-label", "Customer portal");
     var groups = NAV.map(function (g) {
-      return '<div class="nav-group"><p class="nav-group__label t-overline">' + g.group + '</p><div class="nav-group__items">' +
+      return '<div class="nav-group"><p class="nav-group__label t-overline">' + g.group + '</p>' +
+        '<span class="nav-group__dots icon icon--18 i-more" aria-hidden="true"></span><div class="nav-group__items">' +
         g.items.map(function (it) {
           var on = it[0] === active;
-          var inner = '<span class="icon ' + it[3] + '" aria-hidden="true"></span>' + it[1];
+          var inner = '<span class="icon ' + it[3] + '" aria-hidden="true"></span><span class="nav-item__label">' + it[1] + "</span>";
           if (!it[2]) return '<button class="nav-item" type="button" data-nav="' + it[0] + '" data-toast="Help and support opens in the studio’s help centre">' + inner + "</button>";
           return '<a class="nav-item' + (on ? " is-active" : "") + '" href="' + it[2] + '" data-nav="' + it[0] + '"' + (on ? ' aria-current="page"' : "") + ">" + inner + "</a>";
         }).join("") + "</div></div>";
@@ -71,16 +72,17 @@
       '<div class="sidebar__top">' +
         '<div class="sidebar__header">' +
           '<a class="portal-logo" href="cp-02-portal.html" aria-label="SirioN customer portal"><img src="assets/img/portal/logo-sirion.svg" alt=""><span>SirioN</span></a>' +
-          '<button class="sidebar__collapse" type="button" aria-label="Collapse sidebar" data-toast="Sidebar collapse is not part of the portal design yet"><span class="icon i-sidebar" aria-hidden="true"></span></button>' +
+          '<button class="sidebar__collapse" type="button" data-sidebar-toggle data-tooltip="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true"><span class="icon i-sidebar" aria-hidden="true"></span></button>' +
         "</div>" +
         '<nav class="sidebar__groups" aria-label="Portal">' + groups + "</nav>" +
       "</div>" +
-      '<a class="profile-chip" href="cp-13-profile.html">' +
+      '<a class="profile-chip" href="cp-13-profile.html" aria-label="Sofia Lindqvist, Customer" data-sidebar-tip="Sofia Lindqvist">' +
         '<span class="avatar--crop profile-chip__avatar"><img src="assets/img/portal/avatar-sofia-portal.png" alt=""></span>' +
         '<span class="profile-chip__name"><span class="t-body-s-medium c-ink">Sofia Lindqvist</span><span class="c-muted">Customer</span></span>' +
       "</a>";
   }
   $$('[data-shell="portal"]').forEach(renderShell);
+  if (window.AllinaxSidebar) window.AllinaxSidebar.sync();
 
   /* ---- CP-02 graphics ------------------------------------------------------ */
   var NS = "http://www.w3.org/2000/svg";

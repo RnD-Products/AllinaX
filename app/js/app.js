@@ -194,12 +194,19 @@
     if (!text) return;
     if (!tip) { tip = document.createElement("div"); tip.className = "tooltip tooltip--floating"; tip.setAttribute("role", "tooltip"); tip.id = "app-tooltip"; document.body.appendChild(tip); }
     tip.textContent = text;
+    // data-tooltip-pos="right": Tooltip / Sidebar (Figma 710:1566), 10px right of a collapsed nav item
+    var side = el.getAttribute("data-tooltip-pos") === "right";
+    tip.classList.toggle("tooltip--side", side);
     var r = el.getBoundingClientRect();
     tip.style.left = "0px"; tip.style.top = "0px";
     var tw = tip.offsetWidth, th = tip.offsetHeight;
-    var left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
-    var top = r.top - th - 8;
-    if (top < 8) top = r.bottom + 8;
+    var left, top;
+    if (side) { left = r.right + 10; top = r.top + r.height / 2 - th / 2; }
+    else {
+      left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+      top = r.top - th - 8;
+      if (top < 8) top = r.bottom + 8;
+    }
     tip.style.left = left + "px"; tip.style.top = top + "px";
     el.setAttribute("aria-describedby", "app-tooltip");
     tip.classList.add("is-visible");
