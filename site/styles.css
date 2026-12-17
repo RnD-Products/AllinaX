@@ -3087,3 +3087,32 @@ form.tried .field :invalid { box-shadow: inset 0 0 0 1px rgba(214, 64, 40, 0.6),
   .hero-sky .p-next { left: 30px; }
   .hero-sky .p-money { right: 30px; }
 }
+
+/* Problem board: scroll-driven Before → With AllinaX (board pins inside a taller track) */
+.merge-track { position: relative; margin-top: 56px; }
+.merge-track .problem-board { position: sticky; margin-top: 0; }
+.merge-track .toggle button { cursor: pointer; }
+/* progress line under the switch fills as you scroll through */
+.board-top { position: relative; }
+.merge-hint { position: absolute; left: 50%; bottom: -10px; width: 120px; height: 3px; margin-left: -60px; border-radius: 3px; background: rgba(28, 26, 22, 0.1); overflow: hidden; }
+.merge-hint i { position: absolute; inset: 0; background: linear-gradient(90deg, #ff7a3d, var(--green)); transform-origin: 0 50%; transform: scaleX(var(--mp, 0)); }
+@media (max-width: 760px) {
+  .merge-track { margin-top: 36px; }
+  .merge-hint { bottom: auto; top: calc(50% - 1px); display: none; }
+  /* keep the pinned board inside a phone screen: counters in one compact row */
+  .problem-board .counter-row { grid-template-columns: repeat(4, 1fr); }
+  .problem-board .counter-row div { padding: 12px 8px; text-align: center; }
+  .problem-board .counter-row div:nth-child(3) { border-left: 1px solid var(--line); }
+  .problem-board .counter-row div:nth-child(n+3) { border-top: 0; }
+  .problem-board .counter-row div strong { font-size: 26px; }
+  .problem-board .counter-row div span { font-size: 11px; line-height: 1.25; margin-top: 4px; }
+}
+@media (max-width: 760px) {
+  /* phones: label and price share one row above the switch, so the pinned board fits the screen */
+  .merge-track .board-top { grid-template-columns: 1fr auto; grid-template-areas: "label fee" "tog tog"; justify-items: stretch; gap: 10px 8px; }
+  .merge-track .board-top > .board-label:first-child { grid-area: label; justify-self: start; font-size: 11px; }
+  .merge-track .board-top .toggle { grid-area: tog; justify-self: center; }
+  .merge-track .board-fee { grid-area: fee; justify-self: end; font-size: 11px; }
+  .merge-track .board-fee b { font-size: 17px; }
+}
+@media (max-width: 760px) { .merge-track .board-label { white-space: nowrap; } }

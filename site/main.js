@@ -196,13 +196,39 @@
       stack.closest('.problem-board')?.classList.toggle('is-merged', v == 1);
       $$('[data-flip]').forEach((el) => { el.textContent = el.dataset.flip.split('|')[v]; el.animate?.([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' }); });
     };
-    mt.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { set(+b.dataset.v); auto = false; } });
-    let auto = true;
-    const sio = new IntersectionObserver((en) => {
-      en.forEach((e) => { if (e.isIntersecting && auto) { setTimeout(() => auto && set(1), 4200); sio.disconnect(); } });
-    }, { threshold: 0.6 });
-    sio.observe(stack);
-    requestAnimationFrame(() => set(0));
+    /* scroll drives the switch: the board pins while the page scrolls through a taller track */
+    const track = $('#mergeTrack'), board = $('#mergeBoard');
+    let cur = 0, ticking = false;
+    const navH = () => ($('#nav')?.getBoundingClientRect().bottom || 80) + 12;
+    const size = () => {
+      const mb = $('#mbar'), mbH = mb && getComputedStyle(mb).display !== 'none' ? mb.offsetHeight + 16 : 0;
+      const vh = innerHeight - mbH, bh = board.offsetHeight, top = navH();
+      const pin = bh + top + 12 <= vh ? Math.max(top, (vh - bh) / 2 + top / 3) : vh - bh - 12;
+      board.style.top = `${Math.round(pin)}px`;
+      track.style.height = `${bh + Math.round(vh * 1.1)}px`;
+    };
+    const update = () => {
+      ticking = false;
+      const r = track.getBoundingClientRect(), pin = parseFloat(board.style.top) || 0;
+      const run = track.offsetHeight - board.offsetHeight;
+      const p = Math.min(1, Math.max(0, (pin - r.top) / run));
+      board.style.setProperty('--mp', p.toFixed(3));
+      const v = p >= 0.5 ? 1 : 0;
+      if (v !== cur) { cur = v; set(v); }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    /* the buttons still work: they scroll to the matching point instead of flipping in place */
+    mt.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const r = track.getBoundingClientRect(), pin = parseFloat(board.style.top) || 0;
+      const run = track.offsetHeight - board.offsetHeight;
+      const target = scrollY + r.top - pin + run * (+b.dataset.v ? 0.78 : 0.12);
+      scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    size(); update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { size(); update(); });
+    requestAnimationFrame(() => set(cur));
     addEventListener('resize', () => placeKnob(mt, $('button.on', mt)));
   }
 

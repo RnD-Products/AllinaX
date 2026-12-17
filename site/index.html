@@ -171,7 +171,8 @@
       <h2 class="h2" data-reveal style="--d:80ms">Stop stitching <span class="serif">seven tools</span> together.</h2>
       <p class="lede" data-reveal style="--d:160ms">A logo maker, a site builder, a scheduler, a store, a payment app, invoicing and bookkeeping. Each has its own login, its own customer list and its own fee, and none of them talk to each other. So you can't answer a simple question: how much did I earn this month, and from whom?</p>
     </div>
-    <div class="problem-board" data-reveal style="--d:200ms">
+    <div class="merge-track" id="mergeTrack">
+    <div class="problem-board" id="mergeBoard" data-reveal style="--d:200ms">
       <img class="board-bg" src="assets/img/scene-board.jpg" alt="" loading="lazy" width="1536" height="864">
       <div class="board-top">
         <span class="board-label"><i></i>Your week, today</span>
@@ -180,6 +181,7 @@
           <button class="on" data-v="0" role="tab" aria-selected="true">Before</button>
           <button data-v="1" role="tab" aria-selected="false">With AllinaX</button>
         </div>
+        <span class="merge-hint" aria-hidden="true"><i></i></span>
         <span class="board-label board-fee"><b data-flip="$214|$19">$214</b>&nbsp;a month in tools</span>
       </div>
       <div class="stack-stage" id="stack">
@@ -224,6 +226,7 @@
         <div><strong data-flip="7|1">7</strong><span>bills every month</span></div>
         <div><strong data-flip="0|1">0</strong><span>view of your money</span></div>
       </div>
+    </div>
     </div>
   </div>
 </section>
