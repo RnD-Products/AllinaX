@@ -1,0 +1,97 @@
+/* ==========================================================================
+   business.css: Business page module (BP-01 .. BP-07), Figma "B9 · Business page" (822:34615)
+   Loaded after css/app.css and before css/responsive.css, only on bp-*.html.
+   Shared parts come from app.css: .tabs (Business page/Sub navigation), .card + .card__header,
+   .list / .list-item, .badge / .badge-count, .meter, .metric, .link-row, .site-preview,
+   .field / .input / .select, .toggle-row, .dialog. This file holds only module layouts.
+   ========================================================================== */
+
+/* Sub navigation keeps its own width (505 in Figma) */
+.content > .tabs { align-self: flex-start; }
+
+/* --- Rows: main column + 420px side column (1312 = 876 + 16 + 420) ------- */
+.bp-row { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start; }
+.bp-row--stretch { align-items: stretch; }
+.bp-row > * { min-width: 0; }
+.bp-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bp-side > .card:last-child { flex: 1 1 auto; }
+
+/* Cards in this module: Card/Header then content, 16px apart */
+.bp-card { gap: 16px; }
+.bp-card > .list { flex: none; }
+.bp-card > .btn { align-self: flex-start; }
+/* Domain card: "Connect a custom domain" sits 16px under the link row, no divider */
+.bp-card .list-item.bp-item--pt { padding-top: 16px; }
+
+/* --- Live page / Page preview (836 x 306.53 in Figma = the 360 x 132 Home preview x 2.322).
+   Every size is the Home preview size expressed in container units, so the preview
+   scales with its card at any width. ------------------------------------------ */
+.bp-preview { container-type: inline-size; display: flex; flex-direction: column; gap: 8px; }
+.bp-preview .site-preview {
+  height: 36.667cqw; border-width: 0.278cqw; border-radius: 3.333cqw;
+}
+.bp-preview .site-preview__bar { padding: 2.222cqw; gap: 1.667cqw; }
+.bp-preview .site-preview__bar img { width: 8.889cqw; height: 2.222cqw; flex: none; }
+.bp-preview .site-preview__url { padding: 0.833cqw 2.778cqw; font-size: 3.056cqw; line-height: 3.889cqw; }
+.bp-preview .site-preview__body { padding: 3.333cqw 4.444cqw; gap: 2.778cqw; }
+.bp-preview .site-preview__nav { font-size: 3.056cqw; line-height: 3.889cqw; }
+.bp-preview .site-preview__copy { display: flex; flex-direction: column; gap: 1.111cqw; white-space: nowrap; }
+.bp-preview .site-preview__copy .t-title-m { font-size: 6.111cqw; line-height: 7.222cqw; }
+.bp-preview .site-preview__copy .t-body-s { font-size: 3.333cqw; line-height: 4.444cqw; }
+a.site-preview { transition: box-shadow var(--dur-fast) var(--ease); }
+a.site-preview:hover { box-shadow: var(--focus-ring); }
+
+/* --- This week: 2 x 2 stats ------------------------------------------------ */
+.bp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+
+/* --- Page health ----------------------------------------------------------- */
+.bp-health { display: flex; flex-direction: column; gap: 24px; }
+.bp-health__btn { align-self: flex-start; }
+/* Rows that act in place (open a dialog, select a section) are buttons styled as list items */
+button.list-item { width: 100%; text-align: left; }
+button.list-item:hover .list-item__chevron { transform: translateX(3px); color: var(--color-ink); }
+button.list-item:hover .list-item__title { text-decoration: underline; text-underline-offset: 3px; }
+.bp-health__list { display: flex; flex-direction: column; }
+
+/* --- Forms inside cards and dialogs (16px between fields in cards) ---------- */
+.bp-form { display: flex; flex-direction: column; gap: 16px; }
+.bp-form > .btn { align-self: flex-start; }
+.bp-toggles { display: flex; flex-direction: column; gap: 16px; }
+
+/* Section rows (BP-03): the row being edited is named in the Edit section subtitle;
+   a hidden section is dimmed */
+.bp-sections .list-item.is-hidden .list-item__text { opacity: 0.5; }
+
+/* Page types to add (BP-02): radio list */
+.bp-types .list-item { cursor: pointer; }
+.bp-types .list-item[aria-checked="true"] .list-item__title { text-decoration: underline; text-underline-offset: 3px; }
+.bp-types .list-item[aria-checked="true"] .list-item__chevron { color: var(--color-ink); transform: translateX(3px); }
+
+/* --- Dialogs: 560 wide, 28px radius, 180px from the top (BP-07, BP-04b) ---- */
+.dialog.bp-dialog { border-radius: 28px; margin: 180px auto auto; }
+.bp-dialog .dialog__text { gap: 4px; }
+.bp-dialog .dialog__desc { color: var(--color-body); }
+
+/* Shared type override (same as the other module files): Bricolage optical size */
+.t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
+
+/* ==========================================================================
+   Responsive (the 1600 layout above stays untouched)
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+  /* Side column narrows with the window */
+  .bp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+}
+@media (max-width: 1023.98px) {
+  /* One column: the side cards follow the main card */
+  .bp-row { grid-template-columns: minmax(0, 1fr); }
+  .bp-side > .card:last-child { flex: none; }
+}
+@media (max-width: 767.98px) {
+  .dialog.bp-dialog { margin: auto; }
+  .bp-preview .site-preview__nav { font-size: 3.6cqw; line-height: 4.4cqw; }
+  .bp-preview .site-preview__copy .t-body-s { white-space: normal; }
+  .bp-preview .site-preview__copy { white-space: normal; }
+  .bp-card .list-item__text { white-space: normal; }
+  .bp-health__btn, .bp-form > .btn, .bp-card > .btn { align-self: stretch; }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect domain · Business page · AllinaX</title>
+  <!-- Figma: BP-04b · Connect domain (dialog over BP-04) (827:35442), 1600x900. Shared classes in css/app.css, Business page parts in css/business.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="business-page" data-state="connect">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Business page</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-copy="https://bloomstudio.site"><span class="icon i-download" aria-hidden="true"></span>Copy link</button><a class="btn btn--primary btn--icon-left" href="bp-03-sections.html"><span class="icon i-plus" aria-hidden="true"></span>Edit page</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Business page sections"><a class="tabs__tab" href="bp-01-overview.html">Overview</a><a class="tabs__tab" href="bp-02-pages.html">Pages</a><a class="tabs__tab" href="bp-03-sections.html">Sections</a><a class="tabs__tab is-active" href="bp-04-domain.html" aria-current="page">Domain</a><a class="tabs__tab" href="bp-05-seo.html">SEO</a><a class="tabs__tab" href="bp-06-settings.html">Settings</a></nav>
+      <div class="bp-row">
+        <section class="card bp-card" aria-labelledby="address-title">
+          <div class="card__header"><h2 class="card__title" id="address-title">Your page address</h2><span class="badge badge--success">Connected</span></div>
+          <div class="field"><label class="field__label" for="page-address">Page address</label><input class="input" id="page-address" type="text" value="bloomstudio.site" readonly></div>
+          <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Redirect www"><span class="toggle-row__text"><span class="toggle-row__title">Redirect www to this address</span><span class="toggle-row__sub">Visitors on www.bloomstudio.site arrive here</span></span></label>
+        </section>
+        <section class="card bp-card" aria-labelledby="custom-title">
+          <div class="card__header"><div class="card__title-group"><h2 class="card__title" id="custom-title">Custom domain</h2><p class="card__subtitle" data-bp-custom-sub>Use an address you own</p></div><span class="badge badge--attention" data-bp-custom-badge hidden>Pending</span></div>
+          <form class="bp-form" data-validate data-bp-domain-form>
+            <div class="field"><label class="field__label" for="domain-name">Domain name</label><input class="input" id="domain-name" name="domain" type="text" value="yourbusiness.com" required data-label="Domain name" data-bp-domain autocomplete="off" spellcheck="false"></div>
+            <button class="btn btn--primary" type="submit">Connect domain</button>
+          </form>
+        </section>
+      </div>
+      <div class="bp-row">
+        <section class="card bp-card" aria-labelledby="status-title">
+          <div class="card__header"><div class="card__title-group"><h2 class="card__title" id="status-title">Connection status</h2><p class="card__subtitle" data-bp-checked>Checked a few minutes ago</p></div><span class="badge-count">3</span></div>
+          <div class="list">
+            <button class="list-item" type="button" data-toast="SSL certificate is active and renews automatically"><span class="icon icon--20 i-shield-20 icon--flip-y list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">SSL certificate</span><span class="list-item__meta">Active · your page is secure</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
+            <button class="list-item" type="button" data-bp-dns-row><span class="icon icon--20 i-settings-integrations-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">DNS records</span><span class="list-item__meta"><span data-bp-dns>Verified for bloomstudio.site</span></span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
+            <button class="list-item" type="button" data-bp-recheck><span class="icon icon--20 i-clock-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Last checked</span><span class="list-item__meta"><span data-bp-last>Today, 9:42 AM</span></span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
+          </div>
+        </section>
+        <section class="card bp-card" aria-labelledby="help-title">
+          <div class="card__title-group"><h2 class="card__title" id="help-title">Need help?</h2><p class="card__subtitle">Setup takes about 10 minutes</p></div>
+          <div class="list list--bordered-last"><a class="list-item" href="au-10-help.html"><span class="icon icon--20 i-book-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Domain setup guide</span><span class="list-item__meta">Step by step instructions</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide bp-dialog" id="connect-dialog" aria-labelledby="connect-title" data-state-open="connect">
+  <form class="stack gap-9" data-validate data-bp-connect-form>
+    <div class="dialog__text"><h2 class="t-title-m" id="connect-title">Connect your domain</h2><p class="dialog__desc">Use an address you already own.</p></div>
+    <div class="field"><label class="field__label" for="connect-domain">Domain name</label><input class="input" id="connect-domain" name="domain" type="text" value="yourbusiness.com" required data-label="Domain name" data-bp-domain autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label class="field__label" for="connect-registrar">Where is it registered?</label><select class="input select" id="connect-registrar" name="registrar"><option selected>GoDaddy</option><option>Namecheap</option><option>Google Domains</option><option>Cloudflare</option><option>Other</option></select></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="submit">Continue</button></div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/business.js" defer></script>
+</body>
+</html>

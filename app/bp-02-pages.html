@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pages · Business page · AllinaX</title>
+  <!-- Figma: BP-02 · Pages (827:35145), 1600x900. Shared classes in css/app.css, Business page parts in css/business.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="business-page">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Business page</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-copy="https://bloomstudio.site"><span class="icon i-download" aria-hidden="true"></span>Copy link</button><a class="btn btn--primary btn--icon-left" href="bp-03-sections.html"><span class="icon i-plus" aria-hidden="true"></span>Edit page</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Business page sections"><a class="tabs__tab" href="bp-01-overview.html">Overview</a><a class="tabs__tab is-active" href="bp-02-pages.html" aria-current="page">Pages</a><a class="tabs__tab" href="bp-03-sections.html">Sections</a><a class="tabs__tab" href="bp-04-domain.html">Domain</a><a class="tabs__tab" href="bp-05-seo.html">SEO</a><a class="tabs__tab" href="bp-06-settings.html">Settings</a></nav>
+      <div class="bp-row">
+        <section class="card bp-card" aria-labelledby="pages-title"><div class="card__header"><div class="card__title-group"><h2 class="card__title" id="pages-title">Pages</h2><p class="card__subtitle" data-bp-page-sub>5 pages · all published</p></div><span class="badge-count" data-bp-page-count>5</span></div><div class="list" id="page-list"><a class="list-item" href="bp-03-sections.html?page=Home"><span class="icon icon--20 i-home-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Home</span><span class="list-item__meta">Hero, services and reviews · 1,024 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Services"><span class="icon icon--20 i-tag-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Services</span><span class="list-item__meta">8 services with prices · 410 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Book+now"><span class="icon icon--20 i-calendar-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Book now</span><span class="list-item__meta">Booking widget · 300 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=About"><span class="icon icon--20 i-users-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">About</span><span class="list-item__meta">Your story and team · 162 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Contact"><span class="icon icon--20 i-mail-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Contact</span><span class="list-item__meta">Map, hours and enquiry form · 88 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div></section>
+        <section class="card bp-card" aria-labelledby="add-title">
+          <div class="card__title-group"><h2 class="card__title" id="add-title">Add a page</h2><p class="card__subtitle">Start from a ready-made layout</p></div>
+          <div class="list bp-types" role="radiogroup" aria-labelledby="add-title" data-bp-types><button class="list-item" type="button" role="radio" aria-checked="false" data-bp-type="Gallery" data-icon="i-image-20"><span class="icon icon--20 i-image-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Gallery</span><span class="list-item__meta">Show your best work</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" role="radio" aria-checked="false" data-bp-type="Pricing" data-icon="i-dollar-circle-20"><span class="icon icon--20 i-dollar-circle-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Pricing</span><span class="list-item__meta">Packages and offers</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" role="radio" aria-checked="false" data-bp-type="FAQ" data-icon="i-help-circle-20"><span class="icon icon--20 i-help-circle-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">FAQ</span><span class="list-item__meta">Answer common questions</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" role="radio" aria-checked="false" data-bp-type="Blog" data-icon="i-news-20"><span class="icon icon--20 i-news-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Blog</span><span class="list-item__meta">Share news and tips</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button></div>
+          <button class="btn btn--primary bp-add-btn" type="button" data-bp-add-page>Add page</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/business.js" defer></script>
+</body>
+</html>

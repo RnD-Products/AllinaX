@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish changes · Business page · AllinaX</title>
+  <!-- Figma: BP-07 · Publish changes (dialog over BP-01b) (827:35046), 1600x1149. Shared classes in css/app.css, Business page parts in css/business.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="business-page" data-bp-draft data-state="publish">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Business page</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-bp-preview><span class="icon i-download" aria-hidden="true"></span>Preview</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-plus" aria-hidden="true"></span>Publish page</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Business page sections"><a class="tabs__tab is-active" href="bp-01b-draft.html" aria-current="page">Overview</a><a class="tabs__tab" href="bp-02-pages.html">Pages</a><a class="tabs__tab" href="bp-03-sections.html">Sections</a><a class="tabs__tab" href="bp-04-domain.html">Domain</a><a class="tabs__tab" href="bp-05-seo.html">SEO</a><a class="tabs__tab" href="bp-06-settings.html">Settings</a></nav>
+      <section class="card" aria-label="Publish your page"><div class="list"><button class="list-item" type="button" data-dialog-open="publish-dialog"><span class="icon icon--20 i-lock-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Bookings and orders are locked until you publish</span><span class="list-item__meta">Publish your page to open online booking, store orders and AI search tracking</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button></div></section>
+      <div class="bp-row bp-row--stretch">
+        <section class="card bp-card" id="page-preview" aria-labelledby="preview-title">
+          <div class="card__header"><h2 class="card__title" id="preview-title">Page preview</h2><span class="badge badge--neutral" data-bp-status>Draft</span></div>
+          <div class="bp-preview">
+            <div class="site-preview">
+              <div class="site-preview__bar">
+                <img src="assets/img/browser-dots.svg" width="32" height="8" alt="">
+                <p class="site-preview__url t-mono-s">bloomstudio.site</p>
+              </div>
+              <div class="site-preview__body">
+                <img class="site-preview__bg" src="assets/img/bloom-site-hero.png" alt="">
+                <p class="site-preview__nav t-mono-s"><span>Bloom</span><span>Services</span><span>About</span><span>Contact</span></p>
+                <div class="site-preview__copy"><p class="t-title-m">Bloom Studio</p><p class="t-body-s">Skin, lash and brow care in the heart of the city</p></div>
+              </div>
+            </div>
+            <p class="t-body-s c-muted">Not published yet · Last edited just now</p>
+          </div>
+        </section>
+        <div class="bp-side">
+          <section class="card bp-card" aria-labelledby="week-title"><h2 class="card__title" id="week-title">This week</h2><div class="bp-stats"><div class="metric"><span class="t-num-l">0</span><span class="metric__caption">Visits this week</span></div><div class="metric"><span class="t-num-l">0</span><span class="metric__caption">Bookings from page</span></div><div class="metric"><span class="t-num-l">—</span><span class="metric__caption">Visit to booking</span></div><div class="metric"><span class="t-num-l">—</span><span class="metric__caption">Avg. time on page</span></div></div></section>
+          <section class="card bp-card bp-card--domain" aria-labelledby="domain-title">
+            <div class="card__header"><h2 class="card__title" id="domain-title">Domain</h2><span class="badge badge--success">Connected</span></div>
+            <div class="stack">
+              <div class="link-row"><span class="icon icon--14 i-link-14 c-ink" aria-hidden="true"></span><span class="link-row__text">Not live yet</span><button class="btn btn--secondary btn--sm" type="button" data-copy="https://bloomstudio.site">Copy</button></div>
+              <div class="list"><a class="list-item bp-item--pt" href="bp-04-domain.html"><span class="icon icon--20 i-settings-integrations-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Connect a custom domain</span><span class="list-item__meta">Looks more professional</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="bp-row bp-row--stretch">
+        <section class="card bp-card" aria-labelledby="pages-title"><div class="card__header"><div class="card__title-group"><h2 class="card__title" id="pages-title">Pages</h2><p class="card__subtitle" data-bp-page-sub>5 pages · all published</p></div><span class="badge-count" data-bp-page-count>5</span></div><div class="list" id="page-list"><a class="list-item" href="bp-03-sections.html?page=Home"><span class="icon icon--20 i-home-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Home</span><span class="list-item__meta">Hero, services and reviews · 1,024 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Services"><span class="icon icon--20 i-tag-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Services</span><span class="list-item__meta">8 services with prices · 410 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Book+now"><span class="icon icon--20 i-calendar-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Book now</span><span class="list-item__meta">Booking widget · 300 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=About"><span class="icon icon--20 i-users-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">About</span><span class="list-item__meta">Your story and team · 162 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Contact"><span class="icon icon--20 i-mail-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Contact</span><span class="list-item__meta">Map, hours and enquiry form · 88 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div></section>
+        <section class="card" aria-labelledby="health-title">
+          <div class="card__title-group"><h2 class="card__title" id="health-title">Page health</h2><p class="card__subtitle">SEO and AI search visibility</p></div>
+          <div class="bp-health">
+            <div class="row items-end gap-6">
+              <p class="t-num-2xl">82</p>
+              <div class="stack gap-3" style="padding-bottom:12px"><p class="t-overline c-muted">of 100</p><span class="badge badge--success">Good</span></div>
+            </div>
+            <div class="stack gap-6">
+              <div class="meter meter--14" role="img" aria-label="Page health 82 of 100"><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--yellow"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--orange"></span><span class="meter__seg meter__seg--border"></span><span class="meter__seg meter__seg--border"></span><span class="meter__seg meter__seg--border"></span><span class="meter__seg meter__seg--border"></span><span class="meter__seg meter__seg--border"></span></div>
+              <p class="t-body-m c-muted">Your page is easy to find. Two quick fixes could lift it to 90.</p>
+            </div>
+            <div class="stack">
+              <div class="list list--bordered-last">
+                <a class="list-item" href="bp-05-seo.html?page=About"><span class="icon icon--20 i-wand-20 icon--flip-y list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Add a description to 2 pages</span><span class="list-item__meta">2 quick SEO fixes</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a>
+                <a class="list-item" href="gr-04-ai.html"><span class="icon icon--20 i-trending-up-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Mentioned in 3 AI answers</span><span class="list-item__meta">AI search visibility this week</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a>
+              </div>
+              <a class="btn btn--secondary bp-health__btn" href="bp-05-seo.html">Open SEO</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide bp-dialog" id="publish-dialog" aria-labelledby="publish-title" data-state-open="publish">
+  <div class="dialog__text"><h2 class="t-title-m" id="publish-title">Publish your page?</h2><p class="dialog__desc">Customers will see these changes right away.</p></div>
+  <div class="field"><label class="field__label" for="pub-address">Page address</label><input class="input" id="pub-address" type="text" value="bloomstudio.site" readonly></div>
+  <div class="field"><label class="field__label" for="pub-pages">Pages going live</label><input class="input" id="pub-pages" type="text" value="5 pages · all ready" readonly></div>
+  <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-notify><span class="toggle-row__text"><span class="toggle-row__title">Tell my customers</span><span class="toggle-row__sub">Send a short email when the page goes live</span></span></label>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Not now</button><button class="btn btn--dark" type="button" data-bp-publish>Publish page</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/business.js" defer></script>
+</body>
+</html>

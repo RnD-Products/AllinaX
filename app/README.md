@@ -1,6 +1,6 @@
 # AllinaX owner dashboard and customer portal (static build)
 
-Desktop-only (1600px) recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, page **Final Pages** (184:79726). All 137 screens are built.
+Desktop-only (1600px) recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, page **Final Pages** (184:79726). All 137 screens are built, plus the 9 frames of section **B9 · Business page** (822:34615, `bp-*`).
 Plain HTML, CSS and JS. No framework, no build step, no npm. The Figma file is the source of truth: when a page and Figma disagree, Figma wins.
 
 Preview: `python3 -m http.server 5174` in this folder (or the "app" launch config), then open `http://localhost:5174/`.
@@ -12,23 +12,24 @@ Preview: `python3 -m http.server 5174` in this folder (or the "app" launch confi
 ```
 app/
   index.html              Opens the Home screen (hm-01-home.html)
-  screens.html            Review hub: all 137 Figma screens grouped by module (all "Built")
+  screens.html            Review hub: all 137 Figma screens + 9 Business page frames, grouped by module (all "Built")
   style-guide.html        Every token and component, rendered live (base sections + one section per module)
   <id>-<slug>.html        One file per Figma frame, e.g. hm-01-home.html, mn-04-invoices.html, cp-03-my.html.
                           Prefixes: hm Home, au Access/global, bk Bookings, st Store, cu Customers, mn Money,
-                          gr Growth, br Brand, se Settings, cp Customer portal. A letter after the number
+                          gr Growth, br Brand, bp Business page, se Settings, cp Customer portal. A letter after the number
                           (bk-02b, cp-04b) is a variant of the base screen (see "Page states").
   css/app.css             SHARED: tokens, type, icons, shell, all shared components (load on every page)
   css/money.css           Money-only layouts (MN-*)
   css/growth.css          Growth-only layouts (GR-*)
   css/brand.css           Brand-only layouts (BR-*)
   css/settings.css        Settings-only layouts (SE-*)
+  css/business.css        Business page-only layouts (BP-*)
   css/portal.css          Customer portal shell and layouts (CP-*)
   js/shell.js             SHARED: renders the owner sidebar into <aside data-shell="owner">, the notifications
                           panel and the global search dialog
   js/app.js               SHARED: all generic behaviour (dropdowns, dialogs, tabs, chips, toasts, forms, rows,
                           page states, Bookings/Store/Customers flows)
-  js/money.js  js/growth.js  js/brand.js  js/settings.js  js/portal.js   module behaviour
+  js/money.js  js/growth.js  js/brand.js  js/settings.js  js/business.js  js/portal.js   module behaviour
   js/screens.js           Screen registry (module, id, name, Figma node, size, file, built) used by screens.html
   assets/icons/           Figma-exported SVG icons (used as CSS masks)
   assets/img/             Logos, avatars, chart dot rows, photos (per module sub-folders)
@@ -266,6 +267,21 @@ One definition each. Use these instead of adding a module copy.
 | `.logo-tile` (`--green` `--yellow` `--lilac` `--blue`) | SE-07 integration tiles (status tokens) |
 | `.billing-switch` `.plan-grid` > `.plan-option` (`--featured`) `.plan-name` | SE-09 compare plans |
 
+### Business page components (css/business.css)
+
+| Class | Notes |
+|---|---|
+| `.bp-row` (`--stretch`) `.bp-side` | Main column + 420px side column (BP-01 .. BP-06); `--stretch` makes both cards one height (BP-01 rows). Below 1280 the side narrows, below 1024 it stacks |
+| `.bp-card` | Card with 16px between header and content (most BP cards) |
+| `.bp-preview` > `.site-preview` (+ `.site-preview__copy`) | Large "Live page" preview: the Home card preview scaled in container units (Figma draws it at x2.322) |
+| `.bp-stats` `.bp-health` (`.bp-health__btn`) | "This week" 2 x 2 stats; Page health body (score, meter, list, Open SEO) |
+| `.bp-form` `.bp-toggles` | 16px form / toggle stacks inside cards (BP-03, BP-04, BP-05, BP-06) |
+| `.bp-sections` `.bp-types` | Section rows (BP-03, `.is-hidden`) and page layouts to add (BP-02, `aria-checked`) |
+| `button.list-item` | A list row that acts in place (opens a dialog, selects a row) |
+| `.dialog.dialog--wide.bp-dialog` | 560px, 28px radius, 180px from the top (BP-07, BP-04b, unpublish) |
+
+New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-mail-20` `i-users-20` `i-lock-20` `i-tag-20` `i-image-20` `i-dollar-circle-20` `i-help-circle-20` `i-news-20` `i-layout-20` `i-shield-20` (with `.icon--flip-y`) `i-clock-20` `i-book-20`.
+
 ### Customer portal components (css/portal.css)
 
 | Class | Notes |
@@ -347,7 +363,7 @@ A screen that Figma shows as a separate frame but that is really a state of anot
 - `page.html?state=name`, `page.html#name` or `<body data-state="name">` opens `dialog[data-state-open~="name"]` and checks `[data-state-check~="name"]`.
 - Variant files (`bk-02b`, `cp-04b`, `gr-12-add`, `mn-10b` ...) are copies of the base page with `body[data-state]` set, so each Figma frame has its own URL.
 - A dialog opened by state focuses the dialog box itself (no focus ring on a field, matching Figma); a dialog opened by a click focuses its first field. Closing a state dialog drops `?state` from the URL.
-- Module scripts may read extra one-shot params: `?sent=1` (Money), `?gr_toast=` (Growth), `?ai=1` (GR-02). Personal data is never put in the URL; the portal keeps the email in `sessionStorage`.
+- Module scripts may read extra one-shot params: `?sent=1` (Money), `?gr_toast=` (Growth), `?bp_toast=` (Business page), `?ai=1` (GR-02). Personal data is never put in the URL; the portal keeps the email in `sessionStorage`.
 
 ## Module behaviour (JS hooks)
 
@@ -355,6 +371,7 @@ A screen that Figma shows as a separate frame but that is really a state of anot
 - **Growth (`js/growth.js`):** `[data-dot-cols][data-tip]` `[data-heat-grid]` `[data-score-bar]`; `?gr_toast=`; `[data-gr-scan]`; `form[data-gr-seo]` with `[data-serp]`, `[data-count-for][data-max]`, `[data-check]`; `[data-gr-suggest-add]` `[data-gr-track]` `form[data-gr-add-keywords]`; `[data-gr-runcheck]` `[data-gr-answer]`; `[data-gr-chart]` + `[data-gr-period]`; `[data-gr-reply]` `[data-gr-rating]` `form[data-gr-request]`; `[data-gr-listing]` `[data-gr-sync]` `[data-gr-profile]` `[data-gr-gbp-connect]`; `[data-gr-cal]` + `[data-post]` -> `#schedule-dialog`; `[data-gr-import]`; `form[data-gr-post]` with `[data-cmd]` (sessionStorage `gr-post`).
 - **Brand (`js/brand.js`):** kit kept in sessionStorage `allinax.brand`; `[data-download]` `[data-pref-toast]`; upload `dialog[data-upload-dialog]` > `label[data-logo-drop]` (`[data-logo-file|preview|title|hint|filerow|clear|use]`); overview `[data-brand-logo]` `[data-kit-swatch]` `[data-kit-dot]` `[data-kit-fonts]` `[data-health-step]`; `[data-concepts]` > `[data-concept]` `[data-logo-regenerate]` `[data-logo-apply]`; `[data-colour]` (opens `#colour-dialog`) `[data-contrast]` `[data-palette]` `[data-palette-apply]`; `[data-pair]` `[data-type-scope]`; `[data-char-count]` `[data-rewrite]` `[data-traits]` > `[data-trait]`; guide `[data-guide-section]` `[data-guide-pdf]` `[data-guide-zip]` `[data-guide-export-all]`.
 - **Settings (`js/settings.js`):** `form[data-settings-form]` dirty tracking + injected `#unsaved-dialog`, `[data-settings-discard]`; `[data-photo-input]` `[data-photo-preview]`; `[data-live-first|last|name]`; `[data-twostep]`; `form[data-password-form]` `[data-signout-all]`; team `[data-member]` `[data-member-role|resend|remove]` `form[data-invite-form]` + `<template id="member-template">`; payments `[data-pay-method]` `[data-bkash]` `[data-bank-select]` `[data-payout-schedule]`; currency `[data-currency]` `[data-charge-tax]`; integrations `[data-gcal]` `[data-integration]`; plan `form[data-card-form]` `[data-invoice-download]`; compare `[data-billing-switch]` `[data-upgrade-confirm]` `form[data-sales-form]`; data `[data-export-btn]` `[data-delete-input]` `[data-delete-confirm]`.
+- **Business page (`js/business.js`):** `?bp_toast=` one-shot toast; `[data-bp-preview]` (BP-01b); `[data-bp-publish]` in `#publish-dialog` (BP-01b / BP-07 -> BP-01 published) and `[data-bp-unpublish]` in `#unpublish-dialog` (BP-06 -> BP-01b draft); `[data-bp-types]` > `[data-bp-type]` + `[data-bp-add-page]` -> `#page-list` (`[data-bp-page-count]` `[data-bp-page-sub]`); `[data-bp-sections]` > `[data-bp-section]` (`data-headline|text|visible`) + `form[data-bp-section-form]`, `[data-bp-page-name]` from `?page=`; `form[data-bp-domain-form]` -> `#connect-dialog` `form[data-bp-connect-form]` (`input[data-bp-domain]` checks the domain shape) -> `[data-bp-custom-badge|custom-sub|dns|last|checked]`; `[data-bp-recheck]` `[data-bp-dns-row]`; `form[data-bp-seo-form]` + `[data-bp-seo-page]` (per-page fields, `?page=`); `input[data-bp-toggle="Name"]` toast, `[data-bp-public]` -> `[data-bp-vis-badge]`. Copy link uses the shared `[data-copy]`; dialogs use `[data-dialog-open]` and page states (`bp-07` = `publish`, `bp-04b` = `connect`, `bp-06?state=unpublish`).
 - **Customer portal (`js/portal.js`):** see the shell below; `[data-cp-graphic="eq|steps|radial"]`; `[data-portal-email]`; `form[data-cp-find]` (CP-01 -> CP-01b); `[data-cp-cancel-confirm]` (CP-04b -> CP-03 as in the Figma prototype; CP-03 shows the booking with a Cancelled badge and a toast once, via sessionStorage `allinax.portal.cancelled` on `[data-cp-cancelled-target]`); `[data-cp-reschedule]` -> CP-05b `[data-cp-rescheduled]`; `[data-cp-pay]` (CP-09 -> CP-09b); `form[data-cp-card]` (CP-10b, stores only a masked label); `[data-cp-cards]`; `form[data-cp-composer]`; `form[data-cp-profile]` `[data-cp-pref]`; `[data-cp-delete-input]` `[data-cp-delete-confirm]`; `form[data-cp-refund]`; `form[data-cp-review]`; `[data-cp-signout]`.
 
 ## Customer portal shell

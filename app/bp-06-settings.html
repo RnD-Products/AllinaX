@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page settings · Business page · AllinaX</title>
+  <!-- Figma: BP-06 · Page settings (827:35640), 1600x900. Shared classes in css/app.css, Business page parts in css/business.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="business-page">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Business page</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-copy="https://bloomstudio.site"><span class="icon i-download" aria-hidden="true"></span>Copy link</button><a class="btn btn--primary btn--icon-left" href="bp-03-sections.html"><span class="icon i-plus" aria-hidden="true"></span>Edit page</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Business page sections"><a class="tabs__tab" href="bp-01-overview.html">Overview</a><a class="tabs__tab" href="bp-02-pages.html">Pages</a><a class="tabs__tab" href="bp-03-sections.html">Sections</a><a class="tabs__tab" href="bp-04-domain.html">Domain</a><a class="tabs__tab" href="bp-05-seo.html">SEO</a><a class="tabs__tab is-active" href="bp-06-settings.html" aria-current="page">Settings</a></nav>
+      <div class="bp-row">
+        <section class="card bp-card" aria-labelledby="vis-title">
+          <div class="card__header"><h2 class="card__title" id="vis-title">Visibility</h2><span class="badge badge--success" data-bp-vis-badge>Published</span></div>
+          <div class="bp-toggles">
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Show page publicly" data-bp-public><span class="toggle-row__text"><span class="toggle-row__title">Show page publicly</span><span class="toggle-row__sub">Anyone with the link can visit</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Let search engines find it"><span class="toggle-row__text"><span class="toggle-row__title">Let search engines find it</span><span class="toggle-row__sub">Your page can appear on Google</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Show booking widget"><span class="toggle-row__text"><span class="toggle-row__title">Show booking widget</span><span class="toggle-row__sub">Customers can book from every page</span></span></label>
+          </div>
+        </section>
+        <section class="card bp-card" aria-labelledby="track-title">
+          <div class="card__title-group"><h2 class="card__title" id="track-title">Tracking</h2><p class="card__subtitle">See how your page performs</p></div>
+          <div class="bp-toggles">
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Count visits"><span class="toggle-row__text"><span class="toggle-row__title">Count visits</span><span class="toggle-row__sub">Shows in your weekly summary</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-toggle="Show reviews"><span class="toggle-row__text"><span class="toggle-row__title">Show reviews</span><span class="toggle-row__sub">Display your latest 5 star reviews</span></span></label>
+          </div>
+        </section>
+      </div>
+      <section class="card bp-card" aria-labelledby="unpub-title">
+        <div class="card__title-group"><h2 class="card__title" id="unpub-title">Unpublish page</h2><p class="card__subtitle">Your page goes offline until you publish again</p></div>
+        <button class="btn btn--white bp-unpub-btn" type="button" data-dialog-open="unpublish-dialog">Unpublish page</button>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog class="dialog dialog--wide bp-dialog" id="unpublish-dialog" aria-labelledby="unpublish-title" data-state-open="unpublish">
+  <div class="dialog__text"><h2 class="t-title-m" id="unpublish-title">Unpublish your page?</h2><p class="dialog__desc">bloomstudio.site goes offline right away. Online booking, store orders and AI search tracking stop until you publish again.</p></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger" type="button" data-bp-unpublish>Unpublish page</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/business.js" defer></script>
+</body>
+</html>

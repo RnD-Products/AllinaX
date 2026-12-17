@@ -1,4 +1,5 @@
-/* Screen registry: all 137 Figma frames on page "Final Pages" (184:79726).
+/* Screen registry: all 137 Figma frames on page "Final Pages" (184:79726), plus the 9 frames of
+ * section "B9 · Business page" (822:34615).
  * Generated from the Figma inventory. Single source of truth for screens.html.
  * When you build a screen, set built: true. File names = lowercase id + short slug (Module 2 screens use full clear slugs). */
 window.SCREENS = [
@@ -985,6 +986,83 @@ window.SCREENS = [
         "node": "536:99577",
         "size": "1600x925",
         "file": "se-10-data.html",
+        "built": true
+      }
+    ]
+  },
+  {
+    "module": "B9 · Business page",
+    "screens": [
+      {
+        "id": "BP-01",
+        "name": "Business page overview (published)",
+        "node": "822:34616",
+        "size": "1600x1055",
+        "file": "bp-01-overview.html",
+        "built": true
+      },
+      {
+        "id": "BP-01b",
+        "name": "Business page overview, draft",
+        "node": "827:34947",
+        "size": "1600x1149",
+        "file": "bp-01b-draft.html",
+        "built": true
+      },
+      {
+        "id": "BP-07",
+        "name": "Publish changes (dialog)",
+        "node": "827:35046",
+        "size": "1600x1149",
+        "file": "bp-07-publish.html",
+        "built": true
+      },
+      {
+        "id": "BP-02",
+        "name": "Pages",
+        "node": "827:35145",
+        "size": "1600x900",
+        "file": "bp-02-pages.html",
+        "built": true
+      },
+      {
+        "id": "BP-03",
+        "name": "Page sections",
+        "node": "827:35244",
+        "size": "1600x900",
+        "file": "bp-03-sections.html",
+        "built": true
+      },
+      {
+        "id": "BP-04",
+        "name": "Domain",
+        "node": "827:35343",
+        "size": "1600x900",
+        "file": "bp-04-domain.html",
+        "built": true
+      },
+      {
+        "id": "BP-04b",
+        "name": "Connect domain (dialog)",
+        "node": "827:35442",
+        "size": "1600x900",
+        "file": "bp-04b-connect.html",
+        "built": true
+      },
+      {
+        "id": "BP-05",
+        "name": "Page SEO",
+        "node": "827:35541",
+        "size": "1600x900",
+        "file": "bp-05-seo.html",
+        "built": true
+      },
+      {
+        "id": "BP-06",
+        "name": "Page settings",
+        "node": "827:35640",
+        "size": "1600x900",
+        "file": "bp-06-settings.html",
         "built": true
       }
     ]

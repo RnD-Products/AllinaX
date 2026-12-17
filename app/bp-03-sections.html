@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page sections · Business page · AllinaX</title>
+  <!-- Figma: BP-03 · Page sections (827:35244), 1600x900. Shared classes in css/app.css, Business page parts in css/business.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="business-page">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Business page</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-copy="https://bloomstudio.site"><span class="icon i-download" aria-hidden="true"></span>Copy link</button><a class="btn btn--primary btn--icon-left" href="bp-03-sections.html"><span class="icon i-plus" aria-hidden="true"></span>Edit page</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Business page sections"><a class="tabs__tab" href="bp-01-overview.html">Overview</a><a class="tabs__tab" href="bp-02-pages.html">Pages</a><a class="tabs__tab is-active" href="bp-03-sections.html" aria-current="page">Sections</a><a class="tabs__tab" href="bp-04-domain.html">Domain</a><a class="tabs__tab" href="bp-05-seo.html">SEO</a><a class="tabs__tab" href="bp-06-settings.html">Settings</a></nav>
+      <div class="bp-row">
+        <section class="card bp-card" aria-labelledby="sections-title">
+          <div class="card__header"><div class="card__title-group"><h2 class="card__title" id="sections-title"><span data-bp-page-name>Home</span> page sections</h2><p class="card__subtitle">Drag to change the order</p></div><span class="badge-count">6</span></div>
+          <div class="list bp-sections" data-bp-sections><button class="list-item" type="button" data-bp-section="Hero" data-headline="Bloom Studio" data-text="Skin, lash and brow care in the heart of the city" data-visible="true" aria-current="true"><span class="icon icon--20 i-layout-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Hero</span><span class="list-item__meta">Headline, photo and booking button</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" data-bp-section="Services" data-headline="Treatments and prices" data-text="Facials, lash lifts and brow shaping, with clear prices" data-visible="true"><span class="icon icon--20 i-tag-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Services</span><span class="list-item__meta">8 services with prices</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" data-bp-section="Reviews" data-headline="What our clients say" data-text="Our latest 5 star reviews from Google" data-visible="true"><span class="icon icon--20 i-star-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Reviews</span><span class="list-item__meta">Latest 5 star reviews</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" data-bp-section="Team" data-headline="Meet the team" data-text="The people behind every treatment" data-visible="true"><span class="icon icon--20 i-users-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Team</span><span class="list-item__meta">Meet the people behind the work</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" data-bp-section="Gallery" data-headline="Our studio" data-text="A look inside Bloom Studio" data-visible="true"><span class="icon icon--20 i-image-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Gallery</span><span class="list-item__meta">12 photos</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button><button class="list-item" type="button" data-bp-section="Contact form" data-headline="Visit us" data-text="Find us in the heart of the city, open six days a week" data-visible="true"><span class="icon icon--20 i-mail-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Contact form</span><span class="list-item__meta">Map, hours and enquiry form</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button></div>
+        </section>
+        <section class="card bp-card" aria-labelledby="edit-title">
+          <div class="card__title-group"><h2 class="card__title" id="edit-title">Edit section</h2><p class="card__subtitle" data-bp-section-name>Hero</p></div>
+          <form class="bp-form" data-validate data-bp-section-form>
+            <div class="field"><label class="field__label" for="sec-headline">Headline</label><input class="input" id="sec-headline" name="headline" type="text" value="Bloom Studio" required data-label="Headline"></div>
+            <div class="field"><label class="field__label" for="sec-text">Supporting text</label><textarea class="input" id="sec-text" name="text" rows="3">Skin, lash and brow care in the heart of the city</textarea></div>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked data-bp-section-visible><span class="toggle-row__text"><span class="toggle-row__title">Show on page</span><span class="toggle-row__sub">Hide this section without deleting it</span></span></label>
+            <button class="btn btn--dark" type="submit">Save section</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/business.js" defer></script>
+</body>
+</html>

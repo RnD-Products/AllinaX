@@ -1730,6 +1730,21 @@ th[aria-sort="ascending"] .th-sort::after { transform: rotate(180deg); }
 .i-settings-integrations-20 { --icon: url(../assets/icons/settings-integrations-20.svg); }
 .i-settings-plan-20 { --icon: url(../assets/icons/settings-plan-20.svg); }
 .i-settings-data-20 { --icon: url(../assets/icons/settings-data-20.svg); }
+/* Business page list glyphs (Figma "Item" rows in B9 · Business page, 20px frame) */
+.i-home-20 { --icon: url(../assets/icons/home-20.svg); }
+.i-check-circle-20 { --icon: url(../assets/icons/check-circle-20.svg); }
+.i-mail-20 { --icon: url(../assets/icons/mail-20.svg); }
+.i-users-20 { --icon: url(../assets/icons/settings-users-20.svg); }   /* same glyph as the settings menu */
+.i-lock-20 { --icon: url(../assets/icons/settings-data-20.svg); }     /* same glyph as the settings menu */
+.i-tag-20 { --icon: url(../assets/icons/tag-20.svg); }
+.i-image-20 { --icon: url(../assets/icons/image-20.svg); }
+.i-dollar-circle-20 { --icon: url(../assets/icons/dollar-circle-20.svg); }
+.i-help-circle-20 { --icon: url(../assets/icons/help-circle-20.svg); }
+.i-news-20 { --icon: url(../assets/icons/news-20.svg); }
+.i-layout-20 { --icon: url(../assets/icons/layout-20.svg); }
+.i-shield-20 { --icon: url(../assets/icons/shield-20.svg); }          /* use with .icon--flip-y */
+.i-clock-20 { --icon: url(../assets/icons/clock-20.svg); }
+.i-book-20 { --icon: url(../assets/icons/book-20.svg); }
 
 /* --- Button variants -------------------------------------------------------- */
 .btn--back { --btn-bg: var(--color-glass-subtle); --btn-hover: var(--color-glass-strong); align-self: flex-start; } /* Portal "Back" pill */

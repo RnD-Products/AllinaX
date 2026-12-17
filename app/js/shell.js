@@ -126,8 +126,7 @@
     grow: [
       { key: "brand", label: "Brand", icon: "i-palette", href: "br-01-brand.html" },          // 536:99505
       { key: "growth", label: "Growth", icon: "i-trending-up", href: "gr-01-seo.html" },      // 536:87405
-      // No prototype link in Figma for Business page; no dedicated frame exists
-      { key: "business-page", label: "Business page", icon: "i-globe icon--flip-y", href: null }
+      { key: "business-page", label: "Business page", icon: "i-globe icon--flip-y", href: "bp-01-overview.html" } // 822:34616
     ],
     footer: [
       { key: "settings", label: "Settings", icon: "i-settings", href: "se-01-profile.html" }, // 536:100102
