@@ -1,0 +1,331 @@
+/* ==========================================================================
+   AllinaX dashboard: responsive layer
+   Loaded LAST on every page (after app.css, the module CSS and page <style>).
+   The pages are built from the 1600px Figma frames. At 1280px and wider they keep
+   that exact layout: every rule below sits inside a max-width (or max-height) query.
+
+   Breakpoints
+   - max-width 1599.98px   body no longer forces the 1600px frame width
+   - max-width 1279.98px   small laptops / tablet landscape: sidebar shows as the 72px
+                           icon rail (html.sb-auto + html.sb-collapsed, set by js/shell.js,
+                           saved preference untouched); 3-up grids drop to 2
+   - max-width 1023.98px   tablets: no fixed sidebar. Sticky top bar + off-canvas drawer
+                           (js/shell.js); 24px page padding; 2-column grids
+   - max-width 767.98px    phones: 16px page padding; everything in one column; page
+                           header actions wrap under the title; tabs scroll sideways;
+                           dialogs and side panels go full width
+   - max-height 759.98px   short desktop screens: the sidebar scrolls inside itself
+
+   Inline fixed widths and grid columns on the pages are neutralised here with attribute
+   selectors (!important only where an inline style has to be beaten).
+   ========================================================================== */
+
+/* The top bar and drawer scrim only exist below 1024px; the table wrapper is layout-neutral */
+.topbar, .drawer-scrim { display: none; }
+.table-scroll, .chart-scroll, .cal-scroll { display: contents; }
+
+/* --- Frame width: let the layout follow the window under 1600px ------------ */
+@media (max-width: 1599.98px) {
+  body { min-width: 0; }
+  /* Toolbars (filter chips + selects) and their filter groups wrap instead of overflowing */
+  .toolbar, .toolbar__filters, .toolbar__chips { flex-wrap: wrap; }
+  .toolbar { row-gap: 10px; }
+  /* Section tabs scroll sideways when they do not fit */
+  .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs__tab { flex: none; }
+  /* Fixed-size plots (GR-05 / GR-11 1190px line chart) scroll inside their card */
+  .line-chart { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .option-card__head { flex-wrap: wrap; }
+  /* Grid tracks written as plain 1fr can be blown open by a wide child */
+  .grid > *, .split > *, .row-2 > *, .settings-row > *, .cp-cols > * { min-width: 0; }
+  .au8-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .au10-cards, .hm2-row-locked { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .au9-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-grid-3 > *, .sg-grid-2 > * { min-width: 0; }
+  .row:has(> .badge) { flex-wrap: wrap; }
+}
+
+/* Four stat cards per row need about 1440px; below that they go two by two */
+@media (max-width: 1439.98px) {
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Short screens (1280x650, 1366x768 ...): the sidebar scrolls inside ----- */
+@media (max-height: 759.98px) and (min-width: 1024px) {
+  .app > .sidebar { min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .app > .sidebar .sidebar__top, .app > .sidebar .sidebar__bottom { min-width: 0; }
+  html.sb-collapsed .app > .sidebar { overflow-x: hidden; overflow-y: auto; }
+  /* The collapsed rail clips sideways now, so its profile menu opens beside the rail */
+  html.sb-collapsed .app > .sidebar .dropdown__menu { position: fixed; left: 80px; right: auto; top: auto; bottom: 16px; }
+}
+
+/* ==========================================================================
+   1024 - 1279px: icon rail + lighter grids
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+  /* 3-up card grids become 2-up */
+  .grid-3, .courier-grid, .concepts, .asset-grid, .plan-grid, .option-row,
+  .hm2-row-locked, .au10-cards, .au8-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-row { flex-wrap: wrap; }
+  .cp-bubble--380, .cp-bubble--400, .cp-bubble--440 { width: auto; max-width: 100%; }
+  .cp-msg__stack { max-width: min(440px, 100%); min-width: 0; }
+  /* HM-01 Home rows: 3-up rows become 2 + 1 (the last card spans the row) */
+  .hm-row-today, .hm-row-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+  .hm-row-today > :last-child, .hm-row-bottom > :last-child { grid-column: 1 / -1; }
+  .hm-row-today > *, .hm-row-bottom > * { min-height: 380px; }
+}
+
+/* ==========================================================================
+   Below 1024px: top bar + drawer
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  html { --gutter: 24px; }
+  .app { display: block; padding: 0 24px 24px; min-height: 100vh; min-height: 100dvh; }
+  .main { padding: 16px 0 0; }
+
+  /* Sticky top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; gap: 8px;
+    height: 60px; margin: 0 -24px; padding: 0 24px;
+    background: var(--color-surface);
+    border-bottom: var(--border-divider);
+  }
+  .topbar__btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .topbar__btn:hover { background: var(--color-inset); }
+  .topbar__btn .icon { --icon-size: 18px; }
+  .topbar__menu { margin-left: -8px; }
+  .topbar__logo { display: block; position: relative; flex: none; width: 110px; height: 36px; }
+  .topbar__logo img { position: absolute; top: 6.85%; left: 0; width: 100%; height: 85%; }
+  .topbar__logo.portal-logo img { top: 3px; width: 33px; height: 30px; }
+  .topbar__logo.portal-logo span { left: 42px; top: 0; font-size: 20px; line-height: 36px; letter-spacing: -0.4px; }
+  .topbar__spacer { flex: 1 1 0; }
+  .topbar__avatar { flex: none; display: block; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; }
+  .topbar__avatar .avatar, .topbar__avatar .profile-chip__avatar { width: 36px; height: 36px; }
+
+  /* Sidebar becomes an off-canvas drawer (always the expanded layout) */
+  .app > .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 90;
+    width: min(280px, calc(100vw - 48px)); height: auto; min-height: 0;
+    padding: 20px 16px 24px;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 260ms var(--ease), visibility 0s linear 260ms;
+    box-shadow: none;
+  }
+  html.sb-drawer-open .app > .sidebar {
+    transform: none; visibility: visible; transition-delay: 0s;
+    box-shadow: var(--shadow-dialog);
+  }
+  .app > .sidebar .sidebar__top, .app > .sidebar .sidebar__bottom { min-width: 0; }
+  .app > .sidebar .sidebar__bottom { padding-top: 24px; }
+  /* The collapse button closes the drawer: give it a 40px target */
+  .app > .sidebar .sidebar__collapse {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; margin-right: -11px; border-radius: var(--radius-pill);
+  }
+  .app > .sidebar .sidebar__collapse:hover { background: var(--color-inset); }
+  .drawer-scrim {
+    display: block; position: fixed; inset: 0; z-index: 89;
+    background: var(--scrim-panel); opacity: 0; visibility: hidden;
+    transition: opacity 260ms var(--ease), visibility 0s linear 260ms;
+  }
+  html.sb-drawer-open .drawer-scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
+  html.sb-drawer-open, html.sb-drawer-open body { overflow: hidden; }
+
+  /* Notifications panel: the scrim covers the whole page now */
+  .panel-scrim { left: 0; }
+
+  /* Two-column splits stack */
+  .split, .au10-cols, .hm2-row-top { grid-template-columns: minmax(0, 1fr); }
+
+  /* Page header: title row, actions wrap */
+  .page-header { flex-wrap: wrap; row-gap: 12px; }
+  .page-header__actions { flex-wrap: wrap; }
+
+
+  /* Wide data tables scroll inside their card */
+  .table-scroll { display: block; position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .table-scroll > .table { min-width: 720px; }
+  .table-scroll > .table th, .table-scroll > .table td { white-space: nowrap; }
+
+  /* Fixed-size plots and charts scroll inside their card */
+  .chart-scroll { display: block; position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+  /* Week / day / month calendars keep a readable column width and scroll sideways */
+  .cal-scroll { display: block; position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+
+  /* Auth and portal sign-in: one column, the illustration is hidden */
+  .auth { display: block; }
+  .auth__preview { display: none; }
+  .auth__form { min-height: 100vh; min-height: 100dvh; padding: 48px 24px; gap: 32px; }
+  .auth__card { width: 100%; max-width: 420px; }
+
+  /* Settings: the menu becomes a sideways-scrolling strip above the form */
+  .settings-layout { flex-direction: column; align-items: stretch; }
+  .settings-menu { width: auto; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .settings-menu::-webkit-scrollbar { display: none; }
+  .settings-menu__item { flex: none; white-space: nowrap; }
+
+  /* Calendar toolbars wrap */
+  .cal-toolbar { flex-wrap: wrap; height: auto; min-height: 48px; row-gap: 10px; }
+  .cal-toolbar__left, .cal-toolbar__right, .bc-toolbar { flex-wrap: wrap; }
+
+  /* Portal messages: list and conversation stack; the details pane goes under */
+  .cp-msgs, .cp-msgs--thread { grid-template-columns: minmax(0, 1fr); }
+  .main--fill { height: auto; min-height: 0; }
+  .cp-thread__body { max-height: 70vh; }
+  .cp-thread__head { flex-wrap: wrap; row-gap: 8px; }
+
+  /* Fixed-width content blocks shrink to their column */
+  .locked-card__text, .lock-steps, .cp-done, .pay-card, .pay-page__top, .empty-state__copy { width: auto; max-width: 100%; }
+  .cp-done { align-self: stretch; }
+  .pay-page__inner { padding: 32px 24px; }
+
+  /* Staff / class rows: fixed columns wrap */
+  .team-row, .class-row { flex-wrap: wrap; row-gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+  .sg-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-section .row { flex-wrap: wrap; }
+
+  /* Inline fixed widths never exceed their column */
+  .main [style*="width:"]:not([style*="position:absolute"]):not([style*="left:"]):not(.chart-scroll *):not(.cal-scroll *) { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app > .sidebar, .drawer-scrim { transition: none !important; }
+}
+
+/* ==========================================================================
+   Phones (below 768px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .app { padding: 0 16px 24px; }
+  .topbar { margin: 0 -16px; padding: 0 16px; }
+
+  /* Everything in one column */
+  .grid-3, .grid-2, .courier-grid, .concepts, .asset-grid, .plan-grid, .option-row,
+  .stat-row, .row-2, .settings-row, .cp-cols, .cp-cols--home, .cp-two, .cp-stats, .cp-meta,
+  .logo-drop__row, .hm2-row-locked, .au10-cards, .au8-stats, .au9-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-row-today, .hm-row-revenue, .hm-row-bottom { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .hm-row-today > *, .hm-row-bottom > * { min-height: 0; }
+
+  /* Display sizes step down so headings and big figures fit a phone */
+  .t-display { font-size: 34px; line-height: 40px; }
+  .t-num-2xl { font-size: 56px; line-height: 60px; letter-spacing: -2.5px; }
+  .t-num-xl { font-size: 48px; line-height: 52px; }
+  .t-title-l { font-size: 26px; line-height: 30px; }
+
+
+  /* Flex rows wrap rather than push past the screen edge */
+  .row, .card__header, .card-head, .cp-row, .cp-filters, .editor-tools, .region-notice__actions,
+  .empty-state__actions, .photo-row, .billing-switch, .setting-line, .setting-item, .setting-item__actions,
+  .hours-row, .hours-row__end, .question-row, .team-row, .class-row, .palette-row, .value-row,
+  .brand-hero, .region-notice, .dialog__actions, .auth__social, .auth__actions, .toolbar__chips { flex-wrap: wrap; }
+  .card__header, .card-head { row-gap: 8px; }
+  .card__title-group, .setting-item__text, .photo-row__text, .class-row__text, .brand-hero__copy,
+  .setting-line, .value-row, .team-row__person > div, .team-row__col { white-space: normal; }
+  .card > .flex-1, .card > .stack.flex-1 { min-height: min-content; }
+  .hours-row__end, .team-row__status { margin-left: 0; }
+  .team-row__person, .team-row__col, .team-row__col--wide, .class-row__cap, .class-row__badge { width: auto; flex: 1 1 140px; }
+  .class-row__badge { justify-content: flex-start; }
+  .question-row__req, .question-row__req + .dropdown { margin-left: 0; }
+  .hours-row .select { width: 112px; }
+  .auth__form { padding: 40px 16px; }
+  .auth__footer { white-space: normal; flex-wrap: wrap; }
+  .pay-page__inner { padding: 24px 16px; }
+  .pay-card { padding: 20px; }
+  .pay-page__top { white-space: normal; flex-wrap: wrap; gap: 8px; }
+  .locked-card { padding: 32px 20px; }
+  .card--lg, .card--p24 { padding: 20px; }
+  .cal-scroll > .cal-head, .cal-scroll > .cal-grid { min-width: calc(56px + var(--cols, 7) * 96px); }
+  .cal-scroll > .cal-month__days, .cal-scroll > .cal-month { min-width: 640px; }
+  .btn { max-width: 100%; }
+
+
+  .card-head__text { white-space: normal; }
+  /* Text columns inside list rows may wrap on a phone (they are nowrap at desktop sizes) */
+  [class*="__text"], .booking-row__client, .mini-table__main { white-space: normal; }
+  .cp-item { flex-wrap: wrap; row-gap: 10px; }
+  .form-row { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+  :has(> .scan-frame) { flex-wrap: wrap; }
+  :has(> .scan-frame) > .file-info { flex: 1 1 100%; }
+  .row > .flex-1:not(.legend-stat) { flex-basis: 140px; }
+  .row { row-gap: 10px; }
+  .auth__social .btn { flex: 1 1 140px; }
+  .auth__ratings { flex-wrap: wrap; justify-content: center; }
+  .page-title, .page-title > * { white-space: normal; min-width: 0; }
+  .answer-row { flex-wrap: wrap; row-gap: 4px; }
+  .answer-row > :first-child { width: 100%; }
+  .inset-box, .service-card__footer, .kit-swatches, .scale-row, .role-list__row { flex-wrap: wrap; }
+  .scale-row, .role-list, .service-card__footer > div { white-space: normal; }
+  .scale-row__label { width: 100%; }
+  .line-items__head, .line-items__row { grid-template-columns: minmax(0, 1fr) 56px 76px 20px; row-gap: 6px; }
+  .line-items__head > :first-child, .line-items__row > :first-child { grid-column: 1 / -1; }
+  .line-items__head > :nth-child(4), .line-items__row > :nth-child(4) { text-align: right; }
+  .sg-space { grid-template-columns: 90px minmax(0, 1fr); }
+  .sg-space > :nth-child(3n) { grid-column: 1 / -1; }
+  /* Side-by-side card rows stack */
+  .kit-row, .guide-pages, .pay-meta, .row:has(> .card), .row:has(> .col) { flex-direction: column; align-items: stretch; }
+  .kit-row > .card, .row > .card, .row > .col { flex: none; width: 100%; }
+  .cp-item__text { flex: 1 1 160px; }
+  .row-table > * { flex-wrap: wrap; gap: 8px 12px; }
+  .row-table__main, .row-table__stack, .row-table__name { width: auto; flex: 1 1 160px; }
+  .receipt-row { flex-wrap: wrap; }
+  .info-grid { flex-wrap: wrap; row-gap: 16px; }
+  .info-item { white-space: normal; flex: 1 1 120px; }
+  .pagination { flex-wrap: wrap; gap: 12px; }
+  .pagination__pages { flex-wrap: wrap; }
+  .override-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .override-row > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .override-row > div:first-child { white-space: normal; }
+  .type-sample, .insight__title-row, .cat-bar__top { white-space: normal; flex-wrap: wrap; }
+  .booking-row { flex-wrap: wrap; }
+  .booking-row__client { flex-basis: 120px; }
+  .cat-bar__fill { max-width: 100%; }
+  /* Small tabular blocks (MN-01 mini table, MN-15 statement) scroll inside their card */
+  .statement { overflow-x: auto; overscroll-behavior-x: contain; }
+  .mini-table__head, .mini-table__row { min-width: 540px; }
+  .statement__head, .statement__row { min-width: 520px; }
+  .ix-list { grid-template-columns: minmax(0, 1fr); }
+  .ix-row { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  .ix-row > :nth-child(4) { display: none; }
+  .sg-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sg-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sg-radii { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sg-type { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sg-grid-3, .sg-grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+  /* Page header: actions under the title */
+  .page-header__title { flex-basis: 100%; }
+  .page-header__actions { width: 100%; }
+
+  /* Tabs scroll sideways instead of overflowing */
+  .tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs__tab { flex: none; }
+
+  /* Dialogs: full width with a 16px margin, internal scroll */
+  .dialog, .dialog--wide, .dialog--search { width: calc(100vw - 32px); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 20px; }
+  .dialog__actions { flex-wrap: wrap; }
+
+  /* Side panels (notifications): full width */
+  .panel { top: 12px; right: 12px; bottom: 12px; left: 12px; width: auto; max-height: none; padding: 20px; border-radius: var(--radius-card); }
+  .panel__body { margin: 0 -20px; padding: 0 20px; }
+  .panel__header { flex-wrap: wrap; row-gap: 10px; }
+  .panel__title { flex: 1 0 auto; }
+
+  /* Toasts stay inside the viewport */
+  .toast-region { left: 16px; right: 16px; bottom: 16px; transform: none; }
+  .toast { max-width: 100%; min-height: 44px; height: auto; padding-top: 6px; padding-bottom: 6px; }
+}

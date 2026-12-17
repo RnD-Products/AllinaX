@@ -81,9 +81,18 @@
   function closeDropdown(dd, focusTrigger) {
     if (!dd.classList.contains("is-open")) return;
     dd.classList.remove("is-open");
+    if (dd._pinned) {
+      var pm = $(".dropdown__menu", dd);
+      if (pm) ["position", "left", "top", "right", "bottom"].forEach(function (p) { pm.style[p] = ""; });
+      dd._pinned = false;
+    }
     var t = $("[data-dropdown-trigger]", dd);
     if (t) { t.setAttribute("aria-expanded", "false"); if (focusTrigger) t.focus(); }
   }
+  /* A pinned (fixed) menu would drift from its row when the page or table scrolls: close it */
+  document.addEventListener("scroll", function () {
+    $$("[data-dropdown].is-open").forEach(function (dd) { if (dd._pinned) closeDropdown(dd); });
+  }, true);
   function openDropdown(dd) {
     $$("[data-dropdown].is-open").forEach(function (o) { if (o !== dd) closeDropdown(o); });
     dd.classList.remove("is-flipped");
@@ -93,6 +102,20 @@
     /* Open upward when a downward menu would run past the bottom of the viewport
        and there is room above (row menus near the end of a list) */
     var menu = $(".dropdown__menu", dd);
+    /* Inside a sideways-scrolling table (tablets and phones, css/responsive.css) the
+       scroll box would clip the menu, so pin it to the viewport next to its trigger */
+    var sc = dd.closest(".table-scroll, .cal-scroll, .chart-scroll");
+    if (menu && sc && getComputedStyle(sc).display !== "contents" && t) {
+      var b = t.getBoundingClientRect();
+      menu.style.position = "fixed"; menu.style.right = "auto"; menu.style.bottom = "auto";
+      var w = menu.offsetWidth, h = menu.offsetHeight;
+      var left = Math.min(Math.max(8, b.right - w), window.innerWidth - w - 8);
+      var top = b.bottom + 6;
+      if (top + h > window.innerHeight - 8 && b.top - h - 6 > 8) top = b.top - h - 6;
+      menu.style.left = left + "px"; menu.style.top = top + "px";
+      dd._pinned = true;
+      return;
+    }
     if (menu && !menu.classList.contains("dropdown__menu--up")) {
       var r = menu.getBoundingClientRect(), tr = dd.getBoundingClientRect();
       if (r.bottom > window.innerHeight - 8 && tr.top - r.height - 6 > 8) dd.classList.add("is-flipped");

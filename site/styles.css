@@ -3116,3 +3116,16 @@ form.tried .field :invalid { box-shadow: inset 0 0 0 1px rgba(214, 64, 40, 0.6),
   .merge-track .board-fee b { font-size: 17px; }
 }
 @media (max-width: 760px) { .merge-track .board-label { white-space: nowrap; } }
+
+/* ---- Responsive sweep (Dec 2026) ---- */
+@media (max-width: 1120px) {
+  .launch-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .timer-top { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .timer-ring { width: 96px; }
+  .timer-now strong { font-size: 18px; }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+}
