@@ -2302,9 +2302,9 @@ img.story-av { width: 48px; height: 48px; object-fit: cover; background: #dfe9f5
 .logo-item img { height: 36px; width: auto; display: block; opacity: 0.85; filter: grayscale(0.15); transition: opacity 0.3s, filter 0.3s; }
 .logo-item:hover img { opacity: 1; filter: none; }
 @media (max-width: 760px) { .logo-marquee { padding: 22px 0; } .logo-marquee .marquee-track { gap: 40px; } .logo-item img { height: 28px; } }
-.logo-item img { height: 42px; }
+.logo-item img { height: 45px; }
 .logo-marquee .marquee-track { gap: 52px; }
-@media (max-width: 760px) { .logo-item img { height: 33px; } .logo-marquee .marquee-track { gap: 32px; } }
+@media (max-width: 760px) { .logo-item img { height: 35px; } .logo-marquee .marquee-track { gap: 32px; } }
 .logo-marquee { border-top: 0; border-bottom: 0; }
 .logo-marquee { padding: 54px 0; }
 @media (max-width: 760px) { .logo-marquee { padding: 46px 0; } }
