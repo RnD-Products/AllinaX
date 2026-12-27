@@ -9,7 +9,7 @@
        <script src="js/shell.js"></script>   (before app.js)
        <script src="js/app.js" defer></script>
    data-active = one of the NAV keys below (home, bookings, store, money,
-   customers, brand, growth, business-page, settings, help).
+   customers, messages, brand, growth, business-page, settings, help).
    Link targets follow the Figma prototype (NAVIGATE_TO) destinations.
 
    Also rendered once per owner page (Module 2):
@@ -121,7 +121,8 @@
       { key: "bookings", label: "Bookings", icon: "i-calendar", href: "bk-01-calendar.html" }, // 536:97422
       { key: "store", label: "Store", icon: "i-shopping-bag", href: "st-01-products.html" },  // 536:95166
       { key: "money", label: "Money", icon: "i-wallet", href: "mn-01-money.html" },           // 536:91227
-      { key: "customers", label: "Customers", icon: "i-users", href: "cu-01-customers.html" } // 536:92180
+      { key: "customers", label: "Customers", icon: "i-users", href: "cu-01-customers.html" }, // 1088:111115
+      { key: "messages", label: "Messages", icon: "i-message", href: "ms-01-messages.html" }     // 1197:81590
     ],
     grow: [
       { key: "brand", label: "Brand", icon: "i-palette", href: "br-01-brand.html" },          // 536:99505
@@ -140,7 +141,7 @@
     { type: "order", icon: "i-package-20 icon--flip-y", title: "Order #1042 needs shipping", meta: "Face oil 30 ml and Gift set \u00b7 paid", time: "1h", unread: true, href: "st-04-order.html" },
     { type: "payment", icon: "i-wallet-20", title: "Payment received $640.00", meta: "Invoice INV-2041 marked as paid", time: "3h", unread: true, href: "mn-06-invoice.html" },
     { type: "review", icon: "i-star-20", title: "New 5-star review", meta: "\u201cLovely treatment and a very calm space.\u201d", time: "Yesterday", unread: false, href: "gr-06-reviews.html" },
-    { type: "order", icon: "i-message-20", title: "Reply from Sofia Lindqvist", meta: "Order #1042 \u00b7 delivery question", time: "Yesterday", unread: false, href: "st-04-order.html" },
+    { type: "order", icon: "i-message-20", title: "Reply from Sofia Lindqvist", meta: "Order #1042 \u00b7 delivery question", time: "Yesterday", unread: false, href: "ms-02-conversation.html" },
     { type: "customer", icon: "i-user-20", title: "New customer added", meta: "Jonas Weber joined from your booking page", time: "Mon", unread: false, href: "cu-02-customer.html" }
   ];
 
@@ -167,7 +168,7 @@
         "</div>" +
         '<div class="panel__filters" data-filter-group="#notifications-list" role="group" aria-label="Filter notifications">' +
           '<button class="chip chip--white" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">8</span></button>' +
-          '<button class="chip chip--white" type="button" data-filter="unread" aria-pressed="false">Unread<span class="chip__count" data-unread-count>' + unread + "</span></button>" +
+          '<button class="chip chip--white chip--no-count" type="button" data-filter="unread" aria-pressed="false">Unread</button>' +
           '<button class="chip chip--white chip--no-count" type="button" data-filter="booking" aria-pressed="false">Bookings</button>' +
           '<button class="chip chip--white chip--no-count" type="button" data-filter="order" aria-pressed="false">Orders</button>' +
         "</div>" +

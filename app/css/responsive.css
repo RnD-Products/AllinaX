@@ -41,7 +41,6 @@
   .grid > *, .split > *, .row-2 > *, .settings-row > *, .cp-cols > * { min-width: 0; }
   .au8-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .au10-cards, .hm2-row-locked { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .au9-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sg-grid-3 > *, .sg-grid-2 > * { min-width: 0; }
@@ -213,7 +212,7 @@
   /* Everything in one column */
   .grid-3, .grid-2, .courier-grid, .concepts, .asset-grid, .plan-grid, .option-row,
   .stat-row, .row-2, .settings-row, .cp-cols, .cp-cols--home, .cp-two, .cp-stats, .cp-meta,
-  .logo-drop__row, .hm2-row-locked, .au10-cards, .au8-stats, .au9-row {
+  .logo-drop__row, .hm2-row-locked, .au10-cards, .au8-stats {
     grid-template-columns: minmax(0, 1fr);
   }
 

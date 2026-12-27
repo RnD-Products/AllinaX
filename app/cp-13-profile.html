@@ -23,12 +23,18 @@
       <div class="cp-col">
         <form class="card cp-card" data-validate data-cp-profile>
           <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Your details</h2><p class="card-head__sub">Used on bookings and invoices</p></div></div>
+          <div class="cp-photo">
+            <span class="avatar--crop cp-photo__avatar" data-cp-avatar><img src="assets/img/portal/avatar-sofia-portal.png" alt="Sofia Lindqvist"></span>
+            <div class="cp-photo__text"><span class="t-body-m c-ink">Profile photo</span><span class="cp-note" id="p-photo-hint">The studio sees it on your bookings. JPG or PNG, at least 400 px.</span></div>
+            <button class="btn btn--white btn--md" type="button" data-cp-photo-pick aria-describedby="p-photo-hint">Change photo</button>
+            <input type="file" accept="image/png,image/jpeg" data-cp-photo hidden aria-label="Profile photo">
+          </div>
           <div class="field"><label class="field__label" for="p-name">Full name</label><input class="input" id="p-name" value="Sofia Lindqvist" required data-label="Full name" autocomplete="name"></div>
           <div class="field"><label class="field__label" for="p-email">Email</label><input class="input" id="p-email" type="email" value="sofia.lindqvist@mail.com" required data-label="Email" autocomplete="email"></div>
           <div class="field"><label class="field__label" for="p-phone">Phone</label><input class="input" id="p-phone" type="tel" value="+1 503 555 0142" data-label="Phone" autocomplete="tel" data-cp-phone></div>
           <button class="btn btn--primary btn--icon-left cp-self-start" type="submit"><span class="icon i-check" aria-hidden="true"></span>Save changes</button>
         </form>
-        <section class="card cp-card">
+        <section class="card cp-card" id="notifications">
           <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Notifications</h2><p class="card-head__sub">Choose how we reach you</p></div></div>
           <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Booking reminders" data-cp-pref="Booking reminders"><span class="toggle-row__text"><span class="toggle-row__title">Booking reminders</span><span class="toggle-row__sub">24 hours before each visit</span></span></label>
           <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Order updates" data-cp-pref="Order updates"><span class="toggle-row__text"><span class="toggle-row__title">Order updates</span><span class="toggle-row__sub">Shipping and delivery messages</span></span></label>

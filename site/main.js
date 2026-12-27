@@ -1141,22 +1141,91 @@
     ok.hidden = false;
   }));
 
-  /* ---------- Google button (no accounts yet): show the same "opens soon" note as the form ---------- */
-  $$('.auth-sso').forEach((b) => b.addEventListener('click', () => {
-    const card = b.parentElement, f = $('form[data-demo-form]', card), ok = f && $('.form-ok', f);
-    if (!ok) return;
-    [...f.children].forEach((c) => { if (c !== ok) c.hidden = true; });
-    ok.hidden = false; b.hidden = true;
-    const or = $('.auth-or', card); if (or) or.hidden = true;
-  }));
+  /* ---------- account pages (built by tools/auth.py). Front-end only: no accounts exist yet,
+     so any valid entry moves on, and the flow ends on the sample dashboard. ---------- */
+  // Live, the dashboard sits at /app/; in local preview it runs on its own port.
+  const APP = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5174/' : '/app/';
+  $$('[data-app]').forEach((a) => { a.href = APP; });
+  const store = { get: (k) => { try { return sessionStorage.getItem(k) || ''; } catch (_) { return ''; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
 
-  /* ---------- sign up: carry the idea and plan over from other pages ---------- */
-  const idea = $('#signupIdea');
-  if (idea) {
-    const qs = new URLSearchParams(location.search);
-    if (qs.get('idea')) idea.value = qs.get('idea');
-    const plan = qs.get('plan'), r = plan && $('input[name="plan"][value="' + plan.replace(/[^a-z]/g, '') + '"]');
-    if (r) r.checked = true;
+  const strong = (v) => v.length >= 8 && /\d/.test(v) && /[^A-Za-z0-9]/.test(v);
+  const problem = (inp) => {
+    const v = inp.value.trim(), label = inp.labels[0].textContent;
+    if (!v) return inp.dataset.match ? 'Repeat your new password.' : `${label} is required.`;
+    if (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter an email like you@business.com.';
+    if ('strong' in inp.dataset && !strong(inp.value)) return 'Use 8 or more characters with a number and a symbol.';
+    if (inp.dataset.match && inp.value !== inp.form.elements[inp.dataset.match].value) return 'The passwords do not match.';
+    return '';
+  };
+  $$('form[data-account]').forEach((f) => {
+    const inputs = $$('.ac-field input', f);
+    const show = (inp) => {
+      const msg = problem(inp), err = $(`#${inp.id}-e`);
+      err.textContent = msg; err.hidden = !msg;
+      if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+      return !msg;
+    };
+    inputs.forEach((inp) => inp.addEventListener('input', () => { if (inp.hasAttribute('aria-invalid')) show(inp); }));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = inputs.filter((inp) => !show(inp));
+      if (bad.length) { bad[0].focus(); return; }
+      if (f.elements.email) store.set('allinax.email', f.elements.email.value.trim());
+      location.href = f.dataset.next;
+    });
+  });
+  if ($('#acNote') && new URLSearchParams(location.search).has('reset')) $('#acNote').hidden = false;
+
+  /* password strength */
+  const meter = $('#acStrength');
+  if (meter) $('#password').addEventListener('input', (e) => {
+    const v = e.target.value;
+    const n = !v ? 0 : v.length < 8 ? 1 : 2 + (/\d/.test(v) && /[^A-Za-z0-9]/.test(v) ? 1 : 0) + (strong(v) && v.length >= 12 && /[A-Z]/.test(v) && /[a-z]/.test(v) ? 1 : 0);
+    meter.dataset.score = n;
+    $('b', meter).textContent = ['Not set', 'Weak', 'Fair', 'Good', 'Strong'][n];
+  });
+
+  /* 6-digit code */
+  const vf = $('form[data-verify]');
+  if (vf) {
+    const flow = new URLSearchParams(location.search).get('flow');
+    const boxes = $$('#acCode input'), err = $('#codeErr'), sub = $('#acSub');
+    const next = flow === 'reset' ? 'reset-password.html' : APP + (flow === 'signup' ? 'hm-02-launch.html' : 'hm-01-home.html');
+    const code = () => boxes.map((b) => b.value).join('');
+    const clearErr = () => { err.hidden = true; $('#acCode').classList.remove('bad'); };
+    const fill = (from, digits) => {
+      [...digits].slice(0, 6 - from).forEach((d, k) => { boxes[from + k].value = d; });
+      boxes[Math.min(from + digits.length, 5)].focus();
+      if (code().length === 6) vf.requestSubmit();
+    };
+    boxes.forEach((b, i) => {
+      b.addEventListener('focus', () => b.select());
+      b.addEventListener('input', () => { clearErr(); const d = b.value.replace(/\D/g, ''); b.value = ''; if (d) fill(i, d); });
+      b.addEventListener('paste', (e) => { e.preventDefault(); clearErr(); const d = e.clipboardData.getData('text').replace(/\D/g, ''); if (d) fill(d.length >= 6 ? 0 : i, d); });
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !b.value && i) { boxes[i - 1].value = ''; boxes[i - 1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft' && i) { boxes[i - 1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowRight' && i < 5) { boxes[i + 1].focus(); e.preventDefault(); }
+      });
+    });
+    vf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (code().length < 6) { err.hidden = false; $('#acCode').classList.add('bad'); boxes.find((b) => !b.value).focus(); return; }
+      location.href = next;
+    });
+    const ways = [sub.textContent, `Enter the 6-digit code we sent to ${store.get('allinax.email') || 'your email'}.`, 'Enter the 6-digit code from your authenticator app.'];
+    let way = flow === 'reset' ? 1 : 0;
+    sub.textContent = ways[way];
+    $('#acMethod').addEventListener('click', () => { way = (way + 1) % ways.length; sub.textContent = ways[way]; boxes[0].focus(); });
+    let tick;
+    const count = () => {
+      let left = 42;
+      const paint = () => { $('#acLeft').textContent = `0:${String(left).padStart(2, '0')}`; $('#acWait').hidden = left <= 0; $('#acAgain').hidden = left > 0; };
+      clearInterval(tick); paint();
+      tick = setInterval(() => { left--; paint(); if (left <= 0) clearInterval(tick); }, 1000);
+    };
+    $('#acResend').addEventListener('click', count);
+    count(); boxes[0].focus();
   }
 
   /* ---------- blog listing: topic filter, search, show more ---------- */

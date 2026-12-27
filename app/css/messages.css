@@ -1,0 +1,23 @@
+/* Messages module, owner side (MS-01, MS-02). The three-column shell, rows, bubbles, composer and
+   details column are the shared .cpm-* styles in css/portal.css (same design as CP-11/12): load it first.
+   This file only holds what the owner side adds. */
+
+.ms-row .cpm-row__time { flex: none; }
+.ms-avatar { width: 40px; height: 40px; font-size: 14px; }
+.ms-avatar--32 { width: 32px; height: 32px; font-size: 12px; }
+.ms-avatar--72 { width: 72px; height: 72px; font-size: 22px; }
+.ms-badge-row { display: flex; justify-content: center; }
+.ms-start { margin: auto; max-width: 320px; text-align: center; font-size: 14px; line-height: 20px; color: var(--color-muted); }
+
+/* New message: customer picker */
+.ms-pick { display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow-y: auto; margin: 0 -8px; }
+.ms-pick__item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 14px; text-align: left; transition: background-color var(--dur-fast) var(--ease); }
+.ms-pick__item:hover { background: var(--color-inset); }
+.ms-pick__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+
+/* Narrow thread header: the linked item stays in the pinned card and the More menu */
+@media (max-width: 1023.98px) { [data-ms-linked-btn], .cpm-thread__head [data-ms-state] { display: none; } }
+@media (max-width: 767.98px) {
+  .cpm-thread__actions > [data-ms-find-toggle] { display: none; }
+  .cpm-row { padding-left: 4px; padding-right: 4px; }
+}

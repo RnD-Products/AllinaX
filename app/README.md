@@ -1,6 +1,6 @@
 # AllinaX owner dashboard and customer portal (static build)
 
-Desktop-only (1600px) recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, page **Final Pages** (184:79726). All 137 screens are built, plus the 9 frames of section **B9 · Business page** (822:34615, `bp-*`).
+Recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, pages **Owner Flow** (1088:101579), **Customer Flow** (1088:151977) and **Login & Signup Flow** (1088:100477). All 154 screens are built at 1600px; the tablet and phone layouts (`css/responsive.css`) have no Figma frame. `HM-01b` (collapsed sidebar) is a state of every owner page. `bk-13-packages.html` and `mn-17-ai.html` are kept because buttons open them, but they have no frame in the current Figma.
 Plain HTML, CSS and JS. No framework, no build step, no npm. The Figma file is the source of truth: when a page and Figma disagree, Figma wins.
 
 Preview: `python3 -m http.server 5174` in this folder (or the "app" launch config), then open `http://localhost:5174/`.
@@ -12,11 +12,11 @@ Preview: `python3 -m http.server 5174` in this folder (or the "app" launch confi
 ```
 app/
   index.html              Opens the Home screen (hm-01-home.html)
-  screens.html            Review hub: all 137 Figma screens + 9 Business page frames, grouped by module (all "Built")
+  screens.html            Review hub: all 154 Figma screens, grouped by module (all "Built")
   style-guide.html        Every token and component, rendered live (base sections + one section per module)
   <id>-<slug>.html        One file per Figma frame, e.g. hm-01-home.html, mn-04-invoices.html, cp-03-my.html.
                           Prefixes: hm Home, au Access/global, bk Bookings, st Store, cu Customers, mn Money,
-                          gr Growth, br Brand, bp Business page, se Settings, cp Customer portal. A letter after the number
+                          ms Messages, gr Growth, br Brand, bp Business page, se Settings, cp Customer portal. A letter after the number
                           (bk-02b, cp-04b) is a variant of the base screen (see "Page states").
   css/app.css             SHARED: tokens, type, icons, shell, all shared components (load on every page)
   css/money.css           Money-only layouts (MN-*)
@@ -25,11 +25,14 @@ app/
   css/settings.css        Settings-only layouts (SE-*)
   css/business.css        Business page-only layouts (BP-*)
   css/portal.css          Customer portal shell and layouts (CP-*)
+  css/home.css            Ask AI, AI offer and AI drafts (HM-03 to HM-05) plus Home-only layouts
+  css/messages.css        Owner Messages (MS-*); load after css/portal.css, which holds the shared `.cpm` layout
   js/shell.js             SHARED: renders the owner sidebar into <aside data-shell="owner">, the notifications
                           panel and the global search dialog
   js/app.js               SHARED: all generic behaviour (dropdowns, dialogs, tabs, chips, toasts, forms, rows,
                           page states, Bookings/Store/Customers flows)
   js/money.js  js/growth.js  js/brand.js  js/settings.js  js/business.js  js/portal.js   module behaviour
+  js/home.js  js/messages.js   Home AI overlays (load after shell.js, before app.js, no defer) and owner Messages (defer)
   js/screens.js           Screen registry (module, id, name, Figma node, size, file, built) used by screens.html
   assets/icons/           Figma-exported SVG icons (used as CSS masks)
   assets/img/             Logos, avatars, chart dot rows, photos (per module sub-folders)
@@ -291,9 +294,18 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 | `.cp-list` (`--open` `--last-open` `--flush`) > `.cp-item` (`--box`) `.cp-date` (`--white`) | Booking / order / invoice lists |
 | `.cp-meta` > `.cp-tile` `.cp-row` (`--16`) `.cp-two` `.cp-cols` | Detail pages |
 | `.cp-track` > `.cp-track__step` (`.is-done`) `.cp-thumb` (`--inset`) | CP-07 order tracking |
-| `.cp-pane` (`--list` `--details` `--empty`) `.cp-conv` `.cp-thread` `.cp-msgs` `.cp-msg` (`--out`) `.cp-bubble` `.cp-composer` `.cp-context` | CP-11 / CP-12 messages |
+| `.cpm` (`-list` `-row` `-chip` `-thread` `-pin` `-group` `-bubble` `-composer` `-details` `-prop` `-help__row`) `.cpm-banner` `.main--msgs` | CP-11 / CP-12 messages |
+| `.cp-pane` `.cp-conv` `.cp-msg` `.cp-bubble` `.cp-composer` | First CP-11 / CP-12 design, only used by the style guide examples |
+| `.cp-photo` | CP-13 profile photo row |
 | `.cp-done` `.cp-rating` `.cp-note` `.cp-empty` `.cp-filters` `.cp-search` | Confirmations, review, empty states |
 | `.cp-dialog` | Adds gap and top margin to `.dialog.dialog--wide` |
+
+### Home and Messages (css/home.css, css/messages.css)
+
+| Class | Notes |
+|---|---|
+| `.panel--ai` (`--drafts`) `.panel-scrim--ai` `.ask-ai__*` `.draft` `.drafts` | HM-03 Ask AI and HM-05 AI drafts panels. HM-03 to HM-05 are states of HM-01 / HM-02: `?state=ask-ai`, `?state=ai-offer`, `?state=ai-drafts`. Answers and drafts are samples in `js/home.js` |
+| `.ms-*` | Owner parts on top of `.cpm`. `ms-02-conversation.html?c=<customer>` opens a thread; changes last for the browser tab (`sessionStorage`) |
 
 ## Behaviour (js/app.js), all through data attributes
 
@@ -332,16 +344,18 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 ## Bookings (Module 3)
 
 - Calendar: Week `bk-01-calendar` / Day `bk-15-day` / Month `bk-14-month` switch through the view tabs; events and month badges open `bk-03-booking`.
-- List `bk-02-bookings` (filters, search, service select, selection + bulk confirm); `bk-02b-selected` opens with rows 1-3 selected. Row menus link to detail, reschedule and cancel.
+- List `bk-02-bookings` (All / Upcoming / Overdue / Completed chips with live counts, search, service and month selects, CSV export). The bulk bar (`js/bookings.js`) has Confirm, Send reminder, Reschedule, Mark completed, Cancel and Clear selection; changes have Undo. `bk-02b-selected` opens with rows 1-3 selected, `bk-02c-confirm` with the Confirm dialog open. Row menus link to detail, reschedule and cancel.
 - Detail `bk-03-booking`: header "Reschedule" and the card menu open the dialogs; `bk-16-cancel` and `bk-17-reschedule` open them on load (`?state=cancel|reschedule` works on bk-03 too).
 - New booking `bk-04-new` validates customer, service and time, then opens the created dialog; `bk-18-created` opens it on load.
+- View pages: `bk-06b-service-details` (from a service card title; Edit service → BK-06) and `bk-11a-staff-profile` (from the staff list; Edit profile → BK-11). `bk-13-packages` is reached only from "Packages and memberships" on `bk-12-classes`.
+- New module files: `css/bookings.css`, `js/bookings.js`.
 - The page sources were generated from a script; edit the HTML directly from now on.
 
 ## Store (Module 4)
 
 - Lists `st-01-products`, `st-03-orders`, `st-05-inventory`, `st-07-discounts`: chips, search, select filters, selection + bulk actions, pagination toasts. Empty states `st-01b-empty` (558:157792), `st-03b-empty` (558:159521), `st-07b-empty` (558:160129) use `.empty-state--page`. Wiring (no prototype links in Figma): 01b Add product → ST-02, Import from CSV → filled ST-01; 03b Create order → filled ST-03, Copy store link copies the shop URL, Preview store shows a toast; 07b Create discount → ST-08, See examples → filled ST-07. The subnav tab also leads to each filled list.
 - Products: row menu "Delete" opens the delete dialog for that row; confirming removes it with Undo. `st-01c-delete` opens it on load. "Add product" -> `st-02-product`.
-- Product editor `st-02-product`: name/category/price update the store preview, cost updates the margin, compare-at must be above the price, images can be added (file picker), made main or removed, variants added/removed, "Publish to store" sets Active.
+- Product editor `st-02-product`: name/category/price update the store preview, cost updates the margin, original price must be above the selling price, images can be added (file picker), made main or removed, variants added/removed, "Publish to store" sets Active.
 - Order `st-04-order`: Mark packed, Add tracking (`st-04c-tracking`: number required, Shipped step shows courier + number, badge -> Shipped), Refund (`st-04b-refund`: amount 0 < x <= $88.97, button label follows, badge -> Refunded / Partially refunded). "Mark as fulfilled" opens the tracking dialog.
 - Inventory `st-05-inventory`: row menu or "Receive stock" opens Adjust stock (`st-05b-adjust`); saving updates on hand, available, level bar, status badge and the low-stock counts.
 - Shipping `st-06-shipping`: "Add zone" (`st-06b-zone`) adds a zone row; "Add rate" adds an editable rate; free shipping toggle + threshold update the rates table and the checkout preview.
@@ -350,11 +364,12 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 
 ## Customers (Module 5)
 
-- List `cu-01-customers`: segment chips (All / VIP / Regular / New / At risk) with live counts, search (name, email, phone), source and last-visit selects, sortable ID / Customer / Last visit / Spend headers, row selection with a bulk bar (Add to VIP re-tags rows and counts, Message opens the message dialog, Export toast, Delete with Undo). Row menu: View profile → CU-02, Edit details (customer dialog filled from the row), Send message, Delete customer (Undo).
+- List `cu-01-customers`: segment chips (All / High value / Repeat / New / At risk) with live counts, search (name, email, phone), source and last-visit selects, sortable ID / Customer / Last visit / Spend headers, row selection with a bulk bar (Add to High value re-tags rows and counts, Message opens the message dialog, Export downloads a CSV, Delete with Undo). Row menu: View profile → CU-02, Edit details (customer dialog filled from the row), Send message, Delete customer (Undo).
 - "Add customer" opens the customer dialog in add mode: first name required, an email or a phone required, valid email, no duplicate email. Saving adds a new row at the top (next CU id, New segment) and updates every count; edit mode writes the changes back to the row.
 - `cu-03-add` = CU-03 (Figma shows the dialog as "Edit customer" for Daniel); it opens on load. `cu-03-add.html?state=add` opens the same dialog empty in add mode; Bookings "New customer" links use it.
 - `cu-04-import` opens the Import dialog: browse or drop a .csv (read in the browser, header row matched for name / first / last / email / phone), "Use a sample file" loads 6 example rows. Import applies the match field, the match action (update / skip / keep both), skip-without-email and marketing toggles, then adds the rows and toasts the counts. Importing without a file shows an error on the drop zone.
-- Profile `cu-02-customer`: the VIP badge is a segment menu and the Subscribed badge toggles consent (Undo), both mirrored in the side cards; the internal note confirms on change; Message / Send message open a validated message dialog; Delete asks first, then returns to the list with `?removed=row-cu-1039`, which removes the row with Undo. View booking → BK-03, Open invoice → MN-06, New booking → BK-04.
+- History `cu-02b-history` / `cu-02c-history-orders` (`js/customers.js`, `css/customers.css`): 21 sample items in `ITEMS`, chips, search, period, sort, month groups, 8 per page, CSV export. The Orders chip switches the address to CU-02c; other chips use `?type=bookings`.
+- Profile `cu-02-customer`: the High value badge is a segment menu and the Subscribed badge toggles consent (Undo), both mirrored in the side cards; the internal note confirms on change; Message / Send message open a validated message dialog; Delete asks first, then returns to the list with `?removed=row-cu-1039`, which removes the row with Undo. View booking → BK-03, Open invoice → MN-06, New booking → BK-04.
 
 ## Page states (?state= convention)
 
@@ -372,7 +387,7 @@ A screen that Figma shows as a separate frame but that is really a state of anot
 - **Brand (`js/brand.js`):** kit kept in sessionStorage `allinax.brand`; `[data-download]` `[data-pref-toast]`; upload `dialog[data-upload-dialog]` > `label[data-logo-drop]` (`[data-logo-file|preview|title|hint|filerow|clear|use]`); overview `[data-brand-logo]` `[data-kit-swatch]` `[data-kit-dot]` `[data-kit-fonts]` `[data-health-step]`; `[data-concepts]` > `[data-concept]` `[data-logo-regenerate]` `[data-logo-apply]`; `[data-colour]` (opens `#colour-dialog`) `[data-contrast]` `[data-palette]` `[data-palette-apply]`; `[data-pair]` `[data-type-scope]`; `[data-char-count]` `[data-rewrite]` `[data-traits]` > `[data-trait]`; guide `[data-guide-section]` `[data-guide-pdf]` `[data-guide-zip]` `[data-guide-export-all]`.
 - **Settings (`js/settings.js`):** `form[data-settings-form]` dirty tracking + injected `#unsaved-dialog`, `[data-settings-discard]`; `[data-photo-input]` `[data-photo-preview]`; `[data-live-first|last|name]`; `[data-twostep]`; `form[data-password-form]` `[data-signout-all]`; team `[data-member]` `[data-member-role|resend|remove]` `form[data-invite-form]` + `<template id="member-template">`; payments `[data-pay-method]` `[data-bkash]` `[data-bank-select]` `[data-payout-schedule]`; currency `[data-currency]` `[data-charge-tax]`; integrations `[data-gcal]` `[data-integration]`; plan `form[data-card-form]` `[data-invoice-download]`; compare `[data-billing-switch]` `[data-upgrade-confirm]` `form[data-sales-form]`; data `[data-export-btn]` `[data-delete-input]` `[data-delete-confirm]`.
 - **Business page (`js/business.js`):** `?bp_toast=` one-shot toast; `[data-bp-preview]` (BP-01b); `[data-bp-publish]` in `#publish-dialog` (BP-01b / BP-07 -> BP-01 published) and `[data-bp-unpublish]` in `#unpublish-dialog` (BP-06 -> BP-01b draft); `[data-bp-types]` > `[data-bp-type]` + `[data-bp-add-page]` -> `#page-list` (`[data-bp-page-count]` `[data-bp-page-sub]`); `[data-bp-sections]` > `[data-bp-section]` (`data-headline|text|visible`) + `form[data-bp-section-form]`, `[data-bp-page-name]` from `?page=`; `form[data-bp-domain-form]` -> `#connect-dialog` `form[data-bp-connect-form]` (`input[data-bp-domain]` checks the domain shape) -> `[data-bp-custom-badge|custom-sub|dns|last|checked]`; `[data-bp-recheck]` `[data-bp-dns-row]`; `form[data-bp-seo-form]` + `[data-bp-seo-page]` (per-page fields, `?page=`); `input[data-bp-toggle="Name"]` toast, `[data-bp-public]` -> `[data-bp-vis-badge]`. Copy link uses the shared `[data-copy]`; dialogs use `[data-dialog-open]` and page states (`bp-07` = `publish`, `bp-04b` = `connect`, `bp-06?state=unpublish`).
-- **Customer portal (`js/portal.js`):** see the shell below; `[data-cp-graphic="eq|steps|radial"]`; `[data-portal-email]`; `form[data-cp-find]` (CP-01 -> CP-01b); `[data-cp-cancel-confirm]` (CP-04b -> CP-03 as in the Figma prototype; CP-03 shows the booking with a Cancelled badge and a toast once, via sessionStorage `allinax.portal.cancelled` on `[data-cp-cancelled-target]`); `[data-cp-reschedule]` -> CP-05b `[data-cp-rescheduled]`; `[data-cp-pay]` (CP-09 -> CP-09b); `form[data-cp-card]` (CP-10b, stores only a masked label); `[data-cp-cards]`; `form[data-cp-composer]`; `form[data-cp-profile]` `[data-cp-pref]`; `[data-cp-delete-input]` `[data-cp-delete-confirm]`; `form[data-cp-refund]`; `form[data-cp-review]`; `[data-cp-signout]`.
+- **Customer portal (`js/portal.js`):** see the shell below; `[data-cp-graphic="eq|steps|radial"]`; `[data-portal-email]`; `form[data-cp-find]` (CP-01 -> CP-01b); `[data-cp-cancel-confirm]` (CP-04b -> CP-03 as in the Figma prototype; CP-03 shows the booking with a Cancelled badge and a toast once, via sessionStorage `allinax.portal.cancelled` on `[data-cp-cancelled-target]`); `[data-cp-reschedule]` -> CP-05b `[data-cp-rescheduled]`; `[data-cp-pay]` (CP-09 -> CP-09b); `form[data-cp-card]` (CP-10b, stores only a masked label); `[data-cp-cards]`; `[data-cp-messages]` (CP-11 / CP-12: one screen drawn from the `CONVERSATIONS` list, `cp-12-conversation.html?c=<id>` opens one; hooks `[data-cpm-*]`; changes in sessionStorage `allinax.portal.messages`); `[data-cp-photo]` (CP-13, local preview only); `form[data-cp-profile]` `[data-cp-pref]`; `[data-cp-delete-input]` `[data-cp-delete-confirm]`; `form[data-cp-refund]`; `form[data-cp-review]`; `[data-cp-signout]`.
 
 ## Customer portal shell
 

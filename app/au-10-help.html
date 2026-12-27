@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Help and support · AllinaX</title>
-  <!-- Figma: AU-10 · Help and support (536:99627, section B8 Settings), 1600x900 -->
+  <!-- Figma: AU-10 · Help and support (1088:102086), 1600x1053 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,14 @@
     .au10-cols { grid-template-columns: 1fr 460px; align-items: start; }
     .au10-contact { gap: 14px; }
     .au10-contact .field { width: 100%; }
+    .au10-contact textarea { resize: none; }
+    .au10-requests .request-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 28px 0 16px; border-bottom: var(--border-divider); font-size: 14px; line-height: 20px; color: var(--color-ink); text-align: left; }
+    .request-row__title { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+    .request-row > .icon { color: var(--color-body); transition: transform var(--dur-fast) var(--ease); }
+    .request-row:hover > .icon { transform: translateX(3px) rotate(-90deg) scaleX(-1); }
+    .request-thread { display: flex; flex-direction: column; gap: 16px; max-height: 50vh; overflow-y: auto; }
+    .request-thread p { overflow-wrap: anywhere; white-space: pre-line; }
+    @media (max-width: 767.98px) { .au10-requests .request-row { flex-wrap: wrap; padding: 16px 0; } .request-row__title { flex-basis: 100%; } .request-row > .icon { margin-left: auto; } }
     .au10-send { display: flex; align-items: center; gap: 12px; }
   </style>
   <link rel="stylesheet" href="css/responsive.css">
@@ -71,7 +79,7 @@
             <div class="stack" id="faq">
               <!-- Each question links to the screen where the task is done -->
               <a class="faq-row" href="bk-08-policies.html"><span>How do I take a deposit for a booking?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
-              <a class="faq-row" href="se-02-business.html"><span>How do I connect my own domain?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
+              <a class="faq-row" href="bp-04-domain.html"><span>How do I connect my own domain?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
               <a class="faq-row" href="mn-09-payouts.html"><span>Where can I see my payouts?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
               <a class="faq-row" href="se-03-team.html"><span>How do I add a team member?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
               <a class="faq-row" href="se-10-data.html"><span>How do I export my customer list?</span><span class="icon icon--24 i-arrow-right-24 icon--arrow-r" aria-hidden="true"></span></a>
@@ -79,7 +87,7 @@
             </div>
           </section>
 
-          <form class="card card--lg au10-contact" data-validate data-success-toast="Message sent. We will reply by email." aria-labelledby="contact-title">
+          <form class="card card--lg au10-contact" data-validate id="contact-form" aria-labelledby="contact-title">
             <div class="stack gap-1">
               <h2 class="card__heading" id="contact-title">Contact support</h2>
               <p class="card__subtitle">Tell us what you need and we will reply by email.</p>
@@ -100,15 +108,28 @@
               <textarea class="input" id="message" name="message" rows="3" placeholder="Describe what you need help with" required data-label="Message" data-msg-required="Tell us what you need help with."></textarea>
             </div>
             <div class="au10-send">
-              <p class="t-body-s c-muted flex-1">Typical reply in under 4 hours</p>
+              <p class="t-body-s c-muted flex-1">You will see it in Your requests below and get replies by email.</p>
               <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Send message</button>
             </div>
           </form>
         </div>
+
+        <section class="card card--lg result-card au10-requests" id="requests" aria-labelledby="requests-title">
+          <div class="stack gap-1">
+            <h2 class="card__heading" id="requests-title">Your requests</h2>
+            <p class="card__subtitle">Messages you sent to support. You also get every reply by email.</p>
+          </div>
+          <div class="stack" id="request-list"></div>
+        </section>
       </div>
     </div>
   </main>
 </div>
+<dialog class="dialog" id="request-dialog" aria-labelledby="request-dialog-title">
+  <div class="dialog__text"><h2 class="t-title-m" id="request-dialog-title"></h2><p><span class="badge" id="request-dialog-badge"></span></p></div>
+  <div class="request-thread" id="request-dialog-thread"></div>
+  <div class="dialog__actions"><button class="btn btn--dark" type="button" data-dialog-close>Close</button></div>
+</dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
 <script>
@@ -124,6 +145,45 @@
       rows.forEach(function (r) { r.style.borderBottom = ""; r.style.paddingBottom = ""; });
       if (vis.length) { vis[vis.length - 1].style.borderBottom = "0"; vis[vis.length - 1].style.paddingBottom = "0"; }
     });
+    /* Your requests: three samples plus the messages sent in this browser tab (sessionStorage) */
+    var KEY = "ax-support-requests", sent = [];
+    try { sent = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { sent = []; }
+    var SAMPLES = [
+      { title: "Payout for 4 Dec has not arrived", badge: "success", status: "Replied · 2 h ago", thread: [["You", "My payout for 4 Dec is not in my bank account yet. Can you check it?"], ["AllinaX support", "Your bank received the payout this morning. It can take until the end of the day to show in your account."]] },
+      { title: "My custom domain will not connect", badge: "attention", status: "Open · reply within 4 h", thread: [["You", "I added the DNS records for my domain, but it still says not connected."]] },
+      { title: "How do I export my customer list?", badge: "neutral", status: "Solved · 18 Nov", thread: [["You", "How do I export my customer list?"], ["AllinaX support", "Go to Settings, then Data and privacy, and choose Export customers. You get a CSV file."]] }
+    ];
+    var list = document.getElementById("request-list"), requests = [];
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+    function drawRequests() {
+      requests = sent.concat(SAMPLES);
+      list.textContent = "";
+      requests.forEach(function (r, i) {
+        var b = el("button", "request-row"); b.type = "button"; b.setAttribute("data-request", i);
+        b.appendChild(el("span", "request-row__title", r.title));
+        b.appendChild(el("span", "badge badge--" + r.badge, r.status));
+        var ic = el("span", "icon icon--24 i-arrow-right-24 icon--arrow-r"); ic.setAttribute("aria-hidden", "true"); b.appendChild(ic);
+        list.appendChild(b);
+      });
+    }
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-request]"); if (!b) return;
+      var r = requests[+b.getAttribute("data-request")], box = document.getElementById("request-dialog-thread"), bd = document.getElementById("request-dialog-badge");
+      document.getElementById("request-dialog-title").textContent = r.title;
+      bd.className = "badge badge--" + r.badge; bd.textContent = r.status;
+      box.textContent = "";
+      r.thread.forEach(function (m) { var d = el("div", "stack gap-1"); d.appendChild(el("span", "t-body-s c-muted", m[0])); d.appendChild(el("p", "t-body-m c-ink", m[1])); box.appendChild(d); });
+      App.openDialog("request-dialog", b);
+    });
+    document.getElementById("contact-form").addEventListener("app:submit", function (e) {
+      e.preventDefault();
+      var text = document.getElementById("message").value.trim().replace(/[ \t]+/g, " "), line = text.split("\n")[0];
+      sent.unshift({ title: line.length > 80 ? line.slice(0, 79).trim() + "…" : line, badge: "attention", status: "Open · reply within 4 h", thread: [["You · " + document.getElementById("topic").value, text]] });
+      try { sessionStorage.setItem(KEY, JSON.stringify(sent)); } catch (err) { /* private mode: this page only */ }
+      drawRequests(); this.reset();
+      App.toast("Message sent. It is now in Your requests.", { action: "View", onAction: function () { var r = list.querySelector("[data-request]"); r.scrollIntoView({ block: "center" }); r.focus(); } });
+    });
+    drawRequests();
     // "Start a chat" focuses the contact form (no chat frame in Figma)
     document.getElementById("start-chat").addEventListener("click", function () {
       document.getElementById("topic").focus();

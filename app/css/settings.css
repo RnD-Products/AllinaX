@@ -78,14 +78,10 @@
 /* Usage meter .usage (SE-08): app.css section 13 */
 .plan-name { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 
-/* Billing history line with a download button revealed on hover/focus (SE-08) */
-.invoice-line__amount { display: inline-flex; align-items: center; gap: 8px; }
-.invoice-line__dl {
-  width: 28px; height: 20px; margin: 0 -4px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center;
-  color: var(--color-ink); opacity: 0; transition: opacity var(--dur-fast), background-color var(--dur-fast);
-}
-.invoice-line:hover .invoice-line__dl, .invoice-line__dl:focus-visible { opacity: 1; }
-.invoice-line__dl:hover { background: var(--color-inset); }
+/* Billing history line: amount, then a 32px download button (SE-08) */
+.invoice-line__amount { display: inline-flex; align-items: center; gap: 12px; }
+[data-invoices-csv] { background: var(--color-white); }
+.settings-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Billing switch (SE-09): two 36px pills, gap 8; selected ink, other white */
 .billing-switch { display: flex; align-items: center; gap: 8px; }

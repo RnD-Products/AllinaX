@@ -15,6 +15,7 @@
     [aria-label="Appointment"] > .card-head { height: 26px; }
     [aria-label="Payment"] .icon-circle { background: transparent; } /* Figma: plain icon, no disc */
   </style>
+  <link rel="stylesheet" href="css/bookings.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-active="bookings" data-state="cancel">
@@ -54,8 +55,8 @@
             <div class="row gap-8">
               <img class="avatar avatar--56" src="assets/img/avatar-client-m.png" alt="">
               <div class="stack gap-1 flex-1"><span class="t-body-l">Daniel Okafor</span><span class="t-body-m c-muted">daniel.okafor@mail.com · +1 512 555 0148</span></div>
-              <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-bell" aria-hidden="true"></span>Message</button>
-              <button class="btn btn--secondary" type="button" data-copy="+1 512 555 0148">Call</button></div>
+              <div class="row gap-4"><button class="btn btn--white btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-message" aria-hidden="true"></span>Message</button>
+              <button class="btn btn--white btn--icon-left" type="button" data-copy="+1 512 555 0148"><span class="icon i-phone" aria-hidden="true"></span>Call</button></div>
             </div>
             <div class="row gap-6 items-start">
               <div class="stat-tile"><span class="t-overline stat-tile__label">Visits</span><span class="t-body-l">6</span><span class="t-body-s c-muted">Last: 4 Nov</span></div>

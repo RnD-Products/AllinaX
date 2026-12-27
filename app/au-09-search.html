@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Search results · AllinaX</title>
-  <!-- Figma: AU-09 · Global search results (536:100599), 1600x900.
+  <!-- Figma: AU-09 · Global search results (1088:100479), 1600x1127.
        Reached from the global search dialog (Cmd/Ctrl+K or "/", see js/shell.js) as au-09-search.html?q=term -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,22 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
   <style>
-    .au9-row { grid-template-columns: 1fr 1fr; align-items: start; }
+    /* Columns: icon, result, type, status, Open */
+    .au9-head, .au9-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 140px 64px; column-gap: 12px; align-items: center; }
+    .au9-head { height: 36px; border-radius: var(--radius-lg); background: var(--color-inset); color: var(--color-muted); }
+    .au9-head > :first-child { grid-column: 2; }
+    .au9-row[hidden] { display: none; }
+    .au9-row__type { font-size: 12px; line-height: 16px; color: var(--color-muted); }
+    .au9-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+    @media (max-width: 767.98px) {
+      .au9-head { display: none; }
+      .au9-row { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 8px; }
+      .au9-row .result-row__title, .au9-row .result-row__meta { white-space: normal; }
+      .au9-row__type { display: none; }
+      .au9-row__status { grid-column: 2; grid-row: 2; }
+      .au9-row__status:empty { display: none; }
+      .au9-row > .btn { grid-column: 3; grid-row: 1; }
+    }
   </style>
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -35,90 +50,127 @@
       </form>
 
       <div class="stack gap-8">
-        <div class="row gap-4" data-filter-group="#results" role="group" aria-label="Filter results">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-count="all">14</span></button>
-          <button class="chip" type="button" data-filter="bookings" aria-pressed="false">Bookings<span class="chip__count" data-count="bookings">5</span></button>
-          <button class="chip" type="button" data-filter="customers" aria-pressed="false">Customers<span class="chip__count" data-count="customers">3</span></button>
-          <button class="chip" type="button" data-filter="orders" aria-pressed="false">Orders<span class="chip__count" data-count="orders">2</span></button>
-          <button class="chip" type="button" data-filter="pages" aria-pressed="false">Pages<span class="chip__count" data-count="pages">4</span></button>
+        <div class="row gap-4" id="search-chips" role="group" aria-label="Filter results">
+          <button class="chip" type="button" data-type="all" aria-pressed="true">All<span class="chip__count">14</span></button>
+          <button class="chip" type="button" data-type="bookings" aria-pressed="false">Bookings<span class="chip__count">5</span></button>
+          <button class="chip" type="button" data-type="customers" aria-pressed="false">Customers<span class="chip__count">3</span></button>
+          <button class="chip" type="button" data-type="orders" aria-pressed="false">Orders<span class="chip__count">2</span></button>
+          <button class="chip" type="button" data-type="pages" aria-pressed="false">Pages<span class="chip__count">4</span></button>
         </div>
 
-        <div class="stack gap-8" id="results">
-          <section class="card card--lg result-card" data-tags="bookings" aria-labelledby="r-bookings">
-            <div class="result-card__header">
-              <div><h2 class="card__heading" id="r-bookings">Bookings</h2><span class="card__subtitle" data-results="bookings">5 results</span></div>
-              <a class="btn btn--glass btn--md btn--icon-left" href="bk-02-bookings.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>See all</a>
+        <section class="card card--lg result-card" id="results" aria-label="Results">
+          <div class="au9-head t-overline" data-results-head aria-hidden="true"><span>Result</span><span>Type</span><span>Status</span></div>
+          <div class="stack">
+            <div class="result-row au9-row" data-tags="bookings">
+              <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Signature facial</span><span class="result-row__meta">Wed 2 Dec · 10:30 · Sofia Lindqvist</span></span>
+              <span class="au9-row__type">Booking</span>
+              <span class="au9-row__status"><span class="badge badge--success">Confirmed</span></span>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Signature facial">Open</a>
             </div>
-            <div class="stack">
-              <div class="result-row">
-                <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
-                <span class="result-row__text"><span class="result-row__title">Signature facial</span><span class="result-row__meta">Wed 2 Dec · 10:30 · Sofia Lindqvist</span></span>
-                <span class="badge badge--success">Confirmed</span>
-                <a class="btn btn--white btn--md" href="bk-03-booking.html">Open</a>
-              </div>
-              <div class="result-row">
-                <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
-                <span class="result-row__text"><span class="result-row__title">Express facial</span><span class="result-row__meta">Fri 4 Dec · 15:00 · Jonas Weber</span></span>
-                <span class="badge badge--info">Deposit paid</span>
-                <a class="btn btn--white btn--md" href="bk-03-booking.html">Open</a>
-              </div>
-              <div class="result-row">
-                <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
-                <span class="result-row__text"><span class="result-row__title">Hydrating facial</span><span class="result-row__meta">Sat 5 Dec · 11:00 · Priya Nair</span></span>
-                <span class="badge badge--success">Confirmed</span>
-                <a class="btn btn--white btn--md" href="bk-03-booking.html">Open</a>
-              </div>
+            <div class="result-row au9-row" data-tags="bookings">
+              <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Express facial</span><span class="result-row__meta">Fri 4 Dec · 15:00 · Jonas Weber</span></span>
+              <span class="au9-row__type">Booking</span>
+              <span class="au9-row__status"><span class="badge badge--info">Part paid</span></span>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Express facial">Open</a>
             </div>
-          </section>
-
-          <div class="grid au9-row" data-results-row>
-            <section class="card card--lg result-card" data-tags="customers" aria-labelledby="r-customers">
-              <div class="result-card__header">
-                <div><h2 class="card__heading" id="r-customers">Customers</h2><span class="card__subtitle" data-results="customers">3 results</span></div>
-                <a class="btn btn--glass btn--md btn--icon-left" href="cu-01-customers.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>See all</a>
-              </div>
-              <div class="stack">
-                <div class="result-row">
-                  <span class="avatar avatar--initials" aria-hidden="true">SL</span>
-                  <span class="result-row__text"><span class="result-row__title">Sofia Lindqvist</span><span class="result-row__meta">Booked 3 facials this year</span></span>
-                  <a class="btn btn--white btn--md" href="cu-02-customer.html">Open</a>
-                </div>
-                <div class="result-row">
-                  <span class="avatar avatar--initials avatar--yellow" aria-hidden="true">PN</span>
-                  <span class="result-row__text"><span class="result-row__title">Priya Nair</span><span class="result-row__meta">Last visit: Express facial</span></span>
-                  <a class="btn btn--white btn--md" href="cu-02-customer.html">Open</a>
-                </div>
-              </div>
-            </section>
-
-            <section class="card card--lg result-card" data-tags="pages" aria-labelledby="r-pages">
-              <div class="result-card__header">
-                <div><h2 class="card__heading" id="r-pages">Pages and settings</h2><span class="card__subtitle" data-results="pages">4 results</span></div>
-                <a class="btn btn--glass btn--md btn--icon-left" href="se-01-profile.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>See all</a>
-              </div>
-              <div class="stack">
-                <div class="result-row">
-                  <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
-                  <span class="result-row__text"><span class="result-row__title">Services · Facials</span><span class="result-row__meta">Bookings → Services · 6 services</span></span>
-                  <a class="btn btn--white btn--md" href="bk-05-services.html">Open</a>
-                </div>
-                <div class="result-row">
-                  <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
-                  <span class="result-row__text"><span class="result-row__title">Facial packages</span><span class="result-row__meta">Store → Packages · 2 active</span></span>
-                  <a class="btn btn--white btn--md" href="bk-13-packages.html">Open</a>
-                </div>
-              </div>
-            </section>
+            <div class="result-row au9-row" data-tags="customers">
+              <span class="avatar avatar--initials" aria-hidden="true">SL</span>
+              <span class="result-row__text"><span class="result-row__title">Sofia Lindqvist</span><span class="result-row__meta">Booked Signature facial · 2 bookings, 1 order</span></span>
+              <span class="au9-row__type">Customer</span>
+              <span class="au9-row__status"><span class="badge badge--success">New</span></span>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Sofia Lindqvist">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="orders">
+              <span class="result-row__icon"><span class="icon icon--20 i-shopping-bag-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Order #1038</span><span class="result-row__meta">Gift card · Signature facial · Sofia Lindqvist · $140.00</span></span>
+              <span class="au9-row__type">Order</span>
+              <span class="au9-row__status"><span class="badge badge--success">Delivered</span></span>
+              <a class="btn btn--white btn--md" href="st-04-order.html" aria-label="Open Order #1038">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="bookings">
+              <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Hydrating facial</span><span class="result-row__meta">Sat 5 Dec · 11:00 · Priya Nair</span></span>
+              <span class="au9-row__type">Booking</span>
+              <span class="au9-row__status"><span class="badge badge--success">Confirmed</span></span>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Hydrating facial">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="pages">
+              <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Services · Facials</span><span class="result-row__meta">Bookings → Services · 3 services</span></span>
+              <span class="au9-row__type">Page</span>
+              <span class="au9-row__status"></span>
+              <a class="btn btn--white btn--md" href="bk-05-services.html" aria-label="Open Services · Facials">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="customers">
+              <span class="avatar avatar--initials avatar--yellow" aria-hidden="true">PN</span>
+              <span class="result-row__text"><span class="result-row__title">Priya Nair</span><span class="result-row__meta">Next: Hydrating facial · Sat 5 Dec</span></span>
+              <span class="au9-row__type">Customer</span>
+              <span class="au9-row__status"><span class="badge badge--success">New</span></span>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Priya Nair">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="orders">
+              <span class="result-row__icon"><span class="icon icon--20 i-shopping-bag-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Order #1021</span><span class="result-row__meta">Gift card · Hydrating facial · Hana Sato · $95.00</span></span>
+              <span class="au9-row__type">Order</span>
+              <span class="au9-row__status"><span class="badge badge--success">Delivered</span></span>
+              <a class="btn btn--white btn--md" href="st-04-order.html" aria-label="Open Order #1021">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="pages">
+              <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Facial packages</span><span class="result-row__meta">Bookings → Packages and memberships · 2 active</span></span>
+              <span class="au9-row__type">Page</span>
+              <span class="au9-row__status"></span>
+              <a class="btn btn--white btn--md" href="bk-13-packages.html" aria-label="Open Facial packages">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="bookings">
+              <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Signature facial</span><span class="result-row__meta">Tue 8 Dec · 14:00 · Amina Rahman</span></span>
+              <span class="au9-row__type">Booking</span>
+              <span class="au9-row__status"><span class="badge badge--warning">Deposit pending</span></span>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Signature facial">Open</a>
+            </div>
+            <!-- Figma counts 14 results but draws 10: these 4 are sample rows behind "Show 4 more" -->
+            <div class="result-row au9-row" data-tags="bookings">
+              <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Hydrating facial</span><span class="result-row__meta">Thu 10 Dec · 11:00 · Hana Sato</span></span>
+              <span class="au9-row__type">Booking</span>
+              <span class="au9-row__status"><span class="badge badge--success">Confirmed</span></span>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Hydrating facial">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="customers">
+              <span class="avatar avatar--initials" aria-hidden="true">HS</span>
+              <span class="result-row__text"><span class="result-row__title">Hana Sato</span><span class="result-row__meta">Booked Hydrating facial · 9 bookings, 5 orders</span></span>
+              <span class="au9-row__type">Customer</span>
+              <span class="au9-row__status"><span class="badge badge--neutral">Repeat</span></span>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Hana Sato">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="pages">
+              <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Signature facial</span><span class="result-row__meta">Bookings → Services → Edit service</span></span>
+              <span class="au9-row__type">Page</span>
+              <span class="au9-row__status"></span>
+              <a class="btn btn--white btn--md" href="bk-06-service.html" aria-label="Open Signature facial">Open</a>
+            </div>
+            <div class="result-row au9-row" data-tags="pages">
+              <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
+              <span class="result-row__text"><span class="result-row__title">Business page sections</span><span class="result-row__meta">Business page → Sections · shows your facials</span></span>
+              <span class="au9-row__type">Page</span>
+              <span class="au9-row__status"></span>
+              <a class="btn btn--white btn--md" href="bp-03-sections.html" aria-label="Open Business page sections">Open</a>
+            </div>
           </div>
-
-          <div class="card card--lg" data-filter-empty hidden>
-            <div class="empty-state">
-              <span class="empty-state__icon"><span class="icon i-search icon--flip-x" aria-hidden="true"></span></span>
-              <p class="t-title-s">No matching results</p>
-              <p class="empty-state__text">Try another word, or check the spelling. Search covers bookings, customers, orders and pages.</p>
-            </div>
+          <div class="au9-foot" data-results-foot>
+            <p class="t-body-s c-muted" data-results-note>Showing 10 of 14 · best matches first</p>
+            <button class="btn btn--glass btn--md btn--icon-left" type="button" data-show-more><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span><span>Show 4 more</span></button>
           </div>
-        </div>
+          <div class="empty-state" data-results-empty hidden>
+            <span class="empty-state__icon"><span class="icon i-search icon--flip-x" aria-hidden="true"></span></span>
+            <p class="t-title-s">No matching results</p>
+            <p class="empty-state__text">Try another word, or check the spelling. Search covers bookings, customers, orders and pages.</p>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -126,49 +178,47 @@
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
 <script>
-  /* AU-09 search page. Figma shows the "facial" result set with its counts
-     (14 / 5 / 3 / 2 / 4); the visible rows are a sample of those. For any
-     other query the rows are filtered by text and the counts show what matched. */
+  /* AU-09 search page. Rows are filtered by the typed text and the picked chip; the
+     chip counts, the summary and "Show N more" all come from the rows below. */
   document.addEventListener("DOMContentLoaded", function () {
-    var DEFAULT = "facial";
+    var PAGE = 10, expanded = false, filter = "all";
+    var $ = function (s) { return document.querySelector(s); };
     var input = document.getElementById("search-input");
-    var results = document.getElementById("results");
-    var summary = document.getElementById("search-summary");
-    var m = location.search.match(/[?&]q=([^&]*)/);
-    if (m) input.value = decodeURIComponent(m[1].replace(/\+/g, " "));
-    var totals = {}; // Figma counts for the default query
-    document.querySelectorAll("[data-count]").forEach(function (el) { totals[el.getAttribute("data-count")] = el.textContent; });
+    var rows = Array.prototype.slice.call(document.querySelectorAll("#results .result-row"));
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#search-chips .chip"));
+    var q0 = new URLSearchParams(location.search).get("q");
+    if (q0 !== null) input.value = q0;
 
     function run() {
-      var q = input.value.trim().toLowerCase();
-      var isDefault = q === DEFAULT;
-      var counts = { all: 0, bookings: 0, customers: 0, orders: 0, pages: 0 };
-      results.querySelectorAll("[data-tags]").forEach(function (card) {
-        var n = 0;
-        card.querySelectorAll(".result-row").forEach(function (row) {
-          var hit = !q || row.textContent.toLowerCase().indexOf(q) > -1;
-          row.hidden = !hit; if (hit) n++;
-        });
-        var shown = Array.prototype.filter.call(card.querySelectorAll(".result-row"), function (r) { return !r.hidden; });
-        shown.forEach(function (r, i) { r.classList.toggle("is-last", i === shown.length - 1); });
-        if (n) card.removeAttribute("data-search-hidden"); else card.setAttribute("data-search-hidden", "");
-        counts[card.getAttribute("data-tags")] = n; counts.all += n;
+      var typed = input.value.trim(), q = typed.toLowerCase();
+      var found = rows.filter(function (r) { return !q || r.textContent.toLowerCase().indexOf(q) > -1; });
+      function of(tag) { return found.filter(function (r) { return tag === "all" || r.getAttribute("data-tags") === tag; }); }
+      chips.forEach(function (c) {
+        var tag = c.getAttribute("data-type");
+        c.setAttribute("aria-pressed", String(tag === filter));
+        c.querySelector(".chip__count").textContent = of(tag).length;
       });
-      Object.keys(counts).forEach(function (k) {
-        var v = isDefault ? totals[k] : String(counts[k]);
-        var chip = document.querySelector('[data-count="' + k + '"]'); if (chip) chip.textContent = v;
-        var sub = document.querySelector('[data-results="' + k + '"]'); if (sub) sub.textContent = v + (v === "1" ? " result" : " results");
-      });
-      var total = isDefault ? totals.all : counts.all;
-      summary.textContent = q ? total + (total === "1" || total === 1 ? " result" : " results") + " for “" + input.value.trim() + "” across your business." : "Type to search across your business.";
-      var active = document.querySelector("[data-filter][aria-pressed=true]");
-      App.applyFilter(results, active ? active.getAttribute("data-filter") : "all");
-      var row = document.querySelector("[data-results-row]");
-      row.hidden = !Array.prototype.some.call(row.querySelectorAll("[data-tags]"), function (c) { return !c.hidden; });
+      var list = of(filter), shown = expanded ? list : list.slice(0, PAGE);
+      rows.forEach(function (r) { r.hidden = shown.indexOf(r) < 0; r.classList.toggle("is-last", r === shown[shown.length - 1]); });
+      var left = list.length - shown.length;
+      $("[data-results-empty]").hidden = !!list.length;
+      $("[data-results-head]").style.display = list.length ? "" : "none";
+      $("[data-results-foot]").style.display = list.length ? "" : "none";
+      $("[data-results-note]").textContent = "Showing " + shown.length + " of " + list.length + " · best matches first";
+      $("[data-show-more]").hidden = !left;
+      $("[data-show-more] span:last-child").textContent = "Show " + left + " more";
+      document.getElementById("search-summary").textContent = typed
+        ? found.length + (found.length === 1 ? " result" : " results") + " for “" + typed + "” across your business."
+        : "Type to search across your business.";
     }
-    input.addEventListener("input", run);
+    chips.forEach(function (c) { c.addEventListener("click", function () { filter = c.getAttribute("data-type"); expanded = false; run(); }); });
+    input.addEventListener("input", function () { expanded = false; run(); });
     document.getElementById("search-form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
-    results.parentNode.querySelector("[data-filter-group]").addEventListener("click", function () { setTimeout(run); });
+    $("[data-show-more]").addEventListener("click", function () {
+      expanded = true; run();
+      var next = rows.filter(function (r) { return !r.hidden; })[PAGE];
+      if (next) next.querySelector("a").focus();
+    });
     run();
   });
 </script>

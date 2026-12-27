@@ -16,16 +16,22 @@
 .rev-plot__y, .rev-plot__x { position: absolute; font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--color-muted); white-space: nowrap; }
 .rev-plot__y { left: 0; }
 .rev-plot__x { top: 230px; }
+.rev-plot__x--mid { transform: translateX(-50%); }
 .rev-plot__tip { position: absolute; padding: 4px 8px; border-radius: 8px; background: var(--color-ink); color: var(--color-white); font-family: var(--font-mono); font-size: 11px; line-height: 14px; white-space: nowrap; }
-.rev-plot.is-loading { opacity: .4; transition: opacity var(--dur-fast); }
+.rev-plot__tip--end { right: 0; }
 /* Summary metrics with a 2px coloured left rule */
 .metric-rules { display: flex; gap: 12px; }
 .metric-rule { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 16px; border-left: 2px solid var(--rule, var(--color-ink)); white-space: nowrap; }
 .metric-rule__label { color: var(--color-body); }
 .metric-rule--yellow { --rule: var(--color-yellow); }
 .metric-rule--lilac { --rule: var(--color-lilac); }
+.metric-rule--orange { --rule: var(--color-orange); }
+.tabs--white .tabs__tab:not([aria-selected="true"]):not(.is-active) { background: var(--color-white); }
+.tabs--white .tabs__tab:not([aria-selected="true"]):not(.is-active):hover { background: var(--color-inset); }
+/* Second-level switch under the Money tabs: Invoices | Payment links, Profit and loss | Revenue */
+.tabs--sub { align-self: flex-start; }
 /* Recent transactions: avatar + name/meta + amount/badge (rows divided, 12px) */
-.txn-list { display: flex; flex-direction: column; gap: 6px; }
+.txn-list { display: flex; flex-direction: column; gap: 2px; }
 .txn-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-border); color: inherit; }
 .txn-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .txn-row:hover .txn-row__name { text-decoration: underline; }
@@ -255,6 +261,7 @@
 
 /* ---- Statement table (MN-15 "Profit and loss statement") ---- */
 .statement { display: flex; flex-direction: column; gap: 8px; }
+.statement__group { display: flex; flex-direction: column; gap: 8px; }
 .statement__head,
 .statement__row { display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px 110px; column-gap: 12px; align-items: center; padding: 13px 16px; }
 .statement__head > :not(:first-child),
@@ -374,3 +381,6 @@ a.badge:hover { background: var(--color-inset); }
 .use-count { height: 24px; padding: 0 10px; vertical-align: middle; }
 /* Stacked cells: 2px gap only (the generic `.table td .table__sub` margin doubled it to 4px) */
 .table td .cell-stack .table__sub { margin-top: 0; }
+
+/* MN-12: 12px between the last line and "Add line item" (MN-05 keeps 20px) */
+.line-add--tight { margin-top: -8px; }

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Customers module (CU-01 to CU-04, CU-02b, CU-02c)
+   Loaded after app.css and before responsive.css. Tokens come from app.css.
+   ========================================================================== */
+.i-info-14 { --icon: url(../assets/icons/info-16.svg); -webkit-mask-size: contain; mask-size: contain; }
+.i-file-text-18 { --icon: url(../assets/icons/file-text-18.svg); }
+.i-calendar-18 { --icon: url(../assets/icons/calendar-18.svg); }
+.i-shopping-bag-18 { --icon: url(../assets/icons/shopping-bag-18.svg); }
+
+/* CU-01: how a customer gets a segment (one line under the filters) */
+.segment-rule { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 16px; color: var(--color-muted); }
+.segment-rule .icon { margin-top: 1px; }
+.segment-rule__item { display: inline-block; margin-left: 6px; }
+.segment-rule__item + .segment-rule__item::before { content: "·"; margin-right: 6px; }
+[data-customer-photo] { object-position: center top; }
+
+/* CU-02 / 02b / 02c: Overview and History */
+.tabs[aria-label="Customer sections"] { align-self: flex-start; }
+.link--body { align-self: flex-start; font-size: 14px; line-height: 18px; }
+
+/* CU-02b: summary strip */
+.cust-summary { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 8px 20px 24px; }
+.cust-summary__person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cust-summary__stats { display: flex; align-items: center; margin: 0; }
+.cust-stat { display: flex; flex-direction: column; gap: 4px; padding: 0 20px; white-space: nowrap; position: relative; }
+.cust-stat + .cust-stat::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 44px; margin-top: -22px; background: var(--color-border); }
+.cust-stat dt { color: var(--color-muted); }
+.cust-stat dd { margin: 0; }
+
+/* CU-02b / 02c: history table */
+.table--history { table-layout: fixed; }
+.table--history td { height: 68px; font-weight: 400; }
+.table--history tbody tr { position: relative; }
+.table--history tbody tr:first-child td { border-top: 0; }
+.table--history th:first-child { padding-left: 60px; }
+.table--history.is-orders th:first-child { padding-left: 116px; }
+.table--history .history-group td { height: auto; padding: 24px 8px 8px; border-bottom: 0; color: var(--color-muted); font-size: 11px; line-height: 14px; }
+.table--history .history-group:first-child td { padding-top: 16px; }
+.table--history .history-group:hover td { background: transparent; }
+.history-item { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.history-item__text { flex: 1 1 0; min-width: 0; }
+.history-item__text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-item__link { font-weight: 500; color: inherit; }
+.history-item__link::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the record */
+.history-item__link:focus-visible { outline: none; }
+.history-item__link:focus-visible::after { outline: 2px solid var(--color-ink); outline-offset: -2px; border-radius: var(--radius-lg); }
+.history-tile { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-ink); }
+.history-photos { flex: none; width: 96px; display: flex; }
+.history-photos img { width: 40px; height: 40px; flex: none; object-fit: cover; border-radius: var(--radius-lg); background: var(--color-inset); box-shadow: 0 0 0 2px var(--color-white); }
+.history-photos img + img { margin-left: -12px; }
+.history-open { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: auto; }
+.table--history td:last-child { padding-right: 14px; }
+.table--history .filter-empty { font-family: var(--font-sans); font-size: 14px; line-height: 20px; text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 1279.98px) {
+  .cust-summary { flex-wrap: wrap; padding-right: 24px; }
+  .cust-stat:first-child { padding-left: 0; }
+}
+@media (max-width: 1023.98px) {
+  .cust-summary__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; }
+  .cust-stat { padding: 0; }
+  .cust-stat + .cust-stat::before { display: none; }
+  .table-scroll > .table.table--history { min-width: 880px; } /* scrolls inside the card, so names stay readable */
+}
+@media (max-width: 767.98px) {
+  .cust-summary { padding: 20px; }
+  .cust-summary__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cust-stat { white-space: normal; }
+  .segment-rule__item { display: block; margin: 4px 0 0; }
+  .segment-rule__item + .segment-rule__item::before { content: none; }
+}
+@media (max-width: 1023.98px) {
+  .table-scroll > .table:has(#customer-rows) { min-width: 940px; }
+}

@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Start free — AllinaX</title>
-  <meta name="description" content="Create your free AllinaX business profile. No card required." />
+  <title>Create your account — AllinaX</title>
+  <meta name="description" content="Start free. Set up your business in a few minutes, no card needed." />
+  
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#ecebe6" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Start free — AllinaX" />
-  <meta property="og:description" content="Create your free AllinaX business profile. No card required." />
+  <meta property="og:title" content="Create your account — AllinaX" />
+  <meta property="og:description" content="Start free. Set up your business in a few minutes, no card needed." />
   <meta property="og:image" content="assets/img/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.remove('no-js')</script>
 </head>
-<body class="page-inner page-auth page-signup">
+<body class="page-ac">
 
 <!-- ============ Icon sprite ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,39 +47,24 @@
   </defs>
 </svg>
 
-<main class="auth" id="top">
-  <div class="auth-main">
-    <header class="auth-top">
-  <a href="index.html" class="logo" aria-label="AllinaX home"><svg class="logo-full" viewBox="0 0 137 44" aria-hidden="true"><use href="#logo-full"/></svg></a>
-  <a href="index.html" class="btn btn-ghost btn-sm">Back to home</a>
-</header>
-    <div class="auth-card">
-      <span class="idx">Start free</span>
-      <h1 class="h2">Open your business <span class="serif">today.</span></h1>
-      <p class="lede">Free forever plan. No card needed. Your brand and page are drafted in minutes.</p>
-      <button class="btn btn-paper auth-sso" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z"/></svg>Continue with Google</button>
-      <div class="auth-or"><span>or with email</span></div>
-      <form class="auth-form" data-demo-form novalidate>
-        <label class="field"><span>What does your business do?</span><input name="idea" id="signupIdea" type="text" autocomplete="off" required placeholder="A home bakery in Austin selling sourdough"></label>
-        <div class="form-row">
-          <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required placeholder="Jordan Lee"></label>
-          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@business.com"></label>
-        </div>
-        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
-        <div class="plan-pick" role="radiogroup" aria-label="Plan">
-          <label><input type="radio" name="plan" value="free" checked><span><b>Free</b>$0 forever</span></label>
-          <label><input type="radio" name="plan" value="starter"><span><b>Starter</b>$19 / month</span></label>
-          <label><input type="radio" name="plan" value="pro"><span><b>Pro</b>$39 / month</span></label>
-        </div>
-        <button class="btn btn-sun btn-lg" type="submit">Create my business <svg class="ico ico-r"><use href="#i-arrow"/></svg></button>
-        <div class="form-ok" role="status" aria-live="polite" hidden><span class="fee-ico"><svg><use href="#i-check"/></svg></span><h3 class="h3">You're on the list.</h3><p>Accounts open with the public launch. Your idea is saved, and we'll email you when it's ready to build.</p></div>
-      </form>
-      <p class="auth-switch">Already have an account? <a href="signin.html" class="text-link">Sign in</a></p></div>
-    <p class="auth-legal">By continuing you agree to our <a href="terms.html" class="text-link">Terms</a> and <a href="privacy.html" class="text-link">Privacy policy</a>.</p>
+<main class="ac" id="top">
+  <div class="ac-main">
+    <a class="ac-logo" href="index.html" aria-label="AllinaX home"><svg viewBox="-1 1 41 41" aria-hidden="true"><use href="#logo"/></svg></a>
+    <form class="ac-card" style="--gap:20px" data-account data-next="verify-code.html?flow=signup" novalidate>
+      <div class="ac-head"><h1>Create your account</h1><p id="acSub">Start free. You can set up your business in a few minutes.</p></div>
+      <div class="ac-fields"><div class="ac-field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Maya Chen" autocomplete="name" required aria-describedby="name-e"><p class="ac-err" id="name-e" hidden></p></div><div class="ac-field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required aria-describedby="email-e"><p class="ac-err" id="email-e" hidden></p></div><div class="ac-field"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" data-strong aria-describedby="password-e password-h"><p class="ac-err" id="password-e" hidden></p><p class="ac-hint" id="password-h">Use 8 or more characters with a number and a symbol.</p></div></div><button type="submit" class="ac-btn sun"><svg class="ico"><use href="#i-arrow"/></svg>Create account</button><div class="ac-or">or sign up with</div><div class="ac-social"><a href="verify-code.html?flow=signup" class="ac-btn white"><svg class="ico" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z"/></svg>Continue with Google</a><a href="verify-code.html?flow=signup" class="ac-btn white"><svg class="ico" viewBox="0 0 10.667 13" fill="currentColor"><path d="M5.333 2.667C5.333 1.333 6.333 0 7.667 0c0 1.333-1 2.667-2.334 2.667Z"/><path d="M5.667 3.56c-.344 0-.61-.109-.906-.231C4.385 3.175 3.959 3 3.262 3 2.015 3 0 4 0 6.666 0 9.768 2.07 13 3.403 13c.447 0 .849-.175 1.233-.343.352-.153.689-.3 1.031-.3.342 0 .679.147 1.03.3.385.168.787.343 1.233.343.929 0 2.042-1.567 2.737-3.566-1.08-.454-1.775-1.522-1.775-2.767 0-1.086.577-1.807 1.441-2.334C9.667 3.333 8.676 3 7.963 3c-.697 0-1.123.175-1.499.329-.296.122-.454.231-.797.231Z"/></svg>Continue with Apple</a></div><p class="ac-foot">By creating an account you agree to the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy policy</a>.</p><p class="ac-foot">Already have an account? <a href="signin.html">Sign in</a></p>
+    </form>
   </div>
-  <aside class="auth-art photo" data-pix="0.5,1,0.5,0.3" data-cell="10">
-    <img src="assets/img/hero-shop.jpg" alt="A painted shopfront on a sunny street with a striped awning">
-    <figure class="auth-quote"><blockquote>“Our candle shop was taking orders the same afternoon we signed up.”</blockquote><figcaption>Farhana &amp; Joy · Handmade candles, Toronto</figcaption></figure>
+  <aside class="ac-art photo" data-pix="0.5,1,0.5,0.32" data-cell="10" aria-label="Customer ratings">
+    <img src="assets/img/scene-lighthouse.jpg" alt="">
+    <div class="ac-trust">
+      <p>Trusted by 3,000+ businesses around the world</p>
+      <div class="ac-ratings">
+        <div><b>4.9</b><span><i role="img" aria-label="5 out of 5 stars">★★★★★</i>Ease of use</span></div>
+        <div><b>4.8</b><span><i role="img" aria-label="5 out of 5 stars">★★★★★</i>Customer support</span></div>
+        <div><b>4.7</b><span><i role="img" aria-label="4 out of 5 stars">★★★★<s>★</s></i>Value for money</span></div>
+      </div>
+    </div>
   </aside>
 </main>
 <script src="main.js"></script>

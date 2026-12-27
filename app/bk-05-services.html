@@ -11,11 +11,12 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
   <style>
-    /* Figma BK-05: white icon tile; card content stays top-aligned when the row is taller */
+    /* Figma BK-05: white icon tile; the footer sits at the bottom of every card */
     .service-card .icon-circle { background: var(--color-white); }
-    .service-card__footer { margin-top: 0; }
+    .service-card__footer { margin-top: auto; }
     .service-card { justify-content: flex-start; }
   </style>
+  <link rel="stylesheet" href="css/bookings.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-active="bookings">
@@ -36,57 +37,65 @@
         <div class="toolbar__chips" data-filter-group="#service-grid"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">8</span></button><button class="chip" type="button" data-filter="facials" aria-pressed="false">Facials<span class="chip__count">3</span></button><button class="chip" type="button" data-filter="massage" aria-pressed="false">Massage<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="brows" aria-pressed="false">Brows &amp; lashes<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="nails" aria-pressed="false">Nails<span class="chip__count">1</span></button></div>
         <div class="toolbar__filters">
           <label class="input" style="width:300px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search services" aria-label="Search services" data-search="#service-grid"></label>
-          <div style="width:200px"><select class="input select" aria-label="Sort services"><option>Sort: Most booked</option><option>Sort: Name</option><option>Sort: Price</option></select></div>
+          <div style="width:200px"><select class="input select" aria-label="Sort services" data-service-sort><option value="booked">Sort: Most booked</option><option value="name">Sort: Name</option><option value="price">Sort: Price</option></select></div>
         </div>
       </div>
       <div class="grid-3" id="service-grid">
         <article class="card card--p24 service-card" data-tags="facials" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Signature facial</h2><p class="service-card__desc">Deep cleanse, exfoliation and a hydrating mask for glowing skin.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Signature facial</a></h2><p class="service-card__desc">Deep cleanse, exfoliation and a hydrating mask for glowing skin.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">60 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$120</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$30</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">41 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><img class="avatar" src="assets/img/avatar-maya.png" alt=""><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Maya Chen, Nina Brooks</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">41 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Signature facial"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="facials" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Hydrafacial</h2><p class="service-card__desc">Three-step cleanse, extract and hydrate with a soothing serum finish.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Hydrafacial</a></h2><p class="service-card__desc">Three-step cleanse, extract and hydrate with a soothing serum finish.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">60 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$150</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$40</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">33 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><img class="avatar" src="assets/img/avatar-maya.png" alt=""><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Maya Chen, Nina Brooks</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">33 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Hydrafacial"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="facials" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Skin consultation</h2><p class="service-card__desc">A short chat and skin check to build a plan that suits you.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Skin consultation</a></h2><p class="service-card__desc">A short chat and skin check to build a plan that suits you.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">30 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">Free</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">None</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">18 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><img class="avatar" src="assets/img/avatar-maya.png" alt=""></span><span class="t-body-s c-muted">With Maya Chen</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--attention">Facials</span><span class="t-body-s c-muted">18 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Skin consultation"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="massage" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-user-20 icon--20" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Deep tissue massage</h2><p class="service-card__desc">Slow, firm pressure to release deep tension in back, neck and shoulders.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Deep tissue massage</a></h2><p class="service-card__desc">Slow, firm pressure to release deep tension in back, neck and shoulders.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">90 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$140</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$40</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--info">Massage</span><span class="t-body-s c-muted">27 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--lilac">TA</span></span><span class="t-body-s c-muted">With Tom Alvarez</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--info">Massage</span><span class="t-body-s c-muted">27 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Deep tissue massage"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="massage" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-user-20 icon--20" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Swedish massage</h2><p class="service-card__desc">Relaxing full-body massage with long, flowing strokes.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Swedish massage</a></h2><p class="service-card__desc">Relaxing full-body massage with long, flowing strokes.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">60 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$110</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$30</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--info">Massage</span><span class="t-body-s c-muted">22 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--lilac">TA</span></span><span class="t-body-s c-muted">With Tom Alvarez</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--info">Massage</span><span class="t-body-s c-muted">22 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Swedish massage"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="brows" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-eye-20 icon--20" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Brow lamination</h2><p class="service-card__desc">Brows brushed up and set for a fuller, tidy shape that lasts weeks.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Brow lamination</a></h2><p class="service-card__desc">Brows brushed up and set for a fuller, tidy shape that lasts weeks.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">45 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$65</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$20</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--warning">Brows &amp; lashes</span><span class="t-body-s c-muted">19 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Nina Brooks</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--warning">Brows &amp; lashes</span><span class="t-body-s c-muted">19 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Brow lamination"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card is-off" data-tags="brows" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-eye-20 icon--20" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Hidden</span><input class="toggle" type="checkbox" data-card-toggle aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Lash lift</h2><p class="service-card__desc">Natural curl and lift for your own lashes, with tint included.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Lash lift</a></h2><p class="service-card__desc">Natural curl and lift for your own lashes, with tint included.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">60 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$85</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$25</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--warning">Brows &amp; lashes</span><span class="t-body-s c-muted">Not on booking page</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Nina Brooks</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--warning">Brows &amp; lashes</span><span class="t-body-s c-muted">Not on booking page</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Lash lift"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <article class="card card--p24 service-card" data-tags="nails" data-card>
           <div class="service-card__top"><span class="icon-circle icon-circle--44"><span class="icon i-star-20 icon--20" aria-hidden="true"></span></span><label class="online-switch"><span data-toggle-label data-on="Online" data-off="Hidden">Online</span><input class="toggle" type="checkbox" data-card-toggle checked aria-label="Show on booking page"></label></div>
-          <div class="service-card__text"><h2 class="t-title-s">Gel manicure</h2><p class="service-card__desc">Shape, cuticle care and long-wear gel polish in your colour.</p></div>
+          <div class="service-card__text"><h2 class="t-title-s"><a class="service-card__link" href="bk-06b-service-details.html">Gel manicure</a></h2><p class="service-card__desc">Shape, cuticle care and long-wear gel polish in your colour.</p></div>
           <div class="meta-tiles"><div class="meta-tile"><span class="t-overline meta-tile__label">Duration</span><span class="meta-tile__value">45 min</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Price</span><span class="meta-tile__value">$55</span></div><div class="meta-tile"><span class="t-overline meta-tile__label">Deposit</span><span class="meta-tile__value">$15</span></div></div>
-          <div class="service-card__footer"><div><span class="badge badge--success">Nails</span><span class="t-body-s c-muted">12 this month</span></div><a class="btn btn--secondary btn--md btn--icon-left" href="bk-06-service.html"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
+          <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Nina Brooks</span></div>
+          <div class="service-card__footer"><div><span class="badge badge--success">Nails</span><span class="t-body-s c-muted">12 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Gel manicure"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
         <a class="add-card" href="bk-06-service.html" data-tags="facials massage brows nails"><span class="add-card__icon"><span class="icon i-plus-20 icon--20" aria-hidden="true"></span></span><span class="t-body-m-medium">Add a service</span><span class="t-body-s c-muted">Set the duration, price and who can perform it.</span></a>
         <p class="filter-empty" data-filter-empty hidden>No services match your search.</p>
@@ -97,5 +106,6 @@
 
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings.js" defer></script>
 </body>
 </html>

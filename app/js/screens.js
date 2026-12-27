@@ -1,7 +1,5 @@
-/* Screen registry: all 137 Figma frames on page "Final Pages" (184:79726), plus the 9 frames of
- * section "B9 · Business page" (822:34615).
- * Generated from the Figma inventory. Single source of truth for screens.html.
- * When you build a screen, set built: true. File names = lowercase id + short slug (Module 2 screens use full clear slugs). */
+/* Screen registry: every frame of the Figma pages "Buesiness Owner Flow" (1088:101579), "Customer Flow" (1088:151977)
+ * and "Login & Signup Flow" (1088:100477). Single source of truth for screens.html. */
 window.SCREENS = [
   {
     "module": "B1 · Home and launch",
@@ -9,7 +7,7 @@ window.SCREENS = [
       {
         "id": "HM-01",
         "name": "Home · Daily",
-        "node": "536:100145",
+        "node": "1088:118000",
         "size": "1600x1488",
         "file": "hm-01-home.html",
         "built": true
@@ -17,9 +15,54 @@ window.SCREENS = [
       {
         "id": "HM-02",
         "name": "Home · Launch checklist",
-        "node": "536:100539",
+        "node": "1088:117941",
         "size": "1600x935",
         "file": "hm-02-launch.html",
+        "built": true
+      },
+      {
+        "id": "HM-03",
+        "name": "Ask AI (assistant panel)",
+        "node": "1186:35249",
+        "size": "1600x1488",
+        "file": "hm-03-ask-ai.html",
+        "built": true
+      },
+      {
+        "id": "HM-04",
+        "name": "AI offer draft (from AI insight)",
+        "node": "1186:37175",
+        "size": "1600x1488",
+        "file": "hm-04-ai-offer.html",
+        "built": true
+      },
+      {
+        "id": "HM-05",
+        "name": "Review AI drafts (from AI tip)",
+        "node": "1197:38341",
+        "size": "1600x935",
+        "file": "hm-05-ai-drafts.html",
+        "built": true
+      }
+    ]
+  },
+  {
+    "module": "B10 · Messages",
+    "screens": [
+      {
+        "id": "MS-01",
+        "name": "Messages · Inbox",
+        "node": "1197:81590",
+        "size": "1600x900",
+        "file": "ms-01-messages.html",
+        "built": true
+      },
+      {
+        "id": "MS-02",
+        "name": "Conversation · Reply",
+        "node": "1197:82047",
+        "size": "1600x900",
+        "file": "ms-02-conversation.html",
         "built": true
       }
     ]
@@ -30,7 +73,7 @@ window.SCREENS = [
       {
         "id": "AU-01",
         "name": "Sign in",
-        "node": "536:101047",
+        "node": "1088:100927",
         "size": "1600x900",
         "file": "au-01-sign-in.html",
         "built": true
@@ -38,7 +81,7 @@ window.SCREENS = [
       {
         "id": "AU-02",
         "name": "Sign up",
-        "node": "536:100993",
+        "node": "1088:100873",
         "size": "1600x900",
         "file": "au-02-sign-up.html",
         "built": true
@@ -46,7 +89,7 @@ window.SCREENS = [
       {
         "id": "AU-03",
         "name": "Verify code",
-        "node": "536:100939",
+        "node": "1088:100819",
         "size": "1600x900",
         "file": "au-03-verify-code.html",
         "built": true
@@ -54,7 +97,7 @@ window.SCREENS = [
       {
         "id": "AU-04",
         "name": "Forgot password",
-        "node": "536:100899",
+        "node": "1088:100779",
         "size": "1600x900",
         "file": "au-04-forgot-password.html",
         "built": true
@@ -62,7 +105,7 @@ window.SCREENS = [
       {
         "id": "AU-05",
         "name": "Reset password",
-        "node": "536:100848",
+        "node": "1088:100728",
         "size": "1600x900",
         "file": "au-05-reset-password.html",
         "built": true
@@ -70,7 +113,7 @@ window.SCREENS = [
       {
         "id": "AU-06",
         "name": "Not found",
-        "node": "536:100808",
+        "node": "1088:100688",
         "size": "1600x900",
         "file": "au-06-not-found.html",
         "built": true
@@ -78,7 +121,7 @@ window.SCREENS = [
       {
         "id": "AU-07",
         "name": "No access",
-        "node": "536:100763",
+        "node": "1088:100643",
         "size": "1600x900",
         "file": "au-07-no-access.html",
         "built": true
@@ -86,7 +129,7 @@ window.SCREENS = [
       {
         "id": "AU-08",
         "name": "Notifications panel",
-        "node": "536:100687",
+        "node": "1088:100567",
         "size": "1600x900",
         "file": "au-08-notifications.html",
         "built": true
@@ -94,8 +137,8 @@ window.SCREENS = [
       {
         "id": "AU-09",
         "name": "Global search results",
-        "node": "536:100599",
-        "size": "1600x900",
+        "node": "1088:100479",
+        "size": "1600x1127",
         "file": "au-09-search.html",
         "built": true
       }
@@ -107,7 +150,7 @@ window.SCREENS = [
       {
         "id": "BK-01",
         "name": "Calendar · Week view",
-        "node": "536:97422",
+        "node": "1088:117517",
         "size": "1600x992",
         "file": "bk-01-calendar.html",
         "built": true
@@ -115,7 +158,7 @@ window.SCREENS = [
       {
         "id": "BK-14",
         "name": "Calendar · Month view",
-        "node": "536:97080",
+        "node": "1088:117175",
         "size": "1600x992",
         "file": "bk-14-month.html",
         "built": true
@@ -123,7 +166,7 @@ window.SCREENS = [
       {
         "id": "BK-15",
         "name": "Calendar · Day view",
-        "node": "536:96874",
+        "node": "1088:116969",
         "size": "1600x1002",
         "file": "bk-15-day.html",
         "built": true
@@ -136,24 +179,32 @@ window.SCREENS = [
       {
         "id": "BK-02",
         "name": "Bookings list",
-        "node": "536:96483",
-        "size": "1600x1282",
+        "node": "1088:116578",
+        "size": "1600x1278",
         "file": "bk-02-bookings.html",
         "built": true
       },
       {
         "id": "BK-02b",
         "name": "Bookings list · Rows selected",
-        "node": "536:96083",
-        "size": "1600x1350",
+        "node": "1088:116178",
+        "size": "1600x1346",
         "file": "bk-02b-selected.html",
+        "built": true
+      },
+      {
+        "id": "BK-02c",
+        "name": "Confirm bookings · Dialog",
+        "node": "1186:39113",
+        "size": "1600x1346",
+        "file": "bk-02c-confirm.html",
         "built": true
       },
       {
         "id": "BK-03",
         "name": "Booking detail",
-        "node": "536:95977",
-        "size": "1600x1133",
+        "node": "1088:116072",
+        "size": "1600x1127",
         "file": "bk-03-booking.html",
         "built": true
       }
@@ -165,32 +216,32 @@ window.SCREENS = [
       {
         "id": "BK-04",
         "name": "New booking",
-        "node": "536:95869",
-        "size": "1600x1498",
+        "node": "1088:115964",
+        "size": "1600x1490",
         "file": "bk-04-new.html",
         "built": true
       },
       {
         "id": "BK-16",
         "name": "Cancel booking · Dialog",
-        "node": "536:95737",
-        "size": "1600x1133",
+        "node": "1088:115832",
+        "size": "1600x1127",
         "file": "bk-16-cancel.html",
         "built": true
       },
       {
         "id": "BK-17",
         "name": "Reschedule booking · Dialog",
-        "node": "536:95591",
-        "size": "1600x1133",
+        "node": "1088:115686",
+        "size": "1600x1127",
         "file": "bk-17-reschedule.html",
         "built": true
       },
       {
         "id": "BK-18",
         "name": "Booking created",
-        "node": "536:95453",
-        "size": "1600x1498",
+        "node": "1088:115548",
+        "size": "1600x1490",
         "file": "bk-18-created.html",
         "built": true
       }
@@ -202,17 +253,25 @@ window.SCREENS = [
       {
         "id": "BK-05",
         "name": "Services list",
-        "node": "536:98865",
-        "size": "1600x1192",
+        "node": "1088:115408",
+        "size": "1600x1306",
         "file": "bk-05-services.html",
         "built": true
       },
       {
         "id": "BK-06",
         "name": "Service editor",
-        "node": "536:98753",
-        "size": "1600x1496",
+        "node": "1088:115296",
+        "size": "1600x1488",
         "file": "bk-06-service.html",
+        "built": true
+      },
+      {
+        "id": "BK-06b",
+        "name": "Service details (view mode)",
+        "node": "1197:38738",
+        "size": "1600x1252",
+        "file": "bk-06b-service-details.html",
         "built": true
       }
     ]
@@ -223,15 +282,15 @@ window.SCREENS = [
       {
         "id": "BK-07",
         "name": "Availability and hours",
-        "node": "536:98602",
-        "size": "1600x1190",
+        "node": "1088:115145",
+        "size": "1600x1173",
         "file": "bk-07-availability.html",
         "built": true
       },
       {
         "id": "BK-08",
         "name": "Policies and intake questions",
-        "node": "536:98458",
+        "node": "1088:115001",
         "size": "1600x1318",
         "file": "bk-08-policies.html",
         "built": true
@@ -239,7 +298,7 @@ window.SCREENS = [
       {
         "id": "BK-09",
         "name": "Booking page and widget settings",
-        "node": "536:98341",
+        "node": "1088:114884",
         "size": "1600x1352",
         "file": "bk-09-widget.html",
         "built": true
@@ -252,7 +311,7 @@ window.SCREENS = [
       {
         "id": "BK-10",
         "name": "Staff list",
-        "node": "536:98214",
+        "node": "1088:114757",
         "size": "1600x908",
         "file": "bk-10-staff.html",
         "built": true
@@ -260,25 +319,25 @@ window.SCREENS = [
       {
         "id": "BK-11",
         "name": "Staff editor",
-        "node": "536:98050",
+        "node": "1088:114593",
         "size": "1600x1650",
         "file": "bk-11-staff-editor.html",
         "built": true
       },
       {
-        "id": "BK-12",
-        "name": "Classes and waitlist",
-        "node": "536:97909",
-        "size": "1600x889",
-        "file": "bk-12-classes.html",
+        "id": "BK-11a",
+        "name": "Staff profile (view mode)",
+        "node": "1186:40054",
+        "size": "1600x1354",
+        "file": "bk-11a-staff-profile.html",
         "built": true
       },
       {
-        "id": "BK-13",
-        "name": "Packages and memberships",
-        "node": "536:97846",
-        "size": "1600x904",
-        "file": "bk-13-packages.html",
+        "id": "BK-12",
+        "name": "Classes and waitlist",
+        "node": "1088:114452",
+        "size": "1600x889",
+        "file": "bk-12-classes.html",
         "built": true
       }
     ]
@@ -289,7 +348,7 @@ window.SCREENS = [
       {
         "id": "BK-19",
         "name": "Bookings locked until published",
-        "node": "536:95415",
+        "node": "1088:114351",
         "size": "1600x830",
         "file": "bk-19-locked.html",
         "built": true
@@ -302,7 +361,7 @@ window.SCREENS = [
       {
         "id": "ST-01",
         "name": "Products list",
-        "node": "536:95166",
+        "node": "1088:114101",
         "size": "1600x1278",
         "file": "st-01-products.html",
         "built": true
@@ -310,15 +369,15 @@ window.SCREENS = [
       {
         "id": "ST-01b",
         "name": "Products · empty",
-        "node": "558:157792",
-        "size": "1600x796",
+        "node": "1088:114081",
+        "size": "1600x842",
         "file": "st-01b-empty.html",
         "built": true
       },
       {
         "id": "ST-01c",
         "name": "Delete product dialog",
-        "node": "536:94875",
+        "node": "1088:113810",
         "size": "1600x1278",
         "file": "st-01c-delete.html",
         "built": true
@@ -326,7 +385,7 @@ window.SCREENS = [
       {
         "id": "ST-02",
         "name": "Product editor",
-        "node": "536:94717",
+        "node": "1088:113652",
         "size": "1600x2260",
         "file": "st-02-product.html",
         "built": true
@@ -334,7 +393,7 @@ window.SCREENS = [
       {
         "id": "ST-03",
         "name": "Orders list",
-        "node": "536:93182",
+        "node": "1088:112117",
         "size": "1600x1282",
         "file": "st-03-orders.html",
         "built": true
@@ -342,15 +401,15 @@ window.SCREENS = [
       {
         "id": "ST-03b",
         "name": "Orders · empty",
-        "node": "558:159521",
-        "size": "1600x796",
+        "node": "1088:112097",
+        "size": "1600x842",
         "file": "st-03b-empty.html",
         "built": true
       },
       {
         "id": "ST-04",
         "name": "Order detail",
-        "node": "536:93079",
+        "node": "1088:112014",
         "size": "1600x1143",
         "file": "st-04-order.html",
         "built": true
@@ -358,7 +417,7 @@ window.SCREENS = [
       {
         "id": "ST-04b",
         "name": "Refund order dialog",
-        "node": "536:92982",
+        "node": "1088:111917",
         "size": "1600x1143",
         "file": "st-04b-refund.html",
         "built": true
@@ -366,7 +425,7 @@ window.SCREENS = [
       {
         "id": "ST-04c",
         "name": "Add tracking dialog",
-        "node": "536:92886",
+        "node": "1088:111821",
         "size": "1600x1143",
         "file": "st-04c-tracking.html",
         "built": true
@@ -374,7 +433,7 @@ window.SCREENS = [
       {
         "id": "ST-05",
         "name": "Inventory and low stock",
-        "node": "536:94427",
+        "node": "1088:113362",
         "size": "1600x1278",
         "file": "st-05-inventory.html",
         "built": true
@@ -382,7 +441,7 @@ window.SCREENS = [
       {
         "id": "ST-05b",
         "name": "Adjust stock dialog",
-        "node": "536:94108",
+        "node": "1088:113043",
         "size": "1600x1278",
         "file": "st-05b-adjust.html",
         "built": true
@@ -390,7 +449,7 @@ window.SCREENS = [
       {
         "id": "ST-06",
         "name": "Shipping and delivery settings",
-        "node": "536:93969",
+        "node": "1088:112904",
         "size": "1600x1508",
         "file": "st-06-shipping.html",
         "built": true
@@ -398,7 +457,7 @@ window.SCREENS = [
       {
         "id": "ST-06b",
         "name": "Add shipping zone dialog",
-        "node": "536:93817",
+        "node": "1088:112752",
         "size": "1600x1508",
         "file": "st-06b-zone.html",
         "built": true
@@ -406,23 +465,23 @@ window.SCREENS = [
       {
         "id": "ST-07",
         "name": "Discounts list",
-        "node": "536:92632",
-        "size": "1600x1278",
+        "node": "1088:111567",
+        "size": "1600x1274",
         "file": "st-07-discounts.html",
         "built": true
       },
       {
         "id": "ST-07b",
         "name": "Discounts · empty",
-        "node": "558:160129",
-        "size": "1600x796",
+        "node": "1313:278987",
+        "size": "1600x842",
         "file": "st-07b-empty.html",
         "built": true
       },
       {
         "id": "ST-08",
         "name": "Discount editor",
-        "node": "536:92489",
+        "node": "1088:111424",
         "size": "1600x1628",
         "file": "st-08-discount.html",
         "built": true
@@ -430,16 +489,16 @@ window.SCREENS = [
       {
         "id": "ST-09",
         "name": "Courier integrations",
-        "node": "536:93632",
-        "size": "1600x1159",
+        "node": "1088:112567",
+        "size": "1600x1157",
         "file": "st-09-couriers.html",
         "built": true
       },
       {
         "id": "ST-09b",
         "name": "Connect courier dialog",
-        "node": "536:93434",
-        "size": "1600x1165",
+        "node": "1088:112369",
+        "size": "1600x1157",
         "file": "st-09b-connect.html",
         "built": true
       }
@@ -451,32 +510,48 @@ window.SCREENS = [
       {
         "id": "CU-01",
         "name": "Customers list",
-        "node": "536:92180",
-        "size": "1600x1134",
+        "node": "1088:111115",
+        "size": "1600x1166",
         "file": "cu-01-customers.html",
         "built": true
       },
       {
         "id": "CU-02",
         "name": "Customer profile",
-        "node": "536:92107",
-        "size": "1600x1083",
+        "node": "1194:226198",
+        "size": "1600x1175",
         "file": "cu-02-customer.html",
+        "built": true
+      },
+      {
+        "id": "CU-02b",
+        "name": "Customer history",
+        "node": "1194:224989",
+        "size": "1600x1178",
+        "file": "cu-02b-history.html",
+        "built": true
+      },
+      {
+        "id": "CU-02c",
+        "name": "Customer history · Orders",
+        "node": "1194:225191",
+        "size": "1600x842",
+        "file": "cu-02c-history-orders.html",
         "built": true
       },
       {
         "id": "CU-03",
         "name": "Add or edit customer",
-        "node": "536:91776",
-        "size": "1600x1134",
+        "node": "1088:110711",
+        "size": "1600x1166",
         "file": "cu-03-add.html",
         "built": true
       },
       {
         "id": "CU-04",
         "name": "Import customers",
-        "node": "536:91450",
-        "size": "1600x1134",
+        "node": "1088:110385",
+        "size": "1600x1166",
         "file": "cu-04-import.html",
         "built": true
       }
@@ -488,7 +563,7 @@ window.SCREENS = [
       {
         "id": "MN-01",
         "name": "Money overview",
-        "node": "536:91227",
+        "node": "1088:110162",
         "size": "1600x1305",
         "file": "mn-01-money.html",
         "built": true
@@ -496,7 +571,7 @@ window.SCREENS = [
       {
         "id": "MN-01b",
         "name": "Region unavailable",
-        "node": "536:91200",
+        "node": "1088:110135",
         "size": "1600x850",
         "file": "mn-01b-region.html",
         "built": true
@@ -504,7 +579,7 @@ window.SCREENS = [
       {
         "id": "MN-02",
         "name": "Transactions",
-        "node": "536:90981",
+        "node": "1088:109916",
         "size": "1600x1194",
         "file": "mn-02-transactions.html",
         "built": true
@@ -512,7 +587,7 @@ window.SCREENS = [
       {
         "id": "MN-02b",
         "name": "Transactions empty",
-        "node": "558:160768",
+        "node": "1088:109895",
         "size": "1600x850",
         "file": "mn-02b-transactions.html",
         "built": true
@@ -520,7 +595,7 @@ window.SCREENS = [
       {
         "id": "MN-03",
         "name": "Transaction detail",
-        "node": "536:90886",
+        "node": "1088:109821",
         "size": "1600x1143",
         "file": "mn-03-transaction.html",
         "built": true
@@ -528,15 +603,15 @@ window.SCREENS = [
       {
         "id": "MN-04",
         "name": "Invoices list",
-        "node": "536:90446",
-        "size": "1600x1194",
+        "node": "1088:109381",
+        "size": "1600x1246",
         "file": "mn-04-invoices.html",
         "built": true
       },
       {
         "id": "MN-04b",
         "name": "Invoices empty",
-        "node": "558:160747",
+        "node": "1088:109360",
         "size": "1600x850",
         "file": "mn-04b-invoices.html",
         "built": true
@@ -544,15 +619,15 @@ window.SCREENS = [
       {
         "id": "MN-05",
         "name": "Invoice editor",
-        "node": "536:90285",
-        "size": "1600x1412",
+        "node": "1088:109220",
+        "size": "1600x1468",
         "file": "mn-05-invoice.html",
         "built": true
       },
       {
         "id": "MN-06",
         "name": "Invoice detail",
-        "node": "536:90209",
+        "node": "1088:109144",
         "size": "1600x1143",
         "file": "mn-06-invoice.html",
         "built": true
@@ -560,7 +635,7 @@ window.SCREENS = [
       {
         "id": "MN-06b",
         "name": "Customer invoice view",
-        "node": "536:90075",
+        "node": "1088:109010",
         "size": "1600x852",
         "file": "mn-06b-customer.html",
         "built": true
@@ -568,7 +643,7 @@ window.SCREENS = [
       {
         "id": "MN-07",
         "name": "Send invoice dialog",
-        "node": "536:90119",
+        "node": "1088:109054",
         "size": "1600x1143",
         "file": "mn-07-send.html",
         "built": true
@@ -576,15 +651,15 @@ window.SCREENS = [
       {
         "id": "MN-08",
         "name": "Payment links",
-        "node": "536:90666",
-        "size": "1600x1194",
+        "node": "1088:109601",
+        "size": "1600x1246",
         "file": "mn-08-payment.html",
         "built": true
       },
       {
         "id": "MN-09",
         "name": "Payouts",
-        "node": "536:88747",
+        "node": "1088:107682",
         "size": "1600x1194",
         "file": "mn-09-payouts.html",
         "built": true
@@ -592,7 +667,7 @@ window.SCREENS = [
       {
         "id": "MN-09b",
         "name": "Payouts region unavailable",
-        "node": "536:88720",
+        "node": "1088:107655",
         "size": "1600x850",
         "file": "mn-09b-payouts.html",
         "built": true
@@ -600,7 +675,7 @@ window.SCREENS = [
       {
         "id": "MN-10",
         "name": "Refund dialog",
-        "node": "536:89498",
+        "node": "1088:108433",
         "size": "1600x1143",
         "file": "mn-10-refund.html",
         "built": true
@@ -608,7 +683,7 @@ window.SCREENS = [
       {
         "id": "MN-10b",
         "name": "Refund request (customer)",
-        "node": "536:89410",
+        "node": "1088:108345",
         "size": "1600x1143",
         "file": "mn-10b-refund.html",
         "built": true
@@ -616,7 +691,7 @@ window.SCREENS = [
       {
         "id": "MN-10c",
         "name": "Refund (admin)",
-        "node": "536:89322",
+        "node": "1088:108257",
         "size": "1600x1143",
         "file": "mn-10c-refund.html",
         "built": true
@@ -624,7 +699,7 @@ window.SCREENS = [
       {
         "id": "MN-11",
         "name": "Quotes list",
-        "node": "536:89810",
+        "node": "1088:108745",
         "size": "1600x1194",
         "file": "mn-11-quotes.html",
         "built": true
@@ -632,7 +707,7 @@ window.SCREENS = [
       {
         "id": "MN-11b",
         "name": "Quotes empty",
-        "node": "558:160739",
+        "node": "1088:108737",
         "size": "1600x850",
         "file": "mn-11b-quotes.html",
         "built": true
@@ -640,15 +715,15 @@ window.SCREENS = [
       {
         "id": "MN-12",
         "name": "Quote editor",
-        "node": "536:89662",
-        "size": "1600x1412",
+        "node": "1088:108597",
+        "size": "1600x1460",
         "file": "mn-12-quote.html",
         "built": true
       },
       {
         "id": "MN-13",
         "name": "Expenses list",
-        "node": "536:89103",
+        "node": "1088:108038",
         "size": "1600x1194",
         "file": "mn-13-expenses.html",
         "built": true
@@ -656,7 +731,7 @@ window.SCREENS = [
       {
         "id": "MN-13b",
         "name": "Expenses empty",
-        "node": "558:160731",
+        "node": "1088:108030",
         "size": "1600x850",
         "file": "mn-13b-expenses.html",
         "built": true
@@ -664,7 +739,7 @@ window.SCREENS = [
       {
         "id": "MN-14",
         "name": "Add expense",
-        "node": "536:88967",
+        "node": "1088:107902",
         "size": "1600x1438",
         "file": "mn-14-add.html",
         "built": true
@@ -672,31 +747,23 @@ window.SCREENS = [
       {
         "id": "MN-15",
         "name": "Profit and loss",
-        "node": "536:88530",
-        "size": "1600x1446",
+        "node": "1088:107465",
+        "size": "1600x1210",
         "file": "mn-15-profit.html",
         "built": true
       },
       {
         "id": "MN-16",
         "name": "Reports",
-        "node": "536:88357",
-        "size": "1600x1036",
+        "node": "1088:107292",
+        "size": "1600x1088",
         "file": "mn-16-reports.html",
-        "built": true
-      },
-      {
-        "id": "MN-17",
-        "name": "AI money insights",
-        "node": "536:88254",
-        "size": "1600x1023",
-        "file": "mn-17-ai.html",
         "built": true
       },
       {
         "id": "MN-18",
         "name": "Record offline payment dialog",
-        "node": "536:90029",
+        "node": "1088:108964",
         "size": "1600x850",
         "file": "mn-18-record.html",
         "built": true
@@ -704,7 +771,7 @@ window.SCREENS = [
       {
         "id": "MN-19",
         "name": "Quote detail",
-        "node": "536:89586",
+        "node": "1088:108521",
         "size": "1600x1143",
         "file": "mn-19-quote.html",
         "built": true
@@ -717,7 +784,7 @@ window.SCREENS = [
       {
         "id": "GR-01",
         "name": "SEO and GEO overview",
-        "node": "536:87405",
+        "node": "1088:106340",
         "size": "1600x1202",
         "file": "gr-01-seo.html",
         "built": true
@@ -725,7 +792,7 @@ window.SCREENS = [
       {
         "id": "GR-02",
         "name": "Page SEO editor",
-        "node": "536:87358",
+        "node": "1088:106293",
         "size": "1600x986",
         "file": "gr-02-page.html",
         "built": true
@@ -733,15 +800,15 @@ window.SCREENS = [
       {
         "id": "GR-03",
         "name": "Keywords",
-        "node": "536:87073",
-        "size": "1600x829",
+        "node": "1088:106008",
+        "size": "1600x842",
         "file": "gr-03-keywords.html",
         "built": true
       },
       {
         "id": "GR-04",
         "name": "AI visibility",
-        "node": "536:86471",
+        "node": "1088:105406",
         "size": "1600x1154",
         "file": "gr-04-ai.html",
         "built": true
@@ -749,7 +816,7 @@ window.SCREENS = [
       {
         "id": "GR-05",
         "name": "Search performance",
-        "node": "536:86187",
+        "node": "1088:105122",
         "size": "1600x1041",
         "file": "gr-05-search.html",
         "built": true
@@ -757,7 +824,7 @@ window.SCREENS = [
       {
         "id": "GR-06",
         "name": "Reviews",
-        "node": "536:85907",
+        "node": "1088:104842",
         "size": "1600x851",
         "file": "gr-06-reviews.html",
         "built": true
@@ -765,7 +832,7 @@ window.SCREENS = [
       {
         "id": "GR-07",
         "name": "Listings and Google Business Profile",
-        "node": "536:85350",
+        "node": "1088:104285",
         "size": "1600x869",
         "file": "gr-07-listings.html",
         "built": true
@@ -773,7 +840,7 @@ window.SCREENS = [
       {
         "id": "GR-08",
         "name": "Blog content calendar",
-        "node": "536:84890",
+        "node": "1088:103825",
         "size": "1600x910",
         "file": "gr-08-blog.html",
         "built": true
@@ -781,7 +848,7 @@ window.SCREENS = [
       {
         "id": "GR-09",
         "name": "Blog posts",
-        "node": "536:84628",
+        "node": "1088:103563",
         "size": "1600x917",
         "file": "gr-09-blog.html",
         "built": true
@@ -789,7 +856,7 @@ window.SCREENS = [
       {
         "id": "GR-10",
         "name": "Blog post editor",
-        "node": "536:84593",
+        "node": "1088:103528",
         "size": "1600x1136",
         "file": "gr-10-blog.html",
         "built": true
@@ -797,7 +864,7 @@ window.SCREENS = [
       {
         "id": "GR-11",
         "name": "Blog analytics",
-        "node": "536:84291",
+        "node": "1088:103226",
         "size": "1600x1132",
         "file": "gr-11-blog.html",
         "built": true
@@ -805,15 +872,15 @@ window.SCREENS = [
       {
         "id": "GR-12",
         "name": "Add keywords (dialog)",
-        "node": "536:86777",
-        "size": "1600x829",
+        "node": "1088:105712",
+        "size": "1600x842",
         "file": "gr-12-add.html",
         "built": true
       },
       {
         "id": "GR-13",
         "name": "Request reviews (dialog)",
-        "node": "536:85615",
+        "node": "1088:104550",
         "size": "1600x851",
         "file": "gr-13-request.html",
         "built": true
@@ -821,7 +888,7 @@ window.SCREENS = [
       {
         "id": "GR-14",
         "name": "Connect Google Business Profile (dialog)",
-        "node": "536:85061",
+        "node": "1088:103996",
         "size": "1600x869",
         "file": "gr-14-connect.html",
         "built": true
@@ -834,7 +901,7 @@ window.SCREENS = [
       {
         "id": "BR-01",
         "name": "Brand kit overview",
-        "node": "536:99505",
+        "node": "1088:103154",
         "size": "1600x919",
         "file": "br-01-brand.html",
         "built": true
@@ -842,7 +909,7 @@ window.SCREENS = [
       {
         "id": "BR-02",
         "name": "Create logo",
-        "node": "536:99428",
+        "node": "1088:103077",
         "size": "1600x888",
         "file": "br-02-create.html",
         "built": true
@@ -850,7 +917,7 @@ window.SCREENS = [
       {
         "id": "BR-03",
         "name": "Colours",
-        "node": "536:99256",
+        "node": "1088:102905",
         "size": "1600x850",
         "file": "br-03-colours.html",
         "built": true
@@ -858,7 +925,7 @@ window.SCREENS = [
       {
         "id": "BR-04",
         "name": "Typography",
-        "node": "536:99199",
+        "node": "1088:102848",
         "size": "1600x859",
         "file": "br-04-typography.html",
         "built": true
@@ -866,7 +933,7 @@ window.SCREENS = [
       {
         "id": "BR-05",
         "name": "Voice and description",
-        "node": "536:99162",
+        "node": "1088:102811",
         "size": "1600x850",
         "file": "br-05-voice.html",
         "built": true
@@ -874,7 +941,7 @@ window.SCREENS = [
       {
         "id": "BR-06",
         "name": "Asset pack",
-        "node": "536:99055",
+        "node": "1088:102704",
         "size": "1600x1044",
         "file": "br-06-asset.html",
         "built": true
@@ -882,7 +949,7 @@ window.SCREENS = [
       {
         "id": "BR-07",
         "name": "Brand guide and export",
-        "node": "536:99005",
+        "node": "1088:102654",
         "size": "1600x990",
         "file": "br-07-brand.html",
         "built": true
@@ -890,7 +957,7 @@ window.SCREENS = [
       {
         "id": "BR-08",
         "name": "Upload existing logo",
-        "node": "536:99341",
+        "node": "1088:102990",
         "size": "1600x935",
         "file": "br-08-upload.html",
         "built": true
@@ -903,15 +970,15 @@ window.SCREENS = [
       {
         "id": "AU-10",
         "name": "Help and support",
-        "node": "536:99627",
-        "size": "1600x900",
+        "node": "1088:102086",
+        "size": "1600x1053",
         "file": "au-10-help.html",
         "built": true
       },
       {
         "id": "SE-01",
         "name": "Profile",
-        "node": "536:100102",
+        "node": "1088:102611",
         "size": "1600x868",
         "file": "se-01-profile.html",
         "built": true
@@ -919,7 +986,7 @@ window.SCREENS = [
       {
         "id": "SE-02",
         "name": "Business details",
-        "node": "536:100065",
+        "node": "1088:102574",
         "size": "1600x1126",
         "file": "se-02-business.html",
         "built": true
@@ -927,23 +994,23 @@ window.SCREENS = [
       {
         "id": "SE-03",
         "name": "Team",
-        "node": "536:100016",
-        "size": "1600x796",
+        "node": "1088:102525",
+        "size": "1600x749",
         "file": "se-03-team.html",
         "built": true
       },
       {
         "id": "SE-04",
         "name": "Payments and payouts",
-        "node": "536:99974",
-        "size": "1600x860",
+        "node": "1088:102483",
+        "size": "1600x916",
         "file": "se-04-payments.html",
         "built": true
       },
       {
         "id": "SE-05",
         "name": "Currency and tax",
-        "node": "536:99938",
+        "node": "1088:102447",
         "size": "1600x918",
         "file": "se-05-currency.html",
         "built": true
@@ -951,7 +1018,7 @@ window.SCREENS = [
       {
         "id": "SE-06",
         "name": "Notifications",
-        "node": "536:99904",
+        "node": "1088:102413",
         "size": "1600x1014",
         "file": "se-06-notifications.html",
         "built": true
@@ -959,7 +1026,7 @@ window.SCREENS = [
       {
         "id": "SE-07",
         "name": "Integrations",
-        "node": "536:99852",
+        "node": "1088:102361",
         "size": "1600x858",
         "file": "se-07-integrations.html",
         "built": true
@@ -967,23 +1034,23 @@ window.SCREENS = [
       {
         "id": "SE-08",
         "name": "Plan and billing",
-        "node": "536:99789",
-        "size": "1600x984",
+        "node": "1088:102298",
+        "size": "1600x1020",
         "file": "se-08-plan.html",
         "built": true
       },
       {
         "id": "SE-09",
         "name": "Compare plans and upgrade",
-        "node": "536:99690",
-        "size": "1600x796",
+        "node": "1088:102199",
+        "size": "1600x582",
         "file": "se-09-compare.html",
         "built": true
       },
       {
         "id": "SE-10",
         "name": "Data export and privacy",
-        "node": "536:99577",
+        "node": "1088:102149",
         "size": "1600x925",
         "file": "se-10-data.html",
         "built": true
@@ -996,7 +1063,7 @@ window.SCREENS = [
       {
         "id": "BP-01",
         "name": "Business page overview (published)",
-        "node": "822:34616",
+        "node": "1088:101986",
         "size": "1600x1055",
         "file": "bp-01-overview.html",
         "built": true
@@ -1004,7 +1071,7 @@ window.SCREENS = [
       {
         "id": "BP-01b",
         "name": "Business page overview, draft",
-        "node": "827:34947",
+        "node": "1088:101885",
         "size": "1600x1149",
         "file": "bp-01b-draft.html",
         "built": true
@@ -1012,7 +1079,7 @@ window.SCREENS = [
       {
         "id": "BP-07",
         "name": "Publish changes (dialog)",
-        "node": "827:35046",
+        "node": "1088:101773",
         "size": "1600x1149",
         "file": "bp-07-publish.html",
         "built": true
@@ -1020,7 +1087,7 @@ window.SCREENS = [
       {
         "id": "BP-02",
         "name": "Pages",
-        "node": "827:35145",
+        "node": "1088:101749",
         "size": "1600x900",
         "file": "bp-02-pages.html",
         "built": true
@@ -1028,7 +1095,7 @@ window.SCREENS = [
       {
         "id": "BP-03",
         "name": "Page sections",
-        "node": "827:35244",
+        "node": "1088:101726",
         "size": "1600x900",
         "file": "bp-03-sections.html",
         "built": true
@@ -1036,7 +1103,7 @@ window.SCREENS = [
       {
         "id": "BP-04",
         "name": "Domain",
-        "node": "827:35343",
+        "node": "1088:101699",
         "size": "1600x900",
         "file": "bp-04-domain.html",
         "built": true
@@ -1044,7 +1111,7 @@ window.SCREENS = [
       {
         "id": "BP-04b",
         "name": "Connect domain (dialog)",
-        "node": "827:35442",
+        "node": "1088:101662",
         "size": "1600x900",
         "file": "bp-04b-connect.html",
         "built": true
@@ -1052,7 +1119,7 @@ window.SCREENS = [
       {
         "id": "BP-05",
         "name": "Page SEO",
-        "node": "827:35541",
+        "node": "1088:101603",
         "size": "1600x900",
         "file": "bp-05-seo.html",
         "built": true
@@ -1060,7 +1127,7 @@ window.SCREENS = [
       {
         "id": "BP-06",
         "name": "Page settings",
-        "node": "827:35640",
+        "node": "1088:101582",
         "size": "1600x900",
         "file": "bp-06-settings.html",
         "built": true
@@ -1073,7 +1140,7 @@ window.SCREENS = [
       {
         "id": "CP-01",
         "name": "Find my bookings and orders",
-        "node": "536:84244",
+        "node": "1088:153388",
         "size": "1600x900",
         "file": "cp-01-find.html",
         "built": true
@@ -1081,7 +1148,7 @@ window.SCREENS = [
       {
         "id": "CP-01b",
         "name": "Link sent",
-        "node": "536:84203",
+        "node": "1088:153347",
         "size": "1600x900",
         "file": "cp-01b-link.html",
         "built": true
@@ -1089,7 +1156,7 @@ window.SCREENS = [
       {
         "id": "CP-02",
         "name": "Portal home",
-        "node": "536:83921",
+        "node": "1088:153065",
         "size": "1600x900",
         "file": "cp-02-portal.html",
         "built": true
@@ -1097,7 +1164,7 @@ window.SCREENS = [
       {
         "id": "CP-03",
         "name": "My bookings",
-        "node": "536:83861",
+        "node": "1088:153005",
         "size": "1600x900",
         "file": "cp-03-my.html",
         "built": true
@@ -1105,7 +1172,7 @@ window.SCREENS = [
       {
         "id": "CP-03b",
         "name": "My bookings, empty",
-        "node": "558:157625",
+        "node": "1088:152989",
         "size": "1600x900",
         "file": "cp-03b-my.html",
         "built": true
@@ -1113,7 +1180,7 @@ window.SCREENS = [
       {
         "id": "CP-04",
         "name": "Booking detail",
-        "node": "536:83779",
+        "node": "1088:152923",
         "size": "1600x900",
         "file": "cp-04-booking.html",
         "built": true
@@ -1121,7 +1188,7 @@ window.SCREENS = [
       {
         "id": "CP-04b",
         "name": "Cancel booking (dialog)",
-        "node": "536:83641",
+        "node": "1088:152785",
         "size": "1600x900",
         "file": "cp-04b-cancel.html",
         "built": true
@@ -1129,7 +1196,7 @@ window.SCREENS = [
       {
         "id": "CP-05",
         "name": "Reschedule",
-        "node": "536:83730",
+        "node": "1088:152874",
         "size": "1600x900",
         "file": "cp-05-reschedule.html",
         "built": true
@@ -1137,7 +1204,7 @@ window.SCREENS = [
       {
         "id": "CP-05b",
         "name": "Rescheduled",
-        "node": "536:83717",
+        "node": "1088:152861",
         "size": "1600x900",
         "file": "cp-05b-rescheduled.html",
         "built": true
@@ -1145,7 +1212,7 @@ window.SCREENS = [
       {
         "id": "CP-06",
         "name": "My orders",
-        "node": "536:83525",
+        "node": "1088:152669",
         "size": "1600x900",
         "file": "cp-06-my.html",
         "built": true
@@ -1153,7 +1220,7 @@ window.SCREENS = [
       {
         "id": "CP-07",
         "name": "Order detail and tracking",
-        "node": "536:83440",
+        "node": "1088:152584",
         "size": "1600x956",
         "file": "cp-07-order.html",
         "built": true
@@ -1161,7 +1228,7 @@ window.SCREENS = [
       {
         "id": "CP-08",
         "name": "Invoices and payments",
-        "node": "536:83297",
+        "node": "1088:152441",
         "size": "1600x900",
         "file": "cp-08-invoices.html",
         "built": true
@@ -1169,7 +1236,7 @@ window.SCREENS = [
       {
         "id": "CP-09",
         "name": "Invoice detail and pay",
-        "node": "536:83245",
+        "node": "1088:152389",
         "size": "1600x900",
         "file": "cp-09-invoice.html",
         "built": true
@@ -1177,7 +1244,7 @@ window.SCREENS = [
       {
         "id": "CP-09b",
         "name": "Payment confirmed",
-        "node": "536:83225",
+        "node": "1088:152369",
         "size": "1600x900",
         "file": "cp-09b-payment.html",
         "built": true
@@ -1185,7 +1252,7 @@ window.SCREENS = [
       {
         "id": "CP-10",
         "name": "Saved payment methods",
-        "node": "536:82948",
+        "node": "1088:152092",
         "size": "1600x900",
         "file": "cp-10-saved.html",
         "built": true
@@ -1193,7 +1260,7 @@ window.SCREENS = [
       {
         "id": "CP-10b",
         "name": "Add a card (dialog)",
-        "node": "536:82905",
+        "node": "1088:152049",
         "size": "1600x900",
         "file": "cp-10b-add.html",
         "built": true
@@ -1201,7 +1268,7 @@ window.SCREENS = [
       {
         "id": "CP-11",
         "name": "Messages",
-        "node": "536:83147",
+        "node": "1314:282809",
         "size": "1600x900",
         "file": "cp-11-messages.html",
         "built": true
@@ -1209,7 +1276,7 @@ window.SCREENS = [
       {
         "id": "CP-12",
         "name": "Conversation",
-        "node": "536:83013",
+        "node": "1314:282574",
         "size": "1600x900",
         "file": "cp-12-conversation.html",
         "built": true
@@ -1217,7 +1284,7 @@ window.SCREENS = [
       {
         "id": "CP-13",
         "name": "Profile and preferences",
-        "node": "536:82978",
+        "node": "1088:152122",
         "size": "1600x900",
         "file": "cp-13-profile.html",
         "built": true
@@ -1225,7 +1292,7 @@ window.SCREENS = [
       {
         "id": "CP-14",
         "name": "Privacy and data",
-        "node": "536:82875",
+        "node": "1088:152019",
         "size": "1600x900",
         "file": "cp-14-privacy.html",
         "built": true
@@ -1233,7 +1300,7 @@ window.SCREENS = [
       {
         "id": "CP-14b",
         "name": "Delete my data (dialog)",
-        "node": "536:82835",
+        "node": "1088:151979",
         "size": "1600x900",
         "file": "cp-14b-delete.html",
         "built": true
@@ -1241,7 +1308,7 @@ window.SCREENS = [
       {
         "id": "CP-15",
         "name": "Request a refund (dialog)",
-        "node": "536:83344",
+        "node": "1088:152488",
         "size": "1600x956",
         "file": "cp-15-request.html",
         "built": true
@@ -1249,7 +1316,7 @@ window.SCREENS = [
       {
         "id": "CP-16",
         "name": "Leave a review (dialog)",
-        "node": "536:83565",
+        "node": "1088:152709",
         "size": "1600x900",
         "file": "cp-16-leave.html",
         "built": true

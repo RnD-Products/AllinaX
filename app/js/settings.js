@@ -22,7 +22,8 @@
        [data-charge-tax] turns the [data-off-scope] card off + [data-tax-badge]
    - Integrations (SE-07): [data-gcal] card (disconnect/connect dialogs);
        [data-integration] rows with #connect-dialog
-   - Plan (SE-08): form[data-card-form], [data-invoice-download], [data-invoices-download]
+   - Plan (SE-08): form[data-card-form], [data-invoice-download], [data-invoices-download],
+       [data-invoices-csv]
    - Compare (SE-09): [data-billing-switch] monthly/yearly prices, #upgrade-dialog
        ([data-upgrade-confirm]), form[data-sales-form]
    - Data (SE-10): [data-export-btn] (CSV download), #delete-dialog
@@ -393,12 +394,17 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-invoice-download]");
     if (b) { var m = b.getAttribute("data-invoice-download"); download("AllinaX-invoice-" + m.replace(" ", "-") + ".txt", invoiceText(m)); App.toast(m + " invoice downloaded"); }
+    if (e.target.closest("[data-invoices-csv]")) {
+      var all = $$("[data-invoice]").map(function (l) { return '"' + l.firstElementChild.textContent + '",' + l.lastElementChild.textContent.trim(); });
+      download("AllinaX-billing-history.csv", "Invoice,Amount\n" + all.join("\n") + "\n", "text/csv");
+      App.toast("Billing history downloaded");
+    }
     if (e.target.closest("[data-invoices-download]")) {
       var card = $("[data-invoice]").closest(".card");
       card.scrollIntoView({ behavior: "smooth", block: "center" });
       card.classList.remove("is-flash"); void card.offsetWidth; card.classList.add("is-flash");
       var rows = $$("[data-invoice]").map(function (l) { return '"' + l.firstElementChild.textContent + '",' + l.lastElementChild.textContent.trim(); });
-      App.toast("Hover an invoice to download it", { action: "Download all", onAction: function () {
+      App.toast("Use the download button on a line to get one invoice", { action: "Download all", onAction: function () {
         download("AllinaX-billing-history.csv", "Invoice,Amount\n" + rows.join("\n") + "\n", "text/csv");
       } });
     }
@@ -456,7 +462,7 @@
   /* ---- SE-10 Data and privacy ------------------------------------------------------------------ */
   var SAMPLE = {
     customers: "Name,Email,Phone,Visits,Lifetime value\nDaniel Okafor,daniel@mail.com,+1 512 555 0198,14,$1,240.00\nPriya Shah,priya@mail.com,+1 512 555 0110,9,$860.00\n",
-    orders: "Order,Date,Customer,Total,Status\n#1042,08 Dec 2026,Priya Shah,$64.00,Paid\n#1041,07 Dec 2026,Daniel Okafor,$38.00,Fulfilled\n",
+    orders: "Order,Date,Customer,Total,Status\n#1042,08 Dec 2026,Priya Shah,$64.00,Paid\n#1041,07 Dec 2026,Daniel Okafor,$38.00,Shipped\n",
     bookings: "Date,Time,Customer,Service,Status\n10 Dec 2026,09:00,Sofia Lindqvist,Signature facial,Confirmed\n10 Dec 2026,11:30,Daniel Okafor,Brow shaping,Confirmed\n"
   };
   document.addEventListener("click", function (e) {

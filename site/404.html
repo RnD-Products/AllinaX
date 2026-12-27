@@ -4,13 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — AllinaX</title>
-  <meta name="description" content="This page could not be found." />
+  <meta name="description" content="That page could not be found." />
+  
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#ecebe6" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Page not found — AllinaX" />
-  <meta property="og:description" content="This page could not be found." />
+  <meta property="og:description" content="That page could not be found." />
   <meta property="og:image" content="assets/img/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.remove('no-js')</script>
 </head>
-<body class="page-inner soon-page">
+<body class="page-ac">
 
 <!-- ============ Icon sprite ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,19 +47,25 @@
   </defs>
 </svg>
 
-<main class="soon-main" id="top">
-  <img class="soon-sky" src="assets/img/hero-sky.jpg" alt="" />
-  <div class="soon-card card raised">
-    <a href="index.html" class="logo" aria-label="AllinaX home"><svg class="logo-full" viewBox="0 0 137 44" aria-hidden="true"><use href="#logo-full"/></svg></a>
-    <span class="idx">Error 404</span>
-    <h1 class="h2">This page has <span class="serif">drifted off.</span></h1>
-    <p class="lede">The link may be old or mistyped. Here are a few good places to land instead.</p>
-    <div class="soon-ctas">
-      <a href="index.html" class="btn btn-sun">Back to home <svg class="ico ico-r"><use href="#i-arrow"/></svg></a>
-      <a href="pricing.html" class="btn btn-paper">See pricing</a>
-      <a href="help.html" class="btn btn-ghost">Help centre</a>
+<main class="ac" id="top">
+  <div class="ac-main">
+    <a class="ac-logo" href="index.html" aria-label="AllinaX home"><svg viewBox="-1 1 41 41" aria-hidden="true"><use href="#logo"/></svg></a>
+    <div class="ac-card" style="--gap:24px">
+      <p class="ac-404" aria-hidden="true">404</p><div class="ac-head"><h1>We can’t find that page</h1><p id="acSub">The link may be broken or the page may have moved. Try going back to your dashboard or search for what you need.</p></div>
+      <div class="ac-pair"><a data-app href="app/" class="ac-btn sun"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7.2 8 2l6 5.2v4.3A2.5 2.5 0 0 1 11.500 14h-7A2.5 2.5 0 0 1 2 11.500Z"/><path d="M6.200 14v-3.200a1.800 1.800 0 0 1 3.600 0V14"/></svg>Back to dashboard</a><a href="contact.html" class="ac-btn white"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.300"/><path d="M8 7.400v3.300M8 5.200v.05"/></svg>Contact support</a></div>
     </div>
   </div>
+  <aside class="ac-art photo" data-pix="0.5,1,0.5,0.32" data-cell="10" aria-label="Customer ratings">
+    <img src="assets/img/scene-lighthouse.jpg" alt="">
+    <div class="ac-trust">
+      <p>Trusted by 3,000+ businesses around the world</p>
+      <div class="ac-ratings">
+        <div><b>4.9</b><span><i role="img" aria-label="5 out of 5 stars">★★★★★</i>Ease of use</span></div>
+        <div><b>4.8</b><span><i role="img" aria-label="5 out of 5 stars">★★★★★</i>Customer support</span></div>
+        <div><b>4.7</b><span><i role="img" aria-label="4 out of 5 stars">★★★★<s>★</s></i>Value for money</span></div>
+      </div>
+    </div>
+  </aside>
 </main>
 <script src="main.js"></script>
 </body>

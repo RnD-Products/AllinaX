@@ -56,8 +56,8 @@
           <section class="card card--p24 gap-9" aria-label="Pricing">
             <div class="row gap-6"><span class="step-num">3</span><div class="card-head__text"><h2 class="t-title-s">Pricing</h2><p class="card-head__sub">What customers pay and what you keep</p></div></div>
             <div class="form-row">
-              <div class="field"><label class="field__label" for="p-price">Price</label><input class="input" id="p-price" value="$38.00" inputmode="decimal" required data-label="Price" data-money data-live="[data-preview-price]" data-live-format="money"></div>
-              <div class="field"><label class="field__label" for="p-compare">Compare-at price</label><input class="input" id="p-compare" value="$46.00" inputmode="decimal" data-money></div>
+              <div class="field"><label class="field__label" for="p-price">Selling price</label><input class="input" id="p-price" value="$38.00" inputmode="decimal" required data-label="Selling price" data-money data-live="[data-preview-price]" data-live-format="money"></div>
+              <div class="field"><label class="field__label" for="p-compare">Original price (shown crossed out)</label><input class="input" id="p-compare" value="$46.00" inputmode="decimal" data-money></div>
             </div>
             <div class="form-row">
               <div class="field"><label class="field__label" for="p-cost">Cost per item</label><input class="input" id="p-cost" value="$14.50" inputmode="decimal" data-money></div>
@@ -73,7 +73,7 @@
             </div>
             <div class="form-row">
               <div class="field"><label class="field__label" for="p-qty">Quantity in stock</label><input class="input" id="p-qty" type="text" value="124" inputmode="numeric"></div>
-              <div class="field"><label class="field__label" for="p-alert">Low stock alert at</label><input class="input" id="p-alert" type="text" value="10 units"></div>
+              <div class="field"><label class="field__label" for="p-alert">Low stock alert at (units)</label><input class="input" id="p-alert" type="text" inputmode="numeric" value="10"></div>
             </div>
             <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Track quantity"><span class="toggle-row__text"><span class="toggle-row__title">Track quantity</span><span class="toggle-row__sub">Stock is reduced automatically when orders are placed</span></span></label>
             <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Keep selling when out of stock"><span class="toggle-row__text"><span class="toggle-row__title">Keep selling when out of stock</span><span class="toggle-row__sub">Customers can order even when quantity reaches 0</span></span></label>

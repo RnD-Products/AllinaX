@@ -1,0 +1,53 @@
+/* Home module: Ask AI panel (HM-03), AI offer dialog (HM-04), AI drafts panel (HM-05).
+   Used by hm-01 to hm-05. Markup comes from js/home.js. */
+
+/* Panels sit 12px from the edges, full height; the scrim is the dialog one (65%) over the whole page */
+.panel--ai { top: 12px; right: 12px; bottom: 12px; max-height: none; border-radius: var(--radius-card); }
+.panel--drafts { width: 500px; }
+.panel-scrim--ai { left: 0; background: var(--scrim); }
+.panel--ai .panel__close { width: 20px; height: 20px; }
+.panel--ai .panel__header { min-height: 20px; }
+.panel--ai .panel__header .t-title-s { flex: none; }
+
+/* Ask AI thread */
+.ask-ai__thread { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0 -24px; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }
+.ask-ai__q { align-self: flex-start; flex: none; max-width: 100%; padding: 12px 16px; border-radius: 18px; background: var(--color-inset); font-size: 14px; line-height: 20px; color: var(--color-ink); overflow-wrap: anywhere; }
+.ask-ai__a { flex: none; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: var(--color-white); }
+.ask-ai__text { font-size: 14px; line-height: 20px; color: var(--color-ink); white-space: pre-line; }
+.ask-ai__a.is-thinking .ask-ai__text { color: var(--color-muted); }
+.ask-ai__sources, .ask-ai__actions, .ask-ai__suggestions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ask-ai__pill { padding: 8px 14px; border-radius: var(--radius-pill); background: var(--color-white); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-ink); transition: background-color var(--dur-fast) var(--ease); }
+.ask-ai__pill:hover { background: var(--color-inset); }
+.ask-ai__input { display: flex; align-items: center; gap: 10px; }
+
+/* AI drafts */
+.drafts { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0 -24px; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }
+.draft { flex: none; display: flex; flex-direction: column; gap: 16px; padding: 14px; border-radius: 18px; background: var(--color-white); }
+.draft__row { display: flex; align-items: center; gap: 12px; }
+.draft__tile { width: 44px; height: 44px; flex: none; border-radius: var(--radius-pill); background: var(--color-surface); display: flex; align-items: center; justify-content: center; color: var(--color-ink); }
+.draft__thumb { width: 44px; height: 44px; flex: none; border-radius: var(--radius-lg); object-fit: cover; }
+.draft__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.draft__meta { font-size: 12px; line-height: 20px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draft.is-off .draft__text, .draft.is-off .draft__price, .draft.is-off .draft__tile, .draft.is-off .draft__thumb { opacity: 0.5; }
+.draft__form { display: flex; flex-direction: column; gap: 12px; }
+.drafts.is-thinking { opacity: 0.5; pointer-events: none; }
+.drafts__foot { display: flex; flex-direction: column; gap: 16px; }
+.drafts__foot .btn-row .btn--white { padding: 0 14px; }
+
+/* AI offer */
+.ai-offer__toggles { display: flex; flex-direction: column; gap: 20px; }
+
+@media (max-width: 767.98px) {
+  .panel--ai .drafts, .panel--ai .ask-ai__thread { margin: 0 -20px; padding: 0 20px; }
+  .draft__row { flex-wrap: wrap; }
+  .draft__text { flex-basis: 150px; }
+  .draft__meta { white-space: normal; line-height: 16px; }
+}
+
+/* 14px text link at the foot of a Home card ("View all bookings", "Explore All") */
+.link.t-body-m-medium { font-size: 14px; line-height: 20px; }
+
+/* Three header buttons leave no room for the title on tablets: put them below it */
+@media (max-width: 1023.98px) {
+  .page-header:has([data-panel-open="ask-ai"]) { flex-direction: column; align-items: flex-start; }
+}

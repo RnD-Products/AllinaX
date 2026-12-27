@@ -43,7 +43,7 @@
   - Order flow ............. [data-step-done], [data-refund-confirm], [data-tracking-save] (ST-04)
   - Product editor ......... form[data-product-form]: media tiles, margin, publish (ST-02)
   - Discount summary ....... form[data-discount-form] + [data-sum] / [data-sum-out] (ST-08)
-  - Shipping ............... [data-zone-create], [data-free-toggle], [data-zone-edit] (ST-06)
+  - Shipping ............... [data-zone-create], [data-free-toggle], [data-zone-edit], [data-rates-edit] (ST-06)
   - Couriers ............... [data-courier] cards, [data-connect-confirm], [data-courier-disconnect] (ST-09)
   Module 5 (Customers, see the MODULE 5 section below):
   - Sortable tables ........ table[data-sort-table="#rows"] th > button.th-sort[data-sort="key"][data-sort-type="num|text"];
@@ -352,7 +352,7 @@
      Optional: data-close-href="page.html" on the panel navigates on close
      (AU-08 prototype: scrim -> HM-01). body[data-panel-autoopen="id"] opens on load. */
   function panelScrim(panel) { return $('[data-panel-scrim="' + panel.id + '"]'); }
-  App.openPanel = function (id, opener) {
+  App.openPanel = function (id, opener, opts) {
     var panel = typeof id === "string" ? document.getElementById(id) : id;
     if (!panel) return;
     panel._opener = opener || document.activeElement;
@@ -361,6 +361,8 @@
     var scrim = panelScrim(panel); if (scrim) scrim.classList.add("is-open");
     $$('[data-panel-open="' + panel.id + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     var first = $("[autofocus]", panel) || $(FOCUSABLE, panel);
+    /* opts.focusPanel: focus the box itself (panels opened on load), so no button shows a focus ring */
+    if (opts && opts.focusPanel) { panel.setAttribute("tabindex", "-1"); first = panel; }
     if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 30);
   };
   App.closePanel = function (id) {
@@ -387,7 +389,7 @@
       });
     });
     var auto = document.body.getAttribute("data-panel-autoopen");
-    if (auto && !root) App.openPanel(auto);
+    if (auto && !root) App.openPanel(auto, null, { focusPanel: true });
   };
   document.addEventListener("click", function (e) {
     var opener = e.target.closest("[data-panel-open]");
@@ -772,6 +774,7 @@
     var scope = target.closest("[data-select-scope]");
     if (scope) App.updateSelection(scope);
     $$("[data-shown-count]").forEach(function (el) { if ($(el.getAttribute("data-shown-count")) === target) el.textContent = n; });
+    $$("[data-shown-from]").forEach(function (el) { if ($(el.getAttribute("data-shown-from")) === target) el.textContent = n ? 1 : 0; });
     return n;
   };
   App.initListFilters = function (root) {
@@ -965,6 +968,8 @@
       var v = row.getAttribute("data-" + el.getAttribute("data-fill"));
       if (v != null) el.textContent = v;
     });
+    var pic = $("[data-fill-img]", dlg), thumb = $("img.thumb", row);
+    if (pic) { pic.hidden = !thumb; if (thumb) pic.src = thumb.src; }
     dlg.dispatchEvent(new CustomEvent("app:rowdialog", { detail: { row: row } }));
   };
   App.removeRow = function (row, msg) {
@@ -1033,7 +1038,7 @@
   function parseUnits(v) { v = String(v).replace(/\s/g, ""); return /^[+\-]?\d+$/.test(v) ? parseInt(v, 10) : NaN; }
   App.stockState = function (row) {
     var on = +row.getAttribute("data-onhand"), reorder = +row.getAttribute("data-reorder"), inc = +row.getAttribute("data-incoming");
-    if (on === 0) return inc ? ["Incoming · " + inc, "info", "incoming"] : ["Out of stock", "danger", "out"];
+    if (on === 0) return inc ? ["On order · " + inc, "info", "onorder"] : ["Out of stock", "danger", "out"];
     if (on <= reorder) return ["Low stock", "warning", "low"];
     return ["In stock", "success", "instock"];
   };
@@ -1045,7 +1050,7 @@
     if (c("available")) c("available").textContent = Math.max(0, on - res);
     if (c("pct")) c("pct").textContent = pct + "%";
     var fill = $(".level__fill", row);
-    if (fill) { fill.style.width = pct + "%"; fill.className = "level__fill" + (st[2] === "low" ? " level__fill--low" : (st[2] === "out" || st[2] === "incoming") ? " level__fill--out" : ""); }
+    if (fill) { fill.style.width = pct + "%"; fill.className = "level__fill" + (st[2] === "low" ? " level__fill--low" : (st[2] === "out" || st[2] === "onorder") ? " level__fill--out" : ""); }
     var b = $("[data-status]", row); if (b) { b.className = "badge badge--" + st[1]; b.textContent = st[0]; }
     row.setAttribute("data-tags", st[2]);
     App.recount();
@@ -1171,7 +1176,7 @@
       e.preventDefault();
       var price = $("#p-price", form), cmp = $("#p-compare", form), p = money(price.value), c = money(cmp.value);
       if (!(p > 0)) { showFieldError(price, "Enter a price above $0.00."); price.focus(); return; }
-      if (cmp.value.trim() && !(c > p)) { showFieldError(cmp, "Compare-at price must be higher than " + fmtMoney(p) + "."); cmp.focus(); return; }
+      if (cmp.value.trim() && !(c > p)) { showFieldError(cmp, "The original price must be higher than " + fmtMoney(p) + "."); cmp.focus(); return; }
       showFieldError(cmp, "");
       var name = $("#p-name", form).value.trim();
       if (form._publish) {
@@ -1196,7 +1201,7 @@
   App.updateDiscount = function (form) {
     var get = function (id) { var el = $(id, form); return el ? el.value : ""; };
     var type = get("#d-type"), raw = get("#d-value"), n = money(raw), out = function (k, v) { $$('[data-sum-out="' + k + '"]').forEach(function (o) { o.textContent = v; }); };
-    var labels = { "Percentage off": "Percentage", "Fixed amount off": "Amount", "Free shipping": "Minimum basket", "Buy X get Y": "Offer" };
+    var labels = { "Percentage off": "Percentage (%)", "Fixed amount off": "Amount", "Free shipping": "Minimum basket", "Buy X get Y": "Offer" };
     var lab = $("[data-value-label]", form); if (lab) lab.textContent = labels[type] || "Value";
     var value = type === "Percentage off" ? (isNaN(n) ? "–" : n + "%") : type === "Fixed amount off" ? (isNaN(n) ? "–" : fmtMoney(n)) : type === "Free shipping" ? "Free shipping" : (raw || "Buy 2 get 1");
     out("name", get("#d-name") || "–"); out("code", (get("#d-code") || "–").toUpperCase()); out("type", type); out("value", value);
@@ -1251,6 +1256,45 @@
     App.toast(name + " zone created" + (withRate ? " with a standard rate" : ""));
   });
   document.addEventListener("DOMContentLoaded", updateFree);
+  /* "Edit prices" (What customers see): the Rates prices become inputs, "Save prices"
+     checks them and updates the table and the checkout preview. Enter saves, Esc cancels. */
+  function ratesEditing(btn, on) {
+    $$("#rate-rows [data-rate-input]").forEach(function (i) { if (!on) i.parentNode.textContent = i.getAttribute("data-rate-input"); });
+    btn.textContent = on ? "Save prices" : "Edit prices";
+    btn.setAttribute("data-editing", on ? "1" : "");
+  }
+  function saveRates(btn) {
+    var inputs = $$("#rate-rows [data-rate-input]"), bad = inputs.filter(function (i) { return !(money(i.value) >= 0); })[0];
+    if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); App.toast("Enter a price like $5.00"); return; }
+    inputs.forEach(function (i) {
+      var price = fmtMoney(money(i.value)), name = i.getAttribute("data-rate-name");
+      i.setAttribute("data-rate-input", price);
+      $$(".ship-option").forEach(function (o) { if ($(".t-body-m-medium", o).textContent.trim() === name) $(".ship-option__price", o).textContent = price; });
+    });
+    ratesEditing(btn, false); btn.focus();
+    App.toast("Shipping prices updated");
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-rates-edit]"); if (!btn) return;
+    if (btn.getAttribute("data-editing")) { saveRates(btn); return; }
+    $$("#rate-rows [data-row]").forEach(function (r) {
+      var cell = r.cells[1], name = r.cells[0].firstChild; if (!cell || $("input", cell)) return;
+      var was = cell.textContent.trim(), input = document.createElement("input");
+      name = name && name.nodeType === 3 ? name.textContent.trim() : "rate";
+      input.className = "variant-input is-editing"; input.value = was; input.inputMode = "decimal";
+      input.setAttribute("aria-label", "Price for " + name); input.setAttribute("data-rate-input", was); input.setAttribute("data-rate-name", name);
+      cell.textContent = ""; cell.appendChild(input);
+    });
+    var first = $("#rate-rows [data-rate-input]");
+    if (!first) { App.toast("Add a rate first"); return; }
+    ratesEditing(btn, true); first.focus(); first.select();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!e.target.matches || !e.target.matches("[data-rate-input]")) return;
+    var btn = $("[data-rates-edit]");
+    if (e.key === "Enter") { e.preventDefault(); saveRates(btn); }
+    if (e.key === "Escape") { ratesEditing(btn, false); btn.focus(); }
+  });
 
   /* ---- Couriers (ST-09 / ST-09b) ------------------------------------------------------ */
   App.setCourier = function (card, on) {
@@ -1281,7 +1325,7 @@
   /* =====================================================================
      MODULE 5 (Customers) behaviours
      ===================================================================== */
-  var SEGMENTS = { "vip": ["VIP", "info"], "regular": ["Regular", "neutral"], "new": ["New", "success"], "at-risk": ["At risk", "danger"] };
+  var SEGMENTS = { "high-value": ["High value", "info"], "repeat": ["Repeat", "neutral"], "new": ["New", "success"], "at-risk": ["At risk", "danger"] };
   function setBadge(el, text, variant) { if (!el) return; ["success", "warning", "attention", "info", "danger", "neutral"].forEach(function (v) { el.classList.remove("badge--" + v); }); el.classList.add("badge--" + variant); el.textContent = text; }
   function pageState() { var p = new URLSearchParams(window.location.search); return p.get("state") || (window.location.hash || "").slice(1) || document.body.getAttribute("data-state"); }
 
@@ -1311,11 +1355,18 @@
   });
 
   /* ---- Bulk extras ---------------------------------------------------------------
-     [data-bulk-tag="vip" data-bulk-tag-swap="vip regular new at-risk"] on a
+     [data-bulk-tag="high-value" data-bulk-tag-swap="high-value repeat new at-risk"] on a
      [data-bulk-action] button also re-tags the picked rows (chip filters + counts).
      [data-bulk-do] runs a non-status action: toast data-bulk-toast ("{n}" = "3 customers");
      data-bulk-do="remove" deletes the rows (Undo); data-bulk-dialog="id" opens a dialog
      for them first (the toast shows when that dialog's form is sent).       */
+  App.downloadCSV = function (name, rows) {
+    var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
   App.pickedRows = function (scope) {
     return $$("[data-select-row]", scope).filter(function (c) { return c.checked; }).map(function (c) { return c.closest("tr, [data-row]"); });
   };
@@ -1396,7 +1447,6 @@
     var n = $('[data-cell="name"]', row); if (n) n.textContent = name;
     var em = $('[data-cell="email"]', row); if (em) em.textContent = d.email || d.phone || "No email";
     var av = $("[data-avatar]", row); if (av && av.classList.contains("avatar--initials")) av.textContent = initials(d.first, d.last);
-    setBadge($("[data-mkt]", row), d.subscribed ? "Subscribed" : "Unsubscribed", d.subscribed ? "success" : "neutral");
     var cb = $("[data-select-row]", row); if (cb) cb.setAttribute("aria-label", "Select " + name);
     var dd = $("[data-dropdown-trigger]", row); if (dd) dd.setAttribute("aria-label", "Actions for " + name);
   }
@@ -1416,7 +1466,8 @@
     if (!av.classList.contains("avatar--initials")) { var s = document.createElement("span"); av.replaceWith(s); av = s; }
     av.className = "avatar avatar--initials avatar--lilac"; av.setAttribute("data-avatar", "");
     cells[3].innerHTML = '<span class="t-medium">No visits yet</span><span class="table__sub">Added just now</span>';
-    setBadge($("[data-status]", row), "New", "success");
+    setBadge($("[data-status]", row), "New", "success"); setBadge($("[data-type]", row), "None yet", "neutral"); // TYPE: Both / Booked / Purchased
+    row.removeAttribute("data-photo");
     cells[6].textContent = "$0.00";
     var cb = $("[data-select-row]", row); cb.checked = false;
     var dd = $("[data-dropdown]", row); if (dd) { dd._init = false; dd.classList.remove("is-open"); }
@@ -1428,7 +1479,12 @@
   };
   function custForm(dlg) { return $("[data-customer-form]", dlg); }
   function ctrl(dlg, key) { return $('[data-key="' + key + '"]', dlg); }
-  App.setCustomerMode = function (dlg, mode) {
+  App.setCustomerMode = function (dlg, mode, row) {
+    var photo = $("[data-customer-photo]", dlg), icon = $("[data-customer-icon]", dlg);
+    if (photo) { // edit mode shows the customer's photo when there is one
+      var pic = row && $("img[data-avatar], [data-avatar] img", row), src = row && (row.getAttribute("data-photo") || (pic && pic.getAttribute("src")));
+      photo.hidden = !src; icon.hidden = !!src; if (src) photo.src = src;
+    }
     dlg.setAttribute("data-mode", mode);
     $$("[data-mode-text]", dlg).forEach(function (el) { var t = el.getAttribute("data-mode-text").split("|"); el.textContent = mode === "add" ? t[1] : t[0]; });
     $$("[data-mode-only]", dlg).forEach(function (el) { el.hidden = el.getAttribute("data-mode-only") !== mode; });
@@ -1450,7 +1506,7 @@
   $$("[data-customer-dialog]").forEach(function (dlg) {
     dlg.addEventListener("app:rowdialog", function (e) {
       var r = e.detail.row;
-      App.setCustomerMode(dlg, "edit");
+      App.setCustomerMode(dlg, "edit", r);
       fillCustomer(dlg, { first: r.getAttribute("data-first"), last: r.getAttribute("data-last"), email: r.getAttribute("data-email"), phone: r.getAttribute("data-phone"),
         birthday: r.getAttribute("data-birthday"), source: r.getAttribute("data-source"), notes: r.getAttribute("data-notes"), subscribed: r.getAttribute("data-subscribed") === "yes" });
     });
@@ -1573,7 +1629,7 @@
   });
 
   /* ---- Customer profile (CU-02) --------------------------------------------------
-     [data-set-segment="vip"] items re-label [data-profile-segment] and
+     [data-set-segment="high-value"] items re-label [data-profile-segment] and
      [data-profile-seg-badge]; [data-profile-mkt] toggles marketing consent
      (also [data-profile-mkt-badge]); textarea[data-autosave="Note saved"]
      confirms on change.                                                    */

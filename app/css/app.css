@@ -289,6 +289,21 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .i-message-24 { --icon: url(../assets/icons/message-24.svg); }
 .i-check-24 { --icon: url(../assets/icons/check-24.svg); }
 
+/* Home AI, Messages and Search results */
+.i-x-20 { --icon: url(../assets/icons/x-20.svg); }
+.i-sparkles-26 { --icon: url(../assets/icons/sparkles-26.svg); }  /* use with .icon--flip-y */
+.i-package-18 { --icon: url(../assets/icons/package-18.svg); }
+.i-file-18 { --icon: url(../assets/icons/file-18.svg); }
+.i-user-18 { --icon: url(../assets/icons/user-18.svg); }
+.i-mail-18 { --icon: url(../assets/icons/mail-18.svg); }
+.i-message-18 { --icon: url(../assets/icons/message-18.svg); }
+.i-check-circle-18 { --icon: url(../assets/icons/check-circle-18.svg); }
+.i-check-circle-16 { --icon: url(../assets/icons/check-circle-16.svg); }
+.i-check-20 { --icon: url(../assets/icons/check-20.svg); }
+.i-search-20 { --icon: url(../assets/icons/search-20.svg); }
+.i-link-20 { --icon: url(../assets/icons/link-20.svg); }
+.i-chevron-left-20 { --icon: url(../assets/icons/chevron-left-20.svg); }
+
 /* 5. APP SHELL ============================================================= */
 .app {
   display: flex;
@@ -403,6 +418,7 @@ html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-calendar { --icon:
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-shopping-bag { --icon: url(../assets/icons/shopping-bag-18.svg); }
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-wallet { --icon: url(../assets/icons/wallet-18.svg); }
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-users { --icon: url(../assets/icons/users-18.svg); }
+html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-message { --icon: url(../assets/icons/message-18.svg); }
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-palette { --icon: url(../assets/icons/palette-18.svg); }
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-trending-up { --icon: url(../assets/icons/trending-up-18.svg); }
 html.sb-collapsed .sidebar:not(.sidebar--portal) .nav-item .i-globe { --icon: url(../assets/icons/globe-18.svg); }
@@ -930,6 +946,7 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
    yellow) + .empty-state__copy (h2.t-title-l + p.empty-state__text) + .empty-state__actions
    (btn--white secondary, then btn--primary). Use a 30px icon (.icon--30). */
 .empty-state--page { min-height: 604px; justify-content: center; gap: 24px; padding: 64px 40px; border-radius: var(--radius-card); background: var(--color-surface); }
+[data-active="store"] .empty-state--page { min-height: 650px; }
 .empty-state--page .empty-state__icon { width: 72px; height: 72px; background: var(--color-yellow); }
 .empty-state__copy { display: flex; flex-direction: column; gap: 8px; width: 520px; max-width: 100%; }
 .empty-state--page .empty-state__text { max-width: none; font-size: 16px; line-height: 22px; }
@@ -992,22 +1009,14 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
 .auth__footer { display: flex; justify-content: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--color-muted); white-space: nowrap; }
 .auth__note { font-size: 12px; line-height: 16px; color: var(--color-muted); }
 .auth__actions { display: flex; gap: 12px; }
-/* Preview panel: artwork is anchored to the bottom of an 800x900 Figma frame */
-.auth__preview { position: relative; flex: 0 0 50%; min-width: 0; overflow: hidden; background: var(--color-bg); }
-.auth__art { position: absolute; left: 0; bottom: 0; width: 800px; height: 900px; }
-.auth__scene { position: absolute; left: -337px; top: -165px; width: 1512px; height: 1134px; object-fit: cover; }
-.auth__mockup {
-  position: absolute; left: 80.85px; top: 146.23px; width: 663.143px; height: 495.714px;
-  -webkit-mask: url(../assets/img/auth-mockup-mask.png) -417.854px -311.233px / 1512px 1134px no-repeat;
-          mask: url(../assets/img/auth-mockup-mask.png) -417.854px -311.233px / 1512px 1134px no-repeat;
-}
-.auth__mockup img { position: absolute; left: 0; top: -0.1%; width: 100%; height: 100.2%; }
-.auth__fade {
-  position: absolute; left: 0; bottom: 0; width: 800px; height: 422px;
-  background: linear-gradient(180deg, rgba(225,226,228,0) 28.096%, rgba(225,226,228,.7) 47.885%, rgba(225,226,228,.901) 58.89%, rgb(199,204,214) 100%);
-}
-.auth__trust { position: absolute; left: 50%; top: 730px; transform: translateX(-50%); width: 672px; display: flex; flex-direction: column; align-items: center; gap: 16px; white-space: nowrap; }
-.auth__ratings { display: flex; align-items: flex-start; gap: 32px; }
+/* Preview panel: painted lighthouse scene, dot overlay and a glass ratings card
+   (Figma 1194:233323). The scene keeps its left edge in view at any panel size. */
+.auth__preview { position: sticky; top: 0; align-self: flex-start; flex: 0 0 50%; min-width: 0; height: 100vh; min-height: 640px; overflow: hidden; background: var(--color-bg); }
+.auth__scene, .auth__dots { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.auth__scene { object-position: 0 50%; }
+.auth__dots { object-position: 50% 100%; }
+.auth__trust { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; border-radius: 22px; background: var(--color-glass-strong); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); text-align: center; }
+.auth__ratings { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 32px; text-align: left; }
 /* Rating (num-l value + stars + caption) */
 .rating { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .rating__text { display: flex; flex-direction: column; gap: 4px; }
@@ -1058,9 +1067,9 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
 
 /* --- Side panel + scrim (AU-08). JS: [data-panel-open="id"], [data-panel-close]
    Panel: 460px, surface, radius 28, padding 24, gap 16; 24px from the edges.
-   Scrim covers the main area only (Figma: sidebar stays undimmed). */
+   Scrim covers the whole page, sidebar included. */
 .panel-scrim {
-  position: fixed; top: 0; right: 0; bottom: 0; left: var(--sidebar-width); z-index: 60;
+  position: fixed; inset: 0; z-index: 60;
   background: var(--scrim-panel); opacity: 0; visibility: hidden;
   transition: opacity var(--dur) var(--ease), visibility 0s linear var(--dur);
 }
@@ -1074,6 +1083,7 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
   transition: transform var(--dur) var(--ease), visibility 0s linear var(--dur);
 }
 .panel.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+.panel:focus, .panel:focus-visible { outline: none; box-shadow: none; } /* panels opened on load focus the box itself */
 .panel__header { display: flex; align-items: center; gap: 8px; }
 .panel__title { flex: 1; min-width: 0; }
 .panel__filters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1180,6 +1190,7 @@ a.notification:hover .notification__title, a.result-row:hover .result-row__title
 .inset-box--col { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 18px; }
 .inset-box--p16 { padding: 16px; gap: 14px; }
 .inset-box--white { background: var(--color-white); }
+.inset-box--soft { background: color-mix(in srgb, var(--color-white) 34%, transparent); } /* ST-01c summary */
 /* Summary line inside an inset box: label 12 muted, value 14 medium */
 .kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; white-space: nowrap; }
 .kv > :first-child { font-size: 12px; line-height: 16px; color: var(--color-muted); }
@@ -1593,7 +1604,8 @@ a.notification:hover .notification__title, a.result-row:hover .result-row__title
 .store-preview__img { width: 100%; height: 200px; border-radius: var(--radius-lg); object-fit: cover; display: block; }
 .store-preview__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .variant-input { width: 100%; height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; font: inherit; color: inherit; }
-.variant-input:hover { border-color: var(--color-border); }
+.variant-input:hover, .variant-input.is-editing { border-color: var(--color-border); }
+.variant-input[aria-invalid="true"] { border-color: var(--color-red-text); }
 .variant-input:focus { outline: none; border-color: var(--color-ink); background: var(--color-white); }
 
 /* --- Shipping ---------------------------------------------------------------- */
@@ -1753,6 +1765,7 @@ th[aria-sort="ascending"] .th-sort::after { transform: rotate(180deg); }
 .btn--danger-tint { --btn-bg: var(--color-status-error-border); --btn-fg: var(--color-error); --btn-hover: #fdb8b3; } /* Figma CP-10 "Remove card" */
 .btn--warning-tint { --btn-bg: var(--color-status-warning-border); --btn-hover: var(--color-yellow); } /* Figma CP-12 "Track order" */
 .btn--danger { --btn-bg: var(--color-red-text); --btn-fg: var(--color-white); --btn-hover: #a8302a; } /* derived: destructive confirm (Settings dialogs) */
+.btn--red { --btn-bg: var(--color-red); --btn-fg: var(--color-white); --btn-hover: var(--color-red-text); } /* ST-01c Delete product */
 .btn--strong { font-weight: 600; }
 /* Busy / loading state for any control or block (Growth, Brand, Settings) */
 .is-busy, .btn.is-loading { opacity: 0.6; pointer-events: none; transition: opacity var(--dur) var(--ease); }

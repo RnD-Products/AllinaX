@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydrafacial · Bookings · AllinaX</title>
+  <!-- Figma: BK-06b · Service details (view mode of BK-06), 1600 wide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/bookings.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <a class="btn btn--secondary btn--icon-left" href="bk-05-services.html"><span class="icon i-chevron-left-18" aria-hidden="true"></span>All services</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Service duplicated"><span class="icon i-download" aria-hidden="true"></span>Duplicate</button><a class="btn btn--primary" href="bk-06-service.html">Edit service</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab is-active" href="bk-05-services.html" aria-current="page">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split split--460">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Basics">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Basics</h2><p class="card-head__sub">Name and description customers see</p></div></div><dl class="ro-grid"><div class="ro-field"><dt>Service name</dt><dd>Hydrafacial</dd></div><div class="ro-field"><dt>Category</dt><dd>Facials</dd></div></dl><dl class="ro-grid" style="grid-template-columns:1fr"><div class="ro-field"><dt>Description</dt><dd>Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types.</dd></div></dl>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Duration and pricing">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Duration and pricing</h2><p class="card-head__sub">How long it takes and what it costs</p></div></div><dl class="ro-grid ro-grid--3" style="row-gap:18px"><div class="ro-field"><dt>Duration</dt><dd>60 min</dd></div><div class="ro-field"><dt>Buffer after</dt><dd>10 min</dd></div><div class="ro-field"><dt>Price</dt><dd>$150.00</dd></div><div class="ro-field"><dt>Deposit</dt><dd>Fixed amount</dd></div><div class="ro-field"><dt>Deposit amount</dt><dd>$40.00</dd></div><div class="ro-field"><dt>Balance due</dt><dd>At the appointment</dd></div></dl>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Who can perform this">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Who can perform this</h2><p class="card-head__sub">Customers can pick either of them, or “first available”</p></div><span class="badge">2 staff</span></div><div class="ro-list ro-list--staff"><div class="ro-row"><img class="avatar" src="assets/img/avatar-maya.png" alt=""><div class="ro-row__text"><span class="t-body-m-medium">Maya Chen</span><span class="t-body-s c-muted">Owner · Esthetician</span></div><span class="t-body-s c-muted">Uses service price</span></div><div class="ro-row"><span class="avatar avatar--initials avatar--orange">NB</span><div class="ro-row__text"><span class="t-body-m-medium">Nina Brooks</span><span class="t-body-s c-muted">Esthetician</span></div><span class="t-body-s c-muted">Uses service price</span></div></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Booking rules">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking rules</h2><p class="card-head__sub">Control how customers can book this service</p></div></div><dl class="ro-grid"><div class="ro-field"><dt>Minimum notice</dt><dd>4 hours</dd></div><div class="ro-field"><dt>Book up to</dt><dd>60 days ahead</dd></div></dl><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Bookable online</span><span class="t-body-s c-muted">Shows on your booking page and widget</span></div><span class="badge badge--success">On</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Require approval</span><span class="t-body-s c-muted">You confirm each request before it is booked</span></div><span class="badge">Off</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Offer add-ons</span><span class="t-body-s c-muted">Let customers add extras such as LED mask</span></div><span class="badge badge--success">On</span></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-8" aria-label="Booking page preview">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking page preview</h2><p class="card-head__sub">What customers see</p></div></div><div class="service-preview"><div class="row gap-6"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-title-s">Hydrafacial</span><span class="t-body-s c-muted">60 min · with Maya Chen</span></div><span class="t-title-s">$150</span></div><p class="t-body-m c-muted">Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types.</p><div class="row justify-between"><span class="badge badge--warning">$40 deposit</span><button class="btn btn--dark btn--md" type="button" data-toast="This is a preview">Book now</button></div></div>
+          </section>
+          <section class="card card--p24 gap-8" aria-label="Status">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Status</h2></div><span class="badge badge--success">Live</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Show on booking page</span><span class="t-body-s c-muted">Visible to everyone with your link</span></div><span class="badge badge--success">On</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Feature at the top</span><span class="t-body-s c-muted">Pin to the first row</span></div><span class="badge">Off</span></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="This month">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">This month</h2><p class="card-head__sub">Hydrafacial · Nov 2026</p></div></div><div class="ro-tiles ro-tiles--3"><div class="ro-tile"><span class="t-overline">Bookings</span><span class="t-body-m-medium">33</span></div><div class="ro-tile"><span class="t-overline">Revenue</span><span class="t-body-m-medium">$4,950</span></div><div class="ro-tile"><span class="t-overline">Rating</span><span class="t-body-m-medium">4.9</span></div></div>
+          </section>
+          <section class="card card--p24 gap-8" aria-label="Intake questions">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake questions</h2><p class="card-head__sub">Asked when someone books this service</p></div></div><div class="inset-box" style="padding:14px"><span class="icon-circle icon-circle--40" style="width:36px;height:36px"><span class="icon i-check-list-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-body-m-medium">Skin type and allergies</span><span class="t-body-s c-muted">2 questions · required</span></div></div>
+          </section>
+          <section class="card card--p24 gap-6" aria-label="Archive service">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Archive service</h2><p class="card-head__sub">Hides it from booking. Past bookings stay.</p></div></div><button class="btn btn--white btn--icon-left btn--block" type="button" data-toast="Service archived"><span class="icon i-trash" aria-hidden="true"></span>Archive service</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

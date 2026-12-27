@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/customers.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-active="customers">
@@ -33,102 +34,103 @@
       </section>
       <section class="card gap-8" aria-label="All customers" data-select-scope data-bulk-noun="customer">
         <div class="toolbar">
-          <div class="toolbar__chips gap-4" data-filter-group="#customer-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-tag-count="c" data-of="#customer-rows">214</span></button><button class="chip" type="button" data-filter="vip">VIP<span class="chip__count" data-tag-count="vip" data-of="#customer-rows">12</span></button><button class="chip" type="button" data-filter="regular">Regular<span class="chip__count" data-tag-count="regular" data-of="#customer-rows">153</span></button><button class="chip" type="button" data-filter="new">New<span class="chip__count" data-tag-count="new" data-of="#customer-rows">40</span></button><button class="chip" type="button" data-filter="at-risk">At risk<span class="chip__count" data-tag-count="at-risk" data-of="#customer-rows">9</span></button></div>
+          <div class="toolbar__chips gap-4" data-filter-group="#customer-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-tag-count="c" data-of="#customer-rows">214</span></button><button class="chip" type="button" data-filter="high-value">High value<span class="chip__count" data-tag-count="high-value" data-of="#customer-rows">12</span></button><button class="chip" type="button" data-filter="repeat">Repeat<span class="chip__count" data-tag-count="repeat" data-of="#customer-rows">153</span></button><button class="chip" type="button" data-filter="new">New<span class="chip__count" data-tag-count="new" data-of="#customer-rows">40</span></button><button class="chip" type="button" data-filter="at-risk">At risk<span class="chip__count" data-tag-count="at-risk" data-of="#customer-rows">9</span></button></div>
           <div class="toolbar__filters gap-4">
             <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search name, email or phone" aria-label="Search name, email or phone" data-search="#customer-rows"></label>
             <div style="width:190px"><select class="input select" aria-label="Filter by source" data-filter-attr="source" data-target="#customer-rows"><option value="all">All sources</option><option>Booking page</option><option>Online store</option><option>Walk-in</option><option>Referral</option><option>Imported</option><option>Added manually</option></select></div>
             <div style="width:190px"><select class="input select" aria-label="Filter by last visit" data-filter-attr="range" data-target="#customer-rows"><option value="all">Last visit: any time</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="old">Over 30 days ago</option><option value="none">No visits yet</option></select></div>
           </div>
         </div>
+        <p class="segment-rule"><span class="icon i-info-14 icon--14" aria-hidden="true"></span><span>One segment per customer. If more than one fits, the first one wins: <span class="segment-rule__item">At risk = no visit in 60+ days</span><span class="segment-rule__item">High value = spent $2,000 or more</span><span class="segment-rule__item">New = joined in the last 60 days</span><span class="segment-rule__item">Repeat = 2 or more visits</span></span></p>
         <div>
           <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
             <span data-selected-count data-format="{n} selected">0 selected</span>
             <span class="bulk-bar__divider" aria-hidden="true"></span>
-            <button class="btn btn--primary btn--sm" type="button" data-bulk-action="VIP" data-bulk-variant="info" data-bulk-tag="vip" data-bulk-tag-swap="vip regular new at-risk" data-bulk-toast="{n} moved to VIP">Add to VIP</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do data-bulk-toast="Message drafted to {n}" data-bulk-dialog="message-dialog">Message</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do data-bulk-toast="{n} exported to customers.csv">Export</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do="remove" data-bulk-toast="{n} deleted">Delete</button>
+            <button class="btn btn--primary btn--sm" type="button" data-bulk-action="High value" data-bulk-variant="info" data-bulk-tag="high-value" data-bulk-tag-swap="high-value repeat new at-risk" data-bulk-toast="{n} moved to High value">Add to High value</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do data-bulk-toast="Message drafted to {n}" data-bulk-dialog="message-dialog">Message</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do="export" data-bulk-file="customers.csv" data-bulk-toast="{n} exported to customers.csv">Export</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do="remove" data-bulk-toast="{n} deleted">Delete</button>
             <span class="bulk-bar__spacer"></span>
             <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
           </div>
           <table class="table table--roomy table--spaced table--customers" data-sort-table="#customer-rows">
             <colgroup><col style="width:52px"><col style="width:170px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
-            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all customers"></th><th><button class="th-sort" type="button" data-sort="id" data-sort-type="text">ID</button></th><th><button class="th-sort" type="button" data-sort="name" data-sort-type="text">Customer</button></th><th><button class="th-sort" type="button" data-sort="visit" data-sort-type="text">Last visit</button></th><th>Segment</th><th>Marketing</th><th><button class="th-sort" type="button" data-sort="spend" data-sort-type="num">Spend</button></th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all customers"></th><th><button class="th-sort" type="button" data-sort="id" data-sort-type="text">ID</button></th><th><button class="th-sort" type="button" data-sort="name" data-sort-type="text">Customer</button></th><th><button class="th-sort" type="button" data-sort="visit" data-sort-type="text">Last visit</button></th><th>Segment</th><th>Type</th><th><button class="th-sort" type="button" data-sort="spend" data-sort-type="num">Spend</button></th><th><span class="visually-hidden">Actions</span></th></tr></thead>
             <tbody id="customer-rows">
-            <tr id="row-cu-1042" data-row data-tags="c vip" data-source="Booking page" data-range="7d 30d" data-id="CU-1042" data-name="Tomás Ruiz" data-first="Tomás" data-last="Ruiz" data-email="tomas.ruiz@mail.com" data-phone="+1 512 555 0142" data-birthday="3 Feb" data-sort-id="CU-1042" data-sort-name="Tomás Ruiz" data-sort-visit="2026-11-25" data-sort-spend="2480" data-subscribed="yes">
+            <tr id="row-cu-1042" data-row data-tags="c high-value" data-source="Booking page" data-range="7d|30d" data-id="CU-1042" data-name="Tomás Ruiz" data-first="Tomás" data-last="Ruiz" data-email="tomas.ruiz@mail.com" data-phone="+1 512 555 0142" data-birthday="3 Feb" data-sort-id="CU-1042" data-sort-name="Tomás Ruiz" data-sort-visit="2026-11-25" data-sort-spend="2480" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Tomás Ruiz"></td>
               <td><span class="t-medium">CU-1042</span><span class="table__sub">Since Mar 2024</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--lilac" data-avatar>TR</span><div><span data-cell="name">Tomás Ruiz</span><span class="table__sub" data-cell="email">tomas.ruiz@mail.com</span></div></a></td>
               <td><span class="t-medium">Wed 25 Nov</span><span class="table__sub">14 bookings · 3 orders</span></td>
-              <td><span class="badge badge--info" data-status>VIP</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--info" data-status>High value</span></td>
+              <td><span class="badge badge--success" data-type>Both</span></td>
               <td class="t-medium">$2,480.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Tomás Ruiz"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1041" data-row data-tags="c regular" data-source="Online store" data-range="7d 30d" data-id="CU-1041" data-name="Hana Sato" data-first="Hana" data-last="Sato" data-email="hana.sato@mail.com" data-phone="+1 512 555 0117" data-birthday="22 Jun" data-sort-id="CU-1041" data-sort-name="Hana Sato" data-sort-visit="2026-11-24" data-sort-spend="1190" data-subscribed="yes">
+            <tr id="row-cu-1041" data-row data-tags="c repeat" data-source="Online store" data-range="7d|30d" data-id="CU-1041" data-name="Hana Sato" data-first="Hana" data-last="Sato" data-email="hana.sato@mail.com" data-phone="+1 512 555 0117" data-birthday="22 Jun" data-sort-id="CU-1041" data-sort-name="Hana Sato" data-sort-visit="2026-11-24" data-sort-spend="1190" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Hana Sato"></td>
               <td><span class="t-medium">CU-1041</span><span class="table__sub">Since Jun 2024</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/customers/hana.jpg" alt="" data-avatar><div><span data-cell="name">Hana Sato</span><span class="table__sub" data-cell="email">hana.sato@mail.com</span></div></a></td>
               <td><span class="t-medium">Tue 24 Nov</span><span class="table__sub">9 bookings · 5 orders</span></td>
-              <td><span class="badge badge--neutral" data-status>Regular</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--neutral" data-status>Repeat</span></td>
+              <td><span class="badge badge--success" data-type>Both</span></td>
               <td class="t-medium">$1,190.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Hana Sato"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1040" data-row data-tags="c new" data-source="Booking page" data-range="7d 30d" data-id="CU-1040" data-name="Priya Nair" data-first="Priya" data-last="Nair" data-email="priya.nair@mail.com" data-phone="+1 512 555 0163" data-birthday="" data-sort-id="CU-1040" data-sort-name="Priya Nair" data-sort-visit="2026-11-23" data-sort-spend="85" data-subscribed="yes">
+            <tr id="row-cu-1040" data-row data-tags="c new" data-source="Booking page" data-range="7d|30d" data-id="CU-1040" data-name="Priya Nair" data-first="Priya" data-last="Nair" data-email="priya.nair@mail.com" data-phone="+1 512 555 0163" data-birthday="" data-sort-id="CU-1040" data-sort-name="Priya Nair" data-sort-visit="2026-11-23" data-sort-spend="85" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Priya Nair"></td>
               <td><span class="t-medium">CU-1040</span><span class="table__sub">Since Nov 2026</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/customers/priya.jpg" alt="" data-avatar><div><span data-cell="name">Priya Nair</span><span class="table__sub" data-cell="email">priya.nair@mail.com</span></div></a></td>
               <td><span class="t-medium">Mon 23 Nov</span><span class="table__sub">1 booking</span></td>
               <td><span class="badge badge--success" data-status>New</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--attention" data-type>Booked</span></td>
               <td class="t-medium">$85.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Priya Nair"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1039" data-row data-tags="c vip" data-source="Booking page" data-range="7d 30d" data-id="CU-1039" data-name="Daniel Okafor" data-first="Daniel" data-last="Okafor" data-email="daniel.okafor@mail.com" data-phone="+1 512 555 0184" data-birthday="14 Aug" data-sort-id="CU-1039" data-sort-name="Daniel Okafor" data-sort-visit="2026-11-21" data-sort-spend="3640" data-subscribed="no" data-notes="Prefers morning appointments. Use unscented products only — sensitive to lavender.">
+            <tr id="row-cu-1039" data-row data-tags="c high-value" data-source="Booking page" data-range="7d|30d" data-id="CU-1039" data-photo="assets/img/customers/daniel.jpg" data-name="Daniel Okafor" data-first="Daniel" data-last="Okafor" data-email="daniel.okafor@mail.com" data-phone="+1 512 555 0184" data-birthday="14 Aug" data-sort-id="CU-1039" data-sort-name="Daniel Okafor" data-sort-visit="2026-11-21" data-sort-spend="3640" data-subscribed="yes" data-notes="Prefers morning appointments. Use unscented products only — sensitive to lavender.">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Daniel Okafor"></td>
               <td><span class="t-medium">CU-1039</span><span class="table__sub">Since Jan 2025</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--lilac" data-avatar>DO</span><div><span data-cell="name">Daniel Okafor</span><span class="table__sub" data-cell="email">daniel.okafor@mail.com</span></div></a></td>
               <td><span class="t-medium">Sat 21 Nov</span><span class="table__sub">21 bookings · 2 orders</span></td>
-              <td><span class="badge badge--info" data-status>VIP</span></td>
-              <td><span class="badge badge--neutral" data-mkt>Unsubscribed</span></td>
+              <td><span class="badge badge--info" data-status>High value</span></td>
+              <td><span class="badge badge--success" data-type>Both</span></td>
               <td class="t-medium">$3,640.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Daniel Okafor"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1038" data-row data-tags="c regular" data-source="Referral" data-range="7d 30d" data-id="CU-1038" data-name="Amina Rahman" data-first="Amina" data-last="Rahman" data-email="amina.r@mail.com" data-phone="+1 512 555 0129" data-birthday="9 Mar" data-sort-id="CU-1038" data-sort-name="Amina Rahman" data-sort-visit="2026-11-19" data-sort-spend="720" data-subscribed="yes">
+            <tr id="row-cu-1038" data-row data-tags="c repeat" data-source="Referral" data-range="7d|30d" data-id="CU-1038" data-name="Amina Rahman" data-first="Amina" data-last="Rahman" data-email="amina.r@mail.com" data-phone="+1 512 555 0129" data-birthday="9 Mar" data-sort-id="CU-1038" data-sort-name="Amina Rahman" data-sort-visit="2026-11-19" data-sort-spend="720" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Amina Rahman"></td>
               <td><span class="t-medium">CU-1038</span><span class="table__sub">Since Aug 2025</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><img class="avatar" src="assets/img/customers/amina.jpg" alt="" data-avatar><div><span data-cell="name">Amina Rahman</span><span class="table__sub" data-cell="email">amina.r@mail.com</span></div></a></td>
               <td><span class="t-medium">Thu 19 Nov</span><span class="table__sub">6 bookings</span></td>
-              <td><span class="badge badge--neutral" data-status>Regular</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--neutral" data-status>Repeat</span></td>
+              <td><span class="badge badge--attention" data-type>Booked</span></td>
               <td class="t-medium">$720.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Amina Rahman"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1037" data-row data-tags="c new" data-source="Online store" data-range="7d 30d" data-id="CU-1037" data-name="Sofia Lindqvist" data-first="Sofia" data-last="Lindqvist" data-email="sofia.l@mail.com" data-phone="+1 512 555 0108" data-birthday="" data-sort-id="CU-1037" data-sort-name="Sofia Lindqvist" data-sort-visit="2026-11-18" data-sort-spend="210" data-subscribed="yes">
+            <tr id="row-cu-1037" data-row data-tags="c new" data-source="Online store" data-range="7d|30d" data-id="CU-1037" data-name="Sofia Lindqvist" data-first="Sofia" data-last="Lindqvist" data-email="sofia.l@mail.com" data-phone="+1 512 555 0108" data-birthday="" data-sort-id="CU-1037" data-sort-name="Sofia Lindqvist" data-sort-visit="2026-11-18" data-sort-spend="210" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Sofia Lindqvist"></td>
               <td><span class="t-medium">CU-1037</span><span class="table__sub">Since Oct 2026</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--crop" data-avatar><img src="assets/img/customers/sofia.jpg" alt="" style="width:128.94%;height:122.8%;left:-20.67%;top:-11.94%"></span><div><span data-cell="name">Sofia Lindqvist</span><span class="table__sub" data-cell="email">sofia.l@mail.com</span></div></a></td>
               <td><span class="t-medium">Wed 18 Nov</span><span class="table__sub">2 bookings · 1 order</span></td>
               <td><span class="badge badge--success" data-status>New</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--success" data-type>Both</span></td>
               <td class="t-medium">$210.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Sofia Lindqvist"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1036" data-row data-tags="c at-risk" data-source="Walk-in" data-range="old" data-id="CU-1036" data-name="Marcus Bell" data-first="Marcus" data-last="Bell" data-email="marcus.bell@mail.com" data-phone="+1 512 555 0151" data-birthday="27 Nov" data-sort-id="CU-1036" data-sort-name="Marcus Bell" data-sort-visit="2026-10-02" data-sort-spend="640" data-subscribed="yes">
+            <tr id="row-cu-1036" data-row data-tags="c at-risk" data-source="Walk-in" data-range="old" data-id="CU-1036" data-name="Marcus Bell" data-first="Marcus" data-last="Bell" data-email="marcus.bell@mail.com" data-phone="+1 512 555 0151" data-birthday="27 Nov" data-sort-id="CU-1036" data-sort-name="Marcus Bell" data-sort-visit="2026-09-04" data-sort-spend="640" data-subscribed="yes">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Marcus Bell"></td>
               <td><span class="t-medium">CU-1036</span><span class="table__sub">Since Feb 2025</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--initials avatar--green" data-avatar>MB</span><div><span data-cell="name">Marcus Bell</span><span class="table__sub" data-cell="email">marcus.bell@mail.com</span></div></a></td>
-              <td><span class="t-medium">Fri 2 Oct</span><span class="table__sub">5 bookings</span></td>
+              <td><span class="t-medium">Fri 4 Sep</span><span class="table__sub">5 bookings</span></td>
               <td><span class="badge badge--danger" data-status>At risk</span></td>
-              <td><span class="badge badge--success" data-mkt>Subscribed</span></td>
+              <td><span class="badge badge--attention" data-type>Booked</span></td>
               <td class="t-medium">$640.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Marcus Bell"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
-            <tr id="row-cu-1035" data-row data-tags="c at-risk" data-source="Imported" data-range="old" data-id="CU-1035" data-name="Lucas Meyer" data-first="Lucas" data-last="Meyer" data-email="lucas.m@mail.com" data-phone="+1 512 555 0196" data-birthday="" data-sort-id="CU-1035" data-sort-name="Lucas Meyer" data-sort-visit="2026-09-28" data-sort-spend="380" data-subscribed="no">
+            <tr id="row-cu-1035" data-row data-tags="c at-risk" data-source="Imported" data-range="old" data-id="CU-1035" data-name="Lucas Meyer" data-first="Lucas" data-last="Meyer" data-email="lucas.m@mail.com" data-phone="+1 512 555 0196" data-birthday="" data-sort-id="CU-1035" data-sort-name="Lucas Meyer" data-sort-visit="2026-08-31" data-sort-spend="380" data-subscribed="no">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select Lucas Meyer"></td>
               <td><span class="t-medium">CU-1035</span><span class="table__sub">Since Apr 2025</span></td>
               <td><a class="cell-customer" href="cu-02-customer.html"><span class="avatar avatar--crop" data-avatar><img src="assets/img/customers/lucas.jpg" alt="" style="width:149.98%;height:100%;left:-10.48%;top:0"></span><div><span data-cell="name">Lucas Meyer</span><span class="table__sub" data-cell="email">lucas.m@mail.com</span></div></a></td>
-              <td><span class="t-medium">Mon 28 Sep</span><span class="table__sub">3 orders</span></td>
+              <td><span class="t-medium">Mon 31 Aug</span><span class="table__sub">3 orders</span></td>
               <td><span class="badge badge--danger" data-status>At risk</span></td>
-              <td><span class="badge badge--neutral" data-mkt>Unsubscribed</span></td>
+              <td><span class="badge badge--warning" data-type>Purchased</span></td>
               <td class="t-medium">$380.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for Lucas Meyer"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="cu-02-customer.html">View profile</a><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="customer-dialog">Edit details</button><button class="dropdown__item" role="menuitem" type="button" data-row-dialog="message-dialog">Send message</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item c-red" role="menuitem" type="button" data-row-delete="{name} deleted">Delete customer</button></div></div></td>
             </tr>
@@ -137,15 +139,15 @@
           </table>
         </div>
         <div class="pagination">
-          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#customer-rows">8</span> of <span data-tag-count="c" data-of="#customer-rows">214</span></span>
+          <span class="t-body-s c-muted">Showing <span data-shown-from="#customer-rows">1</span> – <span data-shown-count="#customer-rows">8</span> of <span data-tag-count="c" data-of="#customer-rows">214</span></span>
           <div class="pagination__pages" data-chip-group>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
-            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
-            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 27 loads from the server">27</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
+            <button class="btn btn--white btn--md" type="button" data-toast="You are on the first page">Previous</button>
+            <button class="btn btn--white btn--md is-current" type="button" aria-current="page">1</button>
+            <button class="btn btn--white btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
+            <button class="btn btn--white btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
+            <span class="btn btn--white btn--md" aria-hidden="true">…</span>
+            <button class="btn btn--white btn--md" type="button" data-toast="Page 27 loads from the server">27</button>
+            <button class="btn btn--white btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
           </div>
         </div>
       </section>
@@ -155,7 +157,7 @@
 <dialog class="dialog" id="customer-dialog" aria-labelledby="customer-title" data-state-open="edit add" data-default-row="#row-cu-1039" data-customer-dialog>
   <form class="stack dialog__form" data-validate data-customer-form>
     <div class="dialog__head">
-      <span class="dialog__icon dialog__icon--lilac"><span class="icon i-user-26 icon--26" aria-hidden="true"></span></span>
+      <img class="avatar avatar--56" src="assets/img/customers/daniel.jpg" alt="" data-customer-photo hidden><span class="dialog__icon dialog__icon--lilac" data-customer-icon><span class="icon i-user-26 icon--26" aria-hidden="true"></span></span>
       <div class="dialog__text">
         <h2 class="t-title-m" id="customer-title" data-mode-text="Edit customer|Add customer">Edit customer</h2>
         <p class="dialog__desc"><span data-mode-only="edit">Update <span data-fill="first">Daniel</span>’s details. Changes show up on their profile, bookings and invoices.</span><span data-mode-only="add" hidden>Add their details. They can book, buy and get invoices right away.</span></p>
@@ -215,5 +217,6 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/customers.js" defer></script>
 </body>
 </html>

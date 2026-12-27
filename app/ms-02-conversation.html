@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversation · Messages · AllinaX</title>
+  <!-- Figma: MS-02 · Conversation · Reply (1197:82047), 1600x900. Conversations are drawn by js/messages.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/messages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="messages" data-conversation="sofia">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main main--fill main--msgs" id="main">
+    <h1 class="visually-hidden">Messages</h1>
+    <div class="cpm-banner"><span class="icon i-info c-lilac" aria-hidden="true"></span><p>Customers see that you usually reply within a day. Fast replies help keep that promise. <a class="cpm-banner__link" href="se-06-notifications.html">Notification settings</a></p></div>
+    <div class="cpm" data-ms>
+      <section class="cpm-list" aria-label="Conversations">
+        <div class="cpm-list__head">
+          <div class="cpm-tabs" role="group" aria-label="Conversation type">
+            <button class="cpm-tab" type="button" aria-pressed="true" data-ms-tab="all">All</button>
+            <button class="cpm-tab" type="button" aria-pressed="false" data-ms-tab="order">Orders</button>
+            <button class="cpm-tab" type="button" aria-pressed="false" data-ms-tab="booking">Bookings</button>
+          </div>
+          <div class="cpm-list__actions">
+            <button class="cpm-ibtn cpm-ibtn--32" type="button" aria-label="Search conversations" data-tooltip="Search conversations" aria-expanded="false" data-ms-search-toggle><span class="icon icon--20 i-search-20" aria-hidden="true"></span></button>
+            <button class="cpm-ibtn cpm-ibtn--32" type="button" aria-label="New message" data-tooltip="New message" data-dialog-open="ms-new"><span class="icon icon--20 i-message-20" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <label class="input cpm-search" data-ms-search hidden><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"></label>
+        <div class="cpm-list__body">
+          <div class="cpm-chips" role="group" aria-label="Filter by status">
+            <button class="chip cpm-chip" type="button" aria-pressed="true" data-ms-filter="all">All<span class="chip__count">6</span></button>
+            <button class="chip cpm-chip" type="button" aria-pressed="false" data-ms-filter="unread">Unread<span class="chip__count">1</span></button>
+            <button class="chip cpm-chip" type="button" aria-pressed="false" data-ms-filter="closed">Closed<span class="chip__count">3</span></button>
+          </div>
+          <div class="cpm-rows" data-ms-rows></div>
+        </div>
+      </section>
+
+      <section class="cpm-empty" data-ms-empty>
+        <span class="cpm-empty__icon"><span class="icon icon--24 i-message-24" aria-hidden="true"></span></span>
+        <div class="cpm-empty__text"><h2 class="t-title-m">No conversation selected</h2><p class="t-body-m c-body">Choose a conversation to read and reply, or start a new one with any customer.</p></div>
+      </section>
+
+      <section class="cpm-thread" data-ms-thread aria-label="Conversation" hidden>
+        <header class="cpm-thread__head">
+          <a class="cpm-ibtn" href="ms-01-messages.html" aria-label="Back to messages" data-ms-back><span class="icon icon--20 i-chevron-left-20" aria-hidden="true"></span></a>
+          <span data-ms-avatar></span>
+          <div class="cpm-thread__who"><h2 class="t-title-s" data-ms-name></h2><p class="t-body-s c-muted" data-ms-sub></p></div>
+          <span data-ms-state></span>
+          <div class="cpm-thread__actions">
+            <span data-ms-linked-btn></span>
+            <button class="cpm-ibtn" type="button" data-ms-close-toggle></button>
+            <button class="cpm-ibtn" type="button" aria-label="Search in conversation" data-tooltip="Search in conversation" aria-expanded="false" data-ms-find-toggle><span class="icon icon--20 i-search-20" aria-hidden="true"></span></button>
+            <div class="dropdown" data-dropdown><button class="cpm-ibtn" type="button" aria-label="More" data-tooltip="More" data-dropdown-trigger><span class="icon icon--20 i-more-20" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu" data-ms-menu="more"></div></div>
+          </div>
+        </header>
+        <div class="cpm-find" data-ms-find hidden><label class="input cpm-search"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search in conversation" aria-label="Search in conversation" autocomplete="off"></label><span class="t-body-s c-muted" role="status" data-ms-find-count></span><button class="btn btn--surface btn--sm" type="button" data-ms-find-close>Done</button></div>
+        <div class="cpm-thread__body" data-ms-body tabindex="0" aria-label="Messages in this conversation"></div>
+        <form class="cpm-composer" data-ms-composer novalidate>
+          <div class="cpm-composer__box">
+            <div class="cpm-attach" data-ms-attached hidden></div>
+            <textarea class="cpm-composer__input" rows="1" data-ms-input></textarea>
+            <div class="cpm-composer__bar">
+              <div class="cpm-composer__tools">
+                <button class="cpm-ibtn" type="button" aria-label="Help me write" data-tooltip="Help me write" data-ms-write><span class="icon icon--20 i-sparkles-20 icon--flip-y" aria-hidden="true"></span></button>
+                <button class="cpm-ibtn" type="button" aria-label="Attach a file" data-tooltip="Attach a file" data-ms-file><span class="icon icon--20 i-link-20" aria-hidden="true"></span></button>
+                <div class="dropdown" data-dropdown><button class="cpm-ibtn" type="button" aria-label="Share an order" data-tooltip="Share an order" data-dropdown-trigger><span class="icon icon--20 i-package-20 icon--flip-y" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left dropdown__menu--up" role="menu" data-ms-menu="order"></div></div>
+                <div class="dropdown" data-dropdown><button class="cpm-ibtn" type="button" aria-label="Share a booking" data-tooltip="Share a booking" data-dropdown-trigger><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left dropdown__menu--up" role="menu" data-ms-menu="booking"></div></div>
+              </div>
+              <button class="btn btn--primary cpm-send" type="submit">Send<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <input type="file" multiple hidden data-ms-file-input aria-label="Attach a file">
+        </form>
+      </section>
+
+      <aside class="cpm-details" data-ms-details aria-label="Customer details" hidden></aside>
+    </div>
+  </main>
+</div>
+
+<dialog class="dialog" id="ms-new" aria-labelledby="ms-new-title">
+  <div class="dialog__text"><h2 class="t-title-m" id="ms-new-title">New message</h2><p class="dialog__desc">Pick a customer to write to.</p></div>
+  <label class="input"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search customers" aria-label="Search customers" autocomplete="off" data-ms-pick-search autofocus></label>
+  <div class="ms-pick" data-ms-pick></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button></div>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/messages.js" defer></script>
+</body>
+</html>

@@ -275,7 +275,7 @@ def build_post(p, i):
   </div>
 </article>
 
-<section class="sec" style="padding-top:clamp(40px,5vw,72px)">
+<section class="sec bd-more">
   <div class="wrap">
     <div class="sec-head"><div><span class="idx" data-reveal>Keep reading</span><h2 class="h2" data-reveal style="--d:80ms;margin-top:18px">More from <span class="serif">the blog.</span></h2></div>
       <a class="btn btn-paper" href="blog.html" data-reveal style="--d:160ms">All posts {ARROW}</a></div>

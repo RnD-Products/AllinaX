@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · Daily · AllinaX</title>
-  <!-- Figma: HM-01 · Home · Daily (536:100145), 1600x1488 -->
+  <!-- Figma: HM-01 · Home · Daily (1088:118000), 1600x1488 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/home.css">
   <style>
     /* Page-specific layout: column ratios taken from the 1312px Figma content width */
     .hm-row-today   { grid-template-columns: 560fr 340fr 380fr; height: 380px; }
-    .hm-row-revenue { grid-template-columns: 928fr 368fr; height: 400px; }
-    .hm-row-bottom  { grid-template-columns: 500fr 380fr 400fr; height: 544px; }
+    .hm-row-revenue { grid-template-columns: 916fr 380fr; height: 400px; }
+    .hm-row-bottom  { grid-template-columns: 500fr 400fr 380fr; height: 544px; }
     .hm-revenue-today .bars { flex: 1 1 0; }
     .hm-health { align-items: center; }
     .hm-health .card__header, .hm-health .hm-health__stats { width: 100%; }
@@ -34,6 +35,9 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Welcome to your Dashboard</h1>
       <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-panel-open="ask-ai" aria-expanded="false">
+          <span class="icon i-sparkles icon--flip-y" aria-hidden="true"></span>Ask AI
+        </button>
         <a class="btn btn--secondary btn--icon-left" href="mn-05-invoice.html">
           <span class="icon i-file-text" aria-hidden="true"></span>Create invoice
         </a>
@@ -166,7 +170,7 @@
             </div>
           </div>
           <div class="stack gap-2">
-            <p class="row items-end gap-5"><span class="t-num-2xl">8</span><span class="t-body-l c-muted" style="padding:10px 0">bookings</span></p>
+            <p class="row items-end gap-6"><span class="t-num-2xl">8</span><span class="t-body-l c-muted" style="padding:10px 0">bookings</span></p>
             <p class="t-body-s c-muted">2 more than yesterday · 88% filled</p>
           </div>
           <div class="stack gap-6 justify-center flex-1" role="img" aria-label="Capacity filled: morning 39%, midday 52%, afternoon 75%">
@@ -310,7 +314,7 @@
           </div>
           <div class="card__footer">
             <p class="t-body-s c-muted">3 more bookings later today</p>
-            <a class="btn btn--secondary" href="bk-02-bookings.html">View all bookings</a>
+            <a class="link t-body-m-medium" href="bk-02-bookings.html">View all bookings</a>
           </div>
         </article>
 
@@ -351,7 +355,7 @@
                 </a>
               </div>
             </div>
-            <a class="btn btn--secondary" style="align-self:flex-start" href="gr-01-seo.html">Explore All</a>
+            <a class="link t-body-m-medium" style="align-self:flex-start" href="gr-01-seo.html">Explore All</a>
           </div>
         </article>
 
@@ -381,7 +385,7 @@
                 </a>
                 <p class="t-body-s c-muted">Updated 2 days ago · 1,284 visits this month</p>
                 <div class="link-row">
-                  <span class="icon icon--14 i-link-14 c-ink" aria-hidden="true"></span>
+                  <span class="icon icon--14 i-link-14 c-muted" aria-hidden="true"></span>
                   <span class="link-row__text">bloomstudio.site</span>
                   <button class="btn btn--secondary btn--sm" type="button" data-copy="https://bloomstudio.site">Copy</button>
                 </div>
@@ -403,7 +407,7 @@
               </div>
             </div>
             <div class="row gap-4">
-              <a class="btn btn--primary btn--md" href="st-08-discount.html">Create offer</a>
+              <button class="btn btn--primary btn--md" type="button" data-dialog-open="ai-offer" data-ai-insight-cta>Create offer</button>
               <button class="btn btn--secondary btn--md" type="button" data-dismiss="Insight dismissed">Dismiss</button>
             </div>
           </article>
@@ -413,6 +417,7 @@
   </main>
 </div>
 <script src="js/shell.js"></script>
+<script src="js/home.js"></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

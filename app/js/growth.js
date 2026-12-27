@@ -189,12 +189,13 @@
         if (has(k)) { skipped++; return; }
         var s = $$("[data-suggestion]", sugList).filter(function (r) { return r.getAttribute("data-suggestion").toLowerCase() === k.toLowerCase(); })[0];
         if (s) s.hidden = true;
-        added.push({ row: addRow(k, s && s.getAttribute("data-volume")), sug: s });
+        var row = addRow(k, s && s.getAttribute("data-volume")); row.setAttribute("data-page", $("#kw-page", form).value);
+        added.push({ row: row, sug: s });
       });
       syncSugEmpty();
       setCount(+countEl.textContent + added.length);
       App.closeDialog(form.closest("dialog"));
-      var msg = added.length ? added.length + (added.length === 1 ? " keyword" : " keywords") + " added" : "No new keywords";
+      var msg = added.length ? added.length + (added.length === 1 ? " keyword" : " keywords") + " added to " + $("#kw-page", form).value : "No new keywords";
       if (skipped) msg += ". " + skipped + (skipped === 1 ? " was" : " were") + " already tracked";
       toast(msg + ".", added.length ? { action: "Undo", onAction: function () {
         added.forEach(function (a) { a.row.remove(); if (a.sug) a.sug.hidden = false; }); syncSugEmpty(); setCount(+countEl.textContent - added.length);

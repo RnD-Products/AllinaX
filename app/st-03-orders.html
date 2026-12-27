@@ -38,7 +38,7 @@
       </section>
       <section class="card card--bordered gap-8" aria-label="All orders" data-select-scope data-bulk-noun="order">
         <div class="toolbar">
-          <div class="toolbar__chips gap-4" data-filter-group="#order-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">126</span></button><button class="chip" type="button" data-filter="unfulfilled">Unfulfilled<span class="chip__count">7</span></button><button class="chip" type="button" data-filter="unpaid">Unpaid<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="shipped">Shipped<span class="chip__count">9</span></button><button class="chip" type="button" data-filter="delivered">Delivered<span class="chip__count">104</span></button></div>
+          <div class="toolbar__chips gap-4" data-filter-group="#order-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">126</span></button><button class="chip" type="button" data-filter="notshipped">Not shipped<span class="chip__count">7</span></button><button class="chip" type="button" data-filter="unpaid">Unpaid<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="shipped">Shipped<span class="chip__count">9</span></button><button class="chip" type="button" data-filter="delivered">Delivered<span class="chip__count">104</span></button></div>
           <div class="toolbar__filters gap-4">
             <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search order or customer" aria-label="Search order or customer" data-search="#order-rows"></label>
             <div style="width:190px"><select class="input select" aria-label="Filter by channel" data-filter-attr="channel" data-target="#order-rows"><option value="all">All channels</option><option>Online store</option><option>Booking checkout</option><option>Local pickup</option></select></div><div style="width:190px"><select class="input select" aria-label="Date range"><option>1 – 30 Nov 2026</option><option>1 – 31 Oct 2026</option><option>1 – 31 Dec 2026</option></select></div>
@@ -56,13 +56,13 @@
             <colgroup><col style="width:52px"><col style="width:170px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
             <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all orders"></th><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Fulfilment</th><th>Total</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
             <tbody id="order-rows">
-            <tr data-row data-tags="unfulfilled" data-channel="Online store">
+            <tr data-row data-tags="notshipped" data-channel="Online store">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select order #1042"></td>
               <td><a class="t-medium" href="st-04-order.html" style="color:inherit">#1042</a><span class="table__sub">Wed 25 Nov · 10:42</span></td>
               <td><a class="cell-person" href="st-04-order.html"><span class="avatar avatar--initials avatar--40 avatar--yellow">DO</span><div><span class="t-medium">Daniel Okafor</span><span class="table__sub">daniel.okafor@mail.com</span></div></a></td>
               <td class="t-medium">2 items<span class="table__sub">Hydra glow serum +1</span></td>
               <td><span class="badge badge--success">Paid</span></td>
-              <td><span class="badge badge--attention" data-status>Unfulfilled</span></td>
+              <td><span class="badge badge--attention" data-status>Not shipped</span></td>
               <td class="t-medium">$82.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for order #1042"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-04-order.html">View order</a><a class="dropdown__item" role="menuitem" href="st-04c-tracking.html">Add tracking</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Label for order #1042 downloaded">Print label</button><div class="dropdown__divider" role="separator"></div><a class="dropdown__item" role="menuitem" href="st-04b-refund.html">Refund</a></div></div></td>
             </tr>
@@ -86,13 +86,13 @@
               <td class="t-medium">$127.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for order #1040"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-04-order.html">View order</a><a class="dropdown__item" role="menuitem" href="st-04c-tracking.html">Add tracking</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Label for order #1040 downloaded">Print label</button><div class="dropdown__divider" role="separator"></div><a class="dropdown__item" role="menuitem" href="st-04b-refund.html">Refund</a></div></div></td>
             </tr>
-            <tr data-row data-tags="unfulfilled unpaid" data-channel="Booking checkout">
+            <tr data-row data-tags="notshipped unpaid" data-channel="Booking checkout">
               <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select order #1039"></td>
               <td><a class="t-medium" href="st-04-order.html" style="color:inherit">#1039</a><span class="table__sub">Tue 24 Nov · 16:02</span></td>
               <td><a class="cell-person" href="st-04-order.html"><span class="avatar avatar--initials avatar--40 avatar--orange">AR</span><div><span class="t-medium">Aisha Rahman</span><span class="table__sub">aisha.rahman@mail.com</span></div></a></td>
               <td class="t-medium">1 item<span class="table__sub">Brow lamination kit</span></td>
               <td><span class="badge badge--warning">Unpaid</span></td>
-              <td><span class="badge badge--attention" data-status>Unfulfilled</span></td>
+              <td><span class="badge badge--attention" data-status>Not shipped</span></td>
               <td class="t-medium">$58.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for order #1039"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-04-order.html">View order</a><a class="dropdown__item" role="menuitem" href="st-04c-tracking.html">Add tracking</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Label for order #1039 downloaded">Print label</button><div class="dropdown__divider" role="separator"></div><a class="dropdown__item" role="menuitem" href="st-04b-refund.html">Refund</a></div></div></td>
             </tr>
@@ -123,7 +123,7 @@
               <td class="t-medium">1 item<span class="table__sub">Gentle foaming cleanser</span></td>
               <td><span class="badge badge--neutral">Refunded</span></td>
               <td><span class="badge badge--danger" data-status>Returned</span></td>
-              <td class="t-medium">$29.00</td>
+              <td class="t-medium">−$29.00</td>
               <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for order #1036"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="st-04-order.html">View order</a><a class="dropdown__item" role="menuitem" href="st-04c-tracking.html">Add tracking</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Label for order #1036 downloaded">Print label</button><div class="dropdown__divider" role="separator"></div><a class="dropdown__item" role="menuitem" href="st-04b-refund.html">Refund</a></div></div></td>
             </tr>
             <tr data-row data-tags="delivered" data-channel="Online store">

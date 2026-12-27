@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verify code · AllinaX</title>
-  <!-- Figma: AU-03 · Verify code (536:100939), 1600x900. Auth layout: see css/app.css section 9 -->
+  <!-- Figma: AU-03 · Verify code (Login & Signup Flow 1088:100477), 1600x900. Auth layout: see css/app.css section 9 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,12 +16,12 @@
 <div class="auth">
   <main class="auth__form">
     <a href="au-01-sign-in.html" aria-label="AllinaX"><img class="auth__logo" src="assets/img/logo-mark.svg" alt="AllinaX"></a>
-    <form class="auth__card auth__card--gap-20 auth__card--center" data-validate data-success="hm-01-home.html" id="verify-form">
+    <form class="auth__card auth__card--center" data-validate data-success="hm-01-home.html" id="verify-form">
       <div class="auth__heading">
         <h1 class="t-title-l">Check your messages</h1>
         <p class="t-body-m" id="verify-desc">Enter the 6-digit code we sent to +1 512 555 0184.</p>
       </div>
-      <div class="row gap-4" data-chip-group role="group" aria-label="Verification method" id="methods">
+      <div class="row gap-4" data-chip-group role="group" aria-label="Verification method" id="methods" hidden>
         <button class="chip chip--white" type="button" aria-pressed="true" data-method="sms">Text message</button>
         <button class="chip chip--white" type="button" aria-pressed="false" data-method="app">Authenticator</button>
         <button class="chip chip--white" type="button" aria-pressed="false" data-method="email">Email</button>
@@ -37,22 +37,21 @@
         </div>
         <p class="form-error" data-code-error hidden>Enter all 6 digits of the code.</p>
       </div>
+      <div class="stack gap-9 w-full">
       <button class="btn btn--primary btn--block btn--icon-left" type="submit"><span class="icon i-check" aria-hidden="true"></span>Verify and continue</button>
       <p class="auth__footer" data-countdown-scope>
         <span data-countdown-wrap>Didn’t get a code? Resend in <span data-countdown="42">0:42</span> ·</span>
         <span data-countdown-done hidden>Didn’t get a code?<button class="link" type="button" data-countdown-restart>Resend code</button>·</span>
         <button class="link" type="button" id="another-method">Use another method</button>
       </p>
+      </div>
     </form>
   </main>
 
   <!-- Preview panel (identical on AU-01..07) -->
   <aside class="auth__preview" aria-label="Why AllinaX">
-    <div class="auth__art" aria-hidden="true">
-      <img class="auth__scene" src="assets/img/auth-scene.png" alt="">
-      <div class="auth__mockup"><img src="assets/img/auth-mockup-screen.png" alt=""></div>
-    </div>
-    <div class="auth__fade"></div>
+    <img class="auth__scene" src="assets/img/scene-lighthouse.jpg" alt="">
+    <img class="auth__dots" src="assets/img/auth-dots.png" alt="">
     <div class="auth__trust">
       <p class="t-title-s">Trusted by 3,000+ businesses around the world</p>
       <div class="auth__ratings">

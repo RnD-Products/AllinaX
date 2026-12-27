@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Bookings module additions (BK-02c, BK-06b, BK-11a and the updated BK screens)
+   Loaded after app.css and before responsive.css. Tokens come from app.css.
+   ========================================================================== */
+.i-phone { --icon: url(../assets/icons/phone.svg); }
+.i-calendar-18 { --icon: url(../assets/icons/calendar-18.svg); }
+
+/* BK-07 to BK-12: 24px between the tabs and the content */
+.content--gap24 { gap: 24px; }
+
+/* BK-02b: bulk bar with six actions */
+.bulk-bar { margin-bottom: 16px; gap: 8px; padding: 8px 8px 8px 16px; }
+.table--spaced tr.is-selected td { background-color: transparent; }
+
+[data-search="#booking-rows"] { margin-right: -8px; } /* lets "customer or booking ID" fit */
+
+/* BK-02c and the two other bulk dialogs */
+.dialog--bulk { width: min(520px, calc(100vw - 32px)); max-width: none; padding: 28px; }
+.dialog--bulk[open] { gap: 20px; }
+.dialog--bulk .icon--26 { -webkit-mask-size: contain; mask-size: contain; }
+
+/* BK-03: four equal columns */
+[aria-label="Appointment"] .info-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* BK-05: who performs the service */
+.service-card__link { color: inherit; }
+.service-card__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.service-card__staff { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.staff-stack { display: flex; }
+.staff-stack .avatar { width: 24px; height: 24px; font-size: 9px; box-shadow: 0 0 0 2px var(--color-surface); }
+.staff-stack .avatar + .avatar { margin-left: -6px; }
+
+/* BK-12: rows start at the card edge */
+.card .class-row { padding-left: 0; padding-right: 0; }
+
+/* BK-06b and BK-11a: read-only values */
+.ro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.ro-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ro-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; }
+.ro-field dt { font-weight: 500; font-size: 12px; line-height: 16px; color: var(--color-body); }
+.ro-field dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-ink); overflow-wrap: anywhere; }
+.ro-row { display: flex; align-items: center; gap: 12px; }
+.ro-row__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ro-list { display: flex; flex-direction: column; }
+.ro-list > .ro-row { min-height: 68px; padding: 12px 8px; border-bottom: 1px solid var(--color-inset); }
+.ro-list > .ro-row:last-child { border-bottom: 0; }
+.ro-list--staff { gap: 8px; margin-top: 4px; }
+.ro-list--staff > .ro-row, .ro-list--staff > .ro-row:last-child { padding: 0; min-height: 69px; border-bottom: 1px solid var(--color-border); }
+.ro-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ro-tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ro-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 12px 14px; border-radius: var(--radius-2xl); background: var(--color-inset); }
+.ro-tile .t-overline { color: var(--color-muted); }
+.ro-hours .wh-row { border-bottom: 1px solid var(--color-inset); border-radius: 0; }
+.ro-hours .wh-row.is-off { min-height: 40px; border-bottom: 0; border-radius: var(--radius-xl); }
+.ro-hours .wh-row:last-child { border-bottom: 0; }
+.service-preview { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; gap: 14px; padding: 20px; border-radius: var(--radius-2xl); background: var(--color-glass-subtle); }
+.service-preview .icon-circle, .icon-circle--white { background: var(--color-white); }
+
+@media (max-width: 1023.98px) {
+  .bulk-bar { height: auto; flex-wrap: wrap; }
+  .bulk-bar__spacer { display: none; }
+}
+@media (max-width: 767.98px) {
+  [aria-label="Appointment"] .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bulk-bar__divider { display: none; }
+  .bulk-bar > [data-selected-count] { flex: 1 0 100%; padding-top: 4px; }
+  .ro-grid--3, .ro-tiles--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dialog--bulk { padding: 20px; }
+  .card .class-row .class-row__text { flex-basis: 180px; }
+  .card .class-row .class-row__cap { flex: 1 0 100%; }
+}
+@media (max-width: 1023.98px) {
+  .table-scroll > .table:has(#booking-rows) { min-width: 980px; } /* scrolls inside the card without columns touching */
+}

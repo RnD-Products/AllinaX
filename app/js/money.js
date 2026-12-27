@@ -15,23 +15,63 @@
 })();
 
 /* ---- 10-overview ---------------------------------------------------------------- */
-/* MN-01 overview: revenue range tabs ([data-revenue] > [data-range]) swap the headline
-   and summary figures ([data-rev="key"]); 30 days is the Figma data, 7 / 90 are derived.
+/* MN-01 overview: revenue range tabs ([data-revenue] > [data-range]) swap the headline and
+   summary figures ([data-rev="key"]) and redraw the bars ([data-rev-plot]). 30 days is the
+   Figma chart; 1 year (months), 3 year (quarters) and All time (years) are derived sample
+   figures that add up with each other. An empty delta hides the badge (nothing to compare).
    [data-remind="Name"] sends an invoice reminder (toast, button -> "Reminded"). */
 (function () {
   var RANGES = {
-    "7":  { total: "$3,120", delta: "+4.1%", period: "24 – 30 Nov", avg: "$446", "avg-sub": "Up from $428", best: "$588", "best-sub": "28 Nov", count: "52", "count-sub": "Avg $60 each" },
-    "30": { total: "$12,480", delta: "+8.2%", period: "1 – 30 Nov", avg: "$416", "avg-sub": "Up from $384", best: "$614", "best-sub": "10 Nov", count: "214", "count-sub": "Avg $58 each" },
-    "90": { total: "$34,960", delta: "+11.6%", period: "2 Sep – 30 Nov", avg: "$388", "avg-sub": "Up from $348", best: "$702", "best-sub": "18 Oct", count: "598", "count-sub": "Avg $58 each" }
+    "30": { total: "$12,480", delta: "+8.2%", period: "1 – 30 Nov", "avg-label": "Average per day", avg: "$416", "avg-sub": "Up from $384", "best-label": "Best day", best: "$614", "best-sub": "10 Nov", count: "214", "count-sub": "Avg $58 each" },
+    "1y": { total: "$110,885", delta: "+41.3%", period: "Dec 2025 – Nov 2026", "avg-label": "Average per month", avg: "$9,240", "avg-sub": "Up from $6,542", "best-label": "Best month", best: "$12,480", "best-sub": "Nov 2026", count: "1,912", "count-sub": "Avg $58 each",
+      chart: { name: "Monthly revenue", max: 16000, bars: [8120, 6980, 7240, 7860, 8210, 8640, 9050, 9660, 10230, 10880, 11535, 12480], labels: ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] } },
+    "3y": { total: "$240,385", delta: "", period: "Dec 2023 – Nov 2026", "avg-label": "Average per quarter", avg: "$20,032", "avg-sub": "12 quarters", "best-label": "Best quarter", best: "$34,895", "best-sub": "Sep – Nov 2026", count: "4,145", "count-sub": "Avg $58 each",
+      chart: { name: "Quarterly revenue", max: 40000, bars: [9800, 11600, 13900, 15700, 17200, 18950, 20480, 21870, 22340, 24710, 28940, 34895], labels: ["Feb 24", "", "Aug 24", "", "Feb 25", "", "Aug 25", "", "Feb 26", "", "Aug 26", ""], peak: "Sep – Nov" } },
+    "all": { total: "$280,485", delta: "", period: "Jan 2022 – Nov 2026", "avg-label": "Average per year", avg: "$56,097", "avg-sub": "5 years", "best-label": "Best year", best: "$102,765", "best-sub": "2026 so far", count: "4,836", "count-sub": "Avg $58 each",
+      chart: { name: "Yearly revenue", max: 120000, bars: [14200, 29400, 53600, 80520, 102765], labels: ["2022", "2023", "2024", "2025", "2026"] } }
   };
+  /* Plot geometry, as in the Figma chart: bars sit in x 48-788, y 11-213, on 4px line steps */
+  var LEFT = 48, WIDTH = 740, TOP = 12, BASE = 212, first = {};
+  function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function linesImg(kind, x, y, count, colour) {
+    var w = (count - 1) * 4 + 2, h = BASE - y + 2, d = "";
+    for (var i = 0; i < count; i++) d += "M" + (i * 4 + 1) + " " + (h - 1) + "V1";
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" fill="none"><path d="' + d + '" stroke="' + colour + '" stroke-width="2" stroke-linecap="round"/></svg>';
+    // The #name tells js/motion.js how to animate the image (rev-lines- grows, rev-track is still)
+    return '<img src="data:image/svg+xml,' + encodeURIComponent(svg) + "#rev-" + kind + '" alt="" style="left:' + x + "px;top:" + (y - 1) + "px;width:" + w + "px;height:" + h + 'px">';
+  }
+  function short(n) { return n >= 1000 ? "$" + (n / 1000) + "k" : "$" + n; }
+  function drawChart(plot, d) {
+    var c = d.chart;
+    if (!c) { plot.innerHTML = first.html; plot.setAttribute("aria-label", first.label); return; }
+    var slot = WIDTH / c.bars.length, count = Math.floor((slot - 10) / 4), w = (count - 1) * 4 + 2;
+    var gap = (WIDTH - w) / (c.bars.length - 1), best = Math.max.apply(null, c.bars), avg = c.bars.reduce(function (a, b) { return a + b; }, 0) / c.bars.length;
+    var axis = "", track = "", bars = "", tip = "";
+    for (var i = 0; i <= 4; i++) axis += '<span class="rev-plot__y" style="top:' + (205 - i * 50) + 'px">' + short(c.max / 4 * i) + "</span>";
+    c.bars.forEach(function (v, i) {
+      var x = Math.round(LEFT + i * gap), y = Math.round((BASE - v / c.max * (BASE - TOP)) * 10) / 10, mid = x + w / 2;
+      if (c.labels[i]) axis += '<span class="rev-plot__x rev-plot__x--mid" style="left:' + mid + 'px">' + c.labels[i] + "</span>";
+      track += linesImg("track", x, TOP, count, token("--color-inset"));
+      bars += linesImg("lines-" + i, x, y, count, token(v === best ? "--color-ink" : v > avg ? "--color-orange" : "--color-yellow"));
+      if (v === best) {
+        tip = '<span class="rev-plot__tip rev-plot__tip--end" style="top:' + (y - 38) + 'px">' + App.fmtMoney(v).replace(/\.00$/, "") + " · " + (c.peak || c.labels[i]) + "</span>" +
+          '<img src="assets/img/money/rev-peak-dot.svg" alt="" style="left:' + (mid - 6) + "px;top:" + (y - 6) + 'px;width:12px;height:12px">';
+      }
+    });
+    plot.innerHTML = axis + track + bars + tip;
+    plot.setAttribute("aria-label", c.name + ", " + d.period + ". " + d["best-label"] + " " + d["best-sub"] + ", " + d.best + ".");
+  }
+  var plot0 = document.querySelector("[data-rev-plot]");
+  if (plot0) first = { html: plot0.innerHTML, label: plot0.getAttribute("aria-label") };
   document.addEventListener("click", function (e) {
     var tab = e.target.closest("[data-revenue] [data-range]");
     if (tab) {
+      if (tab.getAttribute("aria-selected") === "true") return;
       var card = tab.closest("[data-revenue]"), d = RANGES[tab.getAttribute("data-range")];
       card.querySelectorAll("[data-range]").forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-      Object.keys(d).forEach(function (k) { var el = card.querySelector('[data-rev="' + k + '"]'); if (el) el.textContent = d[k]; });
+      Object.keys(d).forEach(function (k) { var el = card.querySelector('[data-rev="' + k + '"]'); if (el) { if (d[k]) el.textContent = d[k]; el.hidden = !d[k]; } });
       var plot = card.querySelector("[data-rev-plot]");
-      if (plot) { plot.classList.add("is-loading"); setTimeout(function () { plot.classList.remove("is-loading"); }, 180); }
+      if (plot) drawChart(plot, d);
       return;
     }
     var remind = e.target.closest("[data-remind]");

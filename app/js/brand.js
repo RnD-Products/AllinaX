@@ -270,16 +270,47 @@
       $("[data-cp-ink-ratio]", dlg).textContent = ratio("#141414", hex).toFixed(1) + " : 1";
       $("[data-cp-white-ratio]", dlg).textContent = ratio("#FFFFFF", hex).toFixed(1) + " : 1";
     }
-    $("[data-colour-tiles]").addEventListener("click", function (e) {
-      var t = e.target.closest("[data-colour]"); if (!t) return;
+    var switcher = $("[data-colour-switch]", dlg), drafts = {};
+    function key(t) { return t.getAttribute("data-colour"); }
+    // Keep valid edits when moving to another colour, so one Save covers them all
+    function stash() {
+      var h = normHex(hexIn.value), n = nameIn.value.trim();
+      if (current && h && n) drafts[key(current)] = [h, n];
+    }
+    function drawSwitch() {
+      switcher.textContent = "";
+      $$("[data-colour]").forEach(function (t) {
+        var d = drafts[key(t)], b = document.createElement("button");
+        b.type = "button"; b.className = "colour-switch__chip"; b.setAttribute("data-colour-pick", key(t));
+        b.setAttribute("aria-label", d ? d[1] : $("[data-colour-name]", t).textContent);
+        b.setAttribute("aria-pressed", t === current ? "true" : "false");
+        b.style.setProperty("--c", d ? d[0] : t.getAttribute("data-hex"));
+        switcher.appendChild(b);
+      });
+    }
+    function show(t) {
       current = t;
       $$("[data-colour]").forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
-      var hex = t.getAttribute("data-hex"), name = $("[data-colour-name]", t).textContent;
+      var d = drafts[key(t)], hex = d ? d[0] : t.getAttribute("data-hex"), name = d ? d[1] : $("[data-colour-name]", t).textContent;
       $("[data-colour-dialog-name]", dlg).textContent = name;
       nameIn.value = name; hexIn.value = hex; picker.value = hex.toLowerCase();
-      fieldError(hexIn, ""); fieldError(nameIn, ""); preview(hex);
-      App.openDialog("colour-dialog", t);
+      fieldError(hexIn, ""); fieldError(nameIn, ""); preview(hex); drawSwitch();
+    }
+    function openFor(t, trigger) {
+      drafts = {}; show(t);
+      App.openDialog("colour-dialog", trigger);
       hexIn.focus(); hexIn.select();
+    }
+    $("[data-colour-tiles]").addEventListener("click", function (e) {
+      var t = e.target.closest("[data-colour]"); if (t) openFor(t, t);
+    });
+    var editBtn = $("[data-colours-edit]");
+    if (editBtn) editBtn.addEventListener("click", function () { openFor($("[data-colour]"), editBtn); });
+    switcher.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-colour-pick]"); if (!b) return;
+      var k = b.getAttribute("data-colour-pick");
+      stash(); show($('[data-colour="' + k + '"]'));
+      $('[data-colour-pick="' + k + '"]', switcher).focus();
     });
     hexIn.addEventListener("input", function () {
       var h = normHex(hexIn.value);
@@ -294,9 +325,18 @@
       if (!h) { fieldError(hexIn, hexIn.value ? "Use a hex value like #FFDD2D" : "Add a hex value"); ok = false; }
       if (!n) { fieldError(nameIn, nameIn.getAttribute("data-msg-required")); ok = false; }
       if (!ok || !current) return;
-      var i = current.getAttribute("data-colour"), prevHex = current.getAttribute("data-hex"), prevLabel = $("[data-colour-hex]", current).textContent, prevName = $("[data-colour-name]", current).textContent;
-      setTile(i, h, n); recomputeContrast(); persistColours(); App.closeDialog(dlg);
-      toast(n + " colour updated to " + h, { action: "Undo", onAction: function () { setTile(i, prevHex, prevName); $("[data-colour-hex]", $('[data-colour="' + i + '"]')).textContent = prevLabel; recomputeContrast(); persistColours(); } });
+      stash();
+      var changes = Object.keys(drafts).map(function (k) {
+        var t = $('[data-colour="' + k + '"]');
+        return { k: k, hex: drafts[k][0], name: drafts[k][1], prevHex: t.getAttribute("data-hex"), prevLabel: $("[data-colour-hex]", t).textContent, prevName: $("[data-colour-name]", t).textContent };
+      }).filter(function (c) { return c.hex !== c.prevHex.toUpperCase() || c.name !== c.prevName; });
+      App.closeDialog(dlg);
+      if (!changes.length) { toast("No colours changed"); return; }
+      changes.forEach(function (c) { setTile(c.k, c.hex, c.name); }); recomputeContrast(); persistColours();
+      toast(changes.length === 1 ? changes[0].name + " colour updated to " + changes[0].hex : changes.length + " colours updated", { action: "Undo", onAction: function () {
+        changes.forEach(function (c) { setTile(c.k, c.prevHex, c.prevName); $("[data-colour-hex]", $('[data-colour="' + c.k + '"]')).textContent = c.prevLabel; });
+        recomputeContrast(); persistColours();
+      } });
     });
     dlg.addEventListener("close", function () { $$("[data-colour]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); });
 

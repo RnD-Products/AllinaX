@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/bookings.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-active="bookings">
@@ -20,11 +21,11 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Upload a .csv or .ics file to import"><span class="icon i-download" aria-hidden="true"></span>Import schedule</button><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Class editor opens here"><span class="icon i-plus" aria-hidden="true"></span>New class</button>
+        <a class="btn btn--secondary btn--icon-left" href="bk-13-packages.html"><span class="icon i-package icon--flip-y" aria-hidden="true"></span>Packages and memberships</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Upload a .csv or .ics file to import"><span class="icon i-download" aria-hidden="true"></span>Import schedule</button><button class="btn btn--primary btn--icon-left" type="button" data-toast="Class editor opens here"><span class="icon i-plus" aria-hidden="true"></span>New class</button>
       </div>
     </header>
 
-    <div class="content">
+    <div class="content content--gap24">
       <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab is-active" href="bk-12-classes.html" aria-current="page">Classes</a></nav>
       <div class="split split--380">
         <div class="col">
@@ -32,7 +33,7 @@
             <div class="toolbar__chips gap-4" data-filter-group="#class-rows">
               <button class="chip" type="button" data-filter="upcoming" aria-pressed="true">Upcoming<span class="chip__count">6</span></button>
               <button class="chip" type="button" data-filter="recurring">Recurring<span class="chip__count">3</span></button>
-              <button class="chip chip--no-count" type="button" data-filter="past" style="padding:0 12px">Past</button>
+              <button class="chip" type="button" data-filter="past">Past<span class="chip__count">0</span></button>
             </div>
             <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search classes" aria-label="Search classes" data-search="#class-rows"></label>
           </div>

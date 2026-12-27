@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Order #1042 · delivery question · Customer portal · AllinaX</title>
-  <!-- Figma: CP-12 · Conversation (536:83013), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
+  <!-- Figma: CP-12 · Conversation (1314:282574), 1600x900. Portal shell + module styles: css/portal.css, js/portal.js -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,75 +17,63 @@
 <div class="app">
   <aside data-shell="portal"></aside>
 
-  <main class="main main--fill" id="main">
-    <div class="cp-msgs cp-msgs--thread">
-      <section class="cp-pane cp-pane--list" aria-label="Conversations">
-        <h1 class="t-title-m">Messages</h1>
-        <label class="input cp-search"><span class="icon i-search" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search conversations" aria-label="Search conversations" data-search="#conv-list"></label>
-        <div class="cp-filters" data-filter-group="#conv-list"><button class="chip chip--white" type="button" aria-pressed="true" data-filter="all">All<span class="chip__count">6</span></button><button class="chip chip--white" type="button" aria-pressed="false" data-filter="unread">Unread<span class="chip__count">1</span></button><button class="chip chip--white" type="button" aria-pressed="false" data-filter="closed">Closed<span class="chip__count">3</span></button></div>
-        <div class="cp-conv-stack">
-          <p class="t-overline c-muted">Recent</p>
-          <div class="cp-conv-list" id="conv-list"><a class="cp-conv is-selected" href="cp-12-conversation.html" data-tags="unread" aria-current="true"><span class="cp-conv__icon"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Order #1042 · delivery</span><span class="cp-conv__time" data-conv-time>10:06</span></span><span class="cp-conv__preview" data-conv-preview>Studio: Good news, it’s out for delivery and will arrive on Thursday.</span><span class="badge badge--info">New reply</span></span></a><a class="cp-conv" href="#" data-tags="replied" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1088</span><span class="cp-conv__time">Mon</span></span><span class="cp-conv__preview">Studio: Happy to add the scalp massage to your booking.</span><span class="badge badge--success">Replied</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Order #1031 · refund</span><span class="cp-conv__time">Fri</span></span><span class="cp-conv__preview">Studio: Your refund has been sent to your original payment method.</span><span class="badge badge--glass">Closed</span></span></a><a class="cp-conv" href="#" data-tags="replied" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1074</span><span class="cp-conv__time">Sun</span></span><span class="cp-conv__preview">You: Could I move my Friday appointment to the afternoon?</span><span class="badge badge--success">Replied</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Booking #BK-1052</span><span class="cp-conv__time">Wed</span></span><span class="cp-conv__preview">You: Thanks, see you on Wednesday!</span><span class="badge badge--glass">Closed</span></span></a><a class="cp-conv" href="#" data-tags="closed" data-toast="This conversation is not part of the demo yet"><span class="cp-conv__icon"><span class="icon i-receipt-20 icon--20" aria-hidden="true"></span></span><span class="cp-conv__body"><span class="cp-conv__line"><span class="cp-conv__title">Invoice INV-2041</span><span class="cp-conv__time">Nov 28</span></span><span class="cp-conv__preview">Studio: Payment link sent. You’ll find it under Invoices.</span><span class="badge badge--glass">Closed</span></span></a><p class="cp-note" data-filter-empty hidden>No conversations match.</p></div>
+  <main class="main main--fill main--msgs" id="main">
+    <h1 class="visually-hidden">Messages</h1>
+    <div class="cpm-banner"><span class="icon i-info c-lilac" aria-hidden="true"></span><p>Maya Chen’s Studio usually replies within one business day. We’ll email you when they do. <a class="cpm-banner__link" href="cp-13-profile.html#notifications">Notification settings</a></p></div>
+    <div class="cpm" data-cp-messages data-open="order-1042">
+      <section class="cpm-list" aria-label="Conversations">
+        <div class="cpm-list__head">
+          <div class="cpm-tabs" role="group" aria-label="Conversation type"><button class="cpm-tab" type="button" aria-pressed="true" data-cpm-tab="all">All</button><button class="cpm-tab" type="button" aria-pressed="false" data-cpm-tab="order">Orders</button><button class="cpm-tab" type="button" aria-pressed="false" data-cpm-tab="booking">Bookings</button></div>
+          <div class="cpm-list__actions"><button class="cpm-ibtn cpm-ibtn--32" type="button" aria-label="Search conversations" data-tooltip="Search conversations" aria-expanded="false" data-cpm-search-toggle><span class="icon i-search-20 icon--20" aria-hidden="true"></span></button><button class="cpm-ibtn cpm-ibtn--32" type="button" aria-label="New message" data-tooltip="New message" data-cpm-new-open><span class="icon i-message-20 icon--20" aria-hidden="true"></span></button></div>
         </div>
-        <p class="cp-note">We usually reply within one business day.</p>
+        <label class="input cpm-search" data-cpm-search hidden><span class="icon i-search" aria-hidden="true"></span><span class="visually-hidden">Search conversations</span><input class="input__control" type="search" placeholder="Search conversations" autocomplete="off" data-cpm-search-input></label>
+        <div class="cpm-list__body">
+          <div class="cpm-chips" role="group" aria-label="Filter by status"><button class="chip cpm-chip" type="button" aria-pressed="false" data-cpm-filter="open">Open<span class="chip__count" data-cpm-count="open">0</span></button><button class="chip cpm-chip" type="button" aria-pressed="false" data-cpm-filter="unread">Unread<span class="chip__count" data-cpm-count="unread">0</span></button><button class="chip cpm-chip" type="button" aria-pressed="false" data-cpm-filter="closed">Closed<span class="chip__count" data-cpm-count="closed">0</span></button></div>
+          <div class="cpm-rows" data-cpm-rows></div>
+        </div>
       </section>
-      <section class="cp-pane" aria-label="Order #1042 · delivery question">
-        <header class="cp-thread__head">
-          <a class="cp-icon-btn" href="cp-11-messages.html" aria-label="Back to messages"><span class="icon i-chevron-left-18 icon--18" aria-hidden="true"></span></a>
-          <img class="avatar" src="assets/img/portal/avatar-maya-portal.jpg" alt="">
-          <div class="cp-item__text"><span class="cp-item__title">Order #1042 · delivery question</span><span class="cp-item__sub">Maya Chen’s Studio · usually replies within a day</span></div>
-          <span class="badge badge--info">New reply</span>
+      <section class="cpm-empty" data-cpm-empty>
+        <span class="cpm-empty__icon"><span class="icon i-message-24 icon--24" aria-hidden="true"></span></span>
+        <div class="cpm-empty__text"><h2 class="t-title-m">No conversation selected</h2><p class="t-body-m c-body">Choose a conversation from the list, or send the studio a new message.</p></div>
+      </section>
+      <section class="cpm-thread" data-cpm-thread aria-label="Conversation" hidden>
+        <header class="cpm-thread__head">
+          <a class="cpm-ibtn" href="cp-11-messages.html" aria-label="Back to messages" data-cpm-back><span class="icon i-chevron-left-20 icon--20" aria-hidden="true"></span></a>
+          <img class="avatar" src="assets/img/portal/avatar-maya-studio.jpg" alt="">
+          <div class="cpm-thread__who"><h2 class="t-title-s">Maya Chen’s Studio</h2><p class="t-body-s c-muted" data-cpm-sub></p></div>
+          <div class="cpm-thread__actions"><a class="cpm-ibtn" href="cp-07-order.html" data-cpm-item-link><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></a><button class="cpm-ibtn" type="button" aria-label="Mark as resolved" data-tooltip="Mark as resolved" data-cpm-resolve><span class="icon i-check-20 icon--20" aria-hidden="true"></span></button><button class="cpm-ibtn" type="button" aria-label="Search in conversation" data-tooltip="Search in conversation" aria-expanded="false" data-cpm-find-toggle><span class="icon i-search-20 icon--20" aria-hidden="true"></span></button><div class="dropdown " data-dropdown><button class="cpm-ibtn" type="button" aria-label="More" data-tooltip="More" data-dropdown-trigger><span class="icon i-more-20 icon--20" aria-hidden="true"></span></button><div class="dropdown__menu " role="menu" data-cpm-menu="thread"></div></div></div>
         </header>
-        <div class="cp-thread__context">
-          <div class="cp-context">
-            <span class="cp-conv__icon"><span class="icon i-package-24 icon--24 icon--flip-y" aria-hidden="true"></span></span>
-            <div class="cp-item__text"><span class="cp-item__title">About order #1042</span><span class="cp-item__sub">Face oil 30 ml + Gift set · ordered Wed 25 Nov</span></div>
-            <span class="badge badge--warning">Shipped</span>
-            <a class="btn btn--warning-tint btn--md btn--icon-left" href="cp-07-order.html"><span class="icon i-package icon--flip-y" aria-hidden="true"></span>Track order</a>
-          </div>
-        </div>
-        <div class="cp-thread__body" id="thread" aria-live="polite">
-          <p class="cp-day">Tue 1 Dec</p>
-          <div class="cp-msg cp-msg--out"><div class="cp-msg__stack"><div class="cp-bubble cp-bubble--380">Hi! Could you tell me when order #1042 will arrive?</div><span class="cp-msg__meta">09:20 · Read</span></div></div>
-          <div class="cp-msg"><img class="avatar cp-msg__avatar" src="assets/img/portal/avatar-maya-portal.jpg" alt=""><div class="cp-msg__stack"><span class="cp-msg__from">Maya Chen’s Studio</span><div class="cp-bubble cp-bubble--440">Hi Sofia, it shipped on Friday and should reach you by Thursday 3 Dec.</div><span class="cp-msg__meta">10:05</span></div></div>
-          <div class="cp-msg"><img class="avatar cp-msg__avatar" src="assets/img/portal/avatar-maya-portal.jpg" alt=""><div class="cp-msg__stack"><div class="cp-bubble cp-bubble--400">We’ll message you as soon as it’s out for delivery.</div><span class="cp-msg__meta">10:06</span></div></div>
-        </div>
-        <form class="cp-composer" data-cp-composer="#thread">
-          <div class="cp-composer__box">
-            <button class="cp-icon-btn cp-icon-btn--surface" type="button" aria-label="Attach a file" data-toast="Attachments are not part of the demo yet"><span class="icon i-link-18 icon--18" aria-hidden="true"></span></button>
-            <input class="cp-composer__input" type="text" placeholder="Write a message…" aria-label="Write a message" data-composer-input>
-            <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Send</button>
+        <div class="cpm-find" data-cpm-find hidden><label class="input cpm-search"><span class="icon i-search" aria-hidden="true"></span><span class="visually-hidden">Search in conversation</span><input class="input__control" type="search" placeholder="Search in conversation" autocomplete="off" data-cpm-find-input></label><span class="t-body-s c-muted" role="status" data-cpm-find-count></span><button class="btn btn--sm" type="button" data-cpm-find-close>Done</button></div>
+        <div class="cpm-thread__body" data-cpm-body tabindex="0" aria-label="Messages in this conversation"></div>
+        <form class="cpm-composer" data-cpm-composer novalidate>
+          <div class="cpm-composer__box">
+            <div class="cpm-attach" data-cpm-attach hidden></div>
+            <textarea class="cpm-composer__input" rows="1" placeholder="Write a message…" aria-label="Write a message" data-cpm-input></textarea>
+            <div class="cpm-composer__bar"><div class="cpm-composer__tools"><div class="dropdown " data-dropdown><button class="cpm-ibtn" type="button" aria-label="Help me write" data-tooltip="Help me write" data-dropdown-trigger><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left dropdown__menu--up" role="menu" data-cpm-menu="write"></div></div><button class="cpm-ibtn" type="button" aria-label="Attach a file" data-tooltip="Attach a file" data-cpm-file-pick><span class="icon i-link-20 icon--20" aria-hidden="true"></span></button><div class="dropdown " data-dropdown><button class="cpm-ibtn" type="button" aria-label="Share an order" data-tooltip="Share an order" data-dropdown-trigger><span class="icon i-package-20 icon--20 icon--flip-y" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left dropdown__menu--up" role="menu" data-cpm-menu="share-order"></div></div><div class="dropdown " data-dropdown><button class="cpm-ibtn" type="button" aria-label="Share a booking" data-tooltip="Share a booking" data-dropdown-trigger><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></button><div class="dropdown__menu dropdown__menu--left dropdown__menu--up" role="menu" data-cpm-menu="share-booking"></div></div><input type="file" hidden aria-label="Attach a file" data-cpm-file></div><button class="btn btn--primary cpm-send" type="submit">Send<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></button></div>
           </div>
         </form>
       </section>
-      <aside class="cp-pane cp-pane--details" aria-label="Details">
-        <h2 class="t-title-s">Details</h2>
-        <div class="row gap-6"><img class="avatar avatar--44" src="assets/img/portal/avatar-maya-portal.jpg" alt=""><div class="cp-item__text"><span class="cp-item__title">Maya Chen’s Studio</span><span class="cp-item__sub">Usually replies within 1 business day</span></div></div>
-        <div class="cp-linked">
-          <p class="t-overline c-muted">Linked order</p>
-          <div class="cp-linked__head"><span class="cp-item__title flex-1">Order #1042</span><span class="badge badge--warning">Shipped</span></div>
-          <p class="t-body-s c-muted">Ordered Wed 25 Nov · $86.00 · arriving by Thu 3 Dec</p>
-          <a class="btn btn--surface btn--md btn--block btn--icon-left" href="cp-07-order.html"><span class="icon i-package icon--flip-y" aria-hidden="true"></span>View order</a>
+      <aside class="cpm-details" data-cpm-details aria-label="Conversation details" hidden>
+        <button class="cpm-ibtn cpm-details__close" type="button" aria-label="Close details" data-cpm-details-toggle><span class="icon i-x" aria-hidden="true"></span></button>
+        <div class="cpm-profile">
+          <img class="cpm-profile__photo" src="assets/img/portal/avatar-maya-studio.jpg" alt="">
+          <div class="cpm-profile__text"><h2 class="t-title-m">Maya Chen’s Studio</h2><p class="t-body-s c-muted">Usually replies within 1 business day</p></div>
+          <div class="cpm-profile__actions"><button class="cpm-round" type="button" aria-label="Message the studio" data-tooltip="Message the studio" data-cpm-focus><span class="icon i-message-20 icon--20" aria-hidden="true"></span></button><a class="cpm-round" href="mailto:maya@allinax.studio" aria-label="Email the studio" data-tooltip="Email the studio"><span class="icon i-mail-20 icon--20" aria-hidden="true"></span></a><a class="cpm-round" href="cp-03-my.html" aria-label="Book again" data-tooltip="Book again" data-cpm-book><span class="icon i-calendar-20 icon--20" aria-hidden="true"></span></a><div class="dropdown " data-dropdown><button class="cpm-round" type="button" aria-label="More" data-tooltip="More" data-dropdown-trigger><span class="icon i-more-20 icon--20" aria-hidden="true"></span></button><div class="dropdown__menu " role="menu" data-cpm-menu="profile"></div></div></div>
         </div>
-        <div class="stack gap-4">
-          <p class="t-overline c-muted">Need help?</p>
-          <button class="btn btn--white btn--block btn--icon-left" type="button" data-dialog-open="refund-dialog" data-refund-open><span class="icon i-wallet" aria-hidden="true"></span><span data-label>Request a refund</span></button>
-          <button class="btn btn--white btn--block btn--icon-left" type="button" data-composer-focus><span class="icon i-message" aria-hidden="true"></span>Message the studio</button>
-        </div>
+        <div class="dropdown cpm-others-dd" data-dropdown><button class="cpm-others" type="button" data-dropdown-trigger><span class="icon i-message-18 icon--18" aria-hidden="true"></span><span data-cpm-others></span><span class="icon i-chevron-down-16 c-muted" aria-hidden="true"></span></button><div class="dropdown__menu cpm-others__menu" role="menu" data-cpm-menu="others"></div></div>
+        <div class="cpm-linked" data-cpm-linked></div>
+        <div class="cpm-help"><h3 class="t-overline c-muted">Need help?</h3><div data-cpm-help></div></div>
       </aside>
     </div>
   </main>
 </div>
-<dialog class="dialog dialog--wide cp-dialog" id="refund-dialog" aria-labelledby="refund-title" data-state-open="refund">
-  <form class="stack gap-8" data-validate data-cp-refund>
-    <div class="cp-dialog__head"><h2 class="t-title-s" id="refund-title">Request a refund</h2><p class="t-body-s c-muted">Order #1042 · $86.00</p></div>
-    <div class="field"><label class="field__label" for="refund-reason">Reason</label><select class="input select" id="refund-reason" required data-label="Reason" data-msg-required="Choose a reason for the refund." data-refund-reason><option value="">Choose a reason</option><option selected>Item arrived damaged</option><option>Wrong item sent</option><option>Item not received</option><option>Changed my mind</option><option>Other</option></select></div>
-    <div class="field"><label class="field__label" for="refund-details">Details (optional)</label><textarea class="input" id="refund-details" rows="3" placeholder="The bottle cap was cracked." data-refund-details></textarea></div>
-    <p class="cp-note">The studio reviews requests within 2 business days. Approved refunds return to Visa ending 4242.</p>
-    <div class="dialog__actions">
-      <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-      <button class="btn btn--primary btn--icon-left" type="submit"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>Send request</button>
-    </div>
+<dialog class="dialog dialog--wide cp-dialog" id="new-message-dialog" aria-labelledby="new-message-title">
+  <form class="stack gap-16" data-validate data-cpm-new>
+    <div class="cp-dialog__head"><h2 class="t-title-s" id="new-message-title">New message</h2><p class="t-body-s c-muted">To Maya Chen’s Studio</p></div>
+    <div class="field"><label class="field__label" for="nm-about">What is it about?</label><select class="input select" id="nm-about" required data-label="Topic" data-msg-required="Choose what your message is about." data-cpm-about></select></div>
+    <div class="field" data-cpm-subject-field hidden><label class="field__label" for="nm-subject">Subject</label><input class="input" id="nm-subject" maxlength="60" placeholder="Opening hours" data-cpm-subject></div>
+    <div class="field"><label class="field__label" for="nm-text">Message</label><textarea class="input" id="nm-text" rows="4" required data-label="Message" data-msg-required="Write a message before sending." placeholder="Write a message…" data-cpm-newtext></textarea></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Send message</button></div>
   </form>
 </dialog>
 <script src="js/shell.js"></script>

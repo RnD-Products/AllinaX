@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amira Khan · Bookings · AllinaX</title>
+  <!-- Figma: BK-11a · Staff profile (view mode of BK-11), 1600 wide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/bookings.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="bookings">
+<div class="app">
+  <aside class="sidebar" data-shell="owner"></aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">Bookings</h1>
+      <div class="page-header__actions">
+        <button class="btn btn--secondary btn--icon-left" type="button" data-dialog-open="staff-message"><span class="icon i-message" aria-hidden="true"></span>Message</button><a class="btn btn--primary" href="bk-11-staff-editor.html">Edit profile</a>
+      </div>
+    </header>
+
+    <div class="content content--gap24">
+      <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab" href="bk-02-bookings.html">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab is-active" href="bk-10-staff.html" aria-current="page">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
+      <div class="split">
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Profile">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Profile</h2><p class="card-head__sub">Shown on the booking page</p></div></div><div class="row gap-8"><span class="avatar avatar--72 avatar--crop"><img src="assets/img/avatar-amira.png" alt="" style="left:-78.04%;top:0;width:178.03%;height:112.59%"></span><div class="stack gap-1 flex-1"><span class="t-body-m-medium">Amira Khan</span><span class="t-body-s c-muted">Esthetician · on the team since Mar 2026</span></div></div><dl class="ro-grid" style="row-gap:18px"><div class="ro-field"><dt>Full name</dt><dd>Amira Khan</dd></div><div class="ro-field"><dt>Job title</dt><dd>Esthetician</dd></div><div class="ro-field"><dt>Email</dt><dd>amira.khan@bloomstudio.site</dd></div><div class="ro-field"><dt>Phone</dt><dd>+1 512 555 0192</dd></div></dl><dl class="ro-grid" style="grid-template-columns:1fr"><div class="ro-field"><dt>Short bio</dt><dd>Ten years of experience in advanced facials and skin analysis. Loves helping first-time clients feel at ease.</dd></div></dl>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="Services">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Services</h2><p class="card-head__sub">What Amira can be booked for</p></div><span class="t-body-s c-muted">4 services</span></div><div class="ro-tiles"><div class="ro-tile"><span class="t-body-m-medium">Signature facial</span><span class="t-body-s c-muted">60 min · $120</span></div><div class="ro-tile"><span class="t-body-m-medium">Hydrafacial</span><span class="t-body-s c-muted">60 min · $150</span></div><div class="ro-tile"><span class="t-body-m-medium">Skin consultation</span><span class="t-body-s c-muted">30 min · Free</span></div><div class="ro-tile"><span class="t-body-m-medium">Brow lamination</span><span class="t-body-s c-muted">45 min · $65</span></div></div>
+          </section>
+          <section class="card card--p24 gap-0" aria-label="Working hours">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Working hours</h2><p class="card-head__sub">Uses business hours unless changed</p></div></div><div class="ro-hours"><div class="wh-row"><span class="wh-row__day">Monday</span><span class="wh-row__time">09:00 – 17:30</span></div><div class="wh-row"><span class="wh-row__day">Tuesday</span><span class="wh-row__time">09:00 – 17:30</span></div><div class="wh-row is-off"><span class="wh-row__day">Wednesday</span><span class="wh-row__time">Off</span></div><div class="wh-row"><span class="wh-row__day">Thursday</span><span class="wh-row__time">10:00 – 19:00</span></div><div class="wh-row"><span class="wh-row__day">Friday</span><span class="wh-row__time">09:00 – 17:30</span></div><div class="wh-row"><span class="wh-row__day">Saturday</span><span class="wh-row__time">10:00 – 15:00</span></div><div class="wh-row is-off"><span class="wh-row__day">Sunday</span><span class="wh-row__time">Off</span></div></div>
+          </section>
+        </div>
+        <div class="col">
+          <section class="card card--p24 gap-9" aria-label="Role and permissions">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Role and permissions</h2><p class="card-head__sub">What Amira can do</p></div></div><dl class="ro-grid" style="grid-template-columns:1fr"><div class="ro-field"><dt>Role</dt><dd>Staff</dd></div></dl><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Manage own calendar</span><span class="t-body-s c-muted">Block time and move own bookings</span></div><span class="badge badge--success">Allowed</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">See customer contact details</span><span class="t-body-s c-muted">Email and phone numbers</span></div><span class="badge">Not allowed</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Take payments</span><span class="t-body-s c-muted">Charge and refund on bookings</span></div><span class="badge badge--success">Allowed</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Edit services and prices</span><span class="t-body-s c-muted">Owner and admins only by default</span></div><span class="badge">Not allowed</span></div>
+          </section>
+          <section class="card card--p24 gap-0" aria-label="Time off">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Time off</h2><p class="card-head__sub">Blocks the calendar automatically</p></div></div><div class="ro-list"><div class="ro-row"><span class="t-body-m-medium flex-1">24 – 26 Dec</span><span class="badge badge--warning">Holiday</span></div><div class="ro-row"><span class="t-body-m-medium flex-1">14 Feb</span><span class="badge badge--info">Appointment</span></div></div>
+          </section>
+          <section class="card card--p24 gap-9" aria-label="This month">
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">This month</h2><p class="card-head__sub">Bookings and feedback</p></div></div><div class="ro-tiles ro-tiles--3"><div class="ro-tile"><span class="t-overline">Bookings</span><span class="t-body-m-medium">38</span></div><div class="ro-tile"><span class="t-overline">Rating</span><span class="t-body-m-medium">4.9</span></div><div class="ro-tile"><span class="t-overline">No-shows</span><span class="t-body-m-medium">1</span></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog class="dialog" id="staff-message" aria-labelledby="staff-message-title">
+  <form class="stack dialog__form" data-validate data-message-form>
+    <div class="dialog__text"><h2 class="t-title-m" id="staff-message-title">Message <span data-fill="first">Amira</span></h2><p class="dialog__desc">Sent to amira.khan@bloomstudio.site</p></div>
+    <div class="field"><label class="field__label" for="sm-text">Message</label><textarea class="input" id="sm-text" rows="4" required data-label="Message" data-msg-required="Write a message first."></textarea></div>
+    <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="submit">Send message</button></div>
+  </form>
+</dialog>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
