@@ -52,7 +52,7 @@
       ["profile", "Profile", "cp-13-profile.html", "i-user"],
       ["payments", "Payment methods", "cp-10-saved.html", "i-credit-card"],
       ["privacy", "Privacy and data", "cp-14-privacy.html", "i-lock"],
-      ["help", "Help and support", null, "i-help-circle"]
+      ["help", "Help and support", "cp-17-help.html", "i-help-circle"]
     ] }
   ];
   function renderShell(el) {
@@ -65,7 +65,6 @@
         g.items.map(function (it) {
           var on = it[0] === active;
           var inner = '<span class="icon ' + it[3] + '" aria-hidden="true"></span><span class="nav-item__label">' + it[1] + "</span>";
-          if (!it[2]) return '<button class="nav-item" type="button" data-nav="' + it[0] + '" data-toast="Help and support opens in the studio’s help centre">' + inner + "</button>";
           return '<a class="nav-item' + (on ? " is-active" : "") + '" href="' + it[2] + '" data-nav="' + it[0] + '"' + (on ? ' aria-current="page"' : "") + ">" + inner + "</a>";
         }).join("") + "</div></div>";
     }).join("");
@@ -654,6 +653,12 @@
     });
     /* A plain cp-12 address shows the Figma frame (the new reply still marked); a link to one conversation reads it */
     select(fromUrl(), { keep: !/[?&]c=/.test(window.location.search) });
+    /* ?new=1 (from CP-17 Help and support) opens the New message dialog once */
+    if (/[?&]new=1/.test(window.location.search)) {
+      history.replaceState(history.state, "", window.location.pathname);
+      var openFromHelp = function () { openNew($("[data-cpm-new-open]", root)); };
+      if (window.App && App.openDialog) openFromHelp(); else document.addEventListener("DOMContentLoaded", openFromHelp);
+    }
     /* web fonts change the line breaks: keep the newest message in view */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { body.scrollTop = body.scrollHeight; });
   });

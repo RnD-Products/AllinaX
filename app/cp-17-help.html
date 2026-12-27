@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help and support · Customer portal · AllinaX</title>
+  <!-- No Figma frame: built from the portal components. Styles: css/portal.css, behaviour: js/portal.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-active="help">
+<div class="app">
+  <aside data-shell="portal"></aside>
+
+  <main class="main" id="main">
+    <div class="page-title"><h1 class="t-title-l">Help and support</h1><p class="t-body-m">Quick answers, or a message to Maya Chen’s Studio.</p></div>
+    <div class="toolbar cp-help-tools">
+      <div class="toolbar__chips" data-filter-group="#help-list"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">9</span></button><button class="chip" type="button" data-filter="bookings" aria-pressed="false">Bookings<span class="chip__count">3</span></button><button class="chip" type="button" data-filter="orders" aria-pressed="false">Orders<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="payments" aria-pressed="false">Payments<span class="chip__count">2</span></button><button class="chip" type="button" data-filter="account" aria-pressed="false">Account<span class="chip__count">2</span></button></div>
+      <label class="input"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off" data-search="#help-list"></label>
+    </div>
+    <div class="cp-cols cp-cols--help">
+      <section class="card cp-card" aria-labelledby="help-title">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-s" id="help-title">Common questions</h2><p class="card-head__sub">About visits, orders, payments and your account</p></div></div>
+        <div id="help-list">
+          <details class="cp-faq" data-tags="bookings"><summary>How do I change or cancel a booking?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Open the booking and choose Reschedule or Cancel booking. Changes are free until 24 hours before your visit.</p><a class="link" href="cp-03-my.html">Go to my bookings<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="bookings"><summary>Do I get my deposit back if I cancel?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Yes, if you cancel more than 24 hours ahead. It returns to the card you paid with within 5 business days. Closer to your visit, the deposit is not refunded and a late fee may apply.</p><a class="link" href="cp-03-my.html">Go to my bookings<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="bookings"><summary>How do I pay the rest of my visit?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Pay the balance at the studio on the day, by card, cash or bank transfer. The amount is shown on your booking.</p><a class="link" href="cp-04-booking.html">See your next booking<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="orders"><summary>Where is my order?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Open the order to see each step, the carrier and the tracking number. We also email you when it ships.</p><a class="link" href="cp-07-order.html">Track order #1042<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="orders"><summary>How do I ask for a refund?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Open the order and choose Request a refund. The studio reviews requests within 2 business days, and approved refunds return to the card you used.</p><a class="link" href="cp-06-my.html">Go to my orders<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="payments"><summary>How do I pay an invoice?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Open the invoice, choose a card and pay. A receipt is emailed to you, and you can download a PDF copy.</p><a class="link" href="cp-08-invoices.html">Go to my invoices<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="payments"><summary>Is it safe to save my card?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Card numbers are stored by our payment provider. The studio only sees the last four digits, and you can remove a card at any time.</p><a class="link" href="cp-10-saved.html">Manage saved cards<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="account"><summary>How do I stop reminders or offers?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Choose which messages you get in your profile. Booking reminders, order updates and offers each have their own switch.</p><a class="link" href="cp-13-profile.html#notifications">Open notification settings<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <details class="cp-faq" data-tags="account"><summary>Can I get a copy of my data, or delete it?<span class="icon i-chevron-down-16" aria-hidden="true"></span></summary><div class="cp-faq__body"><p>Yes. You can request a file with your bookings, orders and invoices, or delete your profile. Invoices are kept for tax records.</p><a class="link" href="cp-14-privacy.html">Open privacy and data<span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span></a></div></details>
+          <p class="filter-empty" data-filter-empty hidden>No answers match. Try another word, or message the studio.</p>
+        </div>
+      </section>
+      <div class="col">
+        <section class="card cp-card" aria-labelledby="contact-title">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s" id="contact-title">Still need help?</h2><p class="card-head__sub">The studio replies within one business day</p></div></div>
+          <a class="btn btn--primary btn--block btn--icon-left" href="cp-11-messages.html?new=1"><span class="icon i-message" aria-hidden="true"></span>Message the studio</a>
+          <a class="btn btn--white btn--block btn--icon-left" href="mailto:maya@allinax.studio"><span class="icon i-mail" aria-hidden="true"></span>Email the studio</a>
+        </section>
+        <section class="card cp-card" aria-labelledby="quick-title">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-s" id="quick-title">Go straight to it</h2><p class="card-head__sub">The things people do most</p></div></div>
+          <div class="cp-list cp-list--open"><a class="cp-item cp-item--link" href="cp-05-reschedule.html"><span class="icon i-calendar icon--18" aria-hidden="true"></span><span class="cp-item__text"><span class="cp-item__title">Reschedule your next visit</span><span class="cp-item__sub">Signature facial · Wed 2 Dec, 10:30</span></span><span class="icon i-chevron-right-16" aria-hidden="true"></span></a><a class="cp-item cp-item--link" href="cp-07-order.html"><span class="icon i-package icon--flip-y icon--18" aria-hidden="true"></span><span class="cp-item__text"><span class="cp-item__title">Track your order</span><span class="cp-item__sub">Order #1042 · Shipped</span></span><span class="icon i-chevron-right-16" aria-hidden="true"></span></a><a class="cp-item cp-item--link" href="cp-09-invoice.html"><span class="icon i-invoice icon--18" aria-hidden="true"></span><span class="cp-item__text"><span class="cp-item__title">Pay your invoice</span><span class="cp-item__sub">INV-2041 · $640.00</span></span><span class="icon i-chevron-right-16" aria-hidden="true"></span></a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

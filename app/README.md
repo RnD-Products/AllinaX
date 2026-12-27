@@ -1,6 +1,6 @@
 # AllinaX owner dashboard and customer portal (static build)
 
-Recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, pages **Owner Flow** (1088:101579), **Customer Flow** (1088:151977) and **Login & Signup Flow** (1088:100477). All 154 screens are built at 1600px; the tablet and phone layouts (`css/responsive.css`) have no Figma frame. `HM-01b` (collapsed sidebar) is a state of every owner page. `bk-13-packages.html` and `mn-17-ai.html` are kept because buttons open them, but they have no frame in the current Figma.
+Recreation of the Figma file `WsSmRyLUVChI5SnSqFEHV6`, pages **Owner Flow** (1088:101579), **Customer Flow** (1088:151977) and **Login & Signup Flow** (1088:100477). All 154 screens are built at 1600px; the tablet and phone layouts (`css/responsive.css`) have no Figma frame. `HM-01b` (collapsed sidebar) is a state of every owner page. `bk-13-packages.html` and `mn-17-ai.html` are kept because buttons open them, but they have no frame in the current Figma. Also without a frame: `cp-17-help.html` (portal help), the New class and Import schedule dialogs on BK-12 (`js/classes.js`) and Manage categories on BK-05 (`js/categories.js`).
 Plain HTML, CSS and JS. No framework, no build step, no npm. The Figma file is the source of truth: when a page and Figma disagree, Figma wins.
 
 Preview: `python3 -m http.server 5174` in this folder (or the "app" launch config), then open `http://localhost:5174/`.

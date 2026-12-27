@@ -27,7 +27,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Categories editor coming next"><span class="icon i-download" aria-hidden="true"></span>Manage categories</button><a class="btn btn--primary btn--icon-left" href="bk-06-service.html"><span class="icon i-plus" aria-hidden="true"></span>New service</a>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-cat-open><span class="icon i-download" aria-hidden="true"></span>Manage categories</button><a class="btn btn--primary btn--icon-left" href="bk-06-service.html"><span class="icon i-plus" aria-hidden="true"></span>New service</a>
       </div>
     </header>
 
@@ -104,8 +104,17 @@
   </main>
 </div>
 
+<dialog class="dialog dialog--wide" id="categories-dialog" aria-labelledby="categories-title" data-state-open="categories">
+  <form class="stack dialog__form" novalidate>
+    <div class="dialog__text"><h2 class="t-title-m" id="categories-title">Manage categories</h2><p class="dialog__desc">Categories group your services here and on your booking page.</p></div>
+    <div class="cat-list" data-cat-list></div>
+    <p class="cat-note t-body-s" data-cat-note role="status"></p>
+    <div class="dialog__actions"><button class="btn btn--ghost btn--md btn--icon-left" type="button" style="margin-right:auto" data-cat-add><span class="icon i-plus" aria-hidden="true"></span>Add category</button><button class="btn btn--secondary" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="submit">Save changes</button></div>
+  </form>
+</dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
 <script src="js/bookings.js" defer></script>
+<script src="js/categories.js" defer></script>
 </body>
 </html>
