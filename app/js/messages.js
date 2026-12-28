@@ -26,30 +26,38 @@
     amina:  { name: "Amina Rahman", email: "amina.r@mail.com", img: "assets/img/customers/amina.jpg", about: "Customer since Aug 2025 · 6 bookings", tag: ["Repeat", "neutral"] },
     lucas:  { name: "Lucas Meyer", email: "lucas.m@mail.com", img: "assets/img/customers/lucas.jpg", about: "Customer since Apr 2025 · 3 orders", tag: ["At risk", "danger"] },
     marcus: { name: "Marcus Bell", email: "marcus.bell@mail.com", initials: "MB", about: "Customer since Feb 2025 · 5 bookings", tag: ["At risk", "danger"] },
-    hana:   { name: "Hana Sato", email: "hana.sato@mail.com", img: "assets/img/customers/hana.jpg", about: "Customer since Jun 2024 · 9 bookings · 5 orders", tag: ["Repeat", "neutral"] }
+    hana:   { name: "Hana Sato", email: "hana.sato@mail.com", img: "assets/img/customers/hana.jpg", about: "Customer since Jun 2024 · 9 bookings · 5 orders", tag: ["Repeat", "neutral"] },
+    elena:  { name: "Elena Rossi", email: "elena.rossi@mail.com", initials: "ER", about: "Customer since Nov 2026 · 1 order", tag: ["New", "info"], list: true },
+    noah:   { name: "Noah Williams", email: "noah.williams@mail.com", initials: "NW", about: "Customer since Nov 2026 · 1 booking", tag: ["New", "info"], list: true },
+    grace:  { name: "Grace Kim", email: "grace.kim@mail.com", initials: "GK", about: "Customer since Nov 2026", tag: ["New", "info"], list: true }
   };
   var PAGE = { order: "st-04-order.html", booking: "bk-03-booking.html", invoice: "mn-06-invoice.html" };
-  function link(c) { return PAGE[c.type] + "?id=" + encodeURIComponent(c.ref.replace("#", "")); }
-  function profile(id) { if (REAL) return "cu-02-customer.html?id=" + encodeURIComponent(id); var b = window.BK && BK.customerByName(CUSTOMERS[id].name); return "cu-02-customer.html" + (b ? "?id=" + b.id : ""); }
+  function link(c) { return (c.linked && c.linked.href) || PAGE[c.type] + "?id=" + encodeURIComponent(c.ref.replace("#", "")); }
+  function profile(id) { if (REAL) return "cu-02-customer.html?id=" + encodeURIComponent(id); if (CUSTOMERS[id].list) return "cu-01-customers.html"; var b = window.BK && BK.customerByName(CUSTOMERS[id].name); return "cu-02-customer.html" + (b ? "?id=" + b.id : ""); }
   var ICON = { order: "package", booking: "calendar", invoice: "file", general: "message" };
   /* linked.rows: [icon, label, value, badge type] */
   var CONVERSATIONS = REAL ? [] : [
-    { id: "sofia", type: "order", ref: "#1042", sub: "Order #1042 · delivery question", time: "10:06", preview: "When will my order arrive?", status: "new",
-      linked: { title: "About order #1042", meta: "Face oil 30 ml + Gift set · ordered Wed 25 Nov", badge: ["Shipped", "warning"], rows: [["package", "Order", "#1042"], ["check-circle-16", "Status", "Shipped", "warning"], ["shopping-bag", "Items", "Face oil 30 ml + Gift set"], ["calendar", "Ordered", "Wed 25 Nov"], ["wallet", "Total", "$86.00"], ["clock", "Arriving", "by Thu 3 Dec"]] },
-      draft: "Hi Sofia! It shipped on Friday and should reach you by Thursday 3 Dec. Gift note added.",
-      msgs: [["Tue 1 Dec", "them", "Hi! Could you tell me when order #1042 will arrive?", "10:05"], ["Tue 1 Dec", "them", "Also, could you add a short gift note? It is for my sister.", "10:06"]] },
     { id: "priya", type: "booking", ref: "BK-1088", sub: "Booking BK-1088 · add-on request", time: "Mon", preview: "You: Happy to add the scalp massage.", status: "replied",
       linked: { title: "About booking BK-1088", meta: "Hydrating facial · Sat 5 Dec · 11:00", badge: ["Confirmed", "success"], rows: [["calendar", "Booking", "BK-1088"], ["check-circle-16", "Status", "Confirmed", "success"], ["sparkles", "Service", "Hydrating facial"], ["clock", "When", "Sat 5 Dec · 11:00"], ["user", "With", "Maya Chen"]] },
       draft: "Hi Priya! Yes, the scalp massage is on your booking. See you on Saturday at 11:00.",
       msgs: [["Mon 30 Nov", "them", "Hi! Can I add a scalp massage to my facial on Saturday?", "14:20"], ["Mon 30 Nov", "you", "Happy to add the scalp massage. It takes 15 more minutes.", "14:32"]] },
-    { id: "daniel", type: "order", ref: "#1031", sub: "Order #1031 · refund", time: "Fri", preview: "Thanks, the refund came through.", status: "closed",
-      linked: { title: "About order #1031", meta: "Cleansing balm · ordered Sat 7 Nov", badge: ["Refunded", "neutral"], rows: [["package", "Order", "#1031"], ["check-circle-16", "Status", "Refunded", "neutral"], ["shopping-bag", "Items", "Cleansing balm"], ["calendar", "Ordered", "Sat 7 Nov"], ["wallet", "Total", "$34.00"]] },
-      draft: "Hi Daniel! Glad it is sorted. Message me any time if you need something else.",
-      msgs: [["Thu 26 Nov", "them", "The cleansing balm arrived with a cracked lid. Can I get a refund?", "09:12"], ["Thu 26 Nov", "you", "Sorry about that, Daniel. I have sent the refund to your card. It can take a day to show.", "09:40"], ["Fri 27 Nov", "them", "Thanks, the refund came through.", "11:03"]] },
+    { id: "sofia", type: "order", ref: "#1042", sub: "Order #1042 · delivery question", time: "10:22", preview: "When will my order arrive?", status: "replied",
+      linked: { title: "About order #1042", meta: "Face oil 30 ml + Gift set · ordered Wed 25 Nov", badge: ["Shipped", "warning"], rows: [["package", "Order", "#1042"], ["check-circle-16", "Status", "Shipped", "warning"], ["shopping-bag", "Items", "Face oil 30 ml + Gift set"], ["calendar", "Ordered", "Wed 25 Nov"], ["wallet", "Total", "$86.00"], ["clock", "Arriving", "by Thu 3 Dec"]] },
+      draft: "Hi Sofia! Happy to help. I will message you as soon as your order is out for delivery.",
+      msgs: [["Tue 1 Dec", "them", "Hi! Could you tell me when order #1042 will arrive?", "10:05"], ["Tue 1 Dec", "them", "Also, could you add a short gift note? It is for my sister.", "10:06"],
+        ["Tue 1 Dec", "you", "Hi Sofia! It shipped on Friday and should reach you by Thursday 3 Dec. Gift note added.", "10:12"],
+        ["Tue 1 Dec", "them", "That’s great, thank you so much! Could the note say: Happy birthday, Elin. Love, Sofia?", "10:15"],
+        ["Tue 1 Dec", "you", "Done! The note now says exactly that. Here’s your tracking link too, if you’d like to follow the parcel.", "10:18"],
+        ["Tue 1 Dec", "them", "Perfect. Does someone need to sign for it?", "10:20"],
+        ["Tue 1 Dec", "you", "No signature needed. The courier will leave it at the door and send you a photo.", "10:22 · Read"]] },
     { id: "amina", type: "booking", ref: "BK-1074", sub: "Booking BK-1074 · time change", time: "Sun", preview: "Could I move Friday to 3 pm?", status: "replied",
       linked: { title: "About booking BK-1074", meta: "Signature facial · Fri 4 Dec · 15:00", badge: ["Confirmed", "success"], rows: [["calendar", "Booking", "BK-1074"], ["check-circle-16", "Status", "Confirmed", "success"], ["sparkles", "Service", "Signature facial"], ["clock", "When", "Fri 4 Dec · 15:00"], ["user", "With", "Maya Chen"]] },
       draft: "Hi Amina! You are booked for 3 pm on Friday. See you then.",
       msgs: [["Sun 29 Nov", "them", "Could I move Friday to 3 pm?", "17:45"], ["Sun 29 Nov", "you", "Yes, 3 pm is free. I have moved your facial.", "18:02"]] },
+    { id: "daniel", type: "order", ref: "#1031", sub: "Order #1031 · refund", time: "Fri", preview: "Thanks, the refund came through.", status: "closed",
+      linked: { title: "About order #1031", meta: "Cleansing balm · ordered Sat 7 Nov", badge: ["Refunded", "neutral"], rows: [["package", "Order", "#1031"], ["check-circle-16", "Status", "Refunded", "neutral"], ["shopping-bag", "Items", "Cleansing balm"], ["calendar", "Ordered", "Sat 7 Nov"], ["wallet", "Total", "$34.00"]] },
+      draft: "Hi Daniel! Glad it is sorted. Message me any time if you need something else.",
+      msgs: [["Thu 26 Nov", "them", "The cleansing balm arrived with a cracked lid. Can I get a refund?", "09:12"], ["Thu 26 Nov", "you", "Sorry about that, Daniel. I have sent the refund to your card. It can take a day to show.", "09:40"], ["Fri 27 Nov", "them", "Thanks, the refund came through.", "11:03"]] },
     { id: "lucas", type: "booking", ref: "BK-1052", sub: "Booking BK-1052 · confirmation", time: "Wed", preview: "Thanks, see you on Wednesday!", status: "closed",
       linked: { title: "About booking BK-1052", meta: "Deep tissue massage · Wed 2 Dec · 13:00", badge: ["Confirmed", "success"], rows: [["calendar", "Booking", "BK-1052"], ["check-circle-16", "Status", "Confirmed", "success"], ["sparkles", "Service", "Deep tissue massage"], ["clock", "When", "Wed 2 Dec · 13:00"], ["user", "With", "Jonas Weber"]] },
       draft: "Hi Lucas! See you on Wednesday at 13:00.",
@@ -57,7 +65,20 @@
     { id: "marcus", type: "invoice", ref: "INV-2041", sub: "Invoice INV-2041 · payment", time: "Nov 28", preview: "Paid by bank transfer today.", status: "closed",
       linked: { title: "About invoice INV-2041", meta: "Issued Fri 20 Nov · $640.00", badge: ["Paid", "success"], rows: [["file-text", "Invoice", "INV-2041"], ["check-circle-16", "Status", "Paid", "success"], ["calendar", "Issued", "Fri 20 Nov"], ["wallet", "Total", "$640.00"]] },
       draft: "Hi Marcus! Your payment is in. Thank you.",
-      msgs: [["Sat 28 Nov", "them", "Paid by bank transfer today.", "16:18"], ["Sat 28 Nov", "you", "Thank you, Marcus. I can see it. All settled.", "16:40"]] }
+      msgs: [["Sat 28 Nov", "them", "Paid by bank transfer today.", "16:18"], ["Sat 28 Nov", "you", "Thank you, Marcus. I can see it. All settled.", "16:40"]] },
+    /* linked.href: these three have no record of their own in the sample, so their buttons open the list */
+    { id: "elena", type: "order", ref: "#1056", sub: "Order #1056 · gift note", time: "Nov 27", preview: "Could you add a handwritten gift note?", status: "replied",
+      linked: { title: "About order #1056", meta: "Gift note", badge: ["Open", "info"], href: "st-03-orders.html", label: "View orders", rows: [["package", "Order", "#1056"], ["shopping-bag", "Topic", "Gift note"]] },
+      draft: "Hi Elena! Your gift note is written and packed with the order.",
+      msgs: [["Fri 27 Nov", "them", "Could you add a handwritten gift note?", "11:20"], ["Fri 27 Nov", "you", "Of course, Elena. Tell me what it should say and I will write it today.", "11:34"]] },
+    { id: "noah", type: "booking", ref: "BK-1066", sub: "Booking BK-1066 · confirmation", time: "Nov 25", preview: "See you Saturday at 10:30!", status: "closed",
+      linked: { title: "About booking BK-1066", meta: "Sat 28 Nov · 10:30", badge: ["Completed", "neutral"], href: "bk-02-bookings.html", label: "View bookings", rows: [["calendar", "Booking", "BK-1066"], ["clock", "When", "Sat 28 Nov · 10:30"]] },
+      draft: "Hi Noah! It was lovely to see you. Book again any time.",
+      msgs: [["Wed 25 Nov", "you", "Hi Noah! Your booking is confirmed for Saturday at 10:30.", "09:50"], ["Wed 25 Nov", "them", "See you Saturday at 10:30!", "10:02"]] },
+    { id: "grace", type: "invoice", ref: "INV-2033", sub: "Invoice INV-2033 · receipt", time: "Nov 22", preview: "Thanks, got the receipt.", status: "closed",
+      linked: { title: "About invoice INV-2033", meta: "Receipt sent", badge: ["Paid", "success"], href: "mn-04-invoices.html", label: "View invoices", rows: [["file-text", "Invoice", "INV-2033"], ["check-circle-16", "Status", "Paid", "success"]] },
+      draft: "Hi Grace! You are welcome. Message me if you need another copy.",
+      msgs: [["Sun 22 Nov", "them", "Hi! Could you send me the receipt for my invoice?", "15:05"], ["Sun 22 Nov", "you", "Here it is, Grace. It is in your email too.", "15:21"], ["Sun 22 Nov", "them", "Thanks, got the receipt.", "15:24"]] }
   ];
   var STATUS = { "new": ["New", "info"], open: ["Open", "info"], replied: ["Replied", "success"], closed: ["Closed", "neutral"] };
 
@@ -82,13 +103,6 @@
   function byId(id) { return CONVERSATIONS.filter(function (c) { return c.id === id; })[0]; }
   function newConversation(id) { return { id: id, type: "general", ref: "", sub: "New conversation", time: "", preview: "", status: "open", msgs: [], draft: "Hi " + first(id) + "! I hope you are well. Is there anything I can help with?" }; }
   function first(id) { return CUSTOMERS[id].name.split(" ")[0]; }
-
-  /* MS-02 shows Sofia's conversation after the owner has replied */
-  var frame = document.body.getAttribute("data-conversation");
-  if (!REAL && frame === "sofia" && !new URLSearchParams(location.search).get("c") && !saved.sofia) {
-    var s = byId("sofia");
-    s.msgs.push(["Tue 1 Dec", "you", s.draft, "10:12 · Read"]); s.status = "replied";
-  }
 
   /* ---- Drawing -------------------------------------------------------------------- */
   var view = { tab: "all", filter: "all", q: "", find: "", open: null, draftFor: null, attached: [] };
@@ -146,7 +160,7 @@
   function drawMessages(c) {
     var html = "", day = "", group = null;
     function end() { if (group) { html += "</div>"; group = null; } }
-    if (c.linked) html += '<div class="cpm-pin">' + topic(c.type) + '<div class="cpm-pin__text"><p class="cpm-pin__title">' + c.linked.title + '</p><p class="t-body-s c-muted">' + c.linked.meta + "</p></div>" + badge(c.linked.badge) + '<a class="btn btn--primary btn--md" href="' + link(c) + '">View ' + c.type + "</a></div>";
+    if (c.linked) html += '<div class="cpm-pinned"><div class="cpm-pin">' + topic(c.type) + '<div class="cpm-pin__text"><p class="cpm-pin__title">' + c.linked.title + '</p><p class="t-body-s c-muted">' + c.linked.meta + "</p></div>" + badge(c.linked.badge) + '<a class="btn btn--primary btn--md" href="' + link(c) + '">' + linkedLabel(c) + "</a></div></div>";
     if (!c.msgs.length) html += '<p class="ms-start">Write the first message to ' + esc(first(c.id)) + ".</p>";
     c.msgs.map(function (m) { return m[5] ? [dayOf(m[5])].concat(m.slice(1)) : m; }).forEach(function (m, i, all) {
       if (m[0] !== day) { end(); day = m[0]; html += '<p class="cpm-day">' + day + "</p>"; }
@@ -169,7 +183,7 @@
   }
 
   function newBooking(id) { var m = profile(id).split("?id=")[1]; return "bk-04-new.html" + (m ? "?customer=" + m : ""); }
-  function linkedLabel(c) { return c.type === "general" ? "" : "View " + c.type; }
+  function linkedLabel(c) { return c.type === "general" ? "" : (c.linked && c.linked.label) || "View " + c.type; }
   function drawThread() {
     var c = view.open && (byId(view.open) || view.fresh);
     root.classList.toggle("is-open", !!c);
@@ -199,7 +213,7 @@
           : (App.store && App.store.orders ? App.store.orders().filter(function (o) { return o.cu ? o.cu === c.id : o.email ? o.email === who.email : o.name === who.name; }).slice(0, 5).map(function (o) { return [String(o.id), "Order #" + o.id]; }) : []);
         if (rec.length) { $('[data-ms-menu="' + type + '"]').innerHTML = rec.map(function (r) { return item('data-ms-share="' + type + '" data-ref="' + esc(r[0]) + '" data-label="' + esc(r[1]) + '"', icon(ICON[type], type === "order" ? "icon--flip-y" : ""), esc(r[1])); }).join(""); return; }
       }
-      var own = CONVERSATIONS.filter(function (x) { return x.id === c.id && x.type === type; });
+      var own = CONVERSATIONS.filter(function (x) { return x.id === c.id && x.type === type && !x.linked.href; });
       $('[data-ms-menu="' + type + '"]').innerHTML = own.map(function (x) {
         return item('data-ms-share="' + type + '" data-ref="' + esc(x.ref.replace("#", "")) + '" data-label="' + esc((type === "order" ? "Order " : "Booking ") + x.ref + " · " + x.linked.rows[2][2]) + '"', icon(ICON[type], type === "order" ? "icon--flip-y" : ""), (type === "order" ? "Order " : "Booking ") + x.ref);
       }).join("") || item(type === "order" ? 'href="st-03-orders.html"' : 'href="bk-04-new.html"', icon(type === "order" ? "package" : "plus", type === "order" ? "icon--flip-y" : ""), type === "order" ? "No open orders. See all orders" : "No open bookings. Create one");
@@ -213,10 +227,10 @@
       '<button class="cpm-ibtn cpm-details__close" type="button" aria-label="Close details" data-ms-details-toggle>' + icon("x-20", "icon--20") + "</button>" +
       '<div class="cpm-profile">' + avatar(c.id, 72) + '<div class="cpm-profile__text"><h2 class="t-title-m">' + esc(who.name) + '</h2><p class="t-body-s c-muted">' + who.about + '</p><p class="ms-badge-row">' + badge(who.tag) + "</p></div>" +
       '<div class="cpm-profile__actions">' +
-        (REAL && !/@/.test(who.email) ? "" : '<a class="cpm-round" href="' + mail + '" aria-label="Email" data-tooltip="Email">' + icon("mail-20", "icon--20") + "</a>") +
-        '<a class="cpm-round" href="' + newBooking(c.id) + '" aria-label="New booking" data-tooltip="New booking">' + icon("calendar-20", "icon--20") + "</a>" +
-        '<a class="cpm-round" href="' + profile(c.id) + '" aria-label="View customer" data-tooltip="View customer">' + icon("user-20", "icon--20") + "</a>" +
-        '<div class="dropdown" data-dropdown><button class="cpm-round" type="button" aria-label="More" data-tooltip="More" data-dropdown-trigger>' + icon("more-20", "icon--20") + '</button><div class="dropdown__menu" role="menu">' +
+        (REAL && !/@/.test(who.email) ? "" : '<a class="cpm-round" href="' + mail + '" aria-label="Email" data-tooltip="Email">' + icon("mail-20", "icon--18") + "</a>") +
+        '<a class="cpm-round" href="' + newBooking(c.id) + '" aria-label="New booking" data-tooltip="New booking">' + icon("calendar-20", "icon--18") + "</a>" +
+        '<a class="cpm-round" href="' + profile(c.id) + '" aria-label="View customer" data-tooltip="View customer">' + icon("user-20", "icon--18") + "</a>" +
+        '<div class="dropdown" data-dropdown><button class="cpm-round" type="button" aria-label="More" data-tooltip="More" data-dropdown-trigger>' + icon("more-20", "icon--18") + '</button><div class="dropdown__menu" role="menu">' +
           item('href="mn-05-invoice.html"', icon("file-text"), "Create invoice") + (REAL && !/@/.test(who.email) ? "" : item('data-ms-copy="' + esc(who.email) + '"', icon("mail"), "Copy email address")) + "</div></div></div></div>" + rows +
       '<div class="cpm-help"><h3 class="t-overline c-muted">Actions</h3><div>' +
         '<a class="cpm-help__row" href="' + profile(c.id) + '">' + icon("user-18", "icon--18") + "<span>View customer</span>" + icon("chevron-right-16") + "</a>" +

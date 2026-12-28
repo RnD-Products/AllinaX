@@ -750,7 +750,7 @@
       if (c.id === "invoice-2041" && store.paid["INV-2041"]) { c.itemBadge = ["success", "Paid"]; prop("Status", "Paid", "success"); }
       if (store.refunds[c.id.replace("order-", "")]) prop("Status", "Refund requested", "info");
     });
-    var tab = "all", filter = "", query = "", current = null, attached = [], hits = [], hit = 0;
+    var tab = "all", filter = "open", query = "", current = null, attached = [], hits = [], hit = 0;
     var el = function (n) { return $("[data-cpm-" + n + "]", root); };
     var input = el("input"), body = el("body"), composer = el("composer"), newForm = $("[data-cpm-new]");
     function icon(n, cls) { return '<span class="icon ' + n + (cls ? " " + cls : "") + '" aria-hidden="true"></span>'; }
@@ -799,8 +799,8 @@
     function renderThread(c) {
       var out = "", i = 0, t = c.thread;
       if (c.about) {
-        out += '<div class="cpm-pin">' + topic(c.type) + '<div class="cpm-pin__text"><span class="cpm-pin__title">' + esc(c.about) + '</span><span class="t-body-s c-muted">' + esc(c.aboutSub) + "</span></div>" +
-          (c.itemBadge ? badge(c.itemBadge[0], c.itemBadge[1]) : "") + '<a class="btn btn--primary btn--md" href="' + c.link[0] + '">' + esc(c.pinLabel || c.link[1]) + "</a></div>";
+        out += '<div class="cpm-pinned"><div class="cpm-pin">' + topic(c.type) + '<div class="cpm-pin__text"><span class="cpm-pin__title">' + esc(c.about) + '</span><span class="t-body-s c-muted">' + esc(c.aboutSub) + "</span></div>" +
+          (c.itemBadge ? badge(c.itemBadge[0], c.itemBadge[1]) : "") + '<a class="btn btn--primary btn--md" href="' + c.link[0] + '">' + esc(c.pinLabel || c.link[1]) + "</a></div></div>";
       }
       while (i < t.length) {
         if (t[i][0] === "day") { out += '<p class="cpm-day">' + esc(t[i][1]) + "</p>"; i++; continue; }
@@ -808,7 +808,7 @@
         while (i < t.length && t[i][0] === who) run.push(t[i++]);
         var ava = who === "you"
           ? '<span class="avatar--crop cpm-msg__avatar' + (profile().photo ? " is-custom" : "") + '"><img src="' + esc(profile().photo || "assets/img/portal/avatar-sofia-portal.png") + '" alt=""></span>'
-          : '<img class="cpm-msg__avatar" src="assets/img/portal/avatar-maya-studio.jpg" alt="">';
+          : '<img class="cpm-msg__avatar" src="assets/img/portal/avatar-studio.jpg" alt="">';
         out += '<div class="cpm-group' + (who === "you" ? " cpm-group--you" : "") + '"><span class="cpm-label">' + (who === "you" ? "You" : "Maya Chen’s Studio") + "</span>" + run.map(function (m, k) {
           var cards = (m[3] || []).map(attachment), parts = (m[1] ? ['<div class="cpm-bubble" data-cpm-text>' + esc(m[1]) + "</div>"] : []).concat(cards);
           return parts.map(function (p, n) {
@@ -820,9 +820,6 @@
       body.innerHTML = out;
     }
     function renderDetails(c) {
-      var others = list.filter(function (x) { return x !== c; });
-      el("others").textContent = others.length + " other conversation" + (others.length === 1 ? "" : "s");
-      menu("others").innerHTML = others.map(function (x) { return item(x.title, 'data-cpm-open="' + esc(x.id) + '"'); }).join("");
       el("linked").innerHTML = c.props ? '<h3 class="t-overline c-muted">Linked ' + c.type + "</h3><dl>" + c.props.map(function (p) {
         return '<div class="cpm-prop">' + icon("i-" + p[0], p[0] === "package" ? "icon--flip-y" : "") + "<dt>" + esc(p[1]) + "</dt><dd>" + (p[3] ? badge(p[3], p[2]) : esc(p[2])) + "</dd></div>";
       }).join("") + '</dl><a class="cpm-linked__link" href="' + c.link[0] + '">' + icon("i-arrow-up-right-16") + esc(c.link[1]) + "</a>" : "";
@@ -838,6 +835,7 @@
     }
     function renderHead(c) {
       el("sub").textContent = c.sub;
+      el("state").innerHTML = badge(CPM_BADGE[c.badge] || "neutral", c.badge);
       var a = el("item-link"), l = c.pinLabel || (c.link && c.link[1]);
       a.hidden = !c.link;
       if (c.link) {
@@ -894,6 +892,7 @@
       var c = id && byId(id);
       if (current !== (c ? c.id : null)) { input.value = ""; attached = []; renderAttached(); grow(); clearError(); toggleFindSilently(); }
       current = c ? c.id : null;
+      if (c && filter !== "unread" && !inFilter(c, filter)) filter = "";   // the open conversation is always in the list
       if (c && c.unread && !opts.keep) { c.unread = false; if (c.badge === "New reply") c.badge = "Replied"; save(); }
       root.classList.toggle("is-open", !!c);
       root.classList.remove("is-details");
@@ -968,7 +967,7 @@
       }
       send(c, newText.value.trim(), []);
       App.closeDialog(newForm.closest("dialog"));
-      tab = "all"; filter = ""; query = ""; el("search-input").value = "";
+      tab = "all"; filter = "open"; query = ""; el("search-input").value = "";
       select(c.id, { push: true });
       toast("Message saved. It reaches the studio once messaging is connected.", { duration: 5200 });
     });
