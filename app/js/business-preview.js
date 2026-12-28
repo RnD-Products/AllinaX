@@ -10,7 +10,7 @@
   var url = function (p) { return "bp-preview.html?page=" + encodeURIComponent(p); };
   var bookBtn = function (cls) { return book ? '<a class="btn btn--primary ' + (cls || "") + '" href="' + url("Book now") + '">Book now</a>' : ""; };
   var head = function (s) { return '<div class="bpv-head"><h2 class="t-title-l">' + esc(s.headline) + "</h2>" + (s.text ? '<p class="t-body-l c-body">' + esc(s.text) + "</p>" : "") + "</div>"; };
-  var PHOTOS = ["assets/img/bloom-site-hero.png", "assets/img/store/p-eye-patches.jpg", "assets/img/store/p-cleanser.jpg", "assets/img/store/p-gua-sha.jpg", "assets/img/store/p-silk-mask.jpg", "assets/img/store/p-argan-oil.jpg"];
+  var PHOTOS = ["assets/img/bloom-site-hero.jpg", "assets/img/store/p-eye-patches.jpg", "assets/img/store/p-cleanser.jpg", "assets/img/store/p-gua-sha.jpg", "assets/img/store/p-silk-mask.jpg", "assets/img/store/p-argan-oil.jpg"];
   var services = BK.services().filter(function (s) { return s.online !== false; });
   function rows(withBook) {
     if (REAL && !services.length) return none("Your services show here once you add them.");
@@ -20,7 +20,7 @@
   }
   function hours() { var h = BK.availability().hours; return [1, 2, 3, 4, 5, 6, 0].map(function (d) { return '<div class="kv"><span>' + BK.LONGDAYS[d] + "</span><span>" + (h[d][2] ? h[d][0] + " – " + h[d][1] : "Closed") + "</span></div>"; }).join(""); }
   var DRAW = {
-    "Hero": function (s) { return '<section class="bpv-hero">' + (REAL ? "" : '<img src="assets/img/bloom-site-hero.png" alt="">') + '<div class="bpv-hero__text"><h1 class="t-display">' + esc(s.headline) + '</h1><p class="t-body-l">' + esc(s.text) + "</p>" + bookBtn() + "</div></section>"; },
+    "Hero": function (s) { return '<section class="bpv-hero">' + (REAL ? "" : '<img src="assets/img/bloom-site-hero.jpg" alt="">') + '<div class="bpv-hero__text"><h1 class="t-display">' + esc(s.headline) + '</h1><p class="t-body-l">' + esc(s.text) + "</p>" + bookBtn() + "</div></section>"; },
     "Services": function (s) { return "<section>" + head(s) + rows(true) + "</section>"; },
     "Booking widget": function (s) { return "<section>" + head(s) + (book ? rows(true) : '<p class="t-body-m c-muted">Online booking is switched off in Settings.</p>') + "</section>"; },
     "Reviews": function (s) { return !W.on("Show reviews") ? "" : REAL ? "<section>" + head(s) + none("Your reviews show here once you have some.") + "</section>" : "<section>" + head(s) + '<div class="bpv-grid"><blockquote class="card"><p class="t-body-l">The best facial I have had. Calm studio and Maya really listens.</p><footer class="t-body-s c-muted">Priya N. · 5 stars on Google</footer></blockquote></div></section>'; },
