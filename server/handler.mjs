@@ -1,7 +1,8 @@
 // The whole API: /api/health, /api/auth/* (accounts) and /api/data (the signed-in business's saved data).
 import { getAuth } from './auth.mjs';
 import { getPool } from './db.mjs';
-import { mailReady } from './mail.mjs';
+import { mailReady, passwordOnly } from './mail.mjs';
+import { loadSecret } from './secret.mjs';
 
 export const KEYS = new Set(['availability', 'booking-draft', 'booking-page', 'bookings', 'brand', 'business', 'classes', 'customers', 'growth', 'home', 'message-drafts', 'messages', 'money', 'notifications', 'packages', 'policies', 'service-categories', 'services', 'settings', 'staff', 'store', 'support'].map((k) => 'ax-' + k));
 const MAX = 3 * 1024 * 1024;
@@ -77,12 +78,13 @@ export async function handle(request) {
   let path = url.pathname;
   if (url.searchParams.has('__path')) { path = '/api/' + url.searchParams.get('__path'); url.pathname = path; url.searchParams.delete('__path'); }
   path = path.replace(/\/+$/, '');
-  // Accounts need all three: database, secret and email. Until then the website says accounts open soon and the
+  // Accounts need a database and email (or SIGN_IN_CODES=off, see mail.mjs). Until then the website says accounts open soon and the
   // dashboard stays an open sample, so nobody is asked for a sign-in that cannot be completed.
   const hasDb = !!(process.env.DATABASE_URL || process.env.DATABASE_URL_POOLED);
-  if (!hasDb || (path !== '/api/health' && !(process.env.BETTER_AUTH_SECRET && mailReady()))) return fail(404, 'NOT_SET_UP', 'Accounts are not switched on yet.');
+  if (!hasDb || (path !== '/api/health' && !(mailReady() || passwordOnly()))) return fail(404, 'NOT_SET_UP', 'Accounts are not switched on yet.');
   try {
     if (path === '/api/health') { await getPool().query('select 1'); return json({ ok: true, email: mailReady() }); }
+    await loadSecret();
     if (path.startsWith('/api/auth/')) {
       return await getAuth().handler(url.href === request.url ? request : new Request(url, request));
     }

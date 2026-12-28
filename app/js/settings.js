@@ -342,7 +342,7 @@
     }, function () { App.toast(problem()); }).then(function () { go.disabled = false; });
   });
   function account() { return window.AllinaxAccount && AllinaxAccount.mode === "account"; }
-  function problem(r) { return r && r.status === 429 ? "Too many tries. Wait a minute, then try again" : r && r.status === 401 ? "You’re signed out. Sign in again first" : "That didn’t work. Check your connection and try again"; }
+  function problem(r) { return r && r.body && r.body.code === "EMAIL_NOT_SET_UP" ? "Codes need email, which is not switched on yet" : r && r.status === 429 ? "Too many tries. Wait a minute, then try again" : r && r.status === 401 ? "You’re signed out. Sign in again first" : "That didn’t work. Check your connection and try again"; }
 
   /* Two-step codes and the device list belong to the account, not to the saved settings */
   if (twostep) (function () {

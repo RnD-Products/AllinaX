@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { getMigrations } from 'better-auth/db/migration';
 import { getAuth } from './auth.mjs';
 import { getPool, closePool } from './db.mjs';
+import { loadSecret } from './secret.mjs';
 
 export async function migrate() {
+  await loadSecret();
   const { runMigrations } = await getMigrations(getAuth().options);
   await runMigrations();
   await getPool().query(await readFile(new URL('./schema.sql', import.meta.url), 'utf8'));

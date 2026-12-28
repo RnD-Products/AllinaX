@@ -28,4 +28,4 @@ Open http://localhost:5175. Emails the app would send, including sign-in codes, 
 
 ## Going live
 
-The live build (`vercel.json`) also updates the database tables. Settings needed are listed in `.env.example`. Until the database, the secret and the email settings are all in place, the API answers "not switched on" and the dashboard stays a sample.
+The live build (`vercel.json`) also updates the database tables. Settings needed are listed in `.env.example`. Until the database and the email settings (or `SIGN_IN_CODES=off`) are in place, the API answers "not switched on" and the dashboard stays a sample.

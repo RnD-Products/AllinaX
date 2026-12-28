@@ -1155,9 +1155,11 @@
   };
   const say = (r) => r.status === 0 ? 'We can’t reach AllinaX. Check your connection and try again.'
     : r.status === 429 ? 'Too many tries. Wait a minute, then try again.'
-    : r.code === 'EMAIL_NOT_SET_UP' || r.status === 404 ? 'Accounts open soon. Sign-in isn’t switched on yet.'
+    : r.code === 'EMAIL_NOT_SET_UP' ? 'We can’t email codes yet, so this isn’t available. Contact us and we’ll help.'
+    : r.status === 404 ? 'Accounts open soon. Sign-in isn’t switched on yet.'
     : r.code === 'INVALID_EMAIL_OR_PASSWORD' ? 'That email and password don’t match.'
     : r.code === 'WEAK_PASSWORD' ? r.message
+    : /^USER_ALREADY_EXISTS/.test(r.code) ? 'This email already has an account. Sign in instead.'
     : r.status >= 500 ? 'Something went wrong on our side. Try again in a moment.'
     : r.message || 'That didn’t work. Try again.';
   // one message line above the main button of the card
@@ -1175,7 +1177,7 @@
       if (!r.body.twoFactorRedirect) return after('hm-01-home.html');
       const s = await post('two-factor/send-otp', {}); return s.ok ? 'verify-code.html?flow=signin' : s;
     },
-    'signup.html': async (v) => { const r = await post('sign-up/email', { name: v.name, email: v.email, password: v.password }); return r.ok ? 'verify-code.html?flow=signup' : r; },
+    'signup.html': async (v) => { const r = await post('sign-up/email', { name: v.name, email: v.email, password: v.password }); return !r.ok ? r : r.body.token ? after('hm-02-launch.html') : 'verify-code.html?flow=signup'; },
     'forgot-password.html': async (v) => { const r = await post('email-otp/request-password-reset', { email: v.email }); return r.ok ? 'verify-code.html?flow=reset' : r; },
     'reset-password.html': async (v) => {
       const r = await post('email-otp/reset-password', { email: store.get('allinax.email'), otp: store.get('allinax.reset'), password: v.password });
