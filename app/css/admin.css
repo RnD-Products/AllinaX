@@ -1,0 +1,19 @@
+/* Super admin demo (ad-01-overview.html) */
+.ad-two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.ad-bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; height: 180px; }
+.ad-bars > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; }
+.ad-bars i { width: 100%; border-radius: var(--radius-md); background: var(--color-lilac); }
+.ad-bars > div:last-child i { background: var(--color-yellow); }
+.ad-plan { display: flex; flex-direction: column; gap: 8px; }
+.ad-plan > div:first-child { display: flex; justify-content: space-between; }
+.ad-plan .progress__fill { background: var(--color-green); }
+.ad-scroll { overflow-x: auto; }
+.ad-table { min-width: 940px; }
+.ad-table td { height: 72px; }
+.ad-table th:first-child { width: 260px; }
+.ad-table td:last-child { width: 120px; text-align: right; }
+.ad-table .cell-customer > div > :first-child { font-weight: 500; }
+.main section[id] { scroll-margin-top: 24px; }
+#requests .list-item__text { white-space: normal; }
+@media (max-width: 1023.98px) { .ad-two { grid-template-columns: minmax(0, 1fr); } }
+.app:has(> [data-shell="admin"]) .topbar :is(.avatar, [data-dialog-open="search-dialog"]) { display: none; }   /* the owner's photo and search do not belong here */

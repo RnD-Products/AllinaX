@@ -449,3 +449,10 @@ and `Tooltip / Sidebar` (710:1566).
 own records, today's date and the empty screens. Otherwise the drawn sample (Bloom Studio,
 25 Nov 2026) shows. In HTML, `.sample-only` hides a part in a real account and `.real-only` hides it
 in the sample.
+
+## Demo
+
+`/demo.html` (or the demo login shown on `/signin.html`) sets sessionStorage `axdemo` to owner, customer or admin.
+Pages then show the sample, and `js/sync.js` keeps every change in that tab (`demo:ax-*`), apart from a real account.
+`js/demo.js` draws the bar with Create account and Leave. `ad-01-overview.html` is a demo only: the server has no
+admin access, and `accountType` (server/auth.mjs) can only be owner or customer.

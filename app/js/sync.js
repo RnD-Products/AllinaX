@@ -14,7 +14,15 @@
   var KEYS = /^ax-(availability|booking-draft|booking-page|bookings|brand|business|classes|customers|growth|home|message-drafts|messages|money|notifications|packages|policies|service-categories|services|settings|staff|store|support)$/;
   var LS, proto = window.Storage && Storage.prototype;
   try { LS = window.localStorage; LS.getItem("x"); } catch (e) { return; }
-  var rawSet = proto.setItem, rawRemove = proto.removeItem;
+  var rawSet = proto.setItem, rawRemove = proto.removeItem, rawGet = proto.getItem;
+  /* The demo (see js/demo.js): the sample data, with changes kept in this tab only. A real account's saved data in this
+     browser is neither read nor touched. */
+  var demo = null; try { demo = window.sessionStorage.getItem("axdemo"); } catch (e) { /* private mode */ }
+  if (demo) {
+    var SS = window.sessionStorage, area = function (fn) { return function (k, v) { k = String(k); return this === LS && KEYS.test(k) ? fn.call(SS, "demo:" + k, v) : fn.call(this, k, v); }; };
+    proto.getItem = area(rawGet); proto.setItem = rawSet = area(rawSet); proto.removeItem = rawRemove = area(rawRemove);
+    var bar = document.createElement("script"); bar.src = "js/demo.js"; document.head.appendChild(bar);
+  }
   function get(k) { return LS.getItem(k); }
   function set(k, v) { rawSet.call(LS, k, v); }
   function del(k) { rawRemove.call(LS, k); }
@@ -77,8 +85,8 @@
   window.AllinaxAccount = A;
   var stale = {};          // key -> what this page started from, once another device or tab has changed that key
   var touched = false, timer = 0, running = null, wait = 2000;
-  var owner = get("axsync.user"), sample = false;
-  if (!owner) root.style.visibility = "hidden";                                         // first visit: do not flash someone else's screen
+  var owner = demo ? null : get("axsync.user"), sample = !!demo;
+  if (!owner && !demo) root.style.visibility = "hidden";                                         // first visit: do not flash someone else's screen
   function show() { root.style.visibility = ""; }
 
   /* ---- A real account starts empty ----------------------------------------------------------
@@ -86,7 +94,7 @@
                            Decided before any other script runs and never changes while the page is open.
      When it is true: no sample record may show, "today" is the real day, and totals come from saved records.
      CSS: .sample-only is hidden for a real account, .real-only is hidden in the sample.                    */
-  A.real = !!owner;
+  A.real = !!owner; A.demo = !!demo;
   A.pad = function (n) { return (n < 10 ? "0" : "") + n; };
   A.today = function () { var d = new Date(); return d.getFullYear() + "-" + A.pad(d.getMonth() + 1) + "-" + A.pad(d.getDate()); };
   A.time = function () { var d = new Date(); return A.pad(d.getHours()) + ":" + A.pad(d.getMinutes()); };
@@ -156,6 +164,7 @@
     var have = keys("axsync.v.").map(function (k) { return k.slice(9) + ":" + get(k); }).join(",");
     return api("/api/data" + (have ? "?have=" + encodeURIComponent(have) : "")).then(function (r) {
       if (r.status === 401) { if (!keys("axsync.dirty.").length) forget(); toSignIn(); return; }
+      if (r.status === 403 && r.body && r.body.code === "CUSTOMER") { forget(); location.replace("/customer.html"); return; }   // a customer account has no dashboard
       if (!r.json || r.status === 404) { if (r.status === 404 || r.ok) { sample = true; A.mode = "sample"; keys("axsync.").forEach(del); if (A.real) { location.reload(); return; } show(); return; } throw new Error("server " + r.status); }
       if (!r.ok) throw new Error("server " + r.status);
       if (owner && owner !== r.body.user.id) { forget(); owner = null; return pull(); }  // another account used this browser
@@ -240,5 +249,5 @@
     var a = e.target.closest && e.target.closest('a[href="au-01-sign-in.html"]');
     if (a && A.mode === "account" && !e.defaultPrevented) { e.preventDefault(); signOut(); }
   });
-  pull();
+  if (demo) A.mode = "sample"; else pull();
 })();

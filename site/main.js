@@ -1174,10 +1174,10 @@
       const r = await post('sign-in/email', { email: v.email, password: v.password });
       if (r.code === 'EMAIL_NOT_VERIFIED') { const s = await post('email-otp/send-verification-otp', { email: v.email, type: 'email-verification' }); return s.ok ? 'verify-code.html?flow=signup' : s; }
       if (!r.ok) return r;
-      if (!r.body.twoFactorRedirect) return after('hm-01-home.html');
+      if (!r.body.twoFactorRedirect) return home('hm-01-home.html');
       const s = await post('two-factor/send-otp', {}); return s.ok ? 'verify-code.html?flow=signin' : s;
     },
-    'signup.html': async (v) => { const r = await post('sign-up/email', { name: v.name, email: v.email, password: v.password }); return !r.ok ? r : r.body.token ? after('hm-02-launch.html') : 'verify-code.html?flow=signup'; },
+    'signup.html': async (v) => { const r = await post('sign-up/email', { name: v.name, email: v.email, password: v.password, accountType: v.role === 'customer' ? 'customer' : 'owner' }); return !r.ok ? r : r.body.token ? home('hm-02-launch.html') : 'verify-code.html?flow=signup'; },
     'forgot-password.html': async (v) => { const r = await post('email-otp/request-password-reset', { email: v.email }); return r.ok ? 'verify-code.html?flow=reset' : r; },
     'reset-password.html': async (v) => {
       const r = await post('email-otp/reset-password', { email: store.get('allinax.email'), otp: store.get('allinax.reset'), password: v.password });
@@ -1186,6 +1186,22 @@
     },
   };
   $$('[data-app]').forEach((a) => { a.href = APP; });
+  /* ---- Who is signing in, and the demo ----
+     The demo opens the sample data from the design. The app reads sessionStorage "axdemo" (app/js/demo.js), so it lasts
+     as long as this tab and never mixes with a real account. Its login is public and works only here, not on the server. */
+  const HOME = { owner: 'hm-01-home.html', customer: 'cp-02-portal.html', admin: 'ad-01-overview.html' };
+  const DEMO_MAIL = /^(owner|customer|admin)@allinax\.demo$/i, DEMO_PW = 'Demo-2026';
+  const openDemo = (role) => {
+    try { Object.keys(sessionStorage).forEach((k) => { if (k.startsWith('demo:')) sessionStorage.removeItem(k); }); sessionStorage.setItem('axdemo', role); } catch (_) { /* private mode: portal and admin still open */ }
+    location.href = APP + HOME[role];
+  };
+  const leaveDemo = () => { try { Object.keys(sessionStorage).forEach((k) => { if (k === 'axdemo' || k.startsWith('demo:')) sessionStorage.removeItem(k); }); } catch (_) { /* nothing kept */ } };
+  // where a signed-in person belongs: customers have their own page, everyone else a dashboard
+  const home = async (def) => {
+    leaveDemo();
+    const r = await fetch('/api/auth/get-session').then((x) => x.json()).catch(() => null);
+    return r?.user?.accountType === 'customer' ? 'customer.html' : after(def);
+  };
   const store = { get: (k) => { try { return sessionStorage.getItem(k) || ''; } catch (_) { return ''; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
 
   const strong = (v) => v.length >= 8 && /\d/.test(v) && /[^A-Za-z0-9]/.test(v);
@@ -1211,14 +1227,43 @@
       const bad = inputs.filter((inp) => !show(inp));
       if (bad.length) { bad[0].focus(); return; }
       if (f.elements.email) store.set('allinax.email', f.elements.email.value.trim());
-      if (DEMO) { location.href = f.dataset.next; return; }
+      const role = f.elements.role?.value || 'owner', mail = f.elements.email?.value.trim() || '', dm = DEMO_MAIL.exec(mail);
+      if (dm && f.dataset.step === 'signin.html') { if (f.elements.password.value === DEMO_PW) openDemo(dm[1].toLowerCase()); else cardError(f, `The demo password is ${DEMO_PW}.`); return; }
+      if (dm) { cardError(f, 'That’s the demo email. Use your own to create an account.'); return; }
+      if (role === 'admin') { cardError(f, 'Super admin accounts are given by the AllinaX team. Use the demo login to look around.'); return; }
+      if (DEMO) { if (role === 'customer') openDemo('customer'); else location.href = f.dataset.next; return; }
       if (f.dataset.busy) return;
       const v = Object.fromEntries(inputs.map((i) => [i.name, i.type === 'password' ? i.value : i.value.trim()]));
+      v.role = role;
       const next = new URLSearchParams(location.search).get('next'); if (next) store.set('allinax.next', next);
       busy(f, true); cardError(f, '');
       STEPS[f.dataset.step](v).then((out) => { if (typeof out === 'string') location.href = out; else { busy(f, false); cardError(f, say(out)); } });
     });
   });
+  /* role choice: the demo login and the words follow it */
+  const roleInputs = $$('.ac-roles input');
+  if (roleInputs.length) {
+    const up = !!$('#acAdmin'), f = roleInputs[0].form, SUB = up
+      ? { owner: 'Start free. You can set up your business in a few minutes.', customer: 'For people who book with or buy from a business on AllinaX.', admin: 'For the AllinaX team.' }
+      : { owner: 'Sign in to manage your bookings, store and money in one place.', customer: 'Sign in to see your bookings, orders and invoices.', admin: 'For the AllinaX team that looks after every business.' };
+    const paint = () => {
+      const role = f.elements.role.value, off = up && role === 'admin';
+      $('#acSub').textContent = SUB[role]; $('#demoEmail').textContent = `${role}@allinax.demo`; cardError(f, '');
+      if (up) { $('#acAdmin').hidden = !off; $('#acFields').hidden = off; $('.ac-btn.sun', f).hidden = off; $$('.ac-or, .ac-social', f).forEach((x) => { x.hidden = off; }); }
+    };
+    const as = new URLSearchParams(location.search).get('as'); if (HOME[as]) roleInputs.find((i) => i.value === as).checked = true;
+    roleInputs.forEach((i) => i.addEventListener('change', paint)); paint();
+    addEventListener('pageshow', paint);
+  }
+  $$('[data-demo]').forEach((b) => b.addEventListener('click', () => openDemo(b.dataset.demo || b.closest('form').elements.role.value)));
+  if (/\/demo\.html$/.test(location.pathname)) { const as = new URLSearchParams(location.search).get('as'); if (HOME[as]) openDemo(as); }
+  if ($('#acCustomer') && !DEMO) {
+    fetch('/api/auth/get-session').then((x) => x.json()).then((r) => {
+      if (!r?.user) location.replace('signin.html?as=customer'); else if (r.user.accountType !== 'customer') location.replace(APP);
+      else $('.ac-head h1').textContent = `Hi ${r.user.name.split(/\s+/)[0] || 'there'}`;
+    }).catch(() => { $('#acSub').textContent = say({ status: 0 }); });
+    $('#acSignOut').addEventListener('click', () => post('sign-out', {}).then((r) => { if (r.ok) location.href = 'signin.html?as=customer'; else $('#acSub').textContent = say(r); }));
+  }
   if ($('#acNote') && new URLSearchParams(location.search).has('reset')) $('#acNote').hidden = false;
   if ($('form[data-step="reset-password.html"]') && !DEMO && !store.get('allinax.reset')) location.replace('forgot-password.html');
   $$('.ac-social a').forEach((a) => a.addEventListener('click', (e) => {
@@ -1274,7 +1319,7 @@
       if (vf.dataset.busy) return;
       busy(vf, true);
       check().then((r) => {
-        if (r.ok) { if (flow === 'reset') { store.set('allinax.reset', code()); location.href = next; } else location.href = flow === 'signup' ? next : after('hm-01-home.html'); return; }
+        if (r.ok) { if (flow === 'reset') { store.set('allinax.reset', code()); location.href = next; } else home(flow === 'signup' ? 'hm-02-launch.html' : 'hm-01-home.html').then((u) => { location.href = u; }); return; }
         busy(vf, false);
         bad(r.code === 'INVALID_TWO_FACTOR_COOKIE' ? 'This sign-in has timed out. Go back and sign in again.'
           : /TOO_MANY|EXPIRED/.test(r.code) ? 'That code no longer works. Ask for a new one.'

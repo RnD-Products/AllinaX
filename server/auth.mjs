@@ -30,6 +30,8 @@ export function getAuth() {
       onExistingUserSignUp: async ({ user }) => sendMail({ to: user.email, subject: 'You already have an AllinaX account', heading: 'You already have an account', text: 'Someone, probably you, tried to sign up with this email. Sign in instead, or choose "Forgot password?" to set a new one. If it was not you, ignore this email.' }),
     },
     emailVerification: { autoSignInAfterVerification: true },
+    // What someone signed up as. 'owner' runs a business, 'customer' books with one. Nobody can choose 'admin'.
+    user: { additionalFields: { accountType: { type: 'string', required: false, defaultValue: 'owner' } } },
     session: { expiresIn: 30 * DAY, updateAge: DAY },
     rateLimit: {
       enabled: !(process.env.RATE_LIMIT === 'off' && !process.env.VERCEL), storage: 'database', window: 60, max: 100,
@@ -38,12 +40,13 @@ export function getAuth() {
     advanced: { ipAddress: { ipAddressHeaders: ['x-vercel-forwarded-for', 'x-forwarded-for'] } },
     databaseHooks: {
       // Two-step codes are on for everyone, as in the design (sign in, then a code). A trusted device skips it for 30 days.
-      user: { create: { before: async (user) => ({ data: { ...user, name: String(user.name || '').trim().slice(0, 120), twoFactorEnabled: codes } }) },
+      user: { create: { before: async (user) => ({ data: { ...user, name: String(user.name || '').trim().slice(0, 120), accountType: user.accountType === 'customer' ? 'customer' : 'owner', twoFactorEnabled: codes } }) },
         // Someone who joined before email worked confirms their address at the next sign-in, and gets codes from then on.
         update: { before: async (user) => (codes && user.emailVerified === true ? { data: { ...user, twoFactorEnabled: true } } : undefined) } },
     },
     hooks: {
       before: async (ctx) => {
+        if (ctx.path === '/update-user' && ctx.body && 'accountType' in ctx.body) throw new APIError('BAD_REQUEST', { code: 'ACCOUNT_TYPE_FIXED', message: 'The account type cannot be changed.' });
         if (!codes && /^\/(email-otp|two-factor)\/(?!disable$)/.test(ctx.path)) throw new APIError('BAD_REQUEST', { code: 'EMAIL_NOT_SET_UP', message: 'Email is not switched on yet.' });
         const pw = ctx.path === '/sign-up/email' || ctx.path === '/email-otp/reset-password' ? ctx.body?.password : ctx.path === '/change-password' ? ctx.body?.newPassword : null;
         if (pw != null && !strong(pw)) throw new APIError('BAD_REQUEST', { code: 'WEAK_PASSWORD', message: 'Use 8 or more characters with a number and a symbol.' });

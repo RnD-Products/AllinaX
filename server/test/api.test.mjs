@@ -103,3 +103,12 @@ test('ten first visits at once make one business', async () => {
 test('files outside the site are not served', async () => {
   for (const p of ['/..%2fpackage.json', '/app/..%2f..%2fpackage.json', '/%2e%2e/.data/local.json']) assert.equal((await fetch(app.url + p)).status, 404);
 });
+test('customer accounts have no dashboard, and nobody can choose or change to another type', async () => {
+  const b = new Browser(), email = 'cust@example.com'; await b.post('/api/auth/sign-up/email', { name: 'Cy', email, password: PW, accountType: 'customer' });
+  await b.post('/api/auth/email-otp/verify-email', { email, otp: code(email) });
+  assert.equal((await b.get('/api/auth/get-session')).body.user.accountType, 'customer');
+  assert.equal((await b.get('/api/data')).body.code, 'CUSTOMER'); assert.equal((await b.put('ax-bookings', 0, { v: 1 })).status, 403);
+  assert.equal((await b.post('/api/auth/update-user', { accountType: 'owner' })).body.code, 'ACCOUNT_TYPE_FIXED'); assert.equal((await b.get('/api/data')).status, 403);
+  const a = new Browser(), am = 'adm@example.com'; await a.post('/api/auth/sign-up/email', { name: 'Ad', email: am, password: PW, accountType: 'admin' });
+  await a.post('/api/auth/email-otp/verify-email', { email: am, otp: code(am) }); assert.equal((await a.get('/api/auth/get-session')).body.user.accountType, 'owner');
+});

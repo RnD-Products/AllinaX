@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Super admin · AllinaX</title>
+  <!-- No Figma frame: a demo page made from the shared components (css/app.css). Sample data only, see js/admin.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-shell="admin" aria-label="Main navigation">
+    <div class="sidebar__top">
+      <div class="sidebar__header">
+        <a class="sidebar__logo" href="ad-01-overview.html" aria-label="AllinaX home"><img class="sidebar__wordmark" src="assets/img/logo-allinax.svg" alt="AllinaX"><img class="sidebar__mark" src="assets/img/logo-mark-collapsed.svg" alt=""></a>
+        <button class="sidebar__collapse" type="button" data-sidebar-toggle data-tooltip="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true"><span class="icon i-sidebar" aria-hidden="true"></span></button>
+      </div>
+      <nav class="sidebar__groups"><div class="nav-group"><p class="nav-group__label t-overline">Super admin</p><span class="nav-group__dots icon icon--18 i-more" aria-hidden="true"></span><div class="nav-group__items">
+        <a class="nav-item is-active" aria-current=page href="#main"><span class="icon i-home" aria-hidden="true"></span><span class="nav-item__label">Overview</span></a><a class="nav-item" href="#businesses"><span class="icon i-users" aria-hidden="true"></span><span class="nav-item__label">Businesses</span></a><a class="nav-item" href="#requests"><span class="icon i-message" aria-hidden="true"></span><span class="nav-item__label">Requests</span></a>
+      </div></div></nav>
+    </div>
+    <div class="sidebar__bottom"><div class="profile-chip"><span class="avatar avatar--36 avatar--initials avatar--lilac" aria-hidden="true">AX</span><span class="profile-chip__name"><span class="t-body-s-medium c-ink">AllinaX team</span><span class="c-muted">Super admin</span></span></div></div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <h1 class="page-header__title t-display">All businesses</h1>
+      <div class="page-header__actions"><button class="btn btn--secondary btn--icon-left" type="button" data-ad-export><span class="icon i-download" aria-hidden="true"></span>Export</button></div>
+    </header>
+    <div class="content">
+      <section class="stat-row" aria-label="Platform stats">
+        <div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Businesses</span><span class="t-num-l" data-ad="total"></span><span class="stat-card__caption" data-ad="total-sub"></span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Monthly plan income</span><span class="t-num-l" data-ad="mrr"></span><span class="stat-card__caption" data-ad="mrr-sub"></span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Active this week</span><span class="t-num-l" data-ad="active"></span><span class="stat-card__caption" data-ad="active-sub"></span></div></div><div class="stat-card stat-card--flat"><div class="stat-card__text"><span class="t-overline stat-card__label">Open requests</span><span class="t-num-l" data-ad="open"></span><span class="stat-card__caption" data-ad="open-sub"></span></div></div>
+      </section>
+      <div class="ad-two">
+        <section class="card gap-8" aria-label="New businesses">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">New businesses</h2><p class="card-head__sub">Sign-ups in the last six months</p></div></div>
+          <div class="ad-bars" data-ad-bars></div>
+        </section>
+        <section class="card gap-8" aria-label="Plans">
+          <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Plans</h2><p class="card-head__sub">Businesses on each plan</p></div></div>
+          <div class="stack gap-8" data-ad-plans></div>
+        </section>
+      </div>
+      <section class="card gap-8" id="businesses" aria-label="Businesses">
+        <div class="toolbar">
+          <div class="toolbar__chips gap-4" data-ad-chips></div>
+          <div class="toolbar__filters gap-4">
+            <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search business or owner" aria-label="Search business or owner" data-ad-search></label>
+            <div style="width:160px"><select class="input select" aria-label="Filter by plan" data-ad-plan><option value="">All plans</option><option>Free</option><option>Starter</option><option>Pro</option></select></div>
+          </div>
+        </div>
+        <div class="ad-scroll"><table class="table ad-table">
+          <thead><tr><th>Business</th><th>Location</th><th>Plan</th><th>Joined</th><th>Last active</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody data-ad-rows></tbody>
+        </table></div>
+        <p class="t-body-m c-muted" data-ad-none hidden>No business matches. Try another name or filter.</p>
+      </section>
+      <section class="card gap-8" id="requests" aria-label="Support requests">
+        <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Support requests</h2><p class="card-head__sub">Sent from Help and support</p></div></div>
+        <div class="list" data-ad-requests></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/demo.js"></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>

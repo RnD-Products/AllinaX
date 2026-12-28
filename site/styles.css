@@ -3245,6 +3245,34 @@ form.tried .field :invalid { box-shadow: inset 0 0 0 1px rgba(214, 64, 40, 0.6),
 .ac-ratings span { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: #5b5854; white-space: nowrap; }
 .ac-ratings i { font: 500 14px/20px var(--font); color: #141414; }
 .ac-ratings s { text-decoration: none; color: #a5a5a0; }
+.ac-roles { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ac-roles legend { margin-bottom: 8px; padding: 0; font-size: 12px; line-height: 16px; font-weight: 500; }
+.ac-roles > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 18px; background: #e6e6e3; }
+.ac-roles label { position: relative; cursor: pointer; }
+.ac-roles input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ac-roles span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 14px; font-size: 13px; line-height: 16px; font-weight: 500; color: #5b5854; transition: background-color 0.2s, color 0.2s; }
+.ac-roles .ico { width: 18px; height: 18px; }
+.ac-roles input:hover + span { color: #141414; }
+.ac-roles input:checked + span { background: #fff; color: #141414; box-shadow: 0 1px 3px rgb(20 20 20 / 0.1); }
+.ac-roles input:focus-visible + span { outline: 2px solid #141414; outline-offset: 1px; }
+.ac-demo { padding: 14px 14px 14px 16px; border-radius: 18px; background: #e6e6e3; }
+.ac-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ac-demo h2 { margin: 0; font: 500 14px/20px var(--font); letter-spacing: 0; }
+.ac-demo p { margin: 0; font-size: 12px; line-height: 16px; color: #5b5854; }
+.ac-demo .ac-btn { width: auto; height: 38px; flex: none; white-space: nowrap; }
+.ac-demo dl { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #d5d5d1; font-size: 12px; line-height: 16px; }
+.ac-demo dl div { display: flex; gap: 6px; }
+.ac-demo dt { color: #5b5854; }
+.ac-demo dd { margin: 0; font-weight: 500; user-select: all; }
+.ac-note.plain { background: #e6e6e3; color: #5b5854; }
+.ac-note.plain b { display: block; margin-bottom: 4px; color: #141414; font-weight: 500; }
+.ac-picks { display: flex; flex-direction: column; gap: 10px; }
+.ac-pick { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 0; border-radius: 18px; background: #fff; color: #141414; font: 400 13px/18px var(--font); text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.ac-pick:hover { background: #ffdd2d; }
+.ac-pick span { flex: 1; color: #5b5854; } .ac-pick:hover span { color: #141414; }
+.ac-pick b { display: block; font: 500 15px/20px var(--font); color: #141414; }
+.ac-pick .ico { width: 20px; height: 20px; flex: none; } .ac-pick .ico:last-child { width: 16px; height: 16px; }
+.ac-card [hidden] { display: none; }
 @media (max-width: 1023px) { .ac { grid-template-columns: 1fr; } .ac-art { display: none; } }
 @media (max-width: 420px) { .ac-social { grid-template-columns: 1fr; } .ac-code { gap: 7px; } .ac-code input { height: 58px; border-radius: 14px; } }
 .ac-card > .ac-btn.sun { margin-top: var(--b, 0px); margin-bottom: var(--o, 0px); }

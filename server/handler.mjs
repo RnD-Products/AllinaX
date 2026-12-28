@@ -39,7 +39,9 @@ async function readBody(request) {
 async function data(request, url, path) {
   const session = await getAuth().api.getSession({ headers: request.headers });
   if (!session) return fail(401, 'SIGNED_OUT', 'Sign in to continue.');
-  const { user } = session, ws = await workspaceOf(user), db = getPool();
+  const { user } = session;
+  if (user.accountType === 'customer') return fail(403, 'CUSTOMER', 'This is a customer account, so it has no business dashboard.');
+  const ws = await workspaceOf(user), db = getPool();
 
   if (path === '/api/data' && request.method === 'GET') {
     const have = new Map((url.searchParams.get('have') || '').split(',').filter(Boolean).map((s) => { const i = s.lastIndexOf(':'); return [s.slice(0, i), Number(s.slice(i + 1))]; }));
