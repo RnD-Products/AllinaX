@@ -752,6 +752,7 @@ textarea.input { height: auto; min-height: 96px; padding: 14px 16px; resize: ver
 .table__col-menu { width: 44px; }
 .pagination { display: flex; align-items: center; justify-content: space-between; padding-top: 4px; }
 .pagination__pages { display: flex; align-items: center; gap: 6px; }
+.is-off-page { display: none !important; } /* rows on another page (App.repage) */
 
 /* --- Lists ------------------------------------------------------------------ */
 /* Item (needs attention / growth): icon 20 + text + chevron, divider below */
@@ -892,6 +893,7 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
 /* --up is set by hand, or by app.js on open when the menu would run past the viewport bottom */
 .dropdown__menu--up, .dropdown.is-flipped .dropdown__menu { top: auto; bottom: calc(100% + 6px); }
 .dropdown.is-open .dropdown__menu { display: flex; opacity: 1; transform: none; }
+[data-customer-results]:not([hidden]) { display: flex; }   /* search results under a field, not a pop-up menu */
 @starting-style { .dropdown.is-open .dropdown__menu { opacity: 0; transform: translateY(-4px); } }
 .dropdown__item {
   display: flex; align-items: center; gap: 8px; width: 100%;
@@ -950,7 +952,7 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
 .empty-state--page .empty-state__icon { width: 72px; height: 72px; background: var(--color-yellow); }
 .empty-state__copy { display: flex; flex-direction: column; gap: 8px; width: 520px; max-width: 100%; }
 .empty-state--page .empty-state__text { max-width: none; font-size: 16px; line-height: 22px; }
-.empty-state__actions { display: flex; align-items: center; gap: 10px; }
+.empty-state__actions { display: flex; align-items: center; justify-content: center; gap: 10px; }
 
 /* --- Misc pieces ------------------------------------------------------------ */
 /* Website preview (Business page card) */
@@ -961,6 +963,7 @@ a.list-item:hover .list-item__title { text-decoration: underline; text-underline
 .site-preview__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .site-preview__body::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #14141400, var(--color-ink)); z-index: 1; }
 .site-preview__body > :not(img) { position: relative; z-index: 2; }
+.is-real .site-preview__body, .is-real .bpv-hero { background: var(--color-ink); }   /* a real account has no page photo yet */
 .site-preview__nav { display: flex; justify-content: space-between; white-space: nowrap; }
 .site-preview__nav span + span { opacity: 0.8; }
 /* Copy-link row */
@@ -1296,6 +1299,7 @@ a.notification:hover .notification__title, a.result-row:hover .result-row__title
 .mini-month__day { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--color-ink); }
 .mini-month__day:hover { background: var(--color-white); }
 .mini-month__day.is-muted { color: var(--color-muted); }
+.mini-month__day.is-picked { box-shadow: inset 0 0 0 1px var(--color-ink); } /* the date the calendar shows, when it is not today */
 .mini-month__day.is-today { background: var(--color-yellow); font-weight: 500; }
 /* Person row (Up next, waitlist): 36px avatar, name + meta, right value */
 .person-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px; border-radius: var(--radius-2xl); color: var(--color-ink); }
@@ -1902,3 +1906,9 @@ a.cell-stack:hover > :first-child { text-decoration: underline; text-underline-o
 .gap-0 { gap: 0; } .gap-1 { gap: 2px; } .gap-2 { gap: 4px; } .gap-3 { gap: 6px; } .gap-4 { gap: 8px; }
 .gap-5 { gap: 10px; } .gap-6 { gap: 12px; } .gap-7 { gap: 14px; } .gap-8 { gap: 16px; }
 .gap-9 { gap: 20px; } .gap-10 { gap: 24px; } .gap-11 { gap: 28px; } .gap-12 { gap: 32px; }
+
+/* ---- Real accounts (js/sync.js): no sample records, nothing shown before the page is drawn ---- */
+html.is-real .sample-only, html:not(.is-real) .real-only { display: none !important; }
+html.is-drawing .app > :not([data-shell]):not(.topbar) { visibility: hidden; }
+.empty-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); min-height: 120px; padding: var(--space-10) var(--space-8); text-align: center; }
+.empty-card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -79,7 +80,7 @@
             <div class="line line--ink"><span>Reach</span><span class="t-medium" data-sum-out="reach">About 1,240 customers</span></div>
             <div class="stack gap-4">
               <button class="btn btn--primary btn--block btn--icon-left" type="submit" form="discount-form" data-activate><span class="icon i-check" aria-hidden="true"></span>Activate discount</button>
-              <button class="btn btn--white btn--block" type="submit" form="discount-form">Save as draft</button>
+              <button class="btn btn--white btn--block" type="submit" form="discount-form" data-save-draft>Save as draft</button>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="At checkout">
@@ -98,6 +99,8 @@
 </div>
 
 <script src="js/shell.js"></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/store.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

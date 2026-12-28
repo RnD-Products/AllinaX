@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body data-active="money" data-sent-toast="Invoice sent · Sofia gets an email with the payment link">
+<body data-active="money" data-sent-toast="{id} is ready to send.">
 <div class="app">
   <aside class="sidebar" data-shell="owner"></aside>
 
@@ -21,13 +22,13 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary" type="button" data-dialog-open="record-dialog" data-unpaid-only>Record payment</button><a class="btn btn--secondary" href="mn-10-refund.html" data-paid-only hidden>Refund</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="INV-2041.pdf downloaded"><span class="icon i-download" aria-hidden="true"></span>Download PDF</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="send-dialog"><span class="icon i-plus" aria-hidden="true"></span>Send reminder</button>
+        <button class="btn btn--secondary" type="button" data-dialog-open="record-dialog" data-unpaid-only>Record payment</button><a class="btn btn--secondary" href="mn-10-refund.html" data-paid-only hidden>Refund</a><a class="btn btn--secondary" href="mn-05-invoice.html" data-draft-only hidden>Edit</a><button class="btn btn--secondary btn--icon-left" type="button" data-inv-pdf><span class="icon i-download" aria-hidden="true"></span>Download PDF</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="send-dialog" data-inv-send><span class="icon i-plus" aria-hidden="true"></span>Send reminder</button>
       </div>
     </header>
 
     <div class="content">
       <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab" href="mn-02-transactions.html">Transactions</a><a class="tabs__tab is-active" href="mn-04-invoices.html" aria-current="page">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
-      <div class="split split--460" data-invoice-detail data-invoice="INV-2041" data-total="640" data-paid="0">
+      <div class="split split--460" data-detail data-invoice-page>
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Invoice INV-2041">
             <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">INV-2041</h2><p class="card-head__sub">Issued Fri 20 Nov 2026 · Due Fri 12 Dec 2026 · Net 14</p></div><div class="row gap-5"><span class="badge badge--attention" data-inv-status>Due soon</span><span class="badge badge--info" data-delivery-status>Viewed 2×</span></div></div>
@@ -68,7 +69,7 @@
           </section>
           <section class="card card--p24 gap-9" aria-label="Internal note">
             <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
-            <div class="field"><label class="field__label" for="inv-note">Note</label><textarea class="input" id="inv-note" rows="3" data-autosave>Net 14 terms agreed on the call. Chase on 10 Dec if still unpaid.</textarea></div>
+            <div class="field"><label class="field__label" for="inv-note">Note</label><textarea class="input" id="inv-note" rows="3" data-note>Net 14 terms agreed on the call. Chase on 10 Dec if still unpaid.</textarea></div>
           </section>
         </div>
       </div>
@@ -120,6 +121,10 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

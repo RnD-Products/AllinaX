@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     .table--spaced tr.is-selected td { background-color: transparent; }
@@ -163,17 +164,9 @@
             </tbody>
           </table>
         </div>
-        <div class="pagination">
-          <span class="t-body-s c-muted">Showing <span data-shown-from="#booking-rows">1</span> – <span data-shown-count="#booking-rows">9</span> of 86</span>
-          <div class="pagination__pages" data-chip-group>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
-            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
-            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
-          </div>
+        <div class="pagination" data-pager="#booking-rows" data-page-size="9">
+          <span class="t-body-s c-muted" data-pager-info>Showing 1 – 9 of 86</span>
+          <div class="pagination__pages"></div>
         </div>
       </section>
     </div>
@@ -220,6 +213,7 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
 <script src="js/bookings.js" defer></script>
 </body>
 </html>

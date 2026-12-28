@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -26,7 +27,7 @@
 
     <div class="content">
       <nav class="tabs" aria-label="Bookings sections"><a class="tabs__tab" href="bk-01-calendar.html">Calendar</a><a class="tabs__tab is-active" href="bk-02-bookings.html" aria-current="page">Bookings list</a><a class="tabs__tab" href="bk-05-services.html">Services</a><a class="tabs__tab" href="bk-07-availability.html">Availability</a><a class="tabs__tab" href="bk-08-policies.html">Policies</a><a class="tabs__tab" href="bk-09-widget.html">Booking page</a><a class="tabs__tab" href="bk-10-staff.html">Staff</a><a class="tabs__tab" href="bk-12-classes.html">Classes</a></nav>
-      <form class="split split--460" id="new-booking" data-validate data-success-dialog="created-dialog" aria-label="New booking">
+      <form class="split split--460" id="new-booking" data-validate aria-label="New booking">
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Customer" data-customer-picker>
             <div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-m">Customer</h2><p class="card-head__sub">Search your customers or add a new one</p></div></div>
@@ -39,7 +40,7 @@
                   <button class="dropdown__item" type="button" data-customer-option="Daniel Okafor">Daniel Okafor · daniel.okafor@mail.com</button>
                 </div>
               </div>
-              <a class="btn btn--ghost btn--icon-left" href="cu-03-add.html?state=add" style="margin-top:2px"><span class="icon i-plus" aria-hidden="true"></span>New customer</a>
+              <a class="btn btn--ghost btn--icon-left" href="cu-03-add.html?state=add&amp;then=booking" style="margin-top:2px"><span class="icon i-plus" aria-hidden="true"></span>New customer</a>
             </div>
             <input type="hidden" data-customer-value value="Priya Nair">
             <div class="inset-box inset-box--p16" data-customer-selected>
@@ -99,7 +100,7 @@
             <div class="row justify-between"><span class="t-body-m-medium">Total</span><span class="t-num-l">$150.00</span></div>
             <div class="stack gap-4">
               <button class="btn btn--primary btn--icon-left btn--block" type="submit"><span class="icon i-check" aria-hidden="true"></span>Create booking</button>
-              <button class="btn btn--ghost btn--block" type="button" data-toast="Draft saved">Save as draft</button>
+              <button class="btn btn--ghost btn--block" type="button" data-nb-draft>Save as draft</button>
             </div>
           </section>
           <section class="card card--p24 gap-8" aria-label="Block time" id="block">
@@ -108,7 +109,7 @@
             <div class="form-row"><div class="field"><label class="field__label" for="bt-date">Date</label><select class="input select" id="bt-date"><option>Thu 26 Nov</option><option>Fri 27 Nov</option><option>Sat 28 Nov</option></select></div><div class="field"><label class="field__label" for="bt-staff">Staff</label><select class="input select" id="bt-staff"><option>Maya Chen</option><option>Jonas Weber</option><option>Amira Khan</option></select></div></div>
             <div class="form-row"><div class="field"><label class="field__label" for="bt-from">From</label><select class="input select" id="bt-from"><option>11:00</option><option>11:30</option><option selected>12:00</option><option>12:30</option></select></div><div class="field"><label class="field__label" for="bt-to">To</label><select class="input select" id="bt-to"><option>12:30</option><option selected>13:00</option><option>13:30</option><option>14:00</option></select></div></div>
             <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Repeat every weekday"><span class="toggle-row__title">Repeat every weekday</span></label>
-            <button class="btn btn--dark btn--icon-left btn--block" type="button" data-toast="Time blocked on the calendar"><span class="icon i-lock" aria-hidden="true"></span>Block time</button>
+            <button class="btn btn--dark btn--icon-left btn--block" type="button" data-bt-save><span class="icon i-lock" aria-hidden="true"></span>Block time</button>
           </section>
         </div>
       </form>
@@ -119,7 +120,7 @@
   <span class="dialog__icon"><span class="icon i-check-circle-26 icon--26 c-white" aria-hidden="true"></span></span>
   <div class="dialog__text">
     <h2 class="t-title-m" id="created-title">Booking created</h2>
-    <p class="dialog__desc"><span data-customer-name>Priya Nair</span> has been emailed a confirmation and calendar invite.</p>
+    <p class="dialog__desc">Saved for <span data-customer-name>Priya Nair</span>. Confirmation emails start once email is connected.</p>
   </div>
   <div class="inset-box inset-box--col">
     <div class="kv"><span>Booking</span><span>BK-2431</span></div>
@@ -133,19 +134,9 @@
     <a class="btn btn--primary btn--icon-left" href="bk-03-booking.html"><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span>View booking</a>
   </div>
 </dialog>
-<script>
-  /* Slot chips show "14:00 – 15:00" in the summary and success dialog */
-  document.getElementById("nb-service").addEventListener("change", function (e) {
-    document.getElementById("sum-service").textContent = e.target.value.split(" · ")[0] || "—";
-  });
-  document.addEventListener("input", function (e) {
-    if (e.target.id !== "nb-time" || !e.target.value) return;
-    var t = e.target.value, h = parseInt(t, 10), range = t + " – " + String(h + 1).padStart(2, "0") + t.slice(2);
-    document.getElementById("sum-time").textContent = range;
-    document.querySelector("[data-created-time]").textContent = range;
-  });
-</script>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/bookings.js" defer></script>
 </body>
 </html>

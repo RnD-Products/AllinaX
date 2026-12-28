@@ -135,15 +135,29 @@
     ]
   };
 
+  // A real account (js/sync.js) starts with no notifications; the rows below belong to the sample business
+  var ACC = window.AllinaxAccount, REAL = !!(ACC && ACC.real), ME = ACC && ACC.me ? ACC.me().full : "Maya Chen";
   // AU-08 rows. type -> filter chip tag; icon -> .i-* class; href -> detail screen
-  var NOTIFICATIONS = [
+  var NOTIFICATIONS = REAL ? [] : [
     { type: "booking", icon: "i-calendar-20", title: "New booking from Sofia Lindqvist", meta: "Signature facial \u00b7 Wed 2 Dec at 10:30", time: "2m", unread: true, href: "bk-03-booking.html" },
     { type: "order", icon: "i-package-20 icon--flip-y", title: "Order #1042 needs shipping", meta: "Face oil 30 ml and Gift set \u00b7 paid", time: "1h", unread: true, href: "st-04-order.html" },
     { type: "payment", icon: "i-wallet-20", title: "Payment received $640.00", meta: "Invoice INV-2041 marked as paid", time: "3h", unread: true, href: "mn-06-invoice.html" },
     { type: "review", icon: "i-star-20", title: "New 5-star review", meta: "\u201cLovely treatment and a very calm space.\u201d", time: "Yesterday", unread: false, href: "gr-06-reviews.html" },
-    { type: "order", icon: "i-message-20", title: "Reply from Sofia Lindqvist", meta: "Order #1042 \u00b7 delivery question", time: "Yesterday", unread: false, href: "ms-02-conversation.html" },
-    { type: "customer", icon: "i-user-20", title: "New customer added", meta: "Jonas Weber joined from your booking page", time: "Mon", unread: false, href: "cu-02-customer.html" }
+    { type: "order", icon: "i-message-20", title: "Reply from Sofia Lindqvist", meta: "Order #1042 \u00b7 delivery question", time: "Yesterday", unread: false, href: "ms-02-conversation.html?c=sofia" },
+    { type: "customer", icon: "i-user-20", title: "New customer added", meta: "Jonas Weber joined from your booking page", time: "Mon", unread: false, href: "cu-01-customers.html" }
   ];
+
+  // Read rows are kept in localStorage "ax-notifications" { v: 1, read: [row titles] }, so they stay read on every page
+  var NKEY = "ax-notifications", nread = [];
+  try { var nsaved = JSON.parse(localStorage.getItem(NKEY)); if (nsaved && nsaved.v === 1) nread = nsaved.read || []; } catch (e) { nread = []; }
+  NOTIFICATIONS.forEach(function (n) { if (nread.indexOf(n.title) > -1) n.unread = false; });
+  function keepRead(e) {
+    if (!e.target.closest) return;
+    var all = e.target.closest("[data-mark-read]"), row = e.target.closest("#notifications .notification");
+    if (!all && !row) return;
+    NOTIFICATIONS.forEach(function (n) { if (n.unread && (all || row.querySelector(".notification__title").textContent === n.title)) { n.unread = false; nread.push(n.title); } });
+    try { localStorage.setItem(NKEY, JSON.stringify({ v: 1, read: nread })); } catch (err) { /* storage off: this page only */ }
+  }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -155,6 +169,7 @@
         '<span class="notification__time">' + esc(n.time) + "</span>" +
         '<span class="notification__dot" aria-label="Unread"></span></a>';
     }).join("");
+    if (!rows) rows = '<div class="empty-card" data-notifications-empty><p class="t-body-m-medium">No notifications yet</p><p class="t-body-s c-muted">New bookings, orders, payments and messages will show up here.</p></div>';
     var unread = NOTIFICATIONS.filter(function (n) { return n.unread; }).length;
     // "All 8" is the Figma count (more items exist than the 6 visible rows)
     var wrap = document.createElement("div");
@@ -163,17 +178,17 @@
       '<section class="panel" id="notifications" role="dialog" aria-modal="true" aria-labelledby="notifications-title" data-notifications>' +
         '<div class="panel__header">' +
           '<h2 class="panel__title t-title-m" id="notifications-title">Notifications</h2>' +
-          '<span class="badge badge--info" data-unread-hide><span data-unread-count data-format="{n} new">' + unread + " new</span></span>" +
-          '<button class="btn btn--glass btn--md btn--icon-left" type="button" data-mark-read><span class="icon i-check" aria-hidden="true"></span>Mark all read</button>' +
+          '<span class="badge badge--info" data-unread-hide' + (unread ? "" : " hidden") + '><span data-unread-count data-format="{n} new">' + unread + " new</span></span>" +
+          '<button class="btn btn--glass btn--md btn--icon-left" type="button" data-mark-read' + (NOTIFICATIONS.length ? "" : " hidden") + '><span class="icon i-check" aria-hidden="true"></span>Mark all read</button>' +
         "</div>" +
-        '<div class="panel__filters" data-filter-group="#notifications-list" role="group" aria-label="Filter notifications">' +
+        '<div class="panel__filters" data-filter-group="#notifications-list" role="group" aria-label="Filter notifications"' + (NOTIFICATIONS.length ? "" : " hidden") + '>' +
           '<button class="chip chip--white" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">8</span></button>' +
           '<button class="chip chip--white chip--no-count" type="button" data-filter="unread" aria-pressed="false">Unread</button>' +
           '<button class="chip chip--white chip--no-count" type="button" data-filter="booking" aria-pressed="false">Bookings</button>' +
           '<button class="chip chip--white chip--no-count" type="button" data-filter="order" aria-pressed="false">Orders</button>' +
         "</div>" +
         '<div class="panel__body" id="notifications-list" data-filter-value="all">' + rows +
-          '<p class="filter-empty" data-filter-empty hidden>You are all caught up.</p>' +
+          (NOTIFICATIONS.length ? '<p class="filter-empty" data-filter-empty hidden>You are all caught up.</p>' : "") +
         "</div>" +
         // Figma prototype points this button at 536:100102 (SE-01 Profile); the label means SE-06
         '<a class="btn btn--white btn--block btn--icon-left" href="se-06-notifications.html"><span class="icon i-more-16" aria-hidden="true"></span>Notification settings</a>' +
@@ -253,13 +268,13 @@
           "</a>" +
         "</div>" +
         '<div class="dropdown w-full" data-dropdown>' +
-          '<button class="profile-chip" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Maya Chen, Owner">' +
-            '<img class="avatar avatar--36" src="assets/img/avatar-maya.png" alt="">' +
-            '<span class="profile-chip__name"><span class="t-body-s-medium c-ink">Maya Chen</span><span class="c-muted">Owner</span></span>' +
+          '<button class="profile-chip" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="' + esc(ME) + ', Owner">' +
+            (REAL ? ACC.avatar("avatar--36") : '<img class="avatar avatar--36" src="assets/img/avatar-maya.png" alt="">') +
+            '<span class="profile-chip__name"><span class="t-body-s-medium c-ink">' + esc(ME) + '</span><span class="c-muted">Owner</span></span>' +
             '<span class="icon icon--14 i-chevron-down-14 c-body" aria-hidden="true"></span>' +
           "</button>" +
           '<div class="dropdown__menu dropdown__menu--up dropdown__menu--left w-full" role="menu">' +
-            '<button class="dropdown__item" role="menuitem" type="button" data-panel-open="notifications">Notifications<span class="badge badge--info badge--no-dot ml-auto" data-unread-hide><span data-unread-count>3</span></span></button>' +
+            '<button class="dropdown__item" role="menuitem" type="button" data-panel-open="notifications">Notifications<span class="badge badge--info badge--no-dot ml-auto" data-unread-hide' + (NOTIFICATIONS.length ? "" : " hidden") + '><span data-unread-count>' + NOTIFICATIONS.filter(function (n) { return n.unread; }).length + '</span></span></button>' +
             '<button class="dropdown__item" role="menuitem" type="button" data-dialog-open="search-dialog">Search<span class="kbd ml-auto">/</span></button>' +
             '<div class="dropdown__divider" role="separator"></div>' +
             '<a class="dropdown__item" role="menuitem" href="se-01-profile.html">Profile</a>' +
@@ -274,7 +289,7 @@
 
   var targets = document.querySelectorAll('[data-shell="owner"]');
   for (var i = 0; i < targets.length; i++) render(targets[i]);
-  if (targets.length) { renderNotifications(); renderSearchDialog(); }
+  if (targets.length) { document.addEventListener("click", keepRead, true); renderNotifications(); renderSearchDialog(); }
   if (window.AllinaxSidebar) window.AllinaxSidebar.sync();
 })();
 
@@ -311,8 +326,19 @@
     (portal ? "" : '<button class="topbar__btn" type="button" data-dialog-open="search-dialog" aria-label="Search"><span class="icon i-search icon--flip-x" aria-hidden="true"></span></button>') +
     (portal
       ? '<a class="topbar__avatar" href="cp-13-profile.html" aria-label="Profile: Sofia Lindqvist"><span class="avatar--crop profile-chip__avatar"><img src="assets/img/portal/avatar-sofia-portal.png" alt=""></span></a>'
-      : '<a class="topbar__avatar" href="se-01-profile.html" aria-label="Profile: Maya Chen"><img class="avatar avatar--36" src="assets/img/avatar-maya.png" alt=""></a>');
+      : '<a class="topbar__avatar" href="se-01-profile.html" aria-label="Profile">' + (window.AllinaxAccount && AllinaxAccount.real ? AllinaxAccount.avatar("avatar--36") : '<img class="avatar avatar--36" src="assets/img/avatar-maya.png" alt="">') + "</a>");
   app.insertBefore(bar, app.firstChild);
+  // Name and photo saved in Settings > Profile (js/settings.js) show in the sidebar and top bar
+  if (!portal) try {
+    var me = JSON.parse(localStorage.getItem("ax-settings") || "{}"), mf = me.fields || {};
+    var real = window.AllinaxAccount && AllinaxAccount.real, full = real ? AllinaxAccount.me().full : ((mf["first-name"] == null ? "Maya" : mf["first-name"]) + " " + (mf["last-name"] == null ? "Chen" : mf["last-name"])).trim();
+    if (!real && full === "Maya Chen") bar.querySelector(".topbar__avatar").setAttribute("aria-label", "Profile: Maya Chen");
+    else {
+      aside.querySelectorAll(".profile-chip").forEach(function (c) { c.setAttribute("aria-label", full + ", Owner"); c.querySelector(".profile-chip__name .c-ink").textContent = full; });
+      bar.querySelector(".topbar__avatar").setAttribute("aria-label", "Profile: " + full);
+    }
+    if (!real && /^data:image\//.test(me.photo || "")) app.querySelectorAll(".profile-chip img.avatar, .topbar__avatar img").forEach(function (i) { i.src = me.photo; });
+  } catch (e) { /* no saved profile */ }
   var scrim = document.createElement("div");
   scrim.className = "drawer-scrim";
   scrim.setAttribute("aria-hidden", "true");

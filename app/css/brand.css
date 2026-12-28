@@ -186,3 +186,14 @@ a.kit-swatch:hover .kit-swatch__chip { transform: translateY(-2px); }
   .colour-tile { flex: 0 0 calc(50% - 6px); white-space: normal; }
   .colour-tile__chip { height: 88px; }
 }
+
+/* 10. Full guide preview dialog ---------------------------------------------- */
+.dialog--guide { width: 880px; }
+.guide-view { border-radius: var(--radius-2xl); overflow: hidden; background: var(--color-inset); }
+.guide-view canvas { display: block; width: 100%; height: auto; }
+.guide-view__actions { flex-wrap: wrap; }
+
+/* Real accounts: the owner's own text can be longer than the sample */
+.is-real .specimen__body, .is-real .brand-hero p { white-space: normal; overflow-wrap: anywhere; }
+.is-real .step__text > span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767px) { .is-real .guide-page { flex: none; width: 100%; } }

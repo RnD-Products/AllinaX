@@ -1141,10 +1141,48 @@
     ok.hidden = false;
   }));
 
-  /* ---------- account pages (built by tools/auth.py). Front-end only: no accounts exist yet,
-     so any valid entry moves on, and the flow ends on the sample dashboard. ---------- */
-  // Live, the dashboard sits at /app/; in local preview it runs on its own port.
-  const APP = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5174/' : '/app/';
+  /* ---------- account pages (built by tools/auth.py). They talk to /api/auth (server/auth.mjs).
+     In the plain website preview (port 5173) there is no API: any valid entry walks on to the sample dashboard. ---------- */
+  const DEMO = location.port === '5173';
+  const APP = DEMO ? 'http://localhost:5174/' : '/app/';
+  const after = (def) => { const n = new URLSearchParams(location.search).get('next') || store.get('allinax.next'); store.set('allinax.next', ''); return !DEMO && /^\/app\/[\w-]+\.html(\?[^#]*)?$/.test(n) ? n : APP + def; };
+  const post = async (path, body) => {
+    try {
+      const r = await fetch('/api/auth/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => null);
+      return { ok: r.ok && !!j, status: r.status, code: j?.code || '', message: j?.message || '', body: j };
+    } catch (_) { return { ok: false, status: 0, code: '', message: '' }; }
+  };
+  const say = (r) => r.status === 0 ? 'We can’t reach AllinaX. Check your connection and try again.'
+    : r.status === 429 ? 'Too many tries. Wait a minute, then try again.'
+    : r.code === 'EMAIL_NOT_SET_UP' || r.status === 404 ? 'Accounts open soon. Sign-in isn’t switched on yet.'
+    : r.code === 'INVALID_EMAIL_OR_PASSWORD' ? 'That email and password don’t match.'
+    : r.code === 'WEAK_PASSWORD' ? r.message
+    : r.status >= 500 ? 'Something went wrong on our side. Try again in a moment.'
+    : r.message || 'That didn’t work. Try again.';
+  // one message line above the main button of the card
+  const cardError = (f, msg) => {
+    let p = $('.ac-problem', f);
+    if (!p) { p = document.createElement('p'); p.className = 'ac-err ac-problem'; p.setAttribute('role', 'alert'); $('.ac-btn.sun', f).before(p); }
+    p.textContent = msg; p.hidden = !msg;
+  };
+  const busy = (f, on) => { f.dataset.busy = on ? '1' : ''; $('.ac-btn.sun', f).disabled = on; };
+  const STEPS = {
+    'signin.html': async (v) => {
+      const r = await post('sign-in/email', { email: v.email, password: v.password });
+      if (r.code === 'EMAIL_NOT_VERIFIED') { const s = await post('email-otp/send-verification-otp', { email: v.email, type: 'email-verification' }); return s.ok ? 'verify-code.html?flow=signup' : s; }
+      if (!r.ok) return r;
+      if (!r.body.twoFactorRedirect) return after('hm-01-home.html');
+      const s = await post('two-factor/send-otp', {}); return s.ok ? 'verify-code.html?flow=signin' : s;
+    },
+    'signup.html': async (v) => { const r = await post('sign-up/email', { name: v.name, email: v.email, password: v.password }); return r.ok ? 'verify-code.html?flow=signup' : r; },
+    'forgot-password.html': async (v) => { const r = await post('email-otp/request-password-reset', { email: v.email }); return r.ok ? 'verify-code.html?flow=reset' : r; },
+    'reset-password.html': async (v) => {
+      const r = await post('email-otp/reset-password', { email: store.get('allinax.email'), otp: store.get('allinax.reset'), password: v.password });
+      if (r.ok) { store.set('allinax.reset', ''); return 'signin.html?reset=1'; }
+      return r.code === 'WEAK_PASSWORD' || !r.status || r.status >= 429 ? r : { ...r, message: 'That code has expired. Ask for a new one from “Forgot password?”.' };
+    },
+  };
   $$('[data-app]').forEach((a) => { a.href = APP; });
   const store = { get: (k) => { try { return sessionStorage.getItem(k) || ''; } catch (_) { return ''; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } } };
 
@@ -1171,10 +1209,21 @@
       const bad = inputs.filter((inp) => !show(inp));
       if (bad.length) { bad[0].focus(); return; }
       if (f.elements.email) store.set('allinax.email', f.elements.email.value.trim());
-      location.href = f.dataset.next;
+      if (DEMO) { location.href = f.dataset.next; return; }
+      if (f.dataset.busy) return;
+      const v = Object.fromEntries(inputs.map((i) => [i.name, i.type === 'password' ? i.value : i.value.trim()]));
+      const next = new URLSearchParams(location.search).get('next'); if (next) store.set('allinax.next', next);
+      busy(f, true); cardError(f, '');
+      STEPS[f.dataset.step](v).then((out) => { if (typeof out === 'string') location.href = out; else { busy(f, false); cardError(f, say(out)); } });
     });
   });
   if ($('#acNote') && new URLSearchParams(location.search).has('reset')) $('#acNote').hidden = false;
+  if ($('form[data-step="reset-password.html"]') && !DEMO && !store.get('allinax.reset')) location.replace('forgot-password.html');
+  $$('.ac-social a').forEach((a) => a.addEventListener('click', (e) => {
+    if (DEMO) return; e.preventDefault();
+    cardError(a.closest('form'), `${a.textContent.trim().replace('Continue with ', '')} sign-in isn’t connected yet. Use your email and password for now.`);
+  }));
+  addEventListener('pageshow', (e) => { if (e.persisted) $$('form[data-account], form[data-verify]').forEach((f) => busy(f, false)); });
 
   /* password strength */
   const meter = $('#acStrength');
@@ -1191,6 +1240,14 @@
     const flow = new URLSearchParams(location.search).get('flow');
     const boxes = $$('#acCode input'), err = $('#codeErr'), sub = $('#acSub');
     const next = flow === 'reset' ? 'reset-password.html' : APP + (flow === 'signup' ? 'hm-02-launch.html' : 'hm-01-home.html');
+    const email = store.get('allinax.email');
+    if (!DEMO && flow !== 'signin' && !email) location.replace(flow === 'reset' ? 'forgot-password.html' : 'signin.html');
+    const bad = (msg) => { err.textContent = msg; err.hidden = false; $('#acCode').classList.add('bad'); };
+    const check = () => flow === 'reset' ? post('email-otp/check-verification-otp', { email, type: 'forget-password', otp: code() })
+      : flow === 'signup' ? post('email-otp/verify-email', { email, otp: code() })
+      : post('two-factor/verify-otp', { code: code(), trustDevice: true });
+    const again = () => flow === 'reset' ? post('email-otp/request-password-reset', { email })
+      : flow === 'signup' ? post('email-otp/send-verification-otp', { email, type: 'email-verification' }) : post('two-factor/send-otp', {});
     const code = () => boxes.map((b) => b.value).join('');
     const clearErr = () => { err.hidden = true; $('#acCode').classList.remove('bad'); };
     const fill = (from, digits) => {
@@ -1210,11 +1267,22 @@
     });
     vf.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (code().length < 6) { err.hidden = false; $('#acCode').classList.add('bad'); boxes.find((b) => !b.value).focus(); return; }
-      location.href = next;
+      if (code().length < 6) { bad('Enter all 6 digits of the code.'); boxes.find((b) => !b.value).focus(); return; }
+      if (DEMO) { location.href = next; return; }
+      if (vf.dataset.busy) return;
+      busy(vf, true);
+      check().then((r) => {
+        if (r.ok) { if (flow === 'reset') { store.set('allinax.reset', code()); location.href = next; } else location.href = flow === 'signup' ? next : after('hm-01-home.html'); return; }
+        busy(vf, false);
+        bad(r.code === 'INVALID_TWO_FACTOR_COOKIE' ? 'This sign-in has timed out. Go back and sign in again.'
+          : /TOO_MANY|EXPIRED/.test(r.code) ? 'That code no longer works. Ask for a new one.'
+          : /INVALID|NOT_FOUND/.test(r.code) ? 'That code isn’t right. Check it and try again.' : say(r));
+        boxes.forEach((b) => { b.value = ''; }); boxes[0].focus();
+      });
     });
     const ways = [sub.textContent, `Enter the 6-digit code we sent to ${store.get('allinax.email') || 'your email'}.`, 'Enter the 6-digit code from your authenticator app.'];
-    let way = flow === 'reset' ? 1 : 0;
+    let way = flow === 'reset' || !DEMO ? 1 : 0;
+    if (!DEMO) { $('#acMethod').hidden = true; $('#acMethod').previousSibling.textContent = ''; }
     sub.textContent = ways[way];
     $('#acMethod').addEventListener('click', () => { way = (way + 1) % ways.length; sub.textContent = ways[way]; boxes[0].focus(); });
     let tick;
@@ -1224,7 +1292,7 @@
       clearInterval(tick); paint();
       tick = setInterval(() => { left--; paint(); if (left <= 0) clearInterval(tick); }, 1000);
     };
-    $('#acResend').addEventListener('click', count);
+    $('#acResend').addEventListener('click', () => { if (DEMO) { count(); return; } again().then((r) => { if (r.ok) { clearErr(); count(); } else bad(say(r)); }); });
     count(); boxes[0].focus();
   }
 

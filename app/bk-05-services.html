@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     /* Figma BK-05: white icon tile; the footer sits at the bottom of every card */
@@ -27,7 +28,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-cat-open><span class="icon i-download" aria-hidden="true"></span>Manage categories</button><a class="btn btn--primary btn--icon-left" href="bk-06-service.html"><span class="icon i-plus" aria-hidden="true"></span>New service</a>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-cat-open><span class="icon i-download" aria-hidden="true"></span>Manage categories</button><a class="btn btn--primary btn--icon-left" href="bk-06-service.html?new=1"><span class="icon i-plus" aria-hidden="true"></span>New service</a>
       </div>
     </header>
 
@@ -97,7 +98,7 @@
           <div class="service-card__staff"><span class="staff-stack" aria-hidden="true"><span class="avatar avatar--initials avatar--orange">NB</span></span><span class="t-body-s c-muted">With Nina Brooks</span></div>
           <div class="service-card__footer"><div><span class="badge badge--success">Nails</span><span class="t-body-s c-muted">12 this month</span></div><a class="btn btn--white btn--md btn--icon-left" href="bk-06-service.html" aria-label="Edit Gel manicure"><span class="icon i-settings" aria-hidden="true"></span>Edit</a></div>
         </article>
-        <a class="add-card" href="bk-06-service.html" data-tags="facials massage brows nails"><span class="add-card__icon"><span class="icon i-plus-20 icon--20" aria-hidden="true"></span></span><span class="t-body-m-medium">Add a service</span><span class="t-body-s c-muted">Set the duration, price and who can perform it.</span></a>
+        <a class="add-card" href="bk-06-service.html?new=1" data-tags="facials massage brows nails"><span class="add-card__icon"><span class="icon i-plus-20 icon--20" aria-hidden="true"></span></span><span class="t-body-m-medium">Add a service</span><span class="t-body-s c-muted">Set the duration, price and who can perform it.</span></a>
         <p class="filter-empty" data-filter-empty hidden>No services match your search.</p>
       </div>
     </div>
@@ -114,7 +115,8 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
-<script src="js/bookings.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/services.js" defer></script>
 <script src="js/categories.js" defer></script>
 </body>
 </html>

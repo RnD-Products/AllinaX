@@ -69,7 +69,7 @@
 <script>
   // After AU-05 "Reset password" the flow lands here with ?reset=1
   document.addEventListener("DOMContentLoaded", function () {
-    if (/[?&]reset=1/.test(location.search)) App.toast("Password updated. Sign in with your new password.", { duration: 6000 });
+    if (/[?&]reset=1/.test(location.search)) App.toast("Your new password is checked. It takes effect once accounts are connected.", { duration: 6000 });
   });
 </script>
 </body>

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: ledger-nov-2026.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-ledger-export><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button>
       </div>
     </header>
 
@@ -35,7 +36,7 @@
               <div class="region-notice__title-row"><h2 class="t-title-l">Online payments aren’t available in your region yet</h2><span class="badge badge--attention">Bangladesh</span></div>
               <p class="t-body-m c-body">AllinaX can’t process card payments or payouts for accounts in Bangladesh right now. You can still record cash, bank transfer and mobile wallet payments by hand, and send invoices as PDFs. Everything lands in the same ledger.</p>
             </div>
-            <div class="region-notice__actions"><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button><button class="btn btn--secondary" type="button" data-toast="We’ll email you when online payments reach Bangladesh">Notify me when available</button></div>
+            <div class="region-notice__actions"><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="record-dialog"><span class="icon i-plus" aria-hidden="true"></span>Record offline payment</button><button class="btn btn--secondary" type="button" data-notify-region="Bangladesh" aria-pressed="false">Notify me when available</button></div>
           </div>
         </div></section>
         <div class="option-row"><div class="option-card"><div class="option-card__head"><span class="option-card__title">Offline payments</span><span class="badge badge--success">Available</span></div><p class="option-card__text">Log cash, bank transfer and bKash payments against an invoice or booking.</p></div><div class="option-card"><div class="option-card__head"><span class="option-card__title">Invoices and quotes</span><span class="badge badge--success">Available</span></div><p class="option-card__text">Create, send and track invoices as PDFs. Customers pay you directly.</p></div><div class="option-card"><div class="option-card__head"><span class="option-card__title">Online payments and payouts</span><span class="badge">Not available</span></div><p class="option-card__text">Card checkout, payment links and automatic payouts to your bank.</p></div></div>
@@ -70,6 +71,10 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

@@ -7,12 +7,14 @@
    - Review AI drafts (HM-05) .... [data-panel-open="ai-drafts"]  state "ai-drafts"
    State = ?state=x, #x or body[data-state="x"], as for dialogs (App.initState).
 
-   The answers and drafts are samples: nothing is sent to an AI service.
+   The answers and drafts are samples: nothing is sent to an AI service. Publishing the
+   offer and adding drafts is done by js/home-live.js (real discount, products, services).
    ========================================================================== */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var ACC = window.AllinaxAccount || {}, REAL = !!ACC.real;                 // a real account has no AI and no samples: see js/home-real.js
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function icon(name, extra) { return '<span class="icon ' + (extra || "") + " i-" + name + '" aria-hidden="true"></span>'; }
   var CLOSE = '<button class="panel__close" type="button" data-panel-close aria-label="Close">' + icon("x-20", "icon--20") + "</button>";
@@ -38,7 +40,7 @@
       text: "If the last 7 days ($9,384, up 12.4%) are typical, next month could bring in about $40,000. Filling your Thursday afternoons would add about $840.",
       actions: [{ label: "Open reports", href: "mn-16-reports.html" }] }
   ];
-  var FALLBACK = { text: "I do not have an answer for that yet. Try asking about quiet times, best sellers, customers who stopped booking, or next month.", sources: [] };
+  var FALLBACK = { text: "I can only answer sample questions until AI is connected. Try asking about quiet times, best sellers, customers who stopped booking, or next month.", sources: [] };
 
   function answerHTML(a) {
     var src = (a.sources || []).map(function (s) { return '<span class="badge">' + s + "</span>"; }).join("");
@@ -54,7 +56,15 @@
   }
   function pair(a) { return '<p class="ask-ai__q">' + esc(a.q) + '</p><div class="ask-ai__a">' + answerHTML(a) + "</div>"; }
 
-  var askPanel =
+  var askReal = !REAL ? "" :
+    '<div class="panel-scrim panel-scrim--ai" data-panel-scrim="ask-ai"></div>' +
+    '<section class="panel panel--ai" id="ask-ai" role="dialog" aria-modal="true" aria-labelledby="ask-ai-title">' +
+      '<div class="panel__header"><h2 class="panel__title t-card-title" id="ask-ai-title">Ask AI</h2>' + CLOSE + "</div>" +
+      '<p class="t-body-m c-body">AI is not connected yet. Until then, pick a question and it is looked up in your saved records.</p>' +
+      '<div class="ask-ai__thread" data-ai-thread aria-live="polite"></div>' +
+      '<div class="ask-ai__suggestions">' + ["What is booked today?", "Who hasn’t booked in 60 days?", "What sold best in 30 days?", "What is still unpaid?"].map(function (q) {
+        return '<button class="ask-ai__pill" type="button" data-ai-ask="' + q + '">' + q + "</button>"; }).join("") + "</div></section>";
+  var askPanel = REAL ? askReal :
     '<div class="panel-scrim panel-scrim--ai" data-panel-scrim="ask-ai"></div>' +
     '<section class="panel panel--ai" id="ask-ai" role="dialog" aria-modal="true" aria-labelledby="ask-ai-title">' +
       '<div class="panel__header"><h2 class="panel__title t-card-title" id="ask-ai-title">Ask AI</h2>' + CLOSE + "</div>" +
@@ -68,11 +78,11 @@
 
   function ask(q) {
     var thread = $("[data-ai-thread]");
-    var a = ANSWERS.filter(function (x) { return x.q.toLowerCase() === q.toLowerCase(); })[0] ||
+    var a = REAL ? HomeReal.answer(q) : ANSWERS.filter(function (x) { return x.q.toLowerCase() === q.toLowerCase(); })[0] ||
             ANSWERS.filter(function (x) { return x.match.test(q); })[0] || FALLBACK;
     var bubble = document.createElement("p"); bubble.className = "ask-ai__q"; bubble.textContent = q;
     var card = document.createElement("div"); card.className = "ask-ai__a is-thinking";
-    card.innerHTML = '<p class="ask-ai__text">Looking at your business…</p>';
+    card.innerHTML = '<p class="ask-ai__text">' + (REAL ? "Looking at your records…" : "Looking at your business…") + '</p>';
     thread.appendChild(bubble); thread.appendChild(card);
     thread.scrollTop = thread.scrollHeight;
     setTimeout(function () {
@@ -92,15 +102,15 @@
   var offerDialog =
     '<dialog class="dialog" id="ai-offer" data-state-open="ai-offer" aria-labelledby="ai-offer-title">' +
       '<span class="dialog__icon dialog__icon--lilac">' + icon("sparkles-26", "icon--26 icon--flip-y") + "</span>" +
-      '<div class="dialog__text"><h2 class="t-title-m" id="ai-offer-title">Review your AI offer</h2>' +
-      '<p class="dialog__desc">Drafted from your bookings: Thursdays after 4 pm are quiet. It could earn about $210 more a week. Check the details, then publish.</p></div>' +
+      '<div class="dialog__text"><h2 class="t-title-m" id="ai-offer-title">' + (REAL ? "Create an offer" : "Review your AI offer") + "</h2>" +
+      '<p class="dialog__desc">' + (REAL ? "AI is not connected yet, so nothing is drafted for you. Fill in the details and the offer is saved as a discount." : "Drafted from your bookings: Thursdays after 4 pm are quiet. It could earn about $210 more a week. Check the details, then publish.") + "</p></div>" +
       '<form class="stack dialog__form" data-ai-offer-form novalidate>' +
-        '<div class="field"><label class="field__label" for="ao-name">Offer name</label><input class="input" id="ao-name" type="text" value="Quiet afternoon offer"><p class="field__hint" hidden></p></div>' +
-        '<div class="form-row form-row--16"><div class="field"><label class="field__label" for="ao-pct">Discount (%)</label><input class="input" id="ao-pct" type="text" inputmode="numeric" value="15"><p class="field__hint" hidden></p></div>' +
-        select("ao-applies", "Applies to", ["All services", "Facials", "Massage", "Lash and brow"]) + "</div>" +
-        '<div class="form-row form-row--16">' + select("ao-days", "Days", ["Thursdays", "Mondays", "Tuesdays", "Wednesdays", "Fridays", "Every weekday"]) +
-        select("ao-time", "Time", ["After 4:00 pm", "Before 11:00 am", "12:00 to 2:00 pm", "All day"]) + "</div>" +
-        '<div class="ai-offer__toggles">' + toggle("Email regular customers", "Sends the offer to 42 customers who booked in the last 90 days") + toggle("End after 4 weeks", "Turns off by itself on 21 Jan 2027") + "</div>" +
+        '<div class="field"><label class="field__label" for="ao-name">Offer name</label><input class="input" id="ao-name" type="text" value="' + (REAL ? "" : "Quiet afternoon offer") + '"><p class="field__hint" hidden></p></div>' +
+        '<div class="form-row form-row--16"><div class="field"><label class="field__label" for="ao-pct">Discount (%)</label><input class="input" id="ao-pct" type="text" inputmode="numeric" value="' + (REAL ? "" : "15") + '"><p class="field__hint" hidden></p></div>' +
+        select("ao-applies", "Applies to", REAL ? ["All services"] : ["All services", "Facials", "Massage", "Lash and brow"]) + "</div>" +
+        '<div class="form-row form-row--16">' + select("ao-days", "Days", REAL ? ["Every day", "Every weekday", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"] : ["Thursdays", "Mondays", "Tuesdays", "Wednesdays", "Fridays", "Every weekday"]) +
+        select("ao-time", "Time", REAL ? ["All day", "Before 11:00 am", "12:00 to 2:00 pm", "After 4:00 pm"] : ["After 4:00 pm", "Before 11:00 am", "12:00 to 2:00 pm", "All day"]) + "</div>" +
+        '<div class="ai-offer__toggles">' + (REAL ? "" : toggle("Email regular customers", "Sends the offer to 42 customers who booked in the last 90 days")) + toggle("End after 4 weeks", REAL ? "Turns off by itself" : "Turns off by itself on 21 Jan 2027") + "</div>" +
         '<div class="dialog__actions"><button class="btn btn--white" type="button" data-ai-offer-later>Edit later</button><button class="btn btn--dark" type="submit">Publish offer</button></div>' +
       "</form></dialog>";
 
@@ -117,14 +127,12 @@
     fieldError(pct, badPct ? "Enter a whole number from 1 to 100" : "");
     if (badName || badPct) { (badName ? name : pct).focus(); return; }
     App.closeDialog("ai-offer");
-    App.toast("“" + name.value.trim() + "” is live", { action: "See discounts", onAction: function () { window.location.href = "st-07-discounts.html"; }, duration: 6000 });
-    // The insight has been acted on: its button now leads to the discount list
-    var cta = $("[data-ai-insight-cta]");
-    if (cta) { var a = document.createElement("a"); a.className = cta.className; a.href = "st-07-discounts.html"; a.textContent = "View offer"; cta.replaceWith(a); }
+    var box = $$("#ai-offer .toggle");
+    HomeLive.offer({ name: name.value.trim(), pct: +v, applies: $("#ao-applies").value, days: $("#ao-days").value, time: $("#ao-time").value, email: !REAL && box[0].checked, ends: box[box.length - 1].checked });
   }
 
   /* ---- AI drafts (HM-05) --------------------------------------------------- */
-  var DRAFTS = [
+  var DRAFTS = REAL ? [] : [
     { group: "Services", name: "Hydrafacial", meta: "60 min · Three-step cleanse and hydrate", price: 150, alt: { name: "Glow facial", meta: "50 min · Cleanse, mask and LED light", price: 130 } },
     { group: "Services", name: "Brow lamination", meta: "45 min · Lift, set and tint", price: 65, alt: { name: "Brow shape and tint", meta: "30 min · Shape, tint and finish", price: 45 } },
     { group: "Products", name: "Hydra glow serum", meta: "30 ml · Skincare · 120 in stock", price: 38, img: "assets/img/store/p-hydra-glow.jpg", alt: { name: "Daily glow serum", meta: "30 ml · Skincare · 120 in stock", price: 36 } },
@@ -172,11 +180,17 @@
     add.disabled = !n; $("span:last-child", add).textContent = "Add " + n + (n === 1 ? " item" : " items");
   }
 
+  if (REAL) draftsPanel =
+    '<div class="panel-scrim panel-scrim--ai" data-panel-scrim="ai-drafts"></div>' +
+    '<section class="panel panel--ai panel--drafts" id="ai-drafts" role="dialog" aria-modal="true" aria-labelledby="ai-drafts-title">' +
+      '<div class="panel__header"><h2 class="t-title-s" id="ai-drafts-title">AI drafts</h2><span class="flex-1"></span>' + CLOSE + "</div>" +
+      ACC.emptyCard({ title: "AI is not connected yet", text: "There are no drafts. Add your services and products yourself for now.", actions: [{ label: "Add service", href: "bk-06-service.html?new=1", primary: true }, { label: "Add product", href: "st-02-product.html?new=1" }] }) + "</section>";
+
   /* ---- Mount, then page state (runs before app.js) --------------------------- */
   var mount = document.createElement("div");
   mount.innerHTML = askPanel + draftsPanel + offerDialog;
   while (mount.firstChild) document.body.appendChild(mount.firstChild);
-  renderDrafts();
+  if (!REAL) renderDrafts();
   var state = new URLSearchParams(location.search).get("state") || location.hash.slice(1) || document.body.getAttribute("data-state");
   if (state === "ask-ai" || state === "ai-drafts") document.body.setAttribute("data-panel-autoopen", state);
 
@@ -211,7 +225,7 @@
           var old = { name: d.name, meta: d.meta, price: d.price };
           d.name = d.alt.name; d.meta = d.alt.meta; d.price = d.alt.price; d.alt = old; d.on = true; d.added = d.editing = false;
         });
-        box.classList.remove("is-thinking"); btn.disabled = false; renderDrafts(); App.toast("4 new drafts are ready");
+        box.classList.remove("is-thinking"); btn.disabled = false; renderDrafts(); App.toast("4 other sample drafts are ready");
       }, 800);
       return;
     }
@@ -219,7 +233,7 @@
       var picked = DRAFTS.filter(function (d) { return d.on && !d.added; });
       picked.forEach(function (d) { d.added = true; d.editing = false; });
       renderDrafts(); App.closePanel("ai-drafts");
-      App.toast(picked.length + (picked.length === 1 ? " item added" : " items added") + " to your store and booking page");
+      HomeLive.addDrafts(picked);
     }
   });
   document.addEventListener("change", function (e) {

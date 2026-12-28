@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: offline-payments.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-18-record.html"><span class="icon i-plus" aria-hidden="true"></span>Log manual payout</a>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-ledger-export><span class="icon i-download" aria-hidden="true"></span>Export</button><a class="btn btn--primary btn--icon-left" href="mn-18-record.html"><span class="icon i-plus" aria-hidden="true"></span>Log manual payout</a>
       </div>
     </header>
 
@@ -64,6 +65,10 @@
 </div>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

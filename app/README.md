@@ -27,12 +27,18 @@ app/
   css/portal.css          Customer portal shell and layouts (CP-*)
   css/home.css            Ask AI, AI offer and AI drafts (HM-03 to HM-05) plus Home-only layouts
   css/messages.css        Owner Messages (MS-*); load after css/portal.css, which holds the shared `.cpm` layout
+  js/sync.js              SHARED, first script in <head> of owner pages: account check, and mirrors the saved `ax-*` data
+                          to the signed-in business (see ../README.md). New `ax-*` keys must be added here and in ../server/handler.mjs
   js/shell.js             SHARED: renders the owner sidebar into <aside data-shell="owner">, the notifications
                           panel and the global search dialog
   js/app.js               SHARED: all generic behaviour (dropdowns, dialogs, tabs, chips, toasts, forms, rows,
                           page states, Bookings/Store/Customers flows)
   js/money.js  js/growth.js  js/brand.js  js/settings.js  js/business.js  js/portal.js   module behaviour
   js/home.js  js/messages.js   Home AI overlays (load after shell.js, before app.js, no defer) and owner Messages (defer)
+  js/money-data.js        Money sample records and the saved store (localStorage `ax-money`); needs bookings-data.js before it
+  js/money-real.js        Money in a real account: figures, charts, reports and empty screens from saved records; loads before money.js
+  js/home-real.js         Home, launch checklist and notifications in a real account, from saved records
+  js/growth-live.js       Growth pages in a real account; anything that needs an outside service says it is not connected
   js/screens.js           Screen registry (module, id, name, Figma node, size, file, built) used by screens.html
   assets/icons/           Figma-exported SVG icons (used as CSS masks)
   assets/img/             Logos, avatars, chart dot rows, photos (per module sub-folders)
@@ -305,7 +311,7 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 | Class | Notes |
 |---|---|
 | `.panel--ai` (`--drafts`) `.panel-scrim--ai` `.ask-ai__*` `.draft` `.drafts` | HM-03 Ask AI and HM-05 AI drafts panels. HM-03 to HM-05 are states of HM-01 / HM-02: `?state=ask-ai`, `?state=ai-offer`, `?state=ai-drafts`. Answers and drafts are samples in `js/home.js` |
-| `.ms-*` | Owner parts on top of `.cpm`. `ms-02-conversation.html?c=<customer>` opens a thread; changes last for the browser tab (`sessionStorage`) |
+| `.ms-*` | Owner parts on top of `.cpm`. `ms-02-conversation.html?c=<customer>` opens a thread; changes are kept in localStorage `ax-messages` |
 
 ## Behaviour (js/app.js), all through data attributes
 
@@ -348,7 +354,10 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 - Detail `bk-03-booking`: header "Reschedule" and the card menu open the dialogs; `bk-16-cancel` and `bk-17-reschedule` open them on load (`?state=cancel|reschedule` works on bk-03 too).
 - New booking `bk-04-new` validates customer, service and time, then opens the created dialog; `bk-18-created` opens it on load.
 - View pages: `bk-06b-service-details` (from a service card title; Edit service → BK-06) and `bk-11a-staff-profile` (from the staff list; Edit profile → BK-11). `bk-13-packages` is reached only from "Packages and memberships" on `bk-12-classes`.
-- New module files: `css/bookings.css`, `js/bookings.js`.
+- New module files: `css/bookings.css`, `js/bookings.js`, `js/calendar.js` (week, day, month and mini month), `js/services.js` (BK-05, 06, 06b), `js/booking-settings.js` (BK-07, 08, 09, 13, 19), `js/staff.js` (BK-10, 11, 11a), `js/classes.js`, `js/categories.js`.
+- `js/bookings-data.js` (`window.BK`) loads before all of them. It holds the sample customers, services, staff and bookings (same result every time for a date) and saves changes in this browser: `ax-bookings`, `ax-services`, `ax-staff`, `ax-customers`, `ax-availability`, `ax-policies`, `ax-booking-page`, `ax-packages`, `ax-classes`, `ax-service-categories`, `ax-booking-draft`, `ax-message-drafts`. Clear those keys to get the designed pages back. The sample "today" is Wed 25 Nov 2026.
+- Detail pages take an ID: `bk-03-booking.html?id=BK-2413`, `bk-06-service.html?id=`, `bk-06b-service-details.html?id=`, `bk-11-staff-editor.html?id=`, `bk-11a-staff-profile.html?id=`; calendar pages take `?date=2026-12-10`. Without them they show the Figma sample.
+- Emails, texts, card charges and refunds need a backend. Those actions are saved and say so.
 - The page sources were generated from a script; edit the HTML directly from now on.
 
 ## Store (Module 4)
@@ -371,6 +380,8 @@ New 20px list icons in app.css section 13: `i-home-20` `i-check-circle-20` `i-ma
 - History `cu-02b-history` / `cu-02c-history-orders` (`js/customers.js`, `css/customers.css`): 21 sample items in `ITEMS`, chips, search, period, sort, month groups, 8 per page, CSV export. The Orders chip switches the address to CU-02c; other chips use `?type=bookings`.
 - Profile `cu-02-customer`: the High value badge is a segment menu and the Subscribed badge toggles consent (Undo), both mirrored in the side cards; the internal note confirms on change; Message / Send message open a validated message dialog; Delete asks first, then returns to the list with `?removed=row-cu-1039`, which removes the row with Undo. View booking → BK-03, Open invoice → MN-06, New booking → BK-04.
 
+- The list holds 214 customers: 8 designed rows plus rows added by `js/customers.js`. Adding, editing, importing and deleting are saved in `ax-customers`. `cu-02-customer.html?id=CU-1041` and the history pages open that customer; without an ID they show Daniel Okafor.
+
 ## Page states (?state= convention)
 
 A screen that Figma shows as a separate frame but that is really a state of another screen (an open dialog, a selected row, a filled form) is one page plus a state:
@@ -383,11 +394,15 @@ A screen that Figma shows as a separate frame but that is really a state of anot
 ## Module behaviour (JS hooks)
 
 - **Money (`js/money.js`):** `?sent=1` + `body[data-sent-toast]`; `[data-revenue]` > `[data-range]` + `[data-rev]` (MN-01); `[data-remind]`; transactions and refunds (MN-02/03/10); invoice rows `[data-invoice-duplicate]` `[data-invoice-remind]`, send / record dialogs (MN-06/07/18); `form[data-doc-editor]` (`data-doc-noun`, `data-send-dialog` / `data-send-href`) with `[data-line-items]` > `[data-line-list]` > `[data-line]` (`[data-line-desc|qty|rate|amount|remove]`) and `[data-doc-send]`; quotes / expenses (MN-11/13/14, `[data-scan-value]`); payouts, P&L `[data-pl-tip]` `[data-cat]`, reports and AI `[data-ask]` `[data-ask-question]` `[data-ask-answer]` `[data-insight]` (MN-09/15/16/17).
-- **Growth (`js/growth.js`):** `[data-dot-cols][data-tip]` `[data-heat-grid]` `[data-score-bar]`; `?gr_toast=`; `[data-gr-scan]`; `form[data-gr-seo]` with `[data-serp]`, `[data-count-for][data-max]`, `[data-check]`; `[data-gr-suggest-add]` `[data-gr-track]` `form[data-gr-add-keywords]`; `[data-gr-runcheck]` `[data-gr-answer]`; `[data-gr-chart]` + `[data-gr-period]`; `[data-gr-reply]` `[data-gr-rating]` `form[data-gr-request]`; `[data-gr-listing]` `[data-gr-sync]` `[data-gr-profile]` `[data-gr-gbp-connect]`; `[data-gr-cal]` + `[data-post]` -> `#schedule-dialog`; `[data-gr-import]`; `form[data-gr-post]` with `[data-cmd]` (sessionStorage `gr-post`).
-- **Brand (`js/brand.js`):** kit kept in sessionStorage `allinax.brand`; `[data-download]` `[data-pref-toast]`; upload `dialog[data-upload-dialog]` > `label[data-logo-drop]` (`[data-logo-file|preview|title|hint|filerow|clear|use]`); overview `[data-brand-logo]` `[data-kit-swatch]` `[data-kit-dot]` `[data-kit-fonts]` `[data-health-step]`; `[data-concepts]` > `[data-concept]` `[data-logo-regenerate]` `[data-logo-apply]`; `[data-colour]` (opens `#colour-dialog`) `[data-contrast]` `[data-palette]` `[data-palette-apply]`; `[data-pair]` `[data-type-scope]`; `[data-char-count]` `[data-rewrite]` `[data-traits]` > `[data-trait]`; guide `[data-guide-section]` `[data-guide-pdf]` `[data-guide-zip]` `[data-guide-export-all]`.
-- **Settings (`js/settings.js`):** `form[data-settings-form]` dirty tracking + injected `#unsaved-dialog`, `[data-settings-discard]`; `[data-photo-input]` `[data-photo-preview]`; `[data-live-first|last|name]`; `[data-twostep]`; `form[data-password-form]` `[data-signout-all]`; team `[data-member]` `[data-member-role|resend|remove]` `form[data-invite-form]` + `<template id="member-template">`; payments `[data-pay-method]` `[data-bkash]` `[data-bank-select]` `[data-payout-schedule]`; currency `[data-currency]` `[data-charge-tax]`; integrations `[data-gcal]` `[data-integration]`; plan `form[data-card-form]` `[data-invoice-download]`; compare `[data-billing-switch]` `[data-upgrade-confirm]` `form[data-sales-form]`; data `[data-export-btn]` `[data-delete-input]` `[data-delete-confirm]`.
-- **Business page (`js/business.js`):** `?bp_toast=` one-shot toast; `[data-bp-preview]` (BP-01b); `[data-bp-publish]` in `#publish-dialog` (BP-01b / BP-07 -> BP-01 published) and `[data-bp-unpublish]` in `#unpublish-dialog` (BP-06 -> BP-01b draft); `[data-bp-types]` > `[data-bp-type]` + `[data-bp-add-page]` -> `#page-list` (`[data-bp-page-count]` `[data-bp-page-sub]`); `[data-bp-sections]` > `[data-bp-section]` (`data-headline|text|visible`) + `form[data-bp-section-form]`, `[data-bp-page-name]` from `?page=`; `form[data-bp-domain-form]` -> `#connect-dialog` `form[data-bp-connect-form]` (`input[data-bp-domain]` checks the domain shape) -> `[data-bp-custom-badge|custom-sub|dns|last|checked]`; `[data-bp-recheck]` `[data-bp-dns-row]`; `form[data-bp-seo-form]` + `[data-bp-seo-page]` (per-page fields, `?page=`); `input[data-bp-toggle="Name"]` toast, `[data-bp-public]` -> `[data-bp-vis-badge]`. Copy link uses the shared `[data-copy]`; dialogs use `[data-dialog-open]` and page states (`bp-07` = `publish`, `bp-04b` = `connect`, `bp-06?state=unpublish`).
-- **Customer portal (`js/portal.js`):** see the shell below; `[data-cp-graphic="eq|steps|radial"]`; `[data-portal-email]`; `form[data-cp-find]` (CP-01 -> CP-01b); `[data-cp-cancel-confirm]` (CP-04b -> CP-03 as in the Figma prototype; CP-03 shows the booking with a Cancelled badge and a toast once, via sessionStorage `allinax.portal.cancelled` on `[data-cp-cancelled-target]`); `[data-cp-reschedule]` -> CP-05b `[data-cp-rescheduled]`; `[data-cp-pay]` (CP-09 -> CP-09b); `form[data-cp-card]` (CP-10b, stores only a masked label); `[data-cp-cards]`; `[data-cp-messages]` (CP-11 / CP-12: one screen drawn from the `CONVERSATIONS` list, `cp-12-conversation.html?c=<id>` opens one; hooks `[data-cpm-*]`; changes in sessionStorage `allinax.portal.messages`); `[data-cp-photo]` (CP-13, local preview only); `form[data-cp-profile]` `[data-cp-pref]`; `[data-cp-delete-input]` `[data-cp-delete-confirm]`; `form[data-cp-refund]`; `form[data-cp-review]`; `[data-cp-signout]`.
+- **Growth (`js/growth.js`, blog calendar/list/editor in `js/growth-blog.js`; changes kept in localStorage `ax-growth`):** `[data-dot-cols][data-tip]` `[data-heat-grid]` `[data-score-bar]`; `?gr_toast=`; `[data-gr-scan]`; `form[data-gr-seo]` with `[data-serp]`, `[data-count-for][data-max]`, `[data-check]`; `[data-gr-suggest-add]` `[data-gr-track]` `form[data-gr-add-keywords]`; `[data-gr-runcheck]` `[data-gr-answer]`; `[data-gr-chart]` + `[data-gr-period]`; `[data-gr-reply]` `[data-gr-rating]` `form[data-gr-request]`; `[data-gr-listing]` `[data-gr-sync]` `[data-gr-profile]` `[data-gr-gbp-connect]`; `[data-gr-cal]` + `[data-post]` -> `#schedule-dialog`; `[data-gr-import]`; `form[data-gr-post]` with `[data-cmd]` (sessionStorage `gr-post`).
+- **Brand (`js/brand.js`; `js/brand-assets.js` = `window.BrandKit`: saved kit, logo SVGs, asset files, guide PDF/ZIP; load it first):** kit kept in localStorage `ax-brand`; `[data-download]` `[data-pref-toast]`; upload `dialog[data-upload-dialog]` > `label[data-logo-drop]` (`[data-logo-file|preview|title|hint|filerow|clear|use]`); overview `[data-brand-logo]` `[data-kit-swatch]` `[data-kit-dot]` `[data-kit-fonts]` `[data-health-step]`; `[data-concepts]` > `[data-concept]` `[data-logo-regenerate]` `[data-logo-apply]`; `[data-colour]` (opens `#colour-dialog`) `[data-contrast]` `[data-palette]` `[data-palette-apply]`; `[data-pair]` `[data-type-scope]`; `[data-char-count]` `[data-rewrite]` `[data-traits]` > `[data-trait]`; guide `[data-guide-section]` `[data-guide-pdf]` `[data-guide-zip]` `[data-guide-export-all]`.
+- **Settings (`js/settings.js`; changes kept in localStorage `ax-settings`):** `form[data-settings-form]` dirty tracking + injected `#unsaved-dialog`, `[data-settings-discard]`; `[data-photo-input]` `[data-photo-preview]`; `[data-live-first|last|name]`; `[data-twostep]`; `form[data-password-form]` `[data-signout-all]`; team `[data-member]` `[data-member-role|resend|remove]` `form[data-invite-form]` + `<template id="member-template">`; payments `[data-pay-method]` `[data-bkash]` `[data-bank-select]` `[data-payout-schedule]`; currency `[data-currency]` `[data-charge-tax]`; integrations `[data-gcal]` `[data-integration]`; plan `form[data-card-form]` `[data-invoice-download]`; compare `[data-billing-switch]` `[data-upgrade-confirm]` `form[data-sales-form]`; data `[data-export-btn]` `[data-delete-input]` `[data-delete-confirm]`.
+- **Store (`js/store-data.js` = `App.store`, then `js/store.js`; both load before app.js):** every list, record, dialog, PDF and CSV of ST-01 to ST-09; changes kept in localStorage `ax-store`; records open with `?id=`, `?new=1` starts a new one, `?create=1` opens Create order.
+- **Business page (`js/business-data.js` = `App.site`, loads before app.js; `js/business.js`; `js/business-preview.js` for `bp-preview.html?page=Name`):** pages, sections, SEO, domain and publish state kept in localStorage `ax-business`; `[data-site-status]` `[data-site-updated]` `[data-site-health]` follow it on any page.
+- **Home (`js/home-live.js`):** `[data-home]` cards with periods, `[data-home-tasks]` dialog, AI offer to a real discount, AI drafts to products and services; kept in localStorage `ax-home`.
+- **Help (`js/help.js`):** `[data-guides]` dialog, `?guide=domain`, requests in localStorage `ax-support`. **Search (`js/search.js`):** AU-09 looks through live bookings, customers, orders, products and pages. Read notifications: localStorage `ax-notifications`.
+- `App.makeDialog({ id, title, desc, icon, tone, wide, body, actions })` builds a one-off dialog from the standard parts.
+- **Customer portal (`js/portal.js`; changes kept in localStorage `ax-portal`, records open with `?id=`):** see the shell below; `[data-cp-graphic="eq|steps|radial"]`; `[data-portal-email]`; `form[data-cp-find]` (CP-01 -> CP-01b); `[data-cp-cancel-confirm]` (CP-04b -> CP-03 as in the Figma prototype; CP-03 shows the booking with a Cancelled badge and a toast once, via sessionStorage `allinax.portal.cancelled` on `[data-cp-cancelled-target]`); `[data-cp-reschedule]` -> CP-05b `[data-cp-rescheduled]`; `[data-cp-pay]` (CP-09 -> CP-09b); `form[data-cp-card]` (CP-10b, stores only a masked label); `[data-cp-cards]`; `[data-cp-messages]` (CP-11 / CP-12: one screen drawn from the `CONVERSATIONS` list, `cp-12-conversation.html?c=<id>` opens one; hooks `[data-cpm-*]`; changes in sessionStorage `allinax.portal.messages`); `[data-cp-photo]` (CP-13, local preview only); `form[data-cp-profile]` `[data-cp-pref]`; `[data-cp-delete-input]` `[data-cp-delete-confirm]`; `form[data-cp-refund]`; `form[data-cp-review]`; `[data-cp-signout]`.
 
 ## Customer portal shell
 
@@ -427,3 +442,10 @@ and `Tooltip / Sidebar` (710:1566).
 - After a switch, `shell.js` fires a `resize` and a `sidebar:toggle` event for any script
   that measures widths.
 - The customer portal uses the same pattern (no collapsed frame for it in Figma).
+
+## Real account or sample
+
+`js/sync.js` decides once per page. Signed in, `AllinaxAccount.real` is true: pages use the owner's
+own records, today's date and the empty screens. Otherwise the drawn sample (Bloom Studio,
+25 Nov 2026) shows. In HTML, `.sample-only` hides a part in a real account and `.real-only` hides it
+in the sample.

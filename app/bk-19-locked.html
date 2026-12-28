@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/bookings.css">
   <style>
     .lock-step { color: inherit; }
     a.lock-step:hover { background: var(--color-border); }
@@ -39,7 +41,7 @@
           <a class="lock-step" href="bk-07-availability.html"><span class="lock-step__dot"><span class="icon i-check-14 icon--14" aria-hidden="true"></span></span><span class="lock-step__text"><span class="t-body-m-medium">Set your opening hours</span><span class="t-body-s c-muted">Done · Mon – Sat</span></span></a>
           <div class="lock-step lock-step--next"><span class="lock-step__dot"><span class="icon i-globe-14 icon--14" aria-hidden="true"></span></span><span class="lock-step__text"><span class="t-body-m-medium">Publish your business page</span><span class="t-body-s c-muted">Not published yet</span></span><span class="badge badge--attention">Next step</span></div>
         </div>
-        <div class="row gap-5"><button class="btn btn--white btn--icon-left" type="button" data-toast="Preview opens once the page is published"><span class="icon i-eye" aria-hidden="true"></span>Preview business page</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>Publish business page</button></div>
+        <div class="row gap-5"><a class="btn btn--white btn--icon-left" href="bp-preview.html"><span class="icon i-eye" aria-hidden="true"></span>Preview business page</a><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-arrow-up-right-16" aria-hidden="true"></span>Publish business page</button></div>
       </section>
     </div>
   </main>
@@ -52,10 +54,13 @@
   </div>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-    <a class="btn btn--primary btn--icon-left" href="bk-01-calendar.html"><span class="icon i-check" aria-hidden="true"></span>Publish and open calendar</a>
+    <a class="btn btn--primary btn--icon-left" href="bk-01-calendar.html" data-bk-publish><span class="icon i-check" aria-hidden="true"></span>Publish and open calendar</a>
   </div>
 </dialog>
 <script src="js/shell.js"></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/booking-settings.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/home.css">
   <style>
@@ -84,7 +85,7 @@
         </article>
 
         <!-- Business health card (536:100188) -->
-        <article class="card hm-health">
+        <article class="card hm-health" data-home="health">
           <div class="card__header">
             <h2 class="card__title">Business health</h2>
             <div class="dropdown" data-dropdown data-dropdown-select>
@@ -157,7 +158,7 @@
         </article>
 
         <!-- Bookings today card (536:100246) -->
-        <article class="card">
+        <article class="card" data-home="bookings">
           <div class="card__header">
             <h2 class="card__title">Bookings today</h2>
             <div class="dropdown" data-dropdown data-dropdown-select>
@@ -188,7 +189,7 @@
       <!-- Row / Revenue and attention (536:100261) -->
       <section class="grid hm-row-revenue" aria-label="Revenue and tasks">
         <!-- Revenue card (536:100262) -->
-        <article class="card">
+        <article class="card" data-home="revenue">
           <div class="card__header">
             <div class="card__title-group">
               <h2 class="card__title">Revenue</h2>
@@ -253,7 +254,7 @@
               <span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span>
             </a>
           </div>
-          <a class="link" href="#" data-toast="All tasks view is coming soon">View all tasks<span class="icon icon--14 i-arrow-right-14 icon--arrow-r" aria-hidden="true"></span></a>
+          <a class="link" href="#" role="button" data-home-tasks>View all tasks<span class="icon icon--14 i-arrow-right-14 icon--arrow-r" aria-hidden="true"></span></a>
         </article>
       </section>
 
@@ -270,7 +271,7 @@
               <a class="btn btn--secondary btn--md btn--icon-left" href="bk-01-calendar.html"><span class="icon i-calendar c-ink" aria-hidden="true"></span>Open calendar</a>
             </div>
             <div class="stack">
-              <a class="booking-row" href="bk-03-booking.html">
+              <a class="booking-row" href="bk-03-booking.html?id=BK-2418">
                 <span class="booking-row__accent"></span>
                 <span class="booking-row__time"><span class="t-title-s">09:00</span><span class="booking-row__duration">90 min</span></span>
                 <span class="avatar avatar--crop"><img src="assets/img/avatar-daniel.png" alt="" style="left:-7.33%;top:-7.4%;width:107.5%;height:107.5%"></span>
@@ -278,7 +279,7 @@
                 <span class="badge badge--success">Up next</span>
                 <span class="booking-row__price t-title-s">$140</span>
               </a>
-              <a class="booking-row" href="bk-03-booking.html">
+              <a class="booking-row" href="bk-03-booking.html?id=BK-2406">
                 <span class="booking-row__accent booking-row__accent--muted"></span>
                 <span class="booking-row__time"><span class="t-title-s">10:30</span><span class="booking-row__duration">60 min</span></span>
                 <img class="avatar" src="assets/img/avatar-sofia.png" alt="">
@@ -286,7 +287,7 @@
                 <span class="badge badge--neutral">Completed</span>
                 <span class="booking-row__price t-title-s">$120</span>
               </a>
-              <a class="booking-row" href="bk-03-booking.html">
+              <a class="booking-row" href="bk-03-booking.html?id=BK-2411">
                 <span class="booking-row__accent booking-row__accent--orange"></span>
                 <span class="booking-row__time"><span class="t-title-s">12:00</span><span class="booking-row__duration">45 min</span></span>
                 <img class="avatar" src="assets/img/avatar-priya.png" alt="">
@@ -294,7 +295,7 @@
                 <span class="badge badge--warning">Deposit pending</span>
                 <span class="booking-row__price t-title-s">$65</span>
               </a>
-              <a class="booking-row" href="bk-03-booking.html">
+              <a class="booking-row" href="bk-03-booking.html?id=BK-2413">
                 <span class="booking-row__accent booking-row__accent--green-dark"></span>
                 <span class="booking-row__time"><span class="t-title-s">14:00</span><span class="booking-row__duration">60 min</span></span>
                 <img class="avatar" src="assets/img/avatar-lena.jpg" alt="">
@@ -302,7 +303,7 @@
                 <span class="badge badge--success">Confirmed</span>
                 <span class="booking-row__price t-title-s">$150</span>
               </a>
-              <a class="booking-row" href="bk-03-booking.html">
+              <a class="booking-row" href="bk-03-booking.html?id=BK-2415">
                 <span class="booking-row__accent booking-row__accent--green-dark"></span>
                 <span class="booking-row__time"><span class="t-title-s">16:30</span><span class="booking-row__duration">30 min</span></span>
                 <img class="avatar" src="assets/img/avatar-marcus.png" alt="">
@@ -348,7 +349,7 @@
                   <span class="list-item__text"><span class="list-item__title">Mentioned in 3 AI answers</span><span class="list-item__meta">AI search visibility this week</span></span>
                   <span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span>
                 </a>
-                <a class="list-item" href="gr-07-listings.html">
+                <a class="list-item" href="bp-04-domain.html">
                   <span class="icon icon--20 i-globe-20 list-item__icon" aria-hidden="true"></span>
                   <span class="list-item__text"><span class="list-item__title">Connect a custom domain</span><span class="list-item__meta">Looks more professional</span></span>
                   <span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span>
@@ -366,7 +367,7 @@
             <div class="stack gap-6">
               <div class="card__header">
                 <h2 class="card__title"><a href="bp-01-overview.html">Business page</a></h2>
-                <span class="badge badge--success">Published</span>
+                <span class="badge badge--success" data-site-status>Published</span>
               </div>
               <div class="stack gap-4">
                 <a class="site-preview" href="bp-01-overview.html" aria-label="Open your business page">
@@ -383,7 +384,7 @@
                     </div>
                   </div>
                 </a>
-                <p class="t-body-s c-muted">Updated 2 days ago · 1,284 visits this month</p>
+                <p class="t-body-s c-muted" data-site-updated="Updated just now · 1,284 visits this month">Updated 2 days ago · 1,284 visits this month</p>
                 <div class="link-row">
                   <span class="icon icon--14 i-link-14 c-muted" aria-hidden="true"></span>
                   <span class="link-row__text">bloomstudio.site</span>
@@ -418,6 +419,12 @@
 </div>
 <script src="js/shell.js"></script>
 <script src="js/home.js"></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/home-live.js" defer></script>
+<script src="js/home-real.js" defer></script>
 </body>
 </html>

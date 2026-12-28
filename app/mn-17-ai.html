@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: money-insights.pdf"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-ask-focus><span class="icon i-plus" aria-hidden="true"></span>Ask AI</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-insight-export><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-ask-focus><span class="icon i-plus" aria-hidden="true"></span>Ask AI</button>
       </div>
     </header>
 
@@ -39,7 +40,7 @@
           <div class="insight" data-insight>
             <span class="insight__icon insight__icon--red"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
             <div class="insight__text"><div class="insight__title-row"><span class="insight__title">Lucas Meyer’s invoice is 5 days overdue</span><span class="badge badge--danger">Overdue</span></div><p class="insight__body">INV-2038 · $1,250.00. Customers who get a reminder on day 5 pay 3× faster.</p></div>
-            <button class="btn btn--secondary btn--md" type="button" data-insight-apply="Reminder sent to Lucas Meyer for INV-2038" data-applied-label="Reminder sent">Send reminder</button>
+            <button class="btn btn--secondary btn--md" type="button" data-insight-remind="INV-2038">Send reminder</button>
           </div>
           <div class="insight" data-insight>
             <span class="insight__icon insight__icon--green"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
@@ -80,6 +81,10 @@
 </div>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

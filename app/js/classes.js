@@ -1,20 +1,23 @@
 /* ==========================================================================
    BK-12 Classes: New class, Edit class and Import schedule (no Figma frame;
-   built from the existing components). Loads after app.js.
+   built from the existing components).
    - Every row holds its class as JSON in [data-class]; row() draws it.
    - #class-dialog       form[data-class-form], used for new and edit
    - #class-import-dialog reads a .csv or .ics file in the browser only
-   Changes last until the page is reloaded.
+   - #attendees          "View attendees": check in, remove, export, message
+   - [data-wait-offer]   moves someone from the waitlist into the class
+   Loads after bookings-data.js. Saved in this browser as "ax-classes":
+   { list: [class], wait: [{ name, since, color }], rules } (list = every class once one changed)
    ========================================================================== */
 (function () {
   "use strict";
-  var App = window.App, list = document.getElementById("class-rows");
+  var App = window.App, BK = window.BK, REAL = BK.REAL, list = document.getElementById("class-rows");
   if (!list) return;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  var TODAY = "2026-11-27";        // the sample business date used on every screen
+  var TODAY = REAL ? BK.TODAY : "2026-11-27";        // the sample business date used on every screen
   var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function mins(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
@@ -31,18 +34,18 @@
     var left = c.spots - c.booked, n = esc(c.name);
     var badge = left > 0 ? ["success", plural(left, "spot") + " left"] : ["warning", "Full · waitlist " + (c.wait || 0)];
     var sub = [c.instructor || "No instructor yet", c.room || "No room yet", clock(mins(c.start)) + " – " + clock(mins(c.end))].map(esc).join(" · ");
-    var none = "No one has booked this class yet";
+    if (!c.id) c.id = BK.slug(c.name + " " + c.date + " " + c.start);
     r._class = c;
     r.setAttribute("data-class", JSON.stringify(c));
-    r.setAttribute("data-tags", "upcoming" + (c.repeat ? " recurring" : ""));
+    r.setAttribute("data-tags", (REAL && c.date + "T" + c.end <= BK.TODAY + "T" + BK.NOW ? "past" : "upcoming") + (c.repeat ? " recurring" : ""));
     r.innerHTML = '<span class="date-tile"><span class="t-overline">' + DAYS[dateOf(c.date).getDay()] + '</span><span class="t-title-m">' + dateOf(c.date).getDate() + "</span></span>" +
       '<div class="class-row__text"><span class="t-body-m-medium">' + n + '</span><span class="t-body-s c-muted">' + sub + "</span></div>" +
       '<div class="class-row__cap"><span>' + c.booked + " / " + c.spots + ' booked</span><div class="bar bar--8"><div class="bar__fill' + (left > 0 ? "" : " bar__fill--orange") + '" style="width:' + Math.min(100, Math.floor(c.booked / c.spots * 100)) + '%"></div></div></div>' +
       '<div class="class-row__badge"><span class="badge badge--' + badge[0] + '">' + badge[1] + "</span></div>" +
       '<div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for ' + n + '"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu">' +
       '<button class="dropdown__item" role="menuitem" type="button" data-class-edit>Edit class</button>' +
-      '<button class="dropdown__item" role="menuitem" type="button" data-toast="' + (c.booked ? "Attendee list opens here" : none) + '">View attendees</button>' +
-      '<button class="dropdown__item" role="menuitem" type="button" data-toast="' + (c.booked ? "Message sent to " + plural(c.booked, "attendee") : none) + '">Message attendees</button>' +
+      '<button class="dropdown__item" role="menuitem" type="button" data-class-people>View attendees</button>' +
+      '<button class="dropdown__item" role="menuitem" type="button" data-class-message>Message attendees</button>' +
       '<div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-class-cancel>Cancel class</button></div></div>';
     App.initDropdowns(r);
   }
@@ -50,23 +53,137 @@
   function settle() {
     var end = $("[data-filter-empty]", list);
     rows().sort(function (a, b) { a = rec(a); b = rec(b); return (a.date + a.start).localeCompare(b.date + b.start); }).forEach(function (r) { list.insertBefore(r, end); });
+    if (REAL) { count(); BK.whenEmpty(!rows().length, EMPTY); }
     App.refreshList(list); App.recount();
     var last = rows().map(function (r) { return rec(r).date; }).pop();
     $("[data-class-range]").textContent = last && dateOf(last) - dateOf(TODAY) > 6.5 * 864e5 ? "Until " + dayLabel(last) : "Next 7 days";
   }
+  function count() { $$("[data-tag-count]").forEach(function (el) { var n = rows().filter(function (r) { return (" " + r.getAttribute("data-tags") + " ").indexOf(" " + el.getAttribute("data-tag-count") + " ") > -1; }).length; el.textContent = n; el._base = el._start = n; }); }
+  var EMPTY = { icon: "i-calendar-20", title: "No classes yet", text: "Add a class with its time and number of spots, or import your schedule from a file.", actions: [{ label: "New class", attrs: "data-class-new", primary: true, icon: "i-plus" }, { label: "Import schedule", attrs: 'data-dialog-open="class-import-dialog"' }], keep: 'a[href="bk-13-packages.html"]' };
   function add(c) {
     var r = document.createElement("div");
     r.className = "class-row"; r.setAttribute("data-row", "");
     paint(r, c); list.appendChild(r);
     return r;
   }
+  var ROOMS = REAL ? ["Main location", "Online"] : [];       // these can hold more than one class at a time
+  function same(c, o) { return c.room && o.room === c.room && ROOMS.indexOf(c.room) < 0; }
   // The class that shares a room or an instructor at the same time, if any
   function clash(c, skip) {
     return rows().filter(function (r) { return r !== skip; }).map(rec).filter(function (o) {
-      return o.date === c.date && mins(c.start) < mins(o.end) && mins(o.start) < mins(c.end) && ((c.room && o.room === c.room) || (c.instructor && o.instructor === c.instructor));
+      return o.date === c.date && mins(c.start) < mins(o.end) && mins(o.start) < mins(c.end) && (same(c, o) || (c.instructor && o.instructor === c.instructor));
     })[0];
   }
-  function clashText(c, o) { return (c.room && o.room === c.room ? c.room : c.instructor) + " is taken by " + o.name + ", " + o.start + " – " + o.end + "."; }
+  function clashText(c, o) { return (same(c, o) ? c.room : c.instructor) + " is taken by " + o.name + ", " + o.start + " – " + o.end + "."; }
+
+  /* ---- Saved classes, waitlist and rules ---- */
+  var KEY = "ax-classes", saved = BK.read(KEY, null), rulesCard = $('section[aria-label="Waitlist rules"]'), waitCard = $('section[aria-label="Waitlist"]'), waitBox = $(".row-list", waitCard), GLOW = "glow-facial-workshop-2026-11-27-18-00";
+  var waiting = $$(".wait-row", waitBox).map(function (r) { return { name: $(".t-body-m-medium", r).textContent, since: $(".t-body-s", r).textContent, color: $(".avatar", r).className.replace(/.*avatar--/, "") }; });
+  if (REAL) { rows().forEach(function (r) { r.remove(); }); waiting = []; saved = saved || { list: [] }; setup(); }
+  rows().forEach(function (r) { var c = rec(r); c.id = BK.slug(c.name + " " + c.date + " " + c.start); });
+  function keep() { BK.write(KEY, { list: rows().map(rec), wait: waiting, rules: BK.snapshot(rulesCard) }); }
+  function glow() { if (REAL) return waiting.map(function (w) { return find(w.cls); }).filter(Boolean)[0]; return rows().filter(function (r) { return rec(r).id === GLOW; })[0]; }
+  function drawWait() {
+    var g = glow(), l = g ? queue(rec(g).id) : [];
+    waitBox.innerHTML = l.map(function (w, i) { return '<div class="wait-row" data-row><span class="wait-row__rank">#' + (i + 1) + '</span><span class="avatar avatar--36 avatar--initials avatar--' + esc(w.color) + '">' + esc(BK.initials(w.name)) + '</span><div class="person-row__text"><span class="t-body-m-medium">' + esc(w.name) + '</span><span class="t-body-s c-muted">' + esc(w.since) + '</span></div><button class="btn btn--ghost btn--md" type="button" data-wait-offer="' + i + '" aria-label="Offer a spot to ' + esc(w.name) + '">Offer spot</button></div>'; }).join("") || '<p class="t-body-m c-muted" style="padding:16px 0">No one is waiting for a spot.</p>';
+    $(".badge", waitCard).textContent = l.length + " waiting";
+    if (REAL && !g) $(".card-head__sub", waitCard).textContent = "People waiting for a full class";
+    if (g) $(".card-head__sub", waitCard).textContent = rec(g).name + " · " + dayLabel(rec(g).date).split(" ").slice(0, 2).join(" ") + ", " + rec(g).start;
+  }
+  if (saved) {
+    rows().forEach(function (r) { r.remove(); });
+    (saved.list || []).forEach(add); waiting = saved.wait || []; BK.restore(rulesCard, saved.rules); drawWait();
+    // The chips add up changes to the number printed here
+    $$("[data-tag-count]").forEach(function (el) { el.textContent = rows().filter(function (r) { return (" " + r.getAttribute("data-tags") + " ").indexOf(" " + el.getAttribute("data-tag-count") + " ") > -1; }).length; });
+    document.addEventListener("DOMContentLoaded", function () { settle(); });
+  }
+  function queue(id) { return REAL ? waiting.filter(function (w) { return w.cls === id; }) : waiting; }
+  /* A real account: the owner's own people, neutral rooms, and the next date of each weekly class */
+  function setup() {
+    var who = $("#cl-staff"), room = $("#cl-room"), day = BK.addDays(TODAY, 7), p = day.split("-");
+    who.innerHTML = '<option value="">Choose a person</option>' + BK.options(BK.CREW, ""); room.innerHTML = BK.options(ROOMS, ROOMS[0]);
+    $$("p", $("#class-import-dialog")).forEach(function (t) { t.textContent = t.textContent.replace("2026-12-05", day).replace("12/05/2026", p[1] + "/" + p[2] + "/" + p[0]); });
+    var l = saved.list || [], moved = false;
+    l.slice().forEach(function (c) {
+      if (!c.repeat || c.date >= TODAY) return;
+      var next = BK.copy(c); while (next.date < TODAY) next.date = BK.addDays(next.date, 7);
+      next.id = BK.slug(next.name + " " + next.date + " " + next.start); next.booked = 0; next.wait = 0; delete next.people;
+      c.repeat = false; moved = true; if (!l.some(function (o) { return o.id === next.id; })) l.push(next);
+    });
+    if (moved) { saved.list = l; BK.write(KEY, saved); }
+  }
+  rulesCard.addEventListener("change", function () { keep(); App.toast("Waitlist rules saved"); });
+
+  /* ---- Attendees: the same sample people every time, until the list is changed ---- */
+  function people(c) {
+    if (REAL) return c.people || [];
+    if (c.people && c.people.length === c.booked) return c.people;
+    var all = BK.customers(), at = BK.hash(c.id) % all.length, out = (c.people || []).slice(0, c.booked), names = {}; waiting.concat(out).forEach(function (w) { names[w.name] = 1; });
+    for (var i = 0; out.length < c.booked && i < all.length; i++) { var p = all[(at + i * 7) % all.length]; if (names[p.name]) continue; names[p.name] = 1; out.push({ name: p.name, email: p.email, id: p.id, color: p.color, paid: BK.hash(c.id + p.id) % 6 > 0 }); }
+    while (out.length < c.booked) out.push({ name: "Guest " + (out.length + 1), email: "", paid: true });
+    return out;
+  }
+  function find(id) { return rows().filter(function (r) { return rec(r).id === id; })[0]; }
+  function change(id, patch) { var r = find(id); paint(r, Object.assign({}, rec(r), patch)); settle(); keep(); return rec(r); }
+  function hold(w, c, extra) {
+    var before = BK.copy(waiting), old = BK.copy(rec(find(c.id)));
+    waiting = waiting.filter(function (x) { return x !== w; });
+    var cust = BK.customerByName(w.name), l = people(c).concat([{ name: w.name, email: cust ? cust.email : "", id: cust ? cust.id : "", color: w.color, paid: false, held: true }]);
+    change(c.id, { people: l, booked: c.booked + 1, spots: c.spots + (extra ? 1 : 0), wait: queue(c.id).length }); drawWait();
+    App.toast("Spot held for " + w.name + " for " + $("#wl-exp").value + ". The offer sends once email is connected.", { duration: 6000, action: "Undo", onAction: function () { waiting = before; change(c.id, old); drawWait(); } });
+  }
+  waitCard.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-wait-offer], [data-remove-row]"); if (!b) return;
+    var c = rec(glow()), w = queue(c.id)[$$(".wait-row", waitBox).indexOf(b.closest(".wait-row"))];
+    if (c.booked < c.spots) return hold(w, c);
+    BK.dialog({ title: c.name + " is full", desc: "Add one extra spot and hold it for " + w.name + "? The class then has " + (c.spots + 1) + " spots.", submit: "Add a spot", wide: false, onSubmit: function () { hold(w, c, true); } }, b);
+  });
+  /* Real accounts: put one of the customers in the class, or on its waitlist when it is full */
+  function adder(c) {
+    var inside = people(c).concat(queue(c.id)).map(function (p) { return p.id; }), l = BK.customers().filter(function (p) { return inside.indexOf(p.id) < 0; });
+    if (!l.length) return '<div data-adder><p class="t-body-s c-muted">' + (inside.length ? "Every customer is in this class." : 'Add a customer first, then you can add them here. <a class="link" href="cu-03-add.html?state=add">Add a customer</a>') + "</p></div>";
+    return '<div class="row gap-6 items-end" data-adder><div class="field flex-1"><label class="field__label" for="cl-join">' + (c.booked < c.spots ? "Add a customer" : "The class is full. Add to the waitlist") + '</label><select class="input select" id="cl-join">' + BK.options([["", "Choose a customer"]].concat(l.map(function (p) { return [p.id, p.name]; })), "") + '</select></div><button class="btn btn--white" type="button" data-join>Add</button></div>';
+  }
+  function attendees(id, opener) {
+    var c = rec(find(id));
+    function line(p, i) {
+      return '<div class="ro-row"><span class="avatar avatar--36 avatar--initials avatar--' + esc(p.color || "lilac") + '">' + esc(BK.initials(p.name)) + '</span><div class="ro-row__text"><span class="t-body-m-medium">' + (p.id ? '<a href="cu-02-customer.html?id=' + esc(p.id) + '">' + esc(p.name) + "</a>" : esc(p.name)) + '</span><span class="t-body-s c-muted">' + esc(p.held ? "Spot held, waiting for a reply" : p.paid ? "Paid" : REAL && !+c.price ? "Free class" : "Pays at the class") + '</span></div><button class="btn btn--' + (p.here ? "dark" : "white") + ' btn--md" type="button" data-here="' + i + '" aria-pressed="' + !!p.here + '" aria-label="' + esc(p.name) + ' is here">' + (p.here ? "Checked in" : "Check in") + '</button><button class="icon-btn icon-btn--32" type="button" data-out="' + i + '" aria-label="Remove ' + esc(p.name) + ' from the class"><span class="icon i-trash" aria-hidden="true"></span></button></div>';
+    }
+    function head() { var l = people(c), n = l.filter(function (p) { return p.here; }).length; return dayLabel(c.date) + ", " + c.start + " · " + c.booked + " of " + c.spots + " booked" + (n ? " · " + n + " checked in" : ""); }
+    var d = BK.dialog({ title: c.name, desc: head(), cancel: "Close", body: '<div class="ro-list" id="attendees">' + people(c).map(line).join("") + "</div>" + (REAL ? adder(c) : ""), extra: '<button class="btn btn--ghost btn--md btn--icon-left" type="button" style="margin-right:auto" data-csv' + (c.booked ? "" : " hidden") + ">" + '<span class="icon i-download" aria-hidden="true"></span>Export list</button>' }, opener);
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-here], [data-out], [data-csv], [data-join]"); if (!b) return;
+      var l = BK.copy(people(c)), i;
+      if (b.hasAttribute("data-join")) {
+        var sel = $("#cl-join", d), p = BK.customer(sel.value); if (!p) { BK.bad(sel, "Choose a customer."); return; }
+        if (c.booked < c.spots) { l.push({ name: p.name, email: p.email, id: p.id, color: p.color, paid: false }); c = change(id, { people: l, booked: l.length }); App.toast(p.name + " added to the class"); }
+        else { waiting.push({ name: p.name, id: p.id, cls: id, color: p.color, since: "Waiting since " + BK.dayText(BK.TODAY) }); c = change(id, { wait: queue(id).length }); drawWait(); App.toast(p.name + " is on the waitlist"); }
+        $("#attendees", d).innerHTML = people(c).map(line).join(""); $(".dialog__desc", d).textContent = head(); $("[data-csv]", d).hidden = !c.booked; $("[data-adder]", d).outerHTML = adder(c); var again = $("#cl-join", d); if (again) again.focus(); return;
+      }
+      if (b.hasAttribute("data-csv")) { App.downloadCSV(BK.slug(c.name) + "-attendees.csv", [["Name", "Email", "Payment", "Checked in"]].concat(l.map(function (p) { return [p.name, p.email, p.held ? "Spot held" : p.paid ? "Paid" : "Pays at the class", p.here ? "Yes" : "No"]; }))); App.toast(plural(l.length, "attendee") + " exported"); return; }
+      if (b.hasAttribute("data-here")) { i = +b.getAttribute("data-here"); l[i].here = !l[i].here; c = change(id, { people: l }); }
+      else {
+        i = +b.getAttribute("data-out"); var gone = l.splice(i, 1)[0], old = BK.copy(c); c = change(id, { people: l, booked: c.booked - 1 });
+        var next = REAL ? queue(id)[0] : id === GLOW && waiting[0];
+        if (next && BK.label(rulesCard, "Offer spots automatically").checked) { hold(next, c); c = rec(find(id)); }
+        else App.toast(gone.name + " removed from the class", next ? { action: "Offer to " + BK.first(next.name), onAction: function () { hold(next, rec(find(id))); } } : { action: "Undo", onAction: function () { change(id, old); } });
+      }
+      $("#attendees", d).innerHTML = people(c).map(line).join(""); $(".dialog__desc", d).textContent = head(); if (REAL) { $("[data-adder]", d).outerHTML = adder(c); $("[data-csv]", d).hidden = !c.booked; }
+      var f = $('[data-here="' + Math.min(i, c.booked - 1) + '"]', d) || $("[data-dialog-close]", d); if (f) f.focus();
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-class-people], [data-class-message]"); if (!b) return;
+    var r = b.closest(".class-row"), c = rec(r), from = $("[data-dropdown-trigger]", r);
+    if (!c.booked && !(REAL && b.hasAttribute("data-class-people"))) { App.toast("No one has booked this class yet"); return; }
+    if (b.hasAttribute("data-class-people")) { attendees(c.id, from); return; }
+    BK.dialog({ title: "Message " + plural(c.booked, "attendee"), desc: c.name + " · " + dayLabel(c.date) + ", " + c.start, submit: "Save message", body: BK.field("Message", "text", '<textarea class="input" rows="4" maxlength="2000" placeholder="Bring a towel and arrive 10 minutes early."></textarea>'),
+      onSubmit: function (f) {
+        var t = f.elements.text; if (!t.value.trim()) return BK.bad(t, "Write a message first.");
+        BK.saveMessage(plural(c.booked, "attendee") + " of " + c.name + ", " + dayLabel(c.date), t.value.trim());
+        App.toast("Message saved for " + plural(c.booked, "attendee") + ". " + BK.MAIL, { duration: 5000 });
+      } }, from);
+  });
 
   /* ---- New and edit ---- */
   var dlg = $("#class-dialog"), form = $("[data-class-form]"), editing = null;
@@ -82,17 +199,23 @@
     pick(f("room"), c.room); pick(f("duration"), mins(c.end) - mins(c.start));
     f("repeat").value = c.repeat ? "weekly" : ""; f("online").checked = c.online !== false;
     $("#class-title").textContent = editing ? "Edit class" : "New class";
-    $("[data-class-desc]").textContent = editing ? (c.booked ? plural(c.booked, "person").replace("persons", "people") + " booked. They get an email if the time or room changes." : "No one has booked yet, so you can change anything.") : "Set the time, the room and how many people can join.";
+    $("[data-class-desc]").textContent = editing ? (c.booked ? plural(c.booked, "person").replace("persons", "people") + " booked. Let them know if the time or room changes." : "No one has booked yet, so you can change anything.") : "Set the time, the room and how many people can join.";
     $("[data-class-submit]").textContent = editing ? "Save changes" : "Add class";
   }
-  function blank() { return { name: "", instructor: "", room: "Studio 1", date: "2026-12-04", start: "18:00", end: "19:00", spots: 12, booked: 0, price: "", repeat: false, online: true }; }
+  function blank() { return { name: "", instructor: "", room: REAL ? ROOMS[0] : "Studio 1", date: REAL ? BK.addDays(TODAY, 7) : "2026-12-04", start: "18:00", end: "19:00", spots: 12, booked: 0, price: "", repeat: false, online: true }; }
   load(blank());
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-class-new], [data-class-edit], [data-class-cancel]");
     if (!b) return;
     var r = b.closest(".class-row");
-    if (b.hasAttribute("data-class-cancel")) { App.removeRow(r, rec(r).name + " cancelled"); return; }
+    if (b.hasAttribute("data-class-cancel")) {
+      var gone = rec(r), line = waiting;
+      if (REAL) waiting = waiting.filter(function (w) { return w.cls !== gone.id; });
+      r.remove(); settle(); keep(); drawWait();
+      App.toast(gone.name + " cancelled" + (gone.booked ? ". Let the " + plural(gone.booked, "person").replace("persons", "people") + " who booked know." : ""), { duration: 6000, action: "Undo", onAction: function () { waiting = line; list.appendChild(r); settle(); keep(); drawWait(); } });
+      return;
+    }
     editing = r; load(r ? rec(r) : blank());
     App.openDialog("class-dialog", r ? $("[data-dropdown-trigger]", r) : b);
   });
@@ -110,8 +233,10 @@
     if (price && !/^\d+(\.\d{1,2})?$/.test(price)) return bad("price", "Enter a price like 25 or 25.50.");
     var o = clash(c, editing);
     if (o) return bad("start", clashText(c, o));
+    c.id = old.id || ""; if (old.people) c.people = old.people;
+    if (!c.id) { c.id = BK.slug(c.name + " " + c.date + " " + c.start); while (find(c.id)) c.id += "-2"; }
     if (editing) paint(editing, c); else add(c);
-    App.closeDialog(dlg); settle();
+    App.closeDialog(dlg); settle(); keep(); if (REAL || c.id === GLOW) drawWait();
     App.toast(editing ? c.name + " updated" : c.name + " added · " + dayLabel(c.date) + ", " + c.start);
   });
 
@@ -209,6 +334,7 @@
   ["dragleave", "drop"].forEach(function (t) { zone.addEventListener(t, function () { zone.classList.remove("is-over"); }); });
   zone.addEventListener("drop", function (e) { e.preventDefault(); read(e.dataTransfer.files[0]); });
   $("[data-class-sample]", imp).addEventListener("click", function () { load_id++; take("sample-schedule.csv", SAMPLE); });
+  if (REAL) $("[data-class-sample]", imp).remove();
   imp.addEventListener("close", reset);
   $("[data-class-import]", imp).addEventListener("click", function () {
     if (!found) { zone.classList.add("is-error"); hint.textContent = "Choose a file first, or drop one here."; input.focus(); return; }
@@ -221,7 +347,7 @@
     });
     var why = [plural(added.length, "class") + " imported"];
     if (n.clash) why.push(n.clash + " skipped (clash)"); if (n.past) why.push(n.past + " in the past"); if (n.same) why.push(n.same + " already listed"); if (found.unread) why.push(found.unread + " not readable");
-    App.closeDialog(imp); settle();
-    App.toast(why.join(" · "), added.length ? { action: "Undo", onAction: function () { added.forEach(function (r) { r.remove(); }); settle(); } } : null);
+    App.closeDialog(imp); settle(); if (added.length) keep();
+    App.toast(why.join(" · "), added.length ? { action: "Undo", onAction: function () { added.forEach(function (r) { r.remove(); }); settle(); keep(); } } : null);
   });
 })();

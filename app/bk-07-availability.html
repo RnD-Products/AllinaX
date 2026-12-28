@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     .toggle-row.items-start .toggle { margin-top: 2px; }
@@ -24,7 +25,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <a class="btn btn--secondary btn--icon-left" href="bk-09-widget.html"><span class="icon i-download" aria-hidden="true"></span>Preview booking page</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Availability saved"><span class="icon i-plus" aria-hidden="true"></span>Save changes</button>
+        <a class="btn btn--secondary btn--icon-left" href="bk-09-widget.html"><span class="icon i-download" aria-hidden="true"></span>Preview booking page</a><button class="btn btn--secondary btn--icon-left" type="button" data-av-save><span class="icon i-plus" aria-hidden="true"></span>Save changes</button>
       </div>
     </header>
 
@@ -40,7 +41,7 @@
               <span class="hours-row__day">Monday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Monday opens"><option>08:00</option><option>08:30</option><option selected>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Monday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option selected>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Monday" data-toast="Break added on Monday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Monday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row" data-row>
@@ -48,7 +49,7 @@
               <span class="hours-row__day">Tuesday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Tuesday opens"><option>08:00</option><option>08:30</option><option selected>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Tuesday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option selected>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Tuesday" data-toast="Break added on Tuesday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Tuesday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row" data-row>
@@ -56,7 +57,7 @@
               <span class="hours-row__day">Wednesday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Wednesday opens"><option>08:00</option><option>08:30</option><option selected>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Wednesday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option selected>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Wednesday" data-toast="Break added on Wednesday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Wednesday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row" data-row>
@@ -64,7 +65,7 @@
               <span class="hours-row__day">Thursday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Thursday opens"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option selected>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Thursday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option selected>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Thursday" data-toast="Break added on Thursday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Thursday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row" data-row>
@@ -72,7 +73,7 @@
               <span class="hours-row__day">Friday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Friday opens"><option>08:00</option><option>08:30</option><option selected>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Friday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option selected>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Friday" data-toast="Break added on Friday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--info">1 break · 12:30–13:30</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Friday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row" data-row>
@@ -80,7 +81,7 @@
               <span class="hours-row__day">Saturday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Saturday opens"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option selected>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Saturday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option selected>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--attention">No break</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Saturday" data-toast="Break added on Saturday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--attention">No break</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Saturday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             <div class="hours-row is-off" data-row>
@@ -88,19 +89,18 @@
               <span class="hours-row__day">Sunday</span>
               <span class="row gap-8" data-when-on><select class="input select" aria-label="Sunday opens"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option selected>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select><span class="hours-row__to">to</span><select class="input select" aria-label="Sunday closes"><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option selected>15:00</option><option>16:00</option><option>17:00</option><option>17:30</option><option>18:00</option><option>19:00</option><option>20:00</option></select></span>
               <span class="hours-row__closed" data-when-off>Closed all day</span>
-              <span class="hours-row__end" data-when-on><span class="badge badge--attention">No break</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Sunday" data-toast="Break added on Sunday"><span class="icon i-plus" aria-hidden="true"></span></button></span>
+              <span class="hours-row__end" data-when-on><span class="badge badge--attention">No break</span><button class="icon-btn icon-btn--32" type="button" aria-label="Add a break on Sunday" data-break-add><span class="icon i-plus" aria-hidden="true"></span></button></span>
               <button class="btn btn--white btn--md hours-row__end" type="button" data-when-off data-row-open>Open this day</button>
             </div>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Date overrides">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Date overrides</h2><p class="card-head__sub">Holidays and one-off changes</p></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-add-row="#tpl-override" data-rows="#override-rows" data-add-toast="Override added"><span class="icon i-plus" aria-hidden="true"></span>Add override</button></div>
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Date overrides</h2><p class="card-head__sub">Holidays and one-off changes</p></div><button class="btn btn--white btn--md btn--icon-left" type="button" data-override-add><span class="icon i-plus" aria-hidden="true"></span>Add override</button></div>
             <div class="row-list row-list--last" id="override-rows">
             <div class="override-row" data-row><div><span class="t-body-m-medium">Thu 26 Nov</span><span class="t-body-s c-muted">Thanksgiving</span></div><span><span class="badge badge--warning">Closed all day</span></span><button class="icon-btn icon-btn--32" type="button" aria-label="Remove Thu 26 Nov" data-remove-row="Override removed"><span class="icon i-trash" aria-hidden="true"></span></button></div>
             <div class="override-row" data-row><div><span class="t-body-m-medium">Wed 24 Dec</span><span class="t-body-s c-muted">Christmas Eve</span></div><span><span class="badge badge--attention">Closes early at 14:00</span></span><button class="icon-btn icon-btn--32" type="button" aria-label="Remove Wed 24 Dec" data-remove-row="Override removed"><span class="icon i-trash" aria-hidden="true"></span></button></div>
             <div class="override-row" data-row><div><span class="t-body-m-medium">Fri 26 Dec</span><span class="t-body-s c-muted">Boxing Day</span></div><span><span class="badge badge--warning">Closed all day</span></span><button class="icon-btn icon-btn--32" type="button" aria-label="Remove Fri 26 Dec" data-remove-row="Override removed"><span class="icon i-trash" aria-hidden="true"></span></button></div>
             <div class="override-row" data-row><div><span class="t-body-m-medium">Sat 3 Jan</span><span class="t-body-s c-muted">Extra Saturday</span></div><span><span class="badge badge--success">Open 10:00–16:00</span></span><button class="icon-btn icon-btn--32" type="button" aria-label="Remove Sat 3 Jan" data-remove-row="Override removed"><span class="icon i-trash" aria-hidden="true"></span></button></div>
-            <template id="tpl-override"><div class="override-row" data-row><div><span class="t-body-m-medium">Mon 12 Jan</span><span class="t-body-s c-muted">New override</span></div><span><span class="badge badge--warning">Closed all day</span></span><button class="icon-btn icon-btn--32" type="button" aria-label="Remove override" data-remove-row="Override removed"><span class="icon i-trash" aria-hidden="true"></span></button></div></template>
             </div>
           </section>
         </div>
@@ -122,16 +122,9 @@
     </div>
   </main>
 </div>
-<script>
-  /* "Copy Monday to all": copies Monday's open/close times to every open day */
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest("[data-copy-monday]")) return;
-    var rows = document.querySelectorAll("#weekly-hours .hours-row"), src = rows[0].querySelectorAll("select");
-    rows.forEach(function (r, i) { if (!i || r.classList.contains("is-off")) return; var s = r.querySelectorAll("select"); s[0].value = src[0].value; s[1].value = src[1].value; });
-    App.toast("Monday’s hours copied to all open days");
-  });
-</script>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/booking-settings.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     /* Figma BK-03: card header is 26px tall (the row menu button must not add height) */
@@ -26,7 +27,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <a class="btn btn--secondary btn--icon-left" href="bk-02-bookings.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to list</a><button class="btn btn--secondary btn--icon-left" type="button" data-dialog-open="reschedule-dialog"><span class="icon i-download" aria-hidden="true"></span>Reschedule</button><button class="btn btn--primary btn--icon-left" type="button" data-toast="Daniel checked in"><span class="icon i-plus" aria-hidden="true"></span>Check in</button>
+        <a class="btn btn--secondary btn--icon-left" href="bk-02-bookings.html"><span class="icon i-arrow-left" aria-hidden="true"></span>Back to list</a><button class="btn btn--secondary btn--icon-left" type="button" data-dialog-open="reschedule-dialog"><span class="icon i-download" aria-hidden="true"></span>Reschedule</button><button class="btn btn--primary btn--icon-left" type="button" data-bk-checkin><span class="icon i-plus" aria-hidden="true"></span>Check in</button>
       </div>
     </header>
 
@@ -55,8 +56,8 @@
             <div class="row gap-8">
               <img class="avatar avatar--56" src="assets/img/avatar-client-m.png" alt="">
               <div class="stack gap-1 flex-1"><span class="t-body-l">Daniel Okafor</span><span class="t-body-m c-muted">daniel.okafor@mail.com · +1 512 555 0148</span></div>
-              <div class="row gap-4"><button class="btn btn--white btn--icon-left" type="button" data-toast="Message sent to Daniel"><span class="icon i-message" aria-hidden="true"></span>Message</button>
-              <button class="btn btn--white btn--icon-left" type="button" data-copy="+1 512 555 0148"><span class="icon i-phone" aria-hidden="true"></span>Call</button></div>
+              <div class="row gap-4"><button class="btn btn--white btn--icon-left" type="button" data-bk-message><span class="icon i-message" aria-hidden="true"></span>Message</button>
+              <button class="btn btn--white btn--icon-left" type="button" data-copy="+1 512 555 0148" data-copy-toast="Phone number copied"><span class="icon i-phone" aria-hidden="true"></span>Call</button></div>
             </div>
             <div class="row gap-6 items-start">
               <div class="stat-tile"><span class="t-overline stat-tile__label">Visits</span><span class="t-body-l">6</span><span class="t-body-s c-muted">Last: 4 Nov</span></div>
@@ -86,7 +87,7 @@
             <div class="divider"></div>
             <div class="line line--total"><span>Total paid</span><span class="t-body-l">$140.00</span></div>
             <div class="inset-box"><span class="icon-circle"><span class="icon i-wallet-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Card ending 4417</span><span class="t-body-s c-muted">Paid online · 18 Nov, 20:43</span></div></div>
-            <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Receipt sent to daniel.okafor@mail.com"><span class="icon i-file-text" aria-hidden="true"></span>Send receipt</button><a class="btn btn--secondary" href="mn-10-refund.html">Refund</a></div>
+            <div class="row gap-4"><button class="btn btn--secondary btn--icon-left" type="button" data-bk-receipt><span class="icon i-file-text" aria-hidden="true"></span>Send receipt</button><a class="btn btn--secondary" href="mn-10-refund.html">Refund</a></div>
           </section>
           <section class="card card--p24 gap-8" aria-label="Activity">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Activity</h2></div></div>
@@ -97,7 +98,7 @@
               <div class="timeline__item"><span class="timeline__rail"><span class="timeline__dot timeline__dot--yellow"></span><span class="timeline__line"></span></span><div class="stack gap-1"><span class="t-body-m-medium">Booking created via booking page</span><span class="t-body-s c-muted">18 Nov, 20:42</span></div></div>
             </div>
           </section>
-          <form class="card card--p24 gap-6" aria-label="Internal note" data-validate data-success-toast="Note saved">
+          <form class="card card--p24 gap-6" aria-label="Internal note" data-validate data-bk-note>
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Internal note</h2></div><span class="t-body-s c-muted">Only visible to your team</span></div>
             <div class="field"><input class="input" type="text" placeholder="Add a note about this booking…" aria-label="Internal note" required data-label="Note" data-msg-required="Write a note first."></div>
             <div class="row justify-end"><button class="btn btn--dark btn--md" type="submit">Save note</button></div>
@@ -122,7 +123,7 @@
   <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Email Daniel about the cancellation</span><span class="toggle-row__sub">Includes a link to rebook</span></span><input class="toggle" type="checkbox" checked aria-label="Email Daniel about the cancellation"></label>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Keep booking</button>
-    <button class="btn btn--dark btn--icon-left" type="button" data-dialog-close data-cancel-confirm><span class="icon i-trash" aria-hidden="true"></span>Cancel booking</button>
+    <button class="btn btn--dark btn--icon-left" type="button" data-cancel-confirm><span class="icon i-trash" aria-hidden="true"></span>Cancel booking</button>
   </div>
 </dialog>
 <dialog class="dialog dialog--wide" id="reschedule-dialog" aria-labelledby="reschedule-title" data-state-open="reschedule">
@@ -148,27 +149,12 @@
   <label class="toggle-row toggle-row--end"><span class="toggle-row__text"><span class="toggle-row__title">Notify Daniel by email</span><span class="toggle-row__sub">He gets the new time and a calendar invite</span></span><input class="toggle" type="checkbox" checked aria-label="Notify Daniel by email"></label>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-    <button class="btn btn--primary btn--icon-left" type="button" data-dialog-close data-reschedule-confirm><span class="icon i-check" aria-hidden="true"></span>Confirm new time</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-reschedule-confirm><span class="icon i-check" aria-hidden="true"></span>Confirm new time</button>
   </div>
 </dialog>
-<script>
-  /* BK-16 / BK-17 confirm actions update the detail page in place */
-  document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-cancel-confirm]")) {
-      var s = document.getElementById("appt-status"); s.className = "badge"; s.textContent = "Cancelled";
-      App.toast("Booking cancelled · $40.00 refund on its way");
-    }
-    if (e.target.closest("[data-reschedule-confirm]")) {
-      var d = document.getElementById("rs-date"), t = document.getElementById("rs-time").value;
-      var h = parseInt(t, 10), m = t.slice(3), end = (h + 1) + ":" + (m === "30" ? "00" : "30");
-      if (m === "30") end = (h + 2) + ":00"; else end = (h + 1) + ":30";
-      document.getElementById("appt-date").textContent = d.value.replace(" 2026", "");
-      document.getElementById("appt-time").textContent = t + " – " + end;
-      App.toast("Moved to " + d.value.replace(" 2026", "") + ", " + t);
-    }
-  });
-</script>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/bookings.js" defer></script>
 </body>
 </html>

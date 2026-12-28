@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -47,8 +48,8 @@
           </section>
           <section class="card card--lg" aria-label="Options">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Options</h2></div></div>
-            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Match colours to logo" data-pref-toast="Colours will follow your logo|Colours stay as they are when the logo changes"><span class="toggle-row__text"><span class="toggle-row__title">Match colours to logo</span><span class="toggle-row__sub">Keep the palette in sync when you change the logo.</span></span></label>
-            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Soft tints for backgrounds" data-pref-toast="Soft tints on for cards and sections|Soft tints off"><span class="toggle-row__text"><span class="toggle-row__title">Soft tints for backgrounds</span><span class="toggle-row__sub">Use light versions on cards and sections.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Match colours to logo" data-pref="matchLogo" data-pref-toast="Colours will follow your logo|Colours stay as they are when the logo changes"><span class="toggle-row__text"><span class="toggle-row__title">Match colours to logo</span><span class="toggle-row__sub">Keep the palette in sync when you change the logo.</span></span></label>
+            <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Soft tints for backgrounds" data-pref="tints" data-pref-toast="Soft tints on for cards and sections|Soft tints off"><span class="toggle-row__text"><span class="toggle-row__title">Soft tints for backgrounds</span><span class="toggle-row__sub">Use light versions on cards and sections.</span></span></label>
           </section>
         </div>
       </div>
@@ -106,6 +107,7 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/brand-assets.js" defer></script>
 <script src="js/brand.js" defer></script>
 </body>
 </html>

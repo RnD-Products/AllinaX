@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/business.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -40,7 +41,7 @@
         </section>
         <section class="card" aria-labelledby="health-title">
           <div class="card__title-group"><h2 class="card__title" id="health-title">Page health</h2><p class="card__subtitle">SEO and AI search visibility</p></div>
-          <div class="bp-health">
+          <div class="bp-health" data-site-health>
             <div class="row items-end gap-6">
               <p class="t-num-2xl">82</p>
               <div class="stack gap-3" style="padding-bottom:12px"><p class="t-overline c-muted">of 100</p><span class="badge badge--success">Good</span></div>
@@ -63,6 +64,7 @@
   </main>
 </div>
 <script src="js/shell.js"></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/business.js" defer></script>
 </body>

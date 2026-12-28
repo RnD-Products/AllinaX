@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     /* ST-02 variants table (Figma 536:94789): rows 64, no gap under the header, text on the header grid */
@@ -104,14 +105,14 @@
             <div class="field"><label class="field__label" for="p-collection">Collection</label><select class="input select" id="p-collection"><option>Summer glow</option><option>Bestsellers</option><option>New in</option><option>None</option></select></div>
             <div class="stack gap-4">
               <button class="btn btn--primary btn--block btn--icon-left" type="submit" form="product-form" data-publish><span class="icon i-check" aria-hidden="true"></span>Publish to store</button>
-              <button class="btn btn--white btn--block" type="submit" form="product-form">Save as draft</button>
+              <button class="btn btn--white btn--block" type="submit" form="product-form" data-save-draft>Save as draft</button>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Store preview">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Store preview</h2><p class="card-head__sub">How customers see it</p></div></div>
             <div class="store-preview">
               <img class="store-preview__img" src="assets/img/store/preview-hydra-glow.jpg" alt="" data-preview-img>
-              <div class="store-preview__row"><div class="stack gap-1"><span class="t-body-m-medium" data-preview-name>Hydra glow serum</span><span class="t-body-s c-muted"><span data-preview-cat>Skincare</span> · 30 ml</span></div><span class="t-body-m-medium" data-preview-price>$38.00</span></div>
+              <div class="store-preview__row"><div class="stack gap-1"><span class="t-body-m-medium" data-preview-name>Hydra glow serum</span><span class="t-body-s c-muted"><span data-preview-cat>Skincare</span> · <span data-preview-pack>30 ml</span></span></div><span class="t-body-m-medium" data-preview-price>$38.00</span></div>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Sales channels">
@@ -127,6 +128,8 @@
 </div>
 
 <script src="js/shell.js"></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/store.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

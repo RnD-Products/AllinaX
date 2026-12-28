@@ -53,9 +53,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.getElementById("request-access");
     b.addEventListener("click", function () {
-      App.toast("Request sent to Maya Chen");
+      App.toast("Request saved. Maya Chen gets it once email is connected.");
+      try { localStorage.setItem("ax-access-request", JSON.stringify({ v: 1, page: "Money", at: new Date().toISOString() })); } catch (e) { /* storage off */ }
       b.setAttribute("aria-disabled", "true");
-      b.lastChild.textContent = "Request sent";
+      b.lastChild.textContent = "Request saved"; b.disabled = true;
     });
   });
 </script>

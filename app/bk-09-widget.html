@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     #bp-welcome { min-height: 96px; }
@@ -24,7 +25,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Opens bloomstudio.site/book in a new tab"><span class="icon i-download" aria-hidden="true"></span>Open booking page</button><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Booking page updated"><span class="icon i-plus" aria-hidden="true"></span>Publish changes</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-page-open><span class="icon i-download" aria-hidden="true"></span>Open booking page</button><button class="btn btn--secondary btn--icon-left" type="button" data-page-save><span class="icon i-plus" aria-hidden="true"></span>Publish changes</button>
       </div>
     </header>
 
@@ -48,7 +49,7 @@
           </section>
           <section class="card card--p24 gap-9" aria-label="Website widget">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Website widget</h2><p class="card-head__sub">Add booking to any website</p></div></div>
-            <div class="slot-row" data-chip-group data-widget-mode><button class="chip chip--slot" type="button" aria-pressed="true" data-value="data-mode="button"">Button</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode="inline"">Inline calendar</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode="popup"">Pop-up</button></div>
+            <div class="slot-row" data-chip-group data-widget-mode><button class="chip chip--slot" type="button" aria-pressed="true" data-value="data-mode=&quot;button&quot;">Button</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode=&quot;inline&quot;">Inline calendar</button><button class="chip chip--slot" type="button" aria-pressed="false" data-value="data-mode=&quot;popup&quot;">Pop-up</button></div>
             <pre class="code-block" id="widget-code">&lt;script src="https://allinax.app/widget.js"
   data-business="bloom-studio"
   <span data-snippet-mode>data-mode="button"</span>&gt;&lt;/script&gt;</pre>
@@ -60,7 +61,7 @@
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Live preview</h2><p class="card-head__sub">What customers see</p></div></div>
             <div class="stack gap-6" style="padding:20px;border-radius:16px;background:var(--color-white)">
               <div class="stack gap-4" style="margin-bottom:2px"><span class="t-title-s">Bloom Studio</span><span class="t-body-s c-muted">Facials &amp; massage · Austin, TX · 4.9 rating</span></div>
-              <div class="stack gap-4" id="preview-list"><div class="preview-tile"><div><span class="t-body-m-medium">Signature facial</span><span class="t-body-s c-muted">60 min · $120</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Hydrafacial</span><span class="t-body-s c-muted">60 min · $150</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Deep tissue massage</span><span class="t-body-s c-muted">90 min · $140</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn data-toast="This is a preview">Book now</button></div></div>
+              <div class="stack gap-4" id="preview-list"><div class="preview-tile"><div><span class="t-body-m-medium">Signature facial</span><span class="t-body-s c-muted">60 min · $120</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn>Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Hydrafacial</span><span class="t-body-s c-muted">60 min · $150</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn>Book now</button></div><div class="preview-tile"><div><span class="t-body-m-medium">Deep tissue massage</span><span class="t-body-s c-muted">90 min · $140</span></div><button class="btn btn--primary btn--md" type="button" data-book-btn>Book now</button></div></div>
             </div>
           </section>
           <section class="card card--p24 gap-9" aria-label="Notifications to customers">
@@ -77,16 +78,11 @@
 <script>
   /* Accent swatches recolour the preview buttons; button label + widget mode update live */
   document.addEventListener("click", function (e) {
-    var sw = e.target.closest("[data-accent] .swatch");
-    if (sw) {
-      var c = sw.getAttribute("data-value"), dark = c === "#141414" || c === "#2fa876";
-      document.querySelectorAll("[data-book-btn]").forEach(function (b) { b.style.setProperty("--btn-bg", c); b.style.setProperty("--btn-fg", dark ? "#fff" : "#141414"); });
-    }
     var m = e.target.closest("[data-widget-mode] .chip");
     if (m) document.querySelector("[data-snippet-mode]").textContent = m.getAttribute("data-value");
     if (e.target.closest("[data-copy-code]")) {
       var code = document.getElementById("widget-code").textContent;
-      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { App.toast("Code copied"); }, function () { App.toast("Code copied"); });
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { App.toast("Code copied"); }, function () { App.toast("Couldn’t copy. Select the code and copy it yourself."); });
     }
   });
   document.getElementById("bp-label").addEventListener("input", function (e) {
@@ -99,5 +95,7 @@
 </script>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/booking-settings.js" defer></script>
 </body>
 </html>

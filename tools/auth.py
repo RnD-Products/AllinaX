@@ -69,7 +69,7 @@ def page(file, title, desc, h1, sub, body, gap=32, before='', form='', extra='')
 <main class="ac" id="top">
   <div class="ac-main">
     <a class="ac-logo" href="index.html" aria-label="AllinaX home"><svg viewBox="-1 1 41 41" aria-hidden="true"><use href="#logo"/></svg></a>
-    <{tag} class="ac-card" style="--gap:{gap}px{extra}"{" " + form if form else ""}>
+    <{tag} class="ac-card" style="--gap:{gap}px{extra}"{" " + form.replace("@@", file) if form else ""}>
       {before}<div class="ac-head"><h1>{h1}</h1><p id="acSub">{sub}</p></div>
       {body}
     </{tag}>
@@ -91,7 +91,7 @@ page('signin.html', 'Sign in — AllinaX', 'Sign in to your AllinaX business pro
      '<div class="ac-opts"><span>Keep me signed in on this device</span><a href="forgot-password.html">Forgot password?</a></div></div>'
      + btn('arrow', 'Sign in') + social('signin', 'or') +
      '<p class="ac-foot">New to AllinaX? <a href="signup.html">Create an account</a></p>',
-     32, extra=';--b:4px;--o:4px', form='data-account data-next="verify-code.html?flow=signin" novalidate')
+     32, extra=';--b:4px;--o:4px', form='data-account data-step=\"@@\" data-next=\"verify-code.html?flow=signin\" novalidate')
 
 page('signup.html', 'Create your account — AllinaX', 'Start free. Set up your business in a few minutes, no card needed.',
      'Create your account', 'Start free. You can set up your business in a few minutes.',
@@ -102,7 +102,7 @@ page('signup.html', 'Create your account — AllinaX', 'Start free. Set up your 
      + btn('arrow', 'Create account') + social('signup', 'or sign up with') +
      '<p class="ac-foot">By creating an account you agree to the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy policy</a>.</p>'
      '<p class="ac-foot">Already have an account? <a href="signin.html">Sign in</a></p>',
-     20, form='data-account data-next="verify-code.html?flow=signup" novalidate')
+     20, form='data-account data-step=\"@@\" data-next=\"verify-code.html?flow=signup\" novalidate')
 
 page('verify-code.html', 'Verify your code — AllinaX', 'Enter the 6-digit code to continue to AllinaX.',
      'Check your messages', 'Enter the 6-digit code we sent to +1 512 555 0184.',
@@ -116,10 +116,10 @@ page('verify-code.html', 'Verify your code — AllinaX', 'Enter the 6-digit code
      32, form='data-verify novalidate')
 
 page('forgot-password.html', 'Forgot your password? — AllinaX', 'Reset your AllinaX password.',
-     'Forgot your password?', 'Enter your email and we will send you a link to reset it.',
+     'Forgot your password?', 'Enter your email and we will send you a code to reset it.',
      '<div class="ac-fields">' + field('Email', 'email', 'email', 'you@business.com', 'email') + '</div>'
-     + btn('mail', 'Send reset link') + btn('back', 'Back to sign in', 'white', href='signin.html'),
-     24, extra=';--b:4px;--o:-4px', form='data-account data-next="verify-code.html?flow=reset" novalidate')
+     + btn('mail', 'Send reset code') + btn('back', 'Back to sign in', 'white', href='signin.html'),
+     24, extra=';--b:4px;--o:-4px', form='data-account data-step=\"@@\" data-next=\"verify-code.html?flow=reset\" novalidate')
 
 page('reset-password.html', 'Set a new password — AllinaX', 'Choose a new password for your AllinaX account.',
      'Set a new password', 'Choose a strong password you have not used before.',
@@ -128,7 +128,7 @@ page('reset-password.html', 'Set a new password — AllinaX', 'Choose a new pass
      '<div class="ac-strength" id="acStrength" data-score="0"><div aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
      '<p><span>Password strength</span><b aria-live="polite">Not set</b></p></div></div>'
      + btn('check', 'Reset password'),
-     32, extra=';--b:4px', form='data-account data-next="signin.html?reset=1" novalidate')
+     32, extra=';--b:4px', form='data-account data-step=\"@@\" data-next=\"signin.html?reset=1\" novalidate')
 
 page('404.html', 'Page not found — AllinaX', 'That page could not be found.',
      'We can’t find that page', 'The link may be broken or the page may have moved. Try going back to your dashboard or search for what you need.',

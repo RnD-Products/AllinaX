@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/settings.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -52,14 +53,14 @@
 </div>
 <dialog class="dialog" id="upgrade-dialog" aria-labelledby="upgrade-title" data-state-open="upgrade" data-default-row="[data-plan=growth]">
   <span class="dialog__icon dialog__icon--yellow"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span>
-  <div class="dialog__text"><h2 class="t-title-m" id="upgrade-title">Upgrade to <span data-fill="name">Growth</span></h2><p class="dialog__desc">Your new plan starts today. You can change or cancel it at any time from Plan and billing.</p></div>
+  <div class="dialog__text"><h2 class="t-title-m" id="upgrade-title">Upgrade to <span data-fill="name">Growth</span></h2><p class="dialog__desc">Billing is not connected yet, so nothing is charged. We keep your choice and start it when billing is ready.</p></div>
   <div class="inset-box inset-box--col">
     <div class="kv"><span>Plan</span><span><span data-fill="name">Growth</span> · <span data-upgrade-period>Monthly</span></span></div>
     <div class="kv"><span>Price</span><span data-upgrade-price>$29 per month</span></div>
-    <div class="kv"><span>Card</span><span>Visa ending 4242</span></div>
-    <div class="kv"><span>Due today</span><span data-upgrade-total>$29.00</span></div>
+    <div class="kv"><span>Card</span><span data-upgrade-card>Visa ending 4242</span></div>
+    <div class="kv"><span>Due when it starts</span><span data-upgrade-total>$29.00</span></div>
   </div>
-  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-upgrade-confirm>Confirm upgrade</button></div>
+  <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-upgrade-confirm>Choose this plan</button></div>
 </dialog>
 <dialog class="dialog" id="sales-dialog" aria-labelledby="sales-title" data-state-open="sales">
   <form class="dialog__form stack" data-validate data-sales-form>

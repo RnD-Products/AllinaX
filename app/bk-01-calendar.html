@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -30,10 +31,10 @@
         <section class="card cal-card" aria-label="Week calendar">
         <div class="cal-toolbar">
           <div class="cal-toolbar__left">
-            <button class="icon-btn icon-btn--prev" type="button" aria-label="Previous" data-toast="Showing the previous week"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
-            <button class="icon-btn" type="button" aria-label="Next" data-toast="Showing the next week"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
+            <button class="icon-btn icon-btn--prev" type="button" aria-label="Previous" data-cal-move="-1"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
+            <button class="icon-btn" type="button" aria-label="Next" data-cal-move="1"><span class="icon i-chevron-right-18 icon--18" aria-hidden="true"></span></button>
             <h2 class="t-title-s cal-toolbar__title">23 – 29 November 2026</h2>
-            <button class="btn btn--secondary btn--md" type="button" data-toast="Jumped to today">Today</button>
+            <button class="btn btn--secondary btn--md" type="button" data-cal-today>Today</button>
           </div>
           <div class="cal-toolbar__right">
             <nav class="tabs tabs--inset" aria-label="Calendar view"><a class="tabs__tab" href="bk-15-day.html">Day</a><a class="tabs__tab is-active" href="bk-01-calendar.html" aria-current="page">Week</a><a class="tabs__tab" href="bk-14-month.html">Month</a></nav>
@@ -48,8 +49,8 @@
           <div class="card__header">
             <h2 class="card__title">November 2026</h2>
             <div class="row gap-3">
-              <button class="icon-btn icon-btn--32 icon-btn--surface icon-btn--prev" type="button" aria-label="Previous month" data-toast="October 2026"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
-              <button class="icon-btn icon-btn--32 icon-btn--surface" type="button" aria-label="Next month" data-toast="December 2026"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
+              <button class="icon-btn icon-btn--32 icon-btn--surface icon-btn--prev" type="button" aria-label="Previous month" data-cal-month="-1"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
+              <button class="icon-btn icon-btn--32 icon-btn--surface" type="button" aria-label="Next month" data-cal-month="1"><span class="icon i-chevron-right-18" aria-hidden="true"></span></button>
             </div>
           </div>
           <div class="mini-month">
@@ -73,5 +74,7 @@
 
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/calendar.js" defer></script>
 </body>
 </html>

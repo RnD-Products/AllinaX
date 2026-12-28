@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/growth.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Growth</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Prompt editing opens in the next release. You track 20 prompts today."><span class="icon i-download" aria-hidden="true"></span>Change prompts</button><button class="btn btn--primary" type="button" data-gr-runcheck>Run check</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-gr-prompts><span class="icon i-download" aria-hidden="true"></span>Change prompts</button><button class="btn btn--primary" type="button" data-gr-runcheck>Run check</button>
       </div>
     </header>
 
@@ -46,5 +47,6 @@
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
 <script src="js/growth.js" defer></script>
+<script src="js/growth-live.js" defer></script>
 </body>
 </html>

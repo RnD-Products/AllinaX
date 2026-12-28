@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     /* Columns: icon, result, type, status, Open */
@@ -80,21 +81,21 @@
               <span class="result-row__text"><span class="result-row__title">Sofia Lindqvist</span><span class="result-row__meta">Booked Signature facial · 2 bookings, 1 order</span></span>
               <span class="au9-row__type">Customer</span>
               <span class="au9-row__status"><span class="badge badge--success">New</span></span>
-              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Sofia Lindqvist">Open</a>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html?id=CU-1037" aria-label="Open Sofia Lindqvist">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="orders">
               <span class="result-row__icon"><span class="icon icon--20 i-shopping-bag-20" aria-hidden="true"></span></span>
               <span class="result-row__text"><span class="result-row__title">Order #1038</span><span class="result-row__meta">Gift card · Signature facial · Sofia Lindqvist · $140.00</span></span>
               <span class="au9-row__type">Order</span>
               <span class="au9-row__status"><span class="badge badge--success">Delivered</span></span>
-              <a class="btn btn--white btn--md" href="st-04-order.html" aria-label="Open Order #1038">Open</a>
+              <a class="btn btn--white btn--md" href="st-04-order.html?id=1038" aria-label="Open Order #1038">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="bookings">
               <span class="result-row__icon"><span class="icon icon--20 i-calendar-20" aria-hidden="true"></span></span>
               <span class="result-row__text"><span class="result-row__title">Hydrating facial</span><span class="result-row__meta">Sat 5 Dec · 11:00 · Priya Nair</span></span>
               <span class="au9-row__type">Booking</span>
               <span class="au9-row__status"><span class="badge badge--success">Confirmed</span></span>
-              <a class="btn btn--white btn--md" href="bk-03-booking.html" aria-label="Open Hydrating facial">Open</a>
+              <a class="btn btn--white btn--md" href="bk-03-booking.html?id=BK-1088" aria-label="Open Hydrating facial">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="pages">
               <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
@@ -108,14 +109,14 @@
               <span class="result-row__text"><span class="result-row__title">Priya Nair</span><span class="result-row__meta">Next: Hydrating facial · Sat 5 Dec</span></span>
               <span class="au9-row__type">Customer</span>
               <span class="au9-row__status"><span class="badge badge--success">New</span></span>
-              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Priya Nair">Open</a>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html?id=CU-1040" aria-label="Open Priya Nair">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="orders">
               <span class="result-row__icon"><span class="icon icon--20 i-shopping-bag-20" aria-hidden="true"></span></span>
               <span class="result-row__text"><span class="result-row__title">Order #1021</span><span class="result-row__meta">Gift card · Hydrating facial · Hana Sato · $95.00</span></span>
               <span class="au9-row__type">Order</span>
               <span class="au9-row__status"><span class="badge badge--success">Delivered</span></span>
-              <a class="btn btn--white btn--md" href="st-04-order.html" aria-label="Open Order #1021">Open</a>
+              <a class="btn btn--white btn--md" href="st-04-order.html?id=1021" aria-label="Open Order #1021">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="pages">
               <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
@@ -144,7 +145,7 @@
               <span class="result-row__text"><span class="result-row__title">Hana Sato</span><span class="result-row__meta">Booked Hydrating facial · 9 bookings, 5 orders</span></span>
               <span class="au9-row__type">Customer</span>
               <span class="au9-row__status"><span class="badge badge--neutral">Repeat</span></span>
-              <a class="btn btn--white btn--md" href="cu-02-customer.html" aria-label="Open Hana Sato">Open</a>
+              <a class="btn btn--white btn--md" href="cu-02-customer.html?id=CU-1041" aria-label="Open Hana Sato">Open</a>
             </div>
             <div class="result-row au9-row" data-tags="pages">
               <span class="result-row__icon"><span class="icon icon--20 i-file-20" aria-hidden="true"></span></span>
@@ -176,51 +177,10 @@
   </main>
 </div>
 <script src="js/shell.js"></script>
+<script src="js/store-data.js" defer></script>
 <script src="js/app.js" defer></script>
-<script>
-  /* AU-09 search page. Rows are filtered by the typed text and the picked chip; the
-     chip counts, the summary and "Show N more" all come from the rows below. */
-  document.addEventListener("DOMContentLoaded", function () {
-    var PAGE = 10, expanded = false, filter = "all";
-    var $ = function (s) { return document.querySelector(s); };
-    var input = document.getElementById("search-input");
-    var rows = Array.prototype.slice.call(document.querySelectorAll("#results .result-row"));
-    var chips = Array.prototype.slice.call(document.querySelectorAll("#search-chips .chip"));
-    var q0 = new URLSearchParams(location.search).get("q");
-    if (q0 !== null) input.value = q0;
-
-    function run() {
-      var typed = input.value.trim(), q = typed.toLowerCase();
-      var found = rows.filter(function (r) { return !q || r.textContent.toLowerCase().indexOf(q) > -1; });
-      function of(tag) { return found.filter(function (r) { return tag === "all" || r.getAttribute("data-tags") === tag; }); }
-      chips.forEach(function (c) {
-        var tag = c.getAttribute("data-type");
-        c.setAttribute("aria-pressed", String(tag === filter));
-        c.querySelector(".chip__count").textContent = of(tag).length;
-      });
-      var list = of(filter), shown = expanded ? list : list.slice(0, PAGE);
-      rows.forEach(function (r) { r.hidden = shown.indexOf(r) < 0; r.classList.toggle("is-last", r === shown[shown.length - 1]); });
-      var left = list.length - shown.length;
-      $("[data-results-empty]").hidden = !!list.length;
-      $("[data-results-head]").style.display = list.length ? "" : "none";
-      $("[data-results-foot]").style.display = list.length ? "" : "none";
-      $("[data-results-note]").textContent = "Showing " + shown.length + " of " + list.length + " · best matches first";
-      $("[data-show-more]").hidden = !left;
-      $("[data-show-more] span:last-child").textContent = "Show " + left + " more";
-      document.getElementById("search-summary").textContent = typed
-        ? found.length + (found.length === 1 ? " result" : " results") + " for “" + typed + "” across your business."
-        : "Type to search across your business.";
-    }
-    chips.forEach(function (c) { c.addEventListener("click", function () { filter = c.getAttribute("data-type"); expanded = false; run(); }); });
-    input.addEventListener("input", function () { expanded = false; run(); });
-    document.getElementById("search-form").addEventListener("submit", function (e) { e.preventDefault(); run(); });
-    $("[data-show-more]").addEventListener("click", function () {
-      expanded = true; run();
-      var next = rows.filter(function (r) { return !r.hidden; })[PAGE];
-      if (next) next.querySelector("a").focus();
-    });
-    run();
-  });
-</script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/search.js" defer></script>
 </body>
 </html>

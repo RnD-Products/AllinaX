@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,13 +22,13 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary" type="button" data-dialog-open="refund-dialog" data-tx-refund-open>Refund</button><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Receipt TX-5412.pdf downloaded"><span class="icon i-download" aria-hidden="true"></span>Download receipt</button><button class="btn btn--primary btn--icon-left" type="button" data-toast="Receipt sent to daniel.okafor@mail.com"><span class="icon i-plus" aria-hidden="true"></span>Send receipt</button>
+        <button class="btn btn--secondary" type="button" data-dialog-open="refund-dialog" data-tx-refund-open>Refund</button><button class="btn btn--secondary btn--icon-left" type="button" data-tx-act="receipt" data-tx-paid-only><span class="icon i-download" aria-hidden="true"></span>Download receipt</button><button class="btn btn--primary btn--icon-left" type="button" data-tx-act="send" data-tx-paid-only><span class="icon i-plus" aria-hidden="true"></span>Send receipt</button>
       </div>
     </header>
 
     <div class="content">
       <nav class="tabs" aria-label="Money sections"><a class="tabs__tab" href="mn-01-money.html">Overview</a><a class="tabs__tab is-active" href="mn-02-transactions.html" aria-current="page">Transactions</a><a class="tabs__tab" href="mn-04-invoices.html">Invoices</a><a class="tabs__tab" href="mn-11-quotes.html">Quotes</a><a class="tabs__tab" href="mn-13-expenses.html">Expenses</a><a class="tabs__tab" href="mn-09-payouts.html">Payouts</a><a class="tabs__tab" href="mn-16-reports.html">Reports</a></nav>
-      <div class="split split--460">
+      <div class="split split--460" data-detail data-tx-page>
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Transaction TX-5412">
             <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">TX-5412</h2><p class="card-head__sub">Wed 25 Nov 2026 at 10:42 · <a class="tx-ref" href="st-04-order.html">Order #1042</a> · Online store</p></div><div class="row gap-5"><span class="badge badge--attention" data-tx-request-badge hidden>Refund requested</span><span class="badge badge--success" data-pay-status>Paid</span><span class="badge badge--attention">Payout scheduled</span></div></div>
@@ -47,8 +48,8 @@
             <div class="fulfil fulfil--timeline" data-tx-timeline>
               <div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payment authorised</span><span class="t-body-s c-muted">Wed 25 Nov · 10:42 · Visa ending 4242</span></div></div>
               <div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payment captured</span><span class="t-body-s c-muted">$82.00 · fee $2.65 · net $79.35</span></div></div>
-              <div class="fulfil__step is-next"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payout scheduled</span><span class="t-body-s c-muted">PO-0112 · Fri 4 Dec</span></div><a class="btn btn--dark btn--md" href="mn-09-payouts.html">View payout</a></div>
-              <div class="fulfil__step is-due"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payout sent</span><span class="t-body-s c-muted">Funds leave your balance</span></div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-toast="Payout schedule: weekly on Fridays"><span class="icon i-plus" aria-hidden="true"></span>Payout settings</button></div>
+              <div class="fulfil__step is-next"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payout scheduled</span><span class="t-body-s c-muted">PO-0112 · Fri 4 Dec</span></div><a class="btn btn--dark btn--md" href="mn-09-payouts.html?id=PO-0112">View payout</a></div>
+              <div class="fulfil__step is-due"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Payout sent</span><span class="t-body-s c-muted">Funds leave your balance</span></div><button class="btn btn--ghost btn--md btn--icon-left" type="button" data-payout-settings><span class="icon i-plus" aria-hidden="true"></span>Payout settings</button></div>
               <div class="fulfil__step is-goal"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Arrives in bank</span><span class="t-body-s c-muted">Estimated Fri 4 Dec</span></div></div>
             </div>
           </section>
@@ -75,7 +76,7 @@
           </section>
           <section class="card card--p24 gap-9" aria-label="Internal note">
             <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Internal note</h2><p class="card-head__sub">Only your team can see this</p></div></div>
-            <div class="field"><label class="field__label" for="tx-note">Note</label><textarea class="input" id="tx-note" rows="3" data-tx-note>Customer requested a receipt copy for their expense report.</textarea></div>
+            <div class="field"><label class="field__label" for="tx-note">Note</label><textarea class="input" id="tx-note" rows="3" data-note>Customer requested a receipt copy for their expense report.</textarea></div>
           </section>
         </div>
       </div>
@@ -85,16 +86,16 @@
 <dialog class="dialog" id="refund-dialog" aria-labelledby="refund-title" data-state-open="refund" data-tx-refund="owner">
   <span class="dialog__icon dialog__icon--orange"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
   <div class="dialog__text">
-    <h2 class="t-title-m" id="refund-title">Refund TX-5412</h2>
-    <p class="dialog__desc">Choose how much to send back. Daniel gets an email once it’s processed.</p>
+    <h2 class="t-title-m" id="refund-title">Refund <span data-tx-id>TX-5412</span></h2>
+    <p class="dialog__desc">Choose how much to send back. <span data-tx-first>Daniel</span> gets an email once it’s processed.</p>
   </div>
   <div class="field"><label class="field__label" for="refund-amount">Amount to refund</label><input class="input" id="refund-amount" value="$82.00" inputmode="decimal" autocomplete="off" data-tx-amount data-max="82.00"></div>
   <div class="field"><label class="field__label" for="refund-reason">Reason</label><select class="input select" id="refund-reason"><option>Customer request</option><option>Damaged item</option><option>Wrong item sent</option><option>Order not received</option><option>Duplicate charge</option><option>Other</option></select></div>
-  <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Return items to stock" data-tx-restock><span class="toggle-row__text"><span class="toggle-row__title">Return items to stock</span><span class="toggle-row__sub">Adds 2 units back to inventory</span></span></label>
+  <label class="toggle-row" data-tx-restock-row><input class="toggle" type="checkbox" checked aria-label="Return items to stock" data-tx-restock><span class="toggle-row__text"><span class="toggle-row__title">Return items to stock</span><span class="toggle-row__sub">Notes <span data-tx-units>2 units</span> to put back in Store stock</span></span></label>
   <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Notify customer" data-tx-notify><span class="toggle-row__text"><span class="toggle-row__title">Notify customer</span><span class="toggle-row__sub">Sends a refund confirmation email</span></span></label>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-    <button class="btn btn--dark" type="button" data-tx-refund-confirm><span data-tx-amount-label="Refund {amount}">Refund $82.00</span></button>
+    <button class="btn btn--dark" type="button" data-tx-refund-confirm><span data-tx-amount-label>Refund $82.00</span></button>
   </div>
 </dialog>
 <dialog class="dialog" id="refund-request-dialog" aria-labelledby="request-title" data-state-open="refund-request" data-tx-request>
@@ -120,7 +121,7 @@
       <p class="dialog__desc" data-tx-sent-text>Maya Chen’s business reviews it within 2 business days.</p>
     </div>
     <div class="inset-box inset-box--col inset-box--p16 stack gap-5">
-      <div class="line"><span>Reference</span><span class="t-medium">RR-2207 · TX-5412</span></div>
+      <div class="line"><span>Reference</span><span class="t-medium">RR-2207 · <span data-tx-id>TX-5412</span></span></div>
       <div class="line"><span>Amount</span><span class="t-medium" data-tx-sent-amount>$82.00</span></div>
       <div class="line"><span>Reason</span><span class="t-medium" data-tx-sent-reason>Item not as described</span></div>
     </div>
@@ -132,7 +133,7 @@
 <dialog class="dialog" id="admin-refund-dialog" aria-labelledby="admin-title" data-state-open="admin-refund" data-tx-refund="admin">
   <span class="dialog__icon dialog__icon--orange"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span>
   <div class="dialog__text">
-    <h2 class="t-title-m" id="admin-title">Admin refund · TX-5412</h2>
+    <h2 class="t-title-m" id="admin-title">Admin refund · <span data-tx-id>TX-5412</span></h2>
     <p class="dialog__desc">Issued by AllinaX support for Maya Chen’s business. This action is recorded in the audit log.</p>
   </div>
   <div class="field"><label class="field__label" for="admin-amount">Amount to refund</label><input class="input" id="admin-amount" value="$82.00" inputmode="decimal" autocomplete="off" data-tx-amount data-max="82.00"></div>
@@ -146,6 +147,10 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

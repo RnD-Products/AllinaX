@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     /* CU-02 (Figma 1194:226198): order lines on a 20px rhythm, quantity in body size, 20px address lines */
@@ -30,7 +31,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Customers</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary" type="button" data-dialog-open="delete-customer-dialog">Delete</button><button class="btn btn--secondary" type="button" data-dialog-open="message-dialog">Message</button><a class="btn btn--primary" href="bk-04-new.html">New booking</a>
+        <button class="btn btn--secondary" type="button" data-dialog-open="delete-customer-dialog">Delete</button><button class="btn btn--secondary" type="button" data-dialog-open="message-dialog">Message</button><a class="btn btn--primary" href="bk-04-new.html?customer=CU-1039">New booking</a>
       </div>
     </header>
 
@@ -52,7 +53,7 @@
           </section>
           <section class="card card--p24 gap-9" aria-label="Activity">
             <div class="card-head"><div class="card-head__text" style="gap:4px"><h2 class="t-title-s">Activity</h2><p class="card-head__sub">Bookings, orders and invoices in one timeline.</p></div><span class="badge badge--attention">Next: booking</span></div>
-            <div class="fulfil fulfil--timeline"><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Joined as a customer</span><span class="t-body-s c-muted">Mon 4 Mar 2024 · via booking page</span></div></div><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Order #1042 paid</span><span class="t-body-s c-muted">Wed 25 Nov · 10:42 · $88.97 · Store</span></div></div><div class="fulfil__step is-next"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Next booking</span><span class="t-body-s c-muted">Fri 4 Dec · 10:30 · Deep tissue massage · 60 min</span></div><a class="btn btn--dark btn--md" href="bk-03-booking.html">View booking</a></div><div class="fulfil__step is-due"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Invoice INV-2046 due</span><span class="t-body-s c-muted">Sat 19 Dec · $1,160.00 · Sent, unopened</span></div><a class="btn btn--white btn--md btn--icon-left" href="mn-06-invoice.html"><span class="icon i-plus" aria-hidden="true"></span>Open invoice</a></div><div class="fulfil__step is-goal"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">High value segment</span><span class="t-body-s c-muted">Reached after $2,000 lifetime spend</span></div></div></div>
+            <div class="fulfil fulfil--timeline"><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Joined as a customer</span><span class="t-body-s c-muted">Mon 4 Mar 2024 · via booking page</span></div></div><div class="fulfil__step is-done"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Order #1042 paid</span><span class="t-body-s c-muted">Wed 25 Nov · 10:42 · $88.97 · Store</span></div></div><div class="fulfil__step is-next"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Next booking</span><span class="t-body-s c-muted">Fri 4 Dec · 10:30 · Deep tissue massage · 60 min</span></div><a class="btn btn--dark btn--md" href="bk-03-booking.html?id=BK-1102">View booking</a></div><div class="fulfil__step is-due"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">Invoice INV-2046 due</span><span class="t-body-s c-muted">Sat 19 Dec · $1,160.00 · Sent, unopened</span></div><a class="btn btn--white btn--md btn--icon-left" href="mn-06-invoice.html"><span class="icon i-plus" aria-hidden="true"></span>Open invoice</a></div><div class="fulfil__step is-goal"><span class="fulfil__dot"><span class="icon i-check" aria-hidden="true"></span></span><div class="fulfil__text"><span class="t-body-m-medium">High value segment</span><span class="t-body-s c-muted">Reached after $2,000 lifetime spend</span></div></div></div>
             <a class="link link--body" href="cu-02b-history.html">See full history · 21 items</a>
           </section>
         </div>
@@ -110,6 +111,9 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
 <script src="js/customers.js" defer></script>
 </body>
 </html>

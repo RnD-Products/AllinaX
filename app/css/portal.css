@@ -379,3 +379,5 @@ a.cpm-card:hover { background: var(--color-surface); }
 .cp-item--link .cp-item__text { white-space: normal; }
 @media (max-width: 1023.98px) { .cp-cols--help { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767.98px) { .cp-help-tools .input { width: 100%; } }
+/* Titles that open their record look like the plain Figma titles until hovered */
+a.cp-item__title:hover { text-decoration: underline; text-underline-offset: 3px; }

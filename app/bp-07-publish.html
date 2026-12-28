@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/business.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Business page</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-bp-preview><span class="icon i-download" aria-hidden="true"></span>Preview</button><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-plus" aria-hidden="true"></span>Publish page</button>
+        <a class="btn btn--secondary btn--icon-left" href="bp-preview.html" data-bp-preview><span class="icon i-download" aria-hidden="true"></span>Preview</a><button class="btn btn--primary btn--icon-left" type="button" data-dialog-open="publish-dialog"><span class="icon i-plus" aria-hidden="true"></span>Publish page</button>
       </div>
     </header>
 
@@ -61,7 +62,7 @@
         <section class="card bp-card" aria-labelledby="pages-title"><div class="card__header"><div class="card__title-group"><h2 class="card__title" id="pages-title">Pages</h2><p class="card__subtitle" data-bp-page-sub>5 pages · all published</p></div><span class="badge-count" data-bp-page-count>5</span></div><div class="list" id="page-list"><a class="list-item" href="bp-03-sections.html?page=Home"><span class="icon icon--20 i-home-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Home</span><span class="list-item__meta">Hero, services and reviews · 1,024 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Services"><span class="icon icon--20 i-tag-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Services</span><span class="list-item__meta">8 services with prices · 410 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Book+now"><span class="icon icon--20 i-calendar-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Book now</span><span class="list-item__meta">Booking widget · 300 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=About"><span class="icon icon--20 i-users-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">About</span><span class="list-item__meta">Your story and team · 162 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a><a class="list-item" href="bp-03-sections.html?page=Contact"><span class="icon icon--20 i-mail-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Contact</span><span class="list-item__meta">Map, hours and enquiry form · 88 visits</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div></section>
         <section class="card" aria-labelledby="health-title">
           <div class="card__title-group"><h2 class="card__title" id="health-title">Page health</h2><p class="card__subtitle">SEO and AI search visibility</p></div>
-          <div class="bp-health">
+          <div class="bp-health" data-site-health>
             <div class="row items-end gap-6">
               <p class="t-num-2xl">82</p>
               <div class="stack gap-3" style="padding-bottom:12px"><p class="t-overline c-muted">of 100</p><span class="badge badge--success">Good</span></div>
@@ -91,6 +92,7 @@
   <div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Not now</button><button class="btn btn--dark" type="button" data-bp-publish>Publish page</button></div>
 </dialog>
 <script src="js/shell.js"></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/business.js" defer></script>
 </body>

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/growth.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Growth</h1>
       <div class="page-header__actions">
-        <div class="dropdown" data-dropdown data-dropdown-select data-gr-period><button class="btn btn--secondary btn--icon-left" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="icon i-download" aria-hidden="true"></span><span data-dropdown-label>Last 28 days</span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="false" data-value="7">Last 7 days</button><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="false" data-value="14">Last 14 days</button><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="true" data-value="28">Last 28 days</button></div></div><button class="btn btn--primary" type="button" data-toast="Export started: search-performance.csv">Export</button>
+        <div class="dropdown" data-dropdown data-dropdown-select data-gr-period><button class="btn btn--secondary btn--icon-left" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="icon i-download" aria-hidden="true"></span><span data-dropdown-label>Last 28 days</span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="false" data-value="7">Last 7 days</button><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="false" data-value="14">Last 14 days</button><button class="dropdown__item" type="button" role="menuitemradio" aria-checked="true" data-value="28">Last 28 days</button></div></div><button class="btn btn--primary" type="button" data-gr-export="search">Export</button>
       </div>
     </header>
 
@@ -46,5 +47,6 @@
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
 <script src="js/growth.js" defer></script>
+<script src="js/growth-live.js" defer></script>
 </body>
 </html>

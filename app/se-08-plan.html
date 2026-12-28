@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/settings.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -74,7 +75,7 @@
 </div>
 <dialog class="dialog" id="card-dialog" aria-labelledby="card-title" data-state-open="card">
   <form class="dialog__form stack" data-validate data-card-form>
-    <div class="dialog__head"><span class="dialog__icon dialog__icon--yellow"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="card-title">Update card</h2><p class="dialog__desc">Your new card is used for the next plan payment.</p></div></div>
+    <div class="dialog__head"><span class="dialog__icon dialog__icon--yellow"><span class="icon i-wallet-26 icon--26" aria-hidden="true"></span></span><div class="dialog__text"><h2 class="t-title-m" id="card-title">Update card</h2><p class="dialog__desc">Demo form: we keep only the last four digits.</p></div></div>
     <div class="field"><label class="field__label" for="card-name">Name on card</label><input class="input" id="card-name" type="text" autocomplete="cc-name" required data-label="Name on card" value="Maya Chen"></div>
     <div class="field"><label class="field__label" for="card-number">Card number</label><input class="input" id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" required data-label="Card number" placeholder="1234 1234 1234 1234" data-card-number></div>
     <div class="settings-row">

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/bookings.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: staff.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--secondary btn--icon-left" type="button" data-focus="#inv-email" onclick="document.getElementById('inv-email').focus()"><span class="icon i-plus" aria-hidden="true"></span>Invite staff</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-staff-export><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--secondary btn--icon-left" type="button" data-focus="#inv-email" onclick="document.getElementById('inv-email').focus()"><span class="icon i-plus" aria-hidden="true"></span>Invite staff</button>
       </div>
     </header>
 
@@ -46,7 +47,7 @@
               <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">8 services</span></div>
               <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Today 10:30</span></div>
               <div class="team-row__status"><span class="badge badge--success">Active</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Maya Chen"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Maya Chen removed from the team">Remove from team</button></div></div>
+              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Maya Chen"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-staff-remove>Remove from team</button></div></div>
             </div>
             <div class="team-row" data-row data-tags="active">
               <a class="team-row__person" href="bk-11a-staff-profile.html"><span class="avatar avatar--36 avatar--initials avatar--lilac">JW</span><div><span class="t-body-m-medium c-ink">Jonas Weber</span><span class="t-body-s c-muted">Massage therapist</span></div></a>
@@ -54,7 +55,7 @@
               <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">3 services</span></div>
               <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Today 12:00</span></div>
               <div class="team-row__status"><span class="badge badge--success">Active</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Jonas Weber"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Jonas Weber removed from the team">Remove from team</button></div></div>
+              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Jonas Weber"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-staff-remove>Remove from team</button></div></div>
             </div>
             <div class="team-row" data-row data-tags="active">
               <a class="team-row__person" href="bk-11a-staff-profile.html"><span class="avatar avatar--36 avatar--initials avatar--orange">AK</span><div><span class="t-body-m-medium c-ink">Amira Khan</span><span class="t-body-s c-muted">Esthetician</span></div></a>
@@ -62,7 +63,7 @@
               <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">4 services</span></div>
               <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Today 14:00</span></div>
               <div class="team-row__status"><span class="badge badge--success">Active</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Amira Khan"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Amira Khan removed from the team">Remove from team</button></div></div>
+              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Amira Khan"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-staff-remove>Remove from team</button></div></div>
             </div>
             <div class="team-row" data-row data-tags="active">
               <a class="team-row__person" href="bk-11a-staff-profile.html"><span class="avatar avatar--36 avatar--initials avatar--green">TB</span><div><span class="t-body-m-medium c-ink">Tessa Brooks</span><span class="t-body-s c-muted">Lash and brow artist</span></div></a>
@@ -70,7 +71,7 @@
               <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">3 services</span></div>
               <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Tomorrow 09:00</span></div>
               <div class="team-row__status"><span class="badge badge--success">Active</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Tessa Brooks"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Tessa Brooks removed from the team">Remove from team</button></div></div>
+              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Tessa Brooks"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><a class="dropdown__item" role="menuitem" href="bk-15-day.html">View calendar</a><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-staff-remove>Remove from team</button></div></div>
             </div>
             <div class="team-row" data-row data-tags="invited">
               <a class="team-row__person" href="bk-11a-staff-profile.html"><span class="avatar avatar--36 avatar--initials avatar--yellow">RP</span><div><span class="t-body-m-medium c-ink">Ravi Patel</span><span class="t-body-s c-muted">Nail technician</span></div></a>
@@ -78,16 +79,8 @@
               <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">2 services</span></div>
               <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Not started</span></div>
               <div class="team-row__status"><span class="badge badge--warning">Invite sent</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Ravi Patel"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Invite sent again">Resend invite</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="Ravi Patel removed from the team">Remove from team</button></div></div>
+              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for Ravi Patel"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><button class="dropdown__item" role="menuitem" type="button" data-staff-resend>Resend invite</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-staff-remove>Remove from team</button></div></div>
             </div>
-            <template id="tpl-invite"><div class="team-row" data-row data-tags="invited">
-              <a class="team-row__person" href="bk-11a-staff-profile.html"><span class="avatar avatar--36 avatar--initials avatar--lilac">NM</span><div><span class="t-body-m-medium c-ink">New member</span><span class="t-body-s c-muted">Invited just now</span></div></a>
-              <span class="badge badge--attention">Staff</span>
-              <div class="team-row__col"><span class="t-overline c-muted">Services</span><span class="t-body-m">0 services</span></div>
-              <div class="team-row__col" style="width:130px"><span class="t-overline c-muted">Next booking</span><span class="t-body-m">Not started</span></div>
-              <div class="team-row__status"><span class="badge badge--warning">Invite sent</span></div>
-              <div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32" type="button" data-dropdown-trigger aria-label="Actions for New member"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="bk-11a-staff-profile.html">View profile</a><a class="dropdown__item" role="menuitem" href="bk-11-staff-editor.html">Edit profile</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Invite sent again">Resend invite</button><div class="dropdown__divider" role="separator"></div><button class="dropdown__item" role="menuitem" type="button" data-remove-row="New member removed from the team">Remove from team</button></div></div>
-            </div></template>
             <p class="filter-empty" data-filter-empty hidden>No one matches your search.</p>
             </div>
           </section>
@@ -109,21 +102,9 @@
     </div>
   </main>
 </div>
-<script>
-  /* Send invite: validate, then add an "Invite sent" row to the team list */
-  document.getElementById("invite-form").addEventListener("app:submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("inv-email"), tpl = document.getElementById("tpl-invite");
-    var row = tpl.content.firstElementChild.cloneNode(true);
-    row.querySelector(".t-body-m-medium").textContent = email.value.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-    row.querySelector(".t-body-s").textContent = email.value;
-    tpl.parentNode.insertBefore(row, tpl);
-    App.init(row);
-    App.toast("Invite sent to " + email.value);
-    e.target.reset();
-  });
-</script>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/staff.js" defer></script>
 </body>
 </html>

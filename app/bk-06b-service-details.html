@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/bookings.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Bookings</h1>
       <div class="page-header__actions">
-        <a class="btn btn--secondary btn--icon-left" href="bk-05-services.html"><span class="icon i-chevron-left-18" aria-hidden="true"></span>All services</a><button class="btn btn--secondary btn--icon-left" type="button" data-toast="Service duplicated"><span class="icon i-download" aria-hidden="true"></span>Duplicate</button><a class="btn btn--primary" href="bk-06-service.html">Edit service</a>
+        <a class="btn btn--secondary btn--icon-left" href="bk-05-services.html"><span class="icon i-chevron-left-18" aria-hidden="true"></span>All services</a><button class="btn btn--secondary btn--icon-left" type="button" data-service-duplicate><span class="icon i-download" aria-hidden="true"></span>Duplicate</button><a class="btn btn--primary" href="bk-06-service.html">Edit service</a>
       </div>
     </header>
 
@@ -44,7 +45,7 @@
         </div>
         <div class="col">
           <section class="card card--p24 gap-8" aria-label="Booking page preview">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking page preview</h2><p class="card-head__sub">What customers see</p></div></div><div class="service-preview"><div class="row gap-6"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-title-s">Hydrafacial</span><span class="t-body-s c-muted">60 min · with Maya Chen</span></div><span class="t-title-s">$150</span></div><p class="t-body-m c-muted">Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types.</p><div class="row justify-between"><span class="badge badge--warning">$40 deposit</span><button class="btn btn--dark btn--md" type="button" data-toast="This is a preview">Book now</button></div></div>
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Booking page preview</h2><p class="card-head__sub">What customers see</p></div></div><div class="service-preview"><div class="row gap-6"><span class="icon-circle icon-circle--44"><span class="icon i-sparkles-20 icon--20 icon--flip-y" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-title-s">Hydrafacial</span><span class="t-body-s c-muted">60 min · with Maya Chen</span></div><span class="t-title-s">$150</span></div><p class="t-body-m c-muted">Three-step cleanse, extract and hydrate with a soothing serum finish. Suitable for all skin types.</p><div class="row justify-between"><span class="badge badge--warning">$40 deposit</span><button class="btn btn--dark btn--md" type="button" data-service-book>Book now</button></div></div>
           </section>
           <section class="card card--p24 gap-8" aria-label="Status">
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Status</h2></div><span class="badge badge--success">Live</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Show on booking page</span><span class="t-body-s c-muted">Visible to everyone with your link</span></div><span class="badge badge--success">On</span></div><div class="ro-row"><div class="ro-row__text"><span class="t-body-m-medium">Feature at the top</span><span class="t-body-s c-muted">Pin to the first row</span></div><span class="badge">Off</span></div>
@@ -56,7 +57,7 @@
             <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Intake questions</h2><p class="card-head__sub">Asked when someone books this service</p></div></div><div class="inset-box" style="padding:14px"><span class="icon-circle icon-circle--40" style="width:36px;height:36px"><span class="icon i-check-list-18 icon--18" aria-hidden="true"></span></span><div class="stack gap-1 flex-1"><span class="t-body-m-medium">Skin type and allergies</span><span class="t-body-s c-muted">2 questions · required</span></div></div>
           </section>
           <section class="card card--p24 gap-6" aria-label="Archive service">
-            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Archive service</h2><p class="card-head__sub">Hides it from booking. Past bookings stay.</p></div></div><button class="btn btn--white btn--icon-left btn--block" type="button" data-toast="Service archived"><span class="icon i-trash" aria-hidden="true"></span>Archive service</button>
+            <div class="card-head"><div class="card-head__text"><h2 class="t-title-m">Archive service</h2><p class="card-head__sub">Hides it from booking. Past bookings stay.</p></div></div><button class="btn btn--white btn--icon-left btn--block" type="button" data-service-archive><span class="icon i-trash" aria-hidden="true"></span>Archive service</button>
           </section>
         </div>
       </div>
@@ -66,5 +67,7 @@
 
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/services.js" defer></script>
 </body>
 </html>

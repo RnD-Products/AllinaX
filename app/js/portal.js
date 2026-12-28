@@ -7,18 +7,20 @@
    Hooks
    - [data-shell="portal"]            portal sidebar (active item = body[data-active])
    - [data-cp-graphic="eq|steps|radial"]  CP-02 stat graphics (SVG generated)
+   - localStorage "ax-portal"         saved changes (see "Records and saved changes"); ?id= opens a booking, order or invoice
+   - [data-cp-receipt|-invoice-pdf|-ics|-data-file|-book]  receipt / invoice PDF, calendar file, data copy, booking request
    - [data-portal-email]              text = email kept in sessionStorage (never in URL)
    - form[data-cp-find]               CP-01 email-or-phone lookup -> CP-01b
-   - [data-cp-cancel-confirm]         CP-04b confirm -> CP-03 (Figma); CP-03 [data-cp-cancelled-target] shows it cancelled once
+   - [data-cp-cancel-confirm]         CP-04b confirm -> CP-03, where it sits under Cancelled
    - [data-cp-reschedule]             CP-05 day/time chips, live summary, confirm -> CP-05b
    - [data-cp-rescheduled]            CP-05b fills the chosen day/time
    - form[data-cp-refund]             CP-15 refund request (validation + toast)
-   - [data-cp-pay]                    CP-09 pay -> CP-09b (method label passed in session)
+   - [data-cp-pay]                    CP-09 demo pay: confirm step, then CP-09b (no money moves)
    - form[data-cp-card]               CP-10b demo card form: format checks only, stores
                                       nothing but a masked label ("•••• 4242")
    - [data-cp-cards]                  CP-10 saved cards: make default / remove (+ Undo)
    - [data-cp-messages]               CP-11/12 messages: list, thread, details, new message ([data-cpm-*])
-   - [data-cp-photo]                  CP-13 profile photo, local preview only
+   - [data-cp-photo]                  CP-13 profile photo, kept in this browser
    - form[data-cp-profile]            CP-13 save (validation + toast); [data-cp-pref] toggles
    - [data-cp-delete-input]           CP-14b "Type DELETE" gate for [data-cp-delete-confirm]
    - form[data-cp-review]             CP-16 star rating + text validation
@@ -29,8 +31,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var KEY_EMAIL = "allinax.portal.email";
-  var KEY_RESCHEDULE = "allinax.portal.reschedule";
-  var KEY_PAID = "allinax.portal.paidWith";
   var DEFAULT_EMAIL = "sofia.lindqvist@mail.com";
   function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
@@ -38,6 +38,166 @@
   function toast(msg, opts) { if (window.App && App.toast) return App.toast(msg, opts); }
   function fieldError(ctrl, msg) { if (window.App && App.fieldError) App.fieldError(ctrl, msg); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---- Records and saved changes -------------------------------------------------
+     Sample records below are the Figma texts. What the customer changes is kept in this
+     browser (localStorage "ax-portal", versioned) and laid over them on every portal page.
+     Never stored: card numbers, CVC, passwords. Saved cards keep a masked label only. */
+  var KEY_STORE = "ax-portal", STUDIO = "Maya Chen’s Studio";
+  var EMPTY = { v: 1, bookings: {}, requests: [], refunds: {}, paid: {}, reviews: {}, profile: {}, prefs: {}, cards: null, messages: null };
+  function readStore() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(KEY_STORE) || "null"); } catch (e) { s = null; }
+    if (!s || s.v !== 1) s = {};
+    Object.keys(EMPTY).forEach(function (k) { if (s[k] == null) s[k] = JSON.parse(JSON.stringify(EMPTY[k])); });
+    return s;
+  }
+  var store = readStore();
+  function persist() { try { localStorage.setItem(KEY_STORE, JSON.stringify(store)); return true; } catch (e) { toast("This browser is not letting us save. Check private mode or free some space"); return false; } }
+
+  /* Service: minutes, price, who */
+  var SERVICES = {
+    "Signature facial": [60, 120, "Maya Chen"], "Brow lamination": [45, 70, "Amira Khan"], "Deep tissue massage": [60, 95, "Jonas Weber"],
+    "Gel manicure": [45, 45, "Priya Nair"], "Brow shaping": [30, 35, "Maya Chen"], "Hot stone massage": [75, 110, "Jonas Weber"]
+  };
+  var PLACE = "214 Willow Street, Austin";
+  function bk(id, service, date, time, status, more) {
+    var s = SERVICES[service], b = { id: id, service: service, date: date, time: time, status: status, min: s[0], price: s[1], who: s[2], paid: 0, place: PLACE };
+    Object.keys(more || {}).forEach(function (k) { b[k] = more[k]; });
+    return b;
+  }
+  var BOOKINGS = [
+    bk("BK-1088", "Signature facial", "2026-12-02", "10:30", "confirmed", { paid: 30, place: "12 Orchard Lane, Studio 3", answers: [["Skin type", "Combination"], ["Allergies", "None"], ["Notes", "First facial"]] }),
+    bk("BK-1090", "Brow shaping", "2026-12-04", "15:00", "confirmed"),
+    bk("BK-1092", "Hot stone massage", "2026-12-05", "11:00", "deposit", { paid: 25 }),
+    bk("BK-1093", "Gel manicure", "2026-12-05", "14:30", "confirmed"),
+    bk("BK-1095", "Deep tissue massage", "2026-12-12", "14:00", "deposit", { paid: 25 }),
+    bk("BK-1097", "Deep tissue massage", "2026-12-14", "14:00", "deposit", { paid: 25, place: "Studio 1 · " + PLACE }),
+    bk("BK-1061", "Brow lamination", "2026-11-20", "12:00", "completed", { paid: 70 }),
+    bk("BK-1048", "Signature facial", "2026-11-06", "10:30", "completed", { paid: 120 }),
+    bk("BK-1066", "Gel manicure", "2026-11-28", "14:30", "cancelled")
+  ];
+  var ORDERS = [
+    { id: "1042", status: ["warning", "Shipped"], date: "Wed 25 Nov", total: 86, items: [["Face oil 30 ml", 1, 48, "item-face-oil.jpg"], ["Gift set", 1, 38, "item-gift-set.jpg"]],
+      track: [["Order placed", "Wed 25 Nov · 09:12", 1], ["Packed", "Thu 26 Nov · 11:40", 1], ["Shipped", "Fri 27 Nov · 16:05", 1], ["Out for delivery", "Expected Thu 3 Dec"], ["Delivered", "Expected by Thu 3 Dec"]] },
+    { id: "1031", status: ["success", "Delivered"], date: "Sat 7 Nov", total: 34, items: [["Cleansing balm", 1, 34]], track: [["Order placed", "Sat 7 Nov", 1], ["Packed", "", 1], ["Shipped", "", 1], ["Out for delivery", "", 1], ["Delivered", "", 1]] },
+    { id: "1009", status: ["success", "Delivered"], date: "Tue 13 Oct", total: 22, items: [["Sheet mask set", 1, 22]], track: [["Order placed", "Tue 13 Oct", 1], ["Packed", "", 1], ["Shipped", "", 1], ["Out for delivery", "", 1], ["Delivered", "", 1]] }
+  ];
+  var INVOICES = [
+    { id: "INV-2041", title: "Treatment package", issued: "Mon 30 Nov", due: "Fri 12 Dec", total: 640, lines: [["Signature facial × 3", 360], ["Deep tissue massage × 2", 190], ["Skin care kit", 120], ["Tax", 30]] },
+    { id: "INV-2036", title: "Signature facial", paid: "Fri 6 Nov", total: 120, lines: [["Signature facial", 120]] },
+    { id: "INV-2029", title: "Brow lamination", paid: "Fri 20 Nov", total: 70, lines: [["Brow lamination", 70]] },
+    { id: "INV-2017", title: "Deep tissue massage", paid: "Tue 20 Oct", total: 95, lines: [["Deep tissue massage", 95]] }
+  ];
+  var B_BADGE = { confirmed: ["success", "Confirmed"], deposit: ["info", "Deposit paid"], completed: ["inset", "Completed"], cancelled: ["danger", "Cancelled"], requested: ["info", "Requested"] };
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function toDate(iso) { var p = iso.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function toIso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function dayText(iso) { var d = toDate(iso); return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function whenText(b) { return dayText(b.date) + " · " + b.time; }
+  function money(n) { return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function record(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
+  function param(n) { return new URLSearchParams(window.location.search).get(n); }
+  function booking(id) {
+    var base = record(BOOKINGS, id), c = store.bookings[id], b;
+    if (!base) return record(store.requests, id) || null;
+    b = Object.assign({}, base, c || {}); b.orig = base; b.changed = !!c;
+    return b;
+  }
+  function allBookings() { return BOOKINGS.map(function (b) { return booking(b.id); }).concat(store.requests); }
+  function upcoming() { return allBookings().filter(function (b) { return /confirmed|deposit/.test(b.status); }).sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); }); }
+  function invoice(id) { var i = record(INVOICES, id); if (!i) return null; var p = store.paid[id]; return Object.assign({}, i, p ? { paid: p.date, method: p.method, demo: true } : {}); }
+  function profile() {
+    var p = store.profile, n = p.name || "Sofia Lindqvist";
+    return { name: n, first: n.split(/\s+/)[0], email: p.email || DEFAULT_EMAIL, phone: p.phone == null ? "+1 503 555 0142" : p.phone, photo: p.photo || "" };
+  }
+  function badgeHtml(b) { return '<span class="badge badge--' + b[0] + '">' + esc(b[1]) + "</span>"; }
+  function setBadge(el, b) { if (el) { el.className = "badge badge--" + b[0]; el.textContent = b[1]; } }
+  function txt(sel, v, root) { $$(sel, root).forEach(function (el) { el.textContent = v; }); }
+  /* A detail tile / card found by its own heading, so the pages keep their Figma markup */
+  function tile(label, v, root) { $$(".cp-tile", root).forEach(function (t) { if ($(".cp-tile__label", t).textContent === label) $(".cp-tile__value", t).textContent = v; }); }
+  function card(title) { return $$(".cp-card").filter(function (c) { var h = $("h2", c); return h && h.textContent === title; })[0]; }
+  function onReady(fn) { if (document.readyState === "complete" || (window.App && App.toast && document.readyState !== "loading")) fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  function flash(msg) { sset("allinax.portal.flash", msg); }
+  var pending = sget("allinax.portal.flash");
+  if (pending) { sdel("allinax.portal.flash"); onReady(function () { toast(pending, { duration: 5200 }); }); }
+  function depositOf(b) { return b.paid ? money(b.paid) + " deposit" : "Nothing yet"; }
+
+  /* Files */
+  function icsFor(b) {
+    var s = b.time.split(":"), e = +s[0] * 60 + +s[1] + b.min;
+    App.downloadICS(b.id + ".ics", { uid: b.id, title: b.service + " · " + STUDIO, place: b.place, notes: "Booking #" + b.id + " with " + b.who, date: b.date, start: b.time, end: ("0" + Math.floor(e / 60)).slice(-2) + ":" + ("0" + e % 60).slice(-2) });
+    toast("Calendar file downloaded (" + b.id + ".ics)");
+  }
+  function invoicePdf(i, receipt) {
+    var p = profile(), meta = [["Billed to", p.name], ["Email", p.email]];
+    if (i.issued) meta.push(["Issued", i.issued + " 2026"]);
+    if (i.due) meta.push(["Due", i.due + " 2026"]);
+    if (i.paid) meta.push(["Paid", i.paid + " 2026"]);
+    if (i.method) meta.push(["Method", i.method]);
+    App.downloadPDF((receipt ? "Receipt-" : "") + i.id + ".pdf", {
+      title: (receipt ? "Receipt " : "Invoice ") + i.id, subtitle: i.title, from: "Maya Chen's Studio", meta: meta,
+      columns: ["Description", "Amount"], rows: i.lines.map(function (l) { return [l[0].replace("×", "x"), money(l[1])]; }),
+      totals: [[i.paid ? "Total paid" : "Total due", money(i.total)]],
+      notes: [i.demo ? "Demo payment. No money moved and no card was charged." : receipt ? "Thank you for your visit." : i.paid ? "Paid in full." : "Pay by " + i.due + " to keep your reserved times."]
+    });
+    toast((receipt ? "Receipt " : "") + i.id + ".pdf downloaded");
+  }
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest("[data-cp-receipt]"), c = e.target.closest("[data-cp-ics]"), d = e.target.closest("[data-cp-invoice-pdf]"), g = e.target.closest("[data-cp-book]");
+    if (r) invoicePdf(invoice(r.getAttribute("data-cp-receipt")), true);
+    if (d) invoicePdf(invoice(param("id") || "INV-2041") || invoice("INV-2041"));
+    if (c) icsFor(booking(param("id") || "BK-1088") || booking("BK-1088"));
+    if (g) { e.preventDefault(); openBook(g.getAttribute("data-cp-book"), g); }
+    if (e.target.closest("[data-cp-data-file]")) dataFile();
+  });
+  function dataFile() {
+    var p = profile(), cards = store.cards || CARDS;
+    App.downloadFile("my-portal-data.json", JSON.stringify({
+      studio: STUDIO, exported: new Date().toISOString(), profile: { name: p.name, email: p.email, phone: p.phone },
+      bookings: allBookings().map(function (b) { return { id: b.id, service: b.service, date: b.date, time: b.time, with: b.who, minutes: b.min, price: b.price, status: (B_BADGE[b.status] || ["", b.status])[1], note: b.note }; }),
+      orders: ORDERS.map(function (o) { return { id: "#" + o.id, ordered: o.date + " 2026", status: o.status[1], total: o.total, items: o.items.map(function (i) { return { name: i[0], qty: i[1], price: i[2] }; }), refundRequest: store.refunds[o.id] || null }; }),
+      invoices: INVOICES.map(function (x) { var i = invoice(x.id); return { id: i.id, title: i.title, total: i.total, status: i.paid ? "Paid" : "Unpaid", paid: i.paid ? i.paid + " 2026" : null, demoPayment: !!i.demo }; }),
+      savedCards: cards.map(function (c) { return { label: c.brand + " ending " + c.last4, expires: c.expires }; }),
+      reviews: store.reviews, messages: (store.messages || CONVERSATIONS).map(function (c) { return { title: c.title, status: c.state, messages: c.thread.filter(function (m) { return m[0] !== "day"; }).map(function (m) { return { from: m[0] === "you" ? "You" : "Studio", text: m[1] }; }) }; })
+    }, null, 2), "application/json");
+    toast("my-portal-data.json downloaded");
+  }
+
+  /* ---- Book again / Book a service: saves a request ------------------------------- */
+  function openBook(service, opener) {
+    var dlg = $("#cp-book-dialog"), form;
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "dialog dialog--wide cp-dialog"; dlg.id = "cp-book-dialog"; dlg.setAttribute("aria-labelledby", "cp-book-title");
+      dlg.innerHTML = '<form class="stack gap-16" data-validate novalidate data-cp-book-form>' +
+        '<div class="cp-dialog__head"><h2 class="t-title-s" id="cp-book-title">Book a service</h2><p class="t-body-s c-muted">With ' + STUDIO + "</p></div>" +
+        '<div class="field"><label class="field__label" for="cpb-service">Service</label><select class="input select" id="cpb-service">' + Object.keys(SERVICES).map(function (s) { var x = SERVICES[s]; return '<option value="' + s + '">' + s + " · " + x[0] + " min" + (x[1] ? " · $" + x[1] : "") + "</option>"; }).join("") + "</select></div>" +
+        '<div class="cp-two"><div class="field"><label class="field__label" for="cpb-date">Day</label><input class="input" type="date" id="cpb-date" required data-label="Day" data-msg-required="Choose a day."></div>' +
+        '<div class="field"><label class="field__label" for="cpb-time">Time</label><select class="input select" id="cpb-time">' + ["09:00", "10:30", "11:00", "13:30", "15:00", "16:30"].map(function (t) { return "<option>" + t + "</option>"; }).join("") + "</select></div></div>" +
+        '<div class="field"><label class="field__label" for="cpb-note">Note (optional)</label><textarea class="input" id="cpb-note" rows="2" maxlength="300" placeholder="Anything the studio should know"></textarea></div>' +
+        '<p class="cp-note">This is a request. The studio confirms the time before you pay anything.</p>' +
+        '<div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Request booking</button></div></form>';
+      document.body.appendChild(dlg);
+      if (App.init) App.init(dlg);
+    }
+    form = $("form", dlg); form.reset(); form._tried = false; fieldError($("#cpb-date", dlg), "");
+    if (SERVICES[service]) $("#cpb-service", dlg).value = service;
+    $("#cpb-date", dlg).min = "2026-12-02"; $("#cpb-date", dlg).max = "2027-06-30";
+    App.openDialog("cp-book-dialog", opener);
+  }
+  document.addEventListener("app:submit", function (e) {
+    var f = e.target; if (!(f.matches && f.matches("[data-cp-book-form]"))) return;
+    e.preventDefault();
+    var d = $("#cpb-date", f), sv = $("#cpb-service", f).value, id = "RQ-" + (101 + store.requests.length), n = 101;
+    if (d.value < d.min || d.value > d.max) { fieldError(d, "Choose a day between 2 Dec 2026 and 30 Jun 2027."); d.focus(); return; }
+    if (toDate(d.value).getDay() === 0) { fieldError(d, "The studio is closed on Sundays."); d.focus(); return; }
+    while (record(store.requests, id)) id = "RQ-" + ++n;
+    store.requests.push(bk(id, sv, d.value, $("#cpb-time", f).value, "requested", { note: $("#cpb-note", f).value.trim() }));
+    if (!persist()) return;
+    App.closeDialog(f.closest("dialog"));
+    flash("Request saved for " + whenText(record(store.requests, id)) + ". It reaches the studio once booking is connected.");
+    window.location.href = "cp-03-my.html";
+  });
 
   /* ---- Portal shell -------------------------------------------------------- */
   var NAV = [
@@ -84,6 +244,163 @@
   $$('[data-shell="portal"]').forEach(renderShell);
   if (window.AllinaxSidebar) window.AllinaxSidebar.sync();
 
+  /* ---- Saved changes laid over the pages ---------------------------------------- */
+  var me = profile();
+  if (store.profile.name) {
+    txt(".profile-chip__name .c-ink", me.name); $$(".profile-chip").forEach(function (c) { c.setAttribute("aria-label", me.name + ", Customer"); c.setAttribute("data-sidebar-tip", me.name); });
+    $$(".page-title h1").forEach(function (h) { if (/^Hi /.test(h.textContent)) h.textContent = "Hi " + me.first; });
+    $$(".cp-done h1").forEach(function (h) { if (/^Thank you/.test(h.textContent)) h.textContent = "Thank you, " + me.first; });
+  }
+  function showPhoto(url) { $$("[data-cp-avatar], .profile-chip__avatar").forEach(function (a) { a.classList.toggle("is-custom", !!url); $("img", a).src = url || "assets/img/portal/avatar-sofia-portal.png"; }); }
+  if (me.photo) showPhoto(me.photo);
+
+  function syncRow(row, b) {
+    var sub = $(".cp-item__sub", row), date = $(".cp-date", row);
+    if (b.changed && b.date + b.time !== b.orig.date + b.orig.time) {
+      sub.textContent = sub.textContent.replace(/^\w{3} \d+ \w{3} · \d\d:\d\d/, whenText(b));
+      $(".cp-date__month", date).textContent = MONTHS[toDate(b.date).getMonth()].toUpperCase(); $(".cp-date__day", date).textContent = toDate(b.date).getDate();
+    }
+    if (b.changed) setBadge($(".badge", row), B_BADGE[b.status]);
+  }
+  function requestRow(b) { /* a row the page does not list yet: a request, or a visit changed from Home */
+    var d = document.createElement("div"); d.className = "cp-item"; d.setAttribute("data-booking", b.id);
+    d.innerHTML = '<span class="cp-date cp-date--white"><span class="cp-date__month">' + MONTHS[toDate(b.date).getMonth()].toUpperCase() + '</span><span class="cp-date__day">' + toDate(b.date).getDate() + '</span></span><div class="cp-item__text"><span class="cp-item__title">' + esc(b.service) + '</span><span class="cp-item__sub">' + whenText(b) + " · with " + esc(b.who) + (b.price ? " · $" + b.price : "") + '</span><span class="cp-item__sub">' + esc(b.status === "requested" ? "Waiting for the studio to confirm" : "In person at " + b.place) + "</span></div>" + badgeHtml(B_BADGE[b.status]) + '<a class="btn btn--white btn--md" href="cp-04-booking.html?id=' + b.id + '">View details</a>';
+    return d;
+  }
+  /* CP-03 / CP-16 lists */
+  (function () {
+    var box = $("#booking-cards"); if (!box) return;
+    var lists = $$(".cp-list", box), up = lists[0], gone = lists[2], base = { up: 2, gone: 1 };
+    $$("[data-booking]", box).forEach(function (row) {
+      var b = booking(row.getAttribute("data-booking")); if (!b) return;
+      syncRow(row, b);
+      if (b.status === "cancelled" && b.orig.status !== "cancelled") { gone.insertBefore(row, gone.firstChild); base.up--; base.gone++; }
+    });
+    Object.keys(store.bookings).forEach(function (id) {
+      var b = booking(id); if (!b || $('[data-booking="' + id + '"]', box)) return;
+      if (b.status === "cancelled") { gone.insertBefore(requestRow(b), gone.firstChild); base.gone++; } else { up.appendChild(requestRow(b)); base.up++; }
+    });
+    store.requests.forEach(function (r) { up.appendChild(requestRow(r)); base.up++; });
+    if (!Object.keys(store.bookings).length && !store.requests.length) return;
+    $$(".cp-item", up).sort(function (a, b) { var x = booking(a.getAttribute("data-booking")), y = booking(b.getAttribute("data-booking")); return (x.date + x.time).localeCompare(y.date + y.time); }).forEach(function (r) { up.appendChild(r); });
+    if (!base.up) up.innerHTML = '<p class="cp-note">No upcoming visits. <button class="link" type="button" data-cp-book="">Book a service</button></p>';
+    var v = function (n) { return n + (n === 1 ? " visit" : " visits"); };
+    txt('[data-filter="upcoming"] .chip__count', base.up); txt('[data-filter="cancelled"] .chip__count', base.gone);
+    txt(".card-head__sub", v(base.up), up.closest(".cp-card")); txt(".card-head__sub", v(base.gone), gone.closest(".cp-card"));
+  })();
+  Object.keys(store.reviews).forEach(function (id) { $$('[data-booking="' + id + '"] [data-review-open]').forEach(function (b) { b.outerHTML = '<span class="badge badge--success">Reviewed</span>'; }); });
+
+  /* CP-02 home */
+  (function () {
+    var stats = $$(".cp-stats .cp-stat"); if (!stats.length) return;
+    var list = $(".cp-list[data-cp-home]"), cancelled = 0;
+    $$("[data-booking]", list).forEach(function (row) { var b = booking(row.getAttribute("data-booking")); syncRow(row, b); if (b.status === "cancelled") row.remove(); });
+    BOOKINGS.forEach(function (b) { if (b.status !== "cancelled" && booking(b.id).status === "cancelled") cancelled++; });
+    if (Object.keys(store.bookings).length) {
+      $$(".cp-item", list).sort(function (a, b) { var x = booking(a.getAttribute("data-booking")), y = booking(b.getAttribute("data-booking")); return (x.date + x.time).localeCompare(y.date + y.time); }).forEach(function (r) { list.appendChild(r); });
+      txt(".t-num-l", 16 - cancelled, stats[0]);
+      var next = upcoming()[0];
+      txt(".cp-stat__sub", next ? "Next: " + dayText(next.date) + " at " + next.time : "Nothing booked", stats[0]);
+    }
+    if (store.paid["INV-2041"]) {
+      txt(".t-num-l", "$0.00", stats[2]); txt(".cp-stat__sub", "Nothing to pay", stats[2]);
+      $("[data-cp-graphic]", stats[2]).setAttribute("data-value", "$0");
+      var c = card("Unpaid invoice"), i = invoice("INV-2041");
+      $("h2", c).textContent = "Latest invoice"; txt(".card-head__sub", i.id + " · paid " + i.paid, c); setBadge($(".badge", c), ["success", "Paid"]);
+      $("a.btn", c).className = "btn btn--white btn--md cp-self-start"; $("a.btn", c).textContent = "View invoice";
+    }
+  })();
+
+  /* CP-04 booking detail: ?id= opens that record */
+  (function () {
+    if (!$("[data-booking-status]")) return;
+    var id = param("id"), b = booking(id || "BK-1088") || booking("BK-1088"), custom = b.id !== "BK-1088";
+    var act = $$("[data-manage-action]"), sub = $("[data-manage-sub]"), bal = card("Balance");
+    if (custom) {
+      $("h1").textContent = b.service; document.title = b.service + " · Customer portal · AllinaX";
+      txt(".card-head__sub", (b.status === "requested" ? "Request #" : "Booking #") + b.id, card("Appointment"));
+      tile("Duration", b.min + " min"); tile("With", b.who); tile("Where", b.place); tile("Price", money(b.price));
+      var ans = card("Your answers");
+      if (b.note) { $("h2", ans).textContent = "Your note"; txt(".card-head__sub", "Shared with the studio before your visit", ans); $(".cp-meta", ans).outerHTML = '<p class="t-body-m c-body">' + esc(b.note) + "</p>"; } else ans.hidden = true;
+      txt("#cancel-dialog .cp-dialog__head p", b.service + " · " + dayText(b.date) + ", " + b.time);
+      $$("[data-manage-action][href]").forEach(function (a) { a.href = "cp-05-reschedule.html?id=" + b.id; });
+    }
+    if (custom || b.changed) {
+      tile("When", whenText(b)); tile("Paid", b.status === "completed" ? money(b.paid) : depositOf(b));
+      setBadge($("[data-booking-status]"), B_BADGE[b.status]);
+      txt("#cancel-dialog .cp-dialog__head p", b.service + " · " + dayText(b.date) + ", " + b.time);
+      var free = toDate(b.date); free.setDate(free.getDate() - 1);
+      sub.textContent = "Free changes until " + dayText(toIso(free)) + ", " + b.time;
+      txt(".t-num-l", money(Math.max(0, b.price - b.paid)), bal);
+    }
+    if (custom) $("#cancel-dialog .cp-dialog__text").textContent = b.status === "requested" ? "The studio has not confirmed this request yet, so nothing was paid." : b.paid ? "You are cancelling more than 24 hours ahead, so your " + money(b.paid) + " deposit is refunded to the card you paid with." : "You are cancelling more than 24 hours ahead, so there is no fee.";
+    if (/cancelled|completed/.test(b.status)) {
+      act.forEach(function (a) { a.hidden = true; });
+      $("[data-cp-ics]").hidden = true;
+      sub.textContent = b.status === "cancelled" ? "This booking is cancelled" : "This visit is done";
+      var again = document.createElement("button"); again.type = "button"; again.className = "btn btn--primary btn--icon-left"; again.setAttribute("data-cp-book", b.service);
+      again.innerHTML = '<span class="icon i-calendar" aria-hidden="true"></span>Book again'; act[0].parentNode.appendChild(again);
+      txt(".card-head__sub", b.status === "cancelled" ? "Nothing to pay" : "Paid in full", bal); txt(".t-num-l", "$0.00", bal); $(".cp-note", bal).hidden = true;
+    }
+    if (b.status === "requested") { act[0].hidden = true; sub.textContent = "Waiting for the studio to confirm"; $("[data-cp-ics]").hidden = true; txt(".card-head__sub", "Due after the studio confirms", bal); }
+  })();
+
+  /* CP-07 / CP-15 order detail: ?id= opens that record */
+  (function () {
+    if (!$(".cp-track")) return;
+    var o = record(ORDERS, param("id") || "1042") || ORDERS[0], total = money(o.total);
+    if (o.id !== "1042") {
+      $("h1").textContent = "Order #" + o.id; document.title = "Order #" + o.id + " · Customer portal · AllinaX"; setBadge($(".cp-heading .badge"), o.status);
+      txt(".card-head__sub", "Ordered " + o.date, card("Tracking"));
+      $(".cp-track").innerHTML = o.track.map(function (t) { return '<li class="cp-track__step' + (t[2] ? " is-done" : "") + '"><span class="cp-track__dot" aria-hidden="true"></span><div class="cp-item__text"><span class="cp-item__title">' + t[0] + "</span>" + (t[1] ? '<span class="cp-item__sub">' + t[1] + "</span>" : "") + '</div><span class="visually-hidden">' + (t[2] ? "Done" : "Pending") + "</span></li>"; }).join("");
+      var it = card("Items"); txt(".card-head__sub", o.items.length + (o.items.length === 1 ? " product" : " products"), it);
+      $(".stack", it).innerHTML = o.items.map(function (i) { return '<div class="cp-item cp-item--box"><span class="cp-thumb"><span class="icon i-package-24 icon--24 icon--flip-y" aria-hidden="true"></span></span><div class="cp-item__text"><span class="cp-item__title">' + i[0] + '</span><span class="cp-item__sub">Qty ' + i[1] + '</span></div><span class="t-body-m-medium">' + money(i[2]) + "</span></div>"; }).join("");
+      $$(".line", card("Summary")).forEach(function (l, n) { l.lastElementChild.textContent = n === 1 ? "$0.00" : total; });
+      txt("#refund-dialog .cp-dialog__head p", "Order #" + o.id + " · " + total);
+      $$('.main a[href^="cp-1"]').forEach(function (a) { if (/message/i.test(a.textContent)) a.href = o.id === "1031" ? "cp-12-conversation.html?c=order-1031" : "cp-11-messages.html?new=1"; });
+    }
+    if (store.refunds[o.id]) $$("[data-refund-open]").forEach(function (b) { b.disabled = true; $("[data-label]", b).textContent = "Refund requested"; });
+    document.body.setAttribute("data-order", o.id);
+  })();
+  $$("#order-list [data-order-row]").forEach(function (r) { if (store.refunds[r.getAttribute("data-order-row")]) { var s = $(".cp-item__sub", r); s.textContent += " · Refund requested"; } });
+
+  /* CP-08 invoices */
+  if ($("#invoice-cards") && store.paid["INV-2041"]) (function () {
+    var cards = $$("#invoice-cards > .cp-card"), i = invoice("INV-2041"), row = document.createElement("div");
+    row.className = "cp-item";
+    row.innerHTML = '<div class="cp-item__text"><a class="cp-item__title" href="cp-09-invoice.html?id=INV-2041">INV-2041 · Treatment package</a><span class="cp-item__sub">Paid ' + esc(i.paid) + " · " + money(i.total) + " · demo payment</span></div>" + badgeHtml(["success", "Paid"]) + '<button class="btn btn--white btn--md btn--icon-left" type="button" data-cp-receipt="INV-2041"><span class="icon i-download" aria-hidden="true"></span>Receipt</button>';
+    var l = $(".cp-list", cards[1]); l.insertBefore(row, l.firstChild);
+    txt(".card-head__sub", "Nothing to pay", cards[0]); $(".card-head .badge", cards[0]).remove();
+    $(".cp-item", cards[0]).outerHTML = '<p class="cp-note">You have no unpaid invoices.</p>';
+    txt('[data-filter="unpaid"] .chip__count', 0); txt('[data-filter="paid"] .chip__count', 4);
+  })();
+
+  /* CP-09 invoice detail: ?id= opens that record; paid ones show the receipt */
+  (function () {
+    if (!$("[data-cp-pay]")) return;
+    var i = invoice(param("id") || "INV-2041") || invoice("INV-2041"), li = card("Line items"), pay = card("Pay invoice");
+    if (i.id !== "INV-2041") {
+      $("h1").textContent = i.id; document.title = i.id + " · Customer portal · AllinaX";
+      txt(".card-head__sub", i.title, li); $$(".line", li).forEach(function (l) { l.remove(); });
+      li.insertAdjacentHTML("beforeend", i.lines.map(function (l) { return '<div class="line"><span class="c-body">' + l[0] + "</span><span>" + money(l[1]) + "</span></div>"; }).join("") + '<div class="line line--total"><span>Total paid</span><span class="t-body-m-medium">' + money(i.total) + "</span></div>");
+      card("Notes from the studio").hidden = true;
+    }
+    if (!i.paid) return;
+    setBadge($(".cp-heading .badge"), ["success", "Paid"]);
+    txt(".line--total > span:first-child", "Total paid", li);
+    pay.innerHTML = '<div class="card-head"><div class="card-head__text"><h2 class="t-title-s">Paid</h2><p class="card-head__sub">' + esc(i.paid + (i.method ? " · " + i.method : "")) + '</p></div></div><span class="t-num-l">' + money(i.total) + '</span><button class="btn btn--primary btn--block btn--icon-left" type="button" data-cp-receipt="' + i.id + '"><span class="icon i-download" aria-hidden="true"></span>Download receipt</button>' +
+      (i.demo ? '<p class="cp-note">Demo payment. No money moved and no card was charged.</p><button class="btn btn--white btn--block" type="button" data-cp-unpay>Undo demo payment</button>' : "");
+  })();
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-cp-unpay]")) { delete store.paid["INV-2041"]; persist(); flash("Demo payment undone. INV-2041 is unpaid again."); window.location.href = "cp-09-invoice.html"; } });
+
+  /* CP-17 quick links follow the saved changes */
+  $$("[data-cp-next]").forEach(function (a) {
+    if (!Object.keys(store.bookings).length) return;
+    var n = upcoming()[0]; if (!n) { a.hidden = true; return; }
+    a.href = "cp-05-reschedule.html?id=" + n.id; txt(".cp-item__sub", n.service + " · " + dayText(n.date) + ", " + n.time, a);
+  });
+  if (store.paid["INV-2041"]) $$("[data-cp-quickpay]").forEach(function (a) { txt(".cp-item__title", "See your invoice", a); txt(".cp-item__sub", "INV-2041 · Paid", a); });
+
   /* ---- CP-02 graphics ------------------------------------------------------ */
   var NS = "http://www.w3.org/2000/svg";
   function svg(w, h, body) { return '<svg xmlns="' + NS + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' + body + "</svg>"; }
@@ -124,7 +441,12 @@
   $$("[data-cp-graphic]").forEach(function (el) { var f = GRAPHICS[el.getAttribute("data-cp-graphic")]; if (f) f(el); });
 
   /* ---- Session email ------------------------------------------------------- */
-  $$("[data-portal-email]").forEach(function (el) { el.textContent = sget(KEY_EMAIL) || DEFAULT_EMAIL; });
+  $$("[data-portal-email]").forEach(function (el) { el.textContent = sget(KEY_EMAIL) || profile().email; });
+  /* Reached from the lookup form: nothing was emailed yet, so say what really happens */
+  if ($("[data-cp-resend]") && sget(KEY_EMAIL)) {
+    $("h1").textContent = "Your link is ready";
+    $(".auth__heading p").innerHTML = "Links go to <span data-portal-email>" + esc(sget(KEY_EMAIL)) + "</span> once email is connected. Until then, choose Open my email to go straight to your bookings, orders and invoices.";
+  }
 
   /* ---- CP-01 lookup ---------------------------------------------------------- */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -140,32 +462,44 @@
     }
   });
   $$("[data-cp-resend]").forEach(function (b) {
-    b.addEventListener("click", function () { toast("New link sent to " + (sget(KEY_EMAIL) || DEFAULT_EMAIL)); });
+    b.addEventListener("click", function () { toast("Links are sent once email is connected. For now, choose Open my email", { duration: 5200 }); });
   });
 
-  /* ---- CP-04b cancel booking --------------------------------------------
-     Figma prototype: "Cancel booking" navigates to CP-03 My bookings. The choice is
-     kept in sessionStorage so CP-03 can show the booking as cancelled once (+ toast). */
-  var KEY_CANCELLED = "allinax.portal.cancelled";
+  /* ---- CP-04b cancel booking: kept, then CP-03 shows it under Cancelled ------------ */
   $$("[data-cp-cancel-confirm]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      sset(KEY_CANCELLED, "1");
-      window.location.href = "cp-03-my.html";
+      var b = booking(param("id") || "BK-1088") || booking("BK-1088");
+      if (b.status === "requested") { store.requests = store.requests.filter(function (r) { return r.id !== b.id; }); flash("Booking request withdrawn."); }
+      else {
+        store.bookings[b.id] = { date: b.date, time: b.time, status: "cancelled", reason: $("#cancel-reason").value };
+        flash("Booking cancelled." + (b.paid ? " Your " + money(b.paid) + " refund starts once payments are connected." : ""));
+      }
+      if (persist()) window.location.href = "cp-03-my.html";
     });
   });
-  if (sget(KEY_CANCELLED) && $("[data-cp-cancelled-target]")) {
-    sdel(KEY_CANCELLED);
-    var cItem = $("[data-cp-cancelled-target]"), cBadge = $(".badge", cItem);
-    if (cBadge) { cBadge.className = "badge badge--danger"; cBadge.textContent = "Cancelled"; }
-    /* app.js is deferred (runs after this file), so wait for it before toasting */
-    document.addEventListener("DOMContentLoaded", function () { toast("Booking cancelled. Your $30.00 deposit is on its way back."); });
-  }
 
   /* ---- CP-05 reschedule ---------------------------------------------------- */
   $$("[data-cp-reschedule]").forEach(function (root) {
     var days = $("[data-rs-days]", root), times = $("[data-rs-times]", root);
     var out = $("[data-rs-new]", root), timeSub = $("[data-rs-time-sub]", root), confirm = $("[data-rs-confirm]", root);
-    var current = root.getAttribute("data-current");
+    var b = booking(param("id") || "BK-1088") || booking("BK-1088");
+    if (!/confirmed|deposit/.test(b.status)) { window.location.replace("cp-04-booking.html?id=" + b.id); return; }
+    var current = whenText(b), isos = {};
+    /* six working days from the visit's first date (Figma: Wed 2 to Wed 9 Dec) */
+    var d0 = toDate(b.orig.date), chips = $$(".chip", days);
+    chips.forEach(function (c) {
+      while (!d0.getDay() || d0.getDay() === 6) d0.setDate(d0.getDate() + 1);
+      var iso = toIso(d0); isos[dayText(iso)] = iso;
+      c.setAttribute("data-value", dayText(iso)); c.textContent = DAYS[d0.getDay()] + " " + d0.getDate();
+      d0.setDate(d0.getDate() + 1);
+    });
+    if (b.id !== "BK-1088" || b.changed) {
+      txt(".page-title p", "Pick a new time for " + b.service + " with " + b.who + ".");
+      tile("Current", current, root);
+      var fr = toDate(b.date); fr.setDate(fr.getDate() - 1);
+      txt(".card-head__sub", "Free until " + dayText(toIso(fr)) + ", " + b.time, card("Your change"));
+      $$('a[href="cp-04-booking.html"]').forEach(function (a) { a.href = "cp-04-booking.html?id=" + b.id; });
+    }
     function picked(group) { var c = $('.chip[aria-pressed="true"]', group); return c ? c.getAttribute("data-value") : ""; }
     function update() {
       var d = picked(days), t = picked(times);
@@ -177,17 +511,19 @@
     root.addEventListener("click", function (e) { if (e.target.closest(".chip")) setTimeout(update, 0); });
     confirm.addEventListener("click", function () {
       if (confirm.getAttribute("aria-disabled") === "true") { toast("Pick a different day or time"); return; }
-      sset(KEY_RESCHEDULE, JSON.stringify({ day: picked(days), time: picked(times) }));
-      window.location.href = "cp-05b-rescheduled.html";
+      var iso = isos[picked(days)], t = picked(times);
+      var clash = upcoming().filter(function (x) { return x.id !== b.id && x.date === iso && x.time === t; })[0];
+      if (clash) { toast("You already have " + clash.service + " at that time. Pick another"); return; }
+      store.bookings[b.id] = { date: iso, time: t, status: b.status };
+      if (persist()) window.location.href = "cp-05b-rescheduled.html?id=" + b.id;
     });
     update();
   });
   $$("[data-cp-rescheduled]").forEach(function (root) {
-    var data = null; try { data = JSON.parse(sget(KEY_RESCHEDULE) || "null"); } catch (e) { data = null; }
-    if (!data) return;
-    var short = data.day.replace(/ \w+$/, function (m) { return m; });
-    $$("[data-rs-day]", root).forEach(function (el) { el.textContent = short; });
-    $$("[data-rs-time]", root).forEach(function (el) { el.textContent = data.time; });
+    var b = booking(param("id") || "BK-1088"); if (!b || !b.changed) return;
+    txt("[data-rs-day]", dayText(b.date), root); txt("[data-rs-time]", b.time, root);
+    $(".cp-done__text", root).textContent = b.service + " with " + b.who + " at " + b.time + ". A confirmation goes to " + profile().email + " once email is connected.";
+    $(".cp-tile__value", root).textContent = whenText(b) + " · " + b.min + " min";
   });
 
   /* ---- CP-15 refund request ------------------------------------------------ */
@@ -198,21 +534,41 @@
     var reason = $("[data-refund-reason]", f), details = $("[data-refund-details]", f);
     if (reason.value === "Other" && !details.value.trim()) { fieldError(details, "Tell the studio what happened so they can review it."); details.focus(); return; }
     fieldError(details, "");
+    var oid = document.body.getAttribute("data-order") || "1042";
+    store.refunds[oid] = { reason: reason.value, details: details.value.trim() };
+    if (!persist()) return;
     App.closeDialog(f.closest("dialog"));
     $$("[data-refund-open]").forEach(function (b) { b.disabled = true; var l = $("[data-label]", b); if (l) l.textContent = "Refund requested"; });
-    toast("Refund request sent for order #1042. The studio replies within 2 business days.");
+    toast("Refund request saved for order #" + oid + ". It reaches the studio once messaging is connected.", { duration: 6000, action: "Undo", onAction: function () {
+      delete store.refunds[oid]; persist();
+      $$("[data-refund-open]").forEach(function (b) { b.disabled = false; var l = $("[data-label]", b); if (l) l.textContent = "Request a refund"; });
+    } });
   });
 
-  /* ---- CP-09 pay ------------------------------------------------------------- */
+  /* ---- CP-09 pay (demo): a clear confirm step, then the invoice is marked paid here --- */
   $$("[data-cp-pay]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var sel = $(btn.getAttribute("data-cp-pay"));
-      var label = sel ? sel.options[sel.selectedIndex].getAttribute("data-short") || sel.value : "Visa 4242";
-      sset(KEY_PAID, label);
-      window.location.href = "cp-09b-payment.html";
+      var sel = $(btn.getAttribute("data-cp-pay")), opt = sel && sel.options[sel.selectedIndex], dlg = $("#cp-pay-dialog");
+      if (!opt || !opt.value) { window.location.href = "cp-10b-add.html"; return; }
+      if (!dlg) {
+        dlg = document.createElement("dialog"); dlg.className = "dialog dialog--wide cp-dialog"; dlg.id = "cp-pay-dialog"; dlg.setAttribute("aria-labelledby", "cp-pay-title");
+        dlg.innerHTML = '<div class="cp-dialog__head"><h2 class="t-title-s" id="cp-pay-title">Mark INV-2041 as paid?</h2><p class="t-body-s c-muted" data-pay-line></p></div><p class="cp-dialog__text">Payments are not connected yet. This is a demo: no money moves and your card is not charged. The invoice is only marked as paid in this browser.</p><div class="dialog__actions"><button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-pay-go>Mark as paid</button></div>';
+        document.body.appendChild(dlg); if (App.init) App.init(dlg);
+        $("[data-pay-go]", dlg).addEventListener("click", function () {
+          var o = sel.options[sel.selectedIndex];
+          store.paid["INV-2041"] = { method: o.getAttribute("data-short") || o.value, date: "Mon 7 Dec" };
+          if (persist()) window.location.href = "cp-09b-payment.html";
+        });
+      }
+      $("[data-pay-line]", dlg).textContent = "$640.00 · " + opt.textContent;
+      App.openDialog("cp-pay-dialog", btn);
     });
   });
-  $$("[data-cp-paid-with]").forEach(function (el) { var v = sget(KEY_PAID); if (v) el.textContent = v; });
+  $$("[data-cp-paid-with]").forEach(function (el) {
+    var p = store.paid["INV-2041"]; if (!p) return;
+    el.textContent = p.method;
+    $(".badge").textContent = "Demo payment"; $(".cp-done__text").textContent = "INV-2041 is marked as paid in this browser. No money moved and no card was charged. Receipts are emailed once payments are connected.";
+  });
 
   /* ---- CP-10b add a card (DEMO ONLY) -------------------------------------------
      Format checks run in the browser only. Nothing is sent anywhere and the card
@@ -246,14 +602,16 @@
     if (!/^\d{3,4}$/.test(cvc.value)) { fieldError(cvc, "3 or 4 digits."); bad = bad || cvc; } else fieldError(cvc, "");
     if (bad) { bad.focus(); return; }
     var card = { brand: brand(digits), last4: digits.slice(-4), expires: m[1] + "/" + m[2] };
+    if ((store.cards || CARDS).some(function (c) { return c.brand === card.brand && c.last4 === card.last4; })) { digits = ""; fieldError(num, "This card is already saved."); num.focus(); return; }
     digits = ""; // drop the number; only the masked label below is kept in page state
     num.value = ""; cvc.value = "";
     App.closeDialog(f.closest("dialog"));
     document.dispatchEvent(new CustomEvent("cp:cardadded", { detail: card }));
-    toast(card.brand + " •••• " + card.last4 + " saved");
+    toast(card.brand + " •••• " + card.last4 + " saved. We kept only the last four digits");
   });
 
   /* ---- CP-10 saved cards / CP-09 pay-with select ------------------------------ */
+  var CARDS = [{ brand: "Visa", last4: "4242", expires: "08/28", main: true }, { brand: "Mastercard", last4: "1881", expires: "02/27" }];
   function cardRow(c) {
     var row = document.createElement("div");
     row.className = "cp-item";
@@ -274,8 +632,15 @@
     var n = $$("[data-card]", list).length;
     $$("[data-card-count]").forEach(function (el) { el.textContent = n + (n === 1 ? " card" : " cards"); });
   }
+  function saveCards(list) {
+    store.cards = $$("[data-card]", list).map(function (r) { var m = r.getAttribute("data-name").split(" ending "); return { brand: m[0], last4: m[1], expires: $(".cp-item__sub", r).textContent.replace("Expires ", ""), main: r.hasAttribute("data-default") }; });
+    persist();
+  }
   $$("[data-cp-cards]").forEach(function (list) {
+    if (store.cards) { list.innerHTML = ""; store.cards.forEach(function (c) { var r = cardRow(c); if (c.main) r.setAttribute("data-default", ""); list.appendChild(r); }); }
     renderCardActions(list);
+    var draw = renderCardActions;
+    function renderAndSave(l) { draw(l); saveCards(l); }
     list.addEventListener("click", function (e) {
       var row = e.target.closest("[data-card]");
       if (!row) return;
@@ -284,9 +649,9 @@
         if (old) old.removeAttribute("data-default");
         row.setAttribute("data-default", "");
         list.insertBefore(row, list.firstChild);
-        renderCardActions(list);
+        renderAndSave(list);
         toast(row.getAttribute("data-name") + " is now your default card", { action: "Undo", onAction: function () {
-          row.removeAttribute("data-default"); if (old) { old.setAttribute("data-default", ""); list.insertBefore(old, list.firstChild); } renderCardActions(list);
+          row.removeAttribute("data-default"); if (old) { old.setAttribute("data-default", ""); list.insertBefore(old, list.firstChild); } renderAndSave(list);
         } });
       }
       if (e.target.closest("[data-card-remove]")) {
@@ -294,18 +659,19 @@
         row.remove();
         var heir = wasDefault ? $("[data-card]", list) : null;
         if (heir) heir.setAttribute("data-default", "");
-        renderCardActions(list);
+        renderAndSave(list);
         toast(row.getAttribute("data-name") + " removed", { action: "Undo", onAction: function () {
           if (heir) heir.removeAttribute("data-default");
           list.insertBefore(row, next && next.parentNode === list ? next : null);
           if (wasDefault) list.insertBefore(row, list.firstChild);
-          renderCardActions(list);
+          renderAndSave(list);
         } });
       }
     });
-    document.addEventListener("cp:cardadded", function (e) { list.appendChild(cardRow(e.detail)); renderCardActions(list); });
+    document.addEventListener("cp:cardadded", function (e) { var r = cardRow(e.detail); if (!$("[data-card]", list)) r.setAttribute("data-default", ""); list.appendChild(r); renderAndSave(list); });
   });
   $$("[data-cp-payselect]").forEach(function (sel) {
+    if (store.cards) sel.innerHTML = store.cards.map(function (c) { var t = esc(c.brand + " ending " + c.last4); return '<option data-short="' + esc(c.brand + " " + c.last4) + '"' + (c.main ? " selected" : "") + ">" + t + "</option>"; }).join("") || '<option value="">No saved cards. Add one first</option>';
     document.addEventListener("cp:cardadded", function (e) {
       var c = e.detail, o = document.createElement("option");
       o.textContent = c.brand + " ending " + c.last4; o.setAttribute("data-short", c.brand + " " + c.last4);
@@ -317,11 +683,10 @@
   /* ---- CP-11 / CP-12 messages --------------------------------------------------
      One screen, two addresses: cp-11-messages.html (nothing selected) and
      cp-12-conversation.html?c=<id> (default: data-open). Rows, thread and details are
-     drawn from CONVERSATIONS. Changes live in sessionStorage (this tab only) and are
-     cleared by sign out / delete my data. Nothing is sent anywhere.
+     drawn from CONVERSATIONS. Changes are kept in this browser and
+     cleared by delete my data. Nothing is sent anywhere.
      Titles, previews, times and badges are the Figma texts. Only the #1042 thread and
      details are drawn in Figma; the other threads are short sample texts around the preview. */
-  var KEY_MSGS = "allinax.portal.messages";
   var MAX_FILE = 10 * 1024 * 1024;
   var CONVERSATIONS = [
     { id: "booking-1088", type: "booking", title: "Booking #BK-1088", time: "Mon", state: "open", badge: "Replied",
@@ -346,7 +711,7 @@
     { id: "order-1031", type: "order", title: "Order #1031 · refund", time: "Fri", state: "closed", badge: "Closed",
       sub: "Order #1031 · refund", about: "About order #1031", aboutSub: "Cleansing balm · ordered Sat 7 Nov", itemBadge: ["inset", "Refunded"],
       thread: [["day", "Fri"], ["you", "Hi, could I get a refund for order #1031?"], ["studio", "Your refund has been sent to your original payment method."]],
-      link: ["cp-06-my.html", "View my orders"], props: [["package", "Order", "#1031"], ["check-circle", "Status", "Refunded", "inset"], ["shopping-bag", "Items", "Cleansing balm"], ["calendar", "Ordered", "Sat 7 Nov"], ["wallet", "Total", "$34.00"]] },
+      link: ["cp-07-order.html?id=1031", "View order"], props: [["package", "Order", "#1031"], ["check-circle", "Status", "Refunded", "inset"], ["shopping-bag", "Items", "Cleansing balm"], ["calendar", "Ordered", "Sat 7 Nov"], ["wallet", "Total", "$34.00"]] },
     { id: "invoice-2041", type: "invoice", title: "Invoice INV-2041", time: "Nov 28", state: "closed", badge: "Closed",
       sub: "Invoice INV-2041 · payment link", about: "About invoice INV-2041", aboutSub: "Treatment package · due Fri 12 Dec", itemBadge: ["warning", "Unpaid"],
       thread: [["day", "Nov 28"], ["you", "Hi, how can I pay invoice INV-2041 online?"], ["studio", "Payment link sent. You’ll find it under Invoices."]],
@@ -365,7 +730,7 @@
       link: ["cp-08-invoices.html", "View my invoices"], props: [["file-text", "Invoice", "INV-2033"], ["check-circle", "Status", "Paid", "success"], ["shopping-bag", "For", "November facial package"]] }
   ];
   var CPM_ICON = { booking: "i-calendar-18", order: "i-package-18", invoice: "i-file-text-18", other: "i-message-18" };
-  var CPM_BADGE = { "Replied": "success", "New reply": "info", "Closed": "inset", "Sent": "info" };
+  var CPM_BADGE = { "Replied": "success", "New reply": "info", "Closed": "inset", "Saved": "info" };
   var CPM_HELP = {
     order: ["Could you tell me when my order will arrive?", "Could I change the delivery address?", "Something in my order is not right. Could you help?"],
     booking: ["Could I move my appointment to another time?", "Is there anything I should do before my visit?", "Could I add another treatment to my visit?"],
@@ -374,13 +739,22 @@
   };
   $$("[data-cp-messages]").forEach(function (root) {
     var saved = null;
-    try { saved = JSON.parse(sget(KEY_MSGS) || "null"); } catch (e) { saved = null; }
+    saved = store.messages;
     var list = Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(CONVERSATIONS));
+    /* linked records show their current state, not the state when the message was saved */
+    list.forEach(function (c) {
+      var base = record(CONVERSATIONS, c.id); if (!base) return;
+      ["about", "aboutSub", "itemBadge", "pinLabel", "link", "props", "refund"].forEach(function (k) { c[k] = base[k] && JSON.parse(JSON.stringify(base[k])); });
+      function prop(n, v, kind) { (c.props || []).forEach(function (p) { if (p[1] === n) { p[2] = v; if (kind) p[3] = kind; } }); }
+      if (c.id === "booking-1088" && store.bookings["BK-1088"]) { var b = booking("BK-1088"), k = B_BADGE[b.status]; c.itemBadge = k.slice(); c.aboutSub = b.service + " · " + whenText(b); prop("Status", k[1], k[0]); prop("When", whenText(b)); }
+      if (c.id === "invoice-2041" && store.paid["INV-2041"]) { c.itemBadge = ["success", "Paid"]; prop("Status", "Paid", "success"); }
+      if (store.refunds[c.id.replace("order-", "")]) prop("Status", "Refund requested", "info");
+    });
     var tab = "all", filter = "", query = "", current = null, attached = [], hits = [], hit = 0;
     var el = function (n) { return $("[data-cpm-" + n + "]", root); };
     var input = el("input"), body = el("body"), composer = el("composer"), newForm = $("[data-cpm-new]");
     function icon(n, cls) { return '<span class="icon ' + n + (cls ? " " + cls : "") + '" aria-hidden="true"></span>'; }
-    function save() { sset(KEY_MSGS, JSON.stringify(list)); }
+    function save() { store.messages = list; persist(); }
     function byId(id) { return list.filter(function (c) { return c.id === id; })[0]; }
     function urlOf(c) { return "cp-12-conversation.html?c=" + encodeURIComponent(c.id); }
     function msgText(m) { return m[1] || (m[3] || []).map(function (a) { return a.label; }).join(", "); }
@@ -433,7 +807,7 @@
         var who = t[i][0], run = [];
         while (i < t.length && t[i][0] === who) run.push(t[i++]);
         var ava = who === "you"
-          ? '<span class="avatar--crop cpm-msg__avatar"><img src="assets/img/portal/avatar-sofia-portal.png" alt=""></span>'
+          ? '<span class="avatar--crop cpm-msg__avatar' + (profile().photo ? " is-custom" : "") + '"><img src="' + esc(profile().photo || "assets/img/portal/avatar-sofia-portal.png") + '" alt=""></span>'
           : '<img class="cpm-msg__avatar" src="assets/img/portal/avatar-maya-studio.jpg" alt="">';
         out += '<div class="cpm-group' + (who === "you" ? " cpm-group--you" : "") + '"><span class="cpm-label">' + (who === "you" ? "You" : "Maya Chen’s Studio") + "</span>" + run.map(function (m, k) {
           var cards = (m[3] || []).map(attachment), parts = (m[1] ? ['<div class="cpm-bubble" data-cpm-text>' + esc(m[1]) + "</div>"] : []).concat(cards);
@@ -458,8 +832,8 @@
           : '<button class="cpm-help__row" type="button" data-cpm-focus>' + icon(ic, "icon--18") + "<span>" + label + "</span>" + chev + "</button>";
       }
       if (c.refund) rows += help("i-wallet-18", "Request a refund", "cp-15-request.html");
-      if (c.id === "booking-1088") rows += help("i-calendar-18", "Reschedule this booking", "cp-05-reschedule.html");
-      if (c.id === "invoice-2041") rows += help("i-wallet-18", "Pay this invoice", "cp-09-invoice.html");
+      if (c.id === "booking-1088" && booking("BK-1088").status !== "cancelled") rows += help("i-calendar-18", "Reschedule this booking", "cp-05-reschedule.html");
+      if (c.id === "invoice-2041" && !store.paid["INV-2041"]) rows += help("i-wallet-18", "Pay this invoice", "cp-09-invoice.html");
       el("help").innerHTML = rows + help("i-message-18", "Message the studio");
     }
     function renderHead(c) {
@@ -543,8 +917,8 @@
       var now = hhmm(), last = c.thread[c.thread.length - 1];
       if (!c.sentToday) { c.thread.push(["day", "Today, " + now]); c.sentToday = true; }
       else if (last && last[0] === "day") c.thread.pop();
-      c.thread.push(["you", text, now + " · Sent", files || []]);
-      c.time = now; c.preview = null; c.unread = false; c.state = "open"; c.badge = c.created ? "Sent" : "Replied";
+      c.thread.push(["you", text, now + " · Saved", files || []]);
+      c.time = now; c.preview = null; c.unread = false; c.state = "open"; c.badge = c.created ? "Saved" : "Replied";
       list = [c].concat(list.filter(function (x) { return x !== c; }));
       save();
     }
@@ -560,6 +934,7 @@
       body.scrollTop = body.scrollHeight;
       input.focus();
       if (wasClosed) toast("Conversation reopened");
+      else if (!sget("allinax.portal.told")) { sset("allinax.portal.told", "1"); toast("Message saved. It reaches the studio once messaging is connected.", { duration: 5200 }); }
     });
     input.addEventListener("input", function () { grow(); clearError(); });
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); composer.requestSubmit(); } });
@@ -595,7 +970,7 @@
       App.closeDialog(newForm.closest("dialog"));
       tab = "all"; filter = ""; query = ""; el("search-input").value = "";
       select(c.id, { push: true });
-      toast("Message sent to Maya Chen’s Studio");
+      toast("Message saved. It reaches the studio once messaging is connected.", { duration: 5200 });
     });
 
     /* Clicks */
@@ -663,7 +1038,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { body.scrollTop = body.scrollHeight; });
   });
 
-  /* ---- CP-13 profile photo: local preview only, nothing is uploaded or stored ---- */
+  /* ---- CP-13 profile photo: scaled down and kept in this browser, not uploaded ---- */
   $$("[data-cp-photo]").forEach(function (inp) {
     $("[data-cp-photo-pick]").addEventListener("click", function () { inp.click(); });
     inp.addEventListener("change", function () {
@@ -674,8 +1049,14 @@
       img.onerror = function () { URL.revokeObjectURL(url); toast("That photo can’t be opened. Choose another one"); };
       img.onload = function () {
         if (img.naturalWidth < 400 || img.naturalHeight < 400) { URL.revokeObjectURL(url); toast("That photo is too small. Use at least 400 × 400 px"); return; }
-        $$("[data-cp-avatar], .profile-chip__avatar").forEach(function (a) { a.classList.add("is-custom"); $("img", a).src = url; });
-        toast("Photo changed on this page only. It isn’t uploaded in this preview");
+        var side = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement("canvas"), before = store.profile.photo || "";
+        cv.width = cv.height = 256;
+        cv.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+        URL.revokeObjectURL(url);
+        store.profile.photo = cv.toDataURL("image/jpeg", 0.85);
+        if (!persist()) { store.profile.photo = before; return; }
+        showPhoto(store.profile.photo);
+        toast("Photo saved in this browser", { action: "Undo", onAction: function () { store.profile.photo = before; persist(); showPhoto(before); } });
       };
       img.src = url;
     });
@@ -690,11 +1071,18 @@
     var d = phone.value.replace(/\D/g, "");
     if (phone.value.trim() && (!PHONE_RE.test(phone.value.trim()) || d.length < 7)) { fieldError(phone, "Enter a phone number with at least 7 digits."); phone.focus(); return; }
     var email = $('input[type="email"]', f);
-    if (email) sset(KEY_EMAIL, email.value.trim());
+    store.profile.name = $("#p-name", f).value.trim(); store.profile.email = email.value.trim(); store.profile.phone = phone.value.trim();
+    if (!persist()) return;
+    sset(KEY_EMAIL, store.profile.email);
+    txt(".profile-chip__name .c-ink", store.profile.name);
     toast("Profile saved");
   });
+  var pf = $("form[data-cp-profile]");
+  if (pf && store.profile.name) { $("#p-name", pf).value = me.name; $("#p-email", pf).value = me.email; $("#p-phone", pf).value = me.phone; }
+  function prefKey(t) { return t.getAttribute("data-cp-pref").replace("Offers from the studio", "Offers and news"); }
   $$("[data-cp-pref]").forEach(function (t) {
-    t.addEventListener("change", function () { toast(t.getAttribute("data-cp-pref") + (t.checked ? " on" : " off")); });
+    if (prefKey(t) in store.prefs) t.checked = store.prefs[prefKey(t)];
+    t.addEventListener("change", function () { store.prefs[prefKey(t)] = t.checked; if (persist()) toast(t.getAttribute("data-cp-pref") + (t.checked ? " on" : " off")); });
   });
 
   /* ---- CP-14b delete my data -------------------------------------------------- */
@@ -704,7 +1092,9 @@
     inp.addEventListener("input", sync); sync();
     btn.addEventListener("click", function () {
       if (inp.value.trim() !== "DELETE") { fieldError(inp, "Type DELETE in capitals to confirm."); return; }
-      [KEY_EMAIL, KEY_RESCHEDULE, KEY_PAID, KEY_MSGS].forEach(sdel);
+      sdel(KEY_EMAIL);
+      try { localStorage.removeItem(KEY_STORE); } catch (e) { /* nothing stored */ }
+      flash("Your changes are removed from this browser. The studio deletes its copy once the portal is connected.");
       window.location.href = "cp-01-find.html";
     });
     inp.closest("dialog").addEventListener("close", function () { inp.value = ""; fieldError(inp, ""); sync(); });
@@ -728,14 +1118,16 @@
     if (!chosen) { group.classList.add("is-error"); var h = $("[data-rating-hint]", f); if (h) h.hidden = false; bad = true; }
     if (text.value.trim().length < 10) { fieldError(text, "Write at least 10 characters about your visit."); if (!bad) text.focus(); bad = true; }
     if (bad) return;
+    store.reviews["BK-1061"] = { stars: +chosen.getAttribute("data-value"), text: text.value.trim() };
+    if (!persist()) return;
     App.closeDialog(f.closest("dialog"));
     $$("[data-review-open]").forEach(function (b) { b.outerHTML = '<span class="badge badge--success">Reviewed</span>'; });
-    toast("Thanks, Sofia. Your " + chosen.getAttribute("data-value") + "-star review is posted.");
+    toast("Thanks, " + profile().first + ". Your " + chosen.getAttribute("data-value") + "-star review is saved. It goes public once reviews are connected.", { duration: 5200 });
   });
 
   /* ---- Sign out ---------------------------------------------------------------- */
   document.addEventListener("click", function (e) {
     if (!e.target.closest("[data-cp-signout]")) return;
-    [KEY_EMAIL, KEY_RESCHEDULE, KEY_PAID, KEY_MSGS].forEach(sdel);
+    sdel(KEY_EMAIL);
   });
 })();

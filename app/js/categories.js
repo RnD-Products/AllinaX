@@ -1,55 +1,49 @@
 /* ==========================================================================
    Service categories (no Figma frame; built from the existing components).
-   Loads after app.js on BK-05 (Manage categories dialog, chips and card badges)
-   and BK-06 (Category select). Changes are kept in sessionStorage for this tab.
-   state = { cats: [{ id, name, tone }], of: { "Service name": catId } }
+   Loads after services.js on BK-05: Manage categories dialog, chips and card badges.
+   Saved in this browser: the list as "ax-service-categories", each service's own
+   category with the service ("ax-services", see bookings-data.js).
+   state = { cats: [{ id, name, tone }], of: { serviceId: catId } }
    ========================================================================== */
 (function () {
   "use strict";
-  var App = window.App, KEY = "ax-service-categories", MAX = 12;
+  var App = window.App, BK = window.BK, MAX = 12;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
-  function read() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.cats && s.cats.length && s.of ? s : null; } catch (e) { return null; } }
-  function write(s) { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode: this page only */ } }
   function plural(n) { return n + " service" + (n === 1 ? "" : "s"); }
-
-  /* ---- BK-06: the Category select offers the same list ---- */
-  var select = $("#sv-cat"), stored = read();
-  if (select && stored) {
-    var mine = stored.of[($("#sv-name") || {}).value];
-    select.innerHTML = stored.cats.map(function (c) { return "<option" + (c.id === mine ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
-  }
 
   /* ---- BK-05 ---- */
   var grid = $("#service-grid"), dlg = $("#categories-dialog");
   if (!grid || !dlg) return;
-  var cards = $$("article", grid), chips = $("[data-filter-group='#service-grid']"), addCard = $(".add-card", grid);
-  function nameOf(card) { return $("h2", card).textContent.trim(); }
+  var chips = $("[data-filter-group='#service-grid']"), addCard = $(".add-card", grid);
+  function cards() { return $$("article", grid); }
   function badge(card) { return $(".service-card__footer .badge", card); }
-  var state = { cats: $$("[data-filter]", chips).slice(1).map(function (c) { return { id: c.getAttribute("data-filter"), name: c.firstChild.nodeValue.trim(), tone: "neutral" }; }), of: {} };
-  cards.forEach(function (card) {
-    var id = card.getAttribute("data-tags"); state.of[nameOf(card)] = id;
-    state.cats.forEach(function (c) { if (c.id === id) c.tone = badge(card).className.replace(/.*badge--/, ""); });
-  });
-  function count(s, id) { return Object.keys(s.of).filter(function (k) { return s.of[k] === id; }).length; }
+  var state = { cats: BK.cats(), of: {} }, ids = {};
+  state.cats.forEach(function (c) { ids[c.id] = true; });
+  BK.services(true).forEach(function (s) { state.of[s.id] = ids[s.cat] ? s.cat : state.cats[0].id; });
+  function keepSaved(next, prev) {
+    BK.write("ax-service-categories", next.cats);
+    Object.keys(next.of).forEach(function (id) { if (next.of[id] !== prev.of[id]) BK.saveService(id, { cat: next.of[id] }); });
+  }
+  function count(s, id) { return cards().filter(function (c) { return s.of[c.getAttribute("data-id")] === id; }).length; }
 
   function draw() {
     var active = grid.getAttribute("data-filter-value") || "all";
     if (active !== "all" && !state.cats.some(function (c) { return c.id === active; })) active = "all";
-    chips.innerHTML = [{ id: "all", name: "All", n: cards.length }].concat(state.cats).map(function (c) {
+    chips.innerHTML = [{ id: "all", name: "All", n: cards().length }].concat(state.cats).map(function (c) {
       return '<button class="chip" type="button" data-filter="' + c.id + '" aria-pressed="' + (c.id === active) + '">' + esc(c.name) + '<span class="chip__count">' + (c.n != null ? c.n : count(state, c.id)) + "</span></button>";
     }).join("");
     chips._init = false; App.initFilters(chips.parentNode);
-    cards.forEach(function (card) {
-      var id = state.of[nameOf(card)], c = state.cats.filter(function (x) { return x.id === id; })[0], b = badge(card);
+    cards().forEach(function (card) {
+      var id = state.of[card.getAttribute("data-id")], c = state.cats.filter(function (x) { return x.id === id; })[0], b = badge(card);
       card.setAttribute("data-tags", id); b.textContent = c.name; b.className = "badge badge--" + c.tone;
     });
     addCard.setAttribute("data-tags", state.cats.map(function (c) { return c.id; }).join(" "));
     grid.setAttribute("data-filter-value", active); App.refreshList(grid);
   }
-  if (stored) { cards.forEach(function (c) { if (!stored.of[nameOf(c)]) stored = null; }); if (stored) { state = stored; draw(); } }
+  if (BK.read("ax-service-categories", null) || BK.read("ax-services", null)) draw();
 
   /* ---- Dialog: edits a copy, Save applies it ---- */
   var form = $("form", dlg), list = $("[data-cat-list]", dlg), note = $("[data-cat-note]", dlg), work = null;
@@ -105,8 +99,8 @@
     });
     if (bad) { bad.focus(); return; }
     if (JSON.stringify(work) === JSON.stringify(state)) { App.closeDialog(dlg); return; }
-    var before = state; state = copy(work); write(state); draw();
+    var before = state; state = copy(work); keepSaved(state, before); draw();
     App.closeDialog(dlg);
-    App.toast("Categories updated", { action: "Undo", onAction: function () { state = before; write(state); draw(); } });
+    App.toast("Categories updated", { action: "Undo", onAction: function () { keepSaved(before, state); state = before; draw(); } });
   });
 })();

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Inter:wght@400;500&family=Space+Grotesk:wght@300..500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -49,7 +50,7 @@
             <div class="stack gap-8">
               <div class="field"><label class="field__label" for="tp-heading">Heading font</label><select class="input select" id="tp-heading" data-font-heading><option selected>Bricolage Grotesque</option><option>Fraunces</option><option>Space Grotesk</option></select></div>
               <div class="field"><label class="field__label" for="tp-body">Body font</label><select class="input select" id="tp-body" data-font-body><option selected>Geist</option><option>Inter</option><option>DM Sans</option></select></div>
-              <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Use on invoices and emails" data-pref-toast="Invoices and emails use your brand fonts|Invoices and emails use the default fonts"><span class="toggle-row__text"><span class="toggle-row__title">Use on invoices and emails</span><span class="toggle-row__sub">Keep documents on brand.</span></span></label>
+              <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Use on invoices and emails" data-pref="docFonts" data-pref-toast="Invoices and emails use your brand fonts|Invoices and emails use the default fonts"><span class="toggle-row__text"><span class="toggle-row__title">Use on invoices and emails</span><span class="toggle-row__sub">Keep documents on brand.</span></span></label>
             </div>
           </section>
         </div>
@@ -87,6 +88,7 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/brand-assets.js" defer></script>
 <script src="js/brand.js" defer></script>
 </body>
 </html>

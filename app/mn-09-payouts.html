@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -21,7 +22,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Money</h1>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--icon-left" type="button" data-toast="Export started: payouts.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-toast="Payout settings: weekly on Fridays to Dutch-Bangla Bank ··4417"><span class="icon i-plus" aria-hidden="true"></span>Payout settings</button>
+        <button class="btn btn--secondary btn--icon-left" type="button" data-export-table="#payout-rows" data-export-name="payouts.csv"><span class="icon i-download" aria-hidden="true"></span>Export</button><button class="btn btn--primary btn--icon-left" type="button" data-payout-settings><span class="icon i-plus" aria-hidden="true"></span>Payout settings</button>
       </div>
     </header>
 
@@ -35,126 +36,47 @@
       </section>
       <section class="card gap-8" aria-label="All payouts" data-select-scope data-bulk-noun="payout">
         <div class="toolbar">
-          <div class="toolbar__chips" data-filter-group="#payout-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count">28</span></button><button class="chip" type="button" data-filter="scheduled">Scheduled<span class="chip__count" data-tag-count="scheduled" data-of="#payout-rows">1</span></button><button class="chip" type="button" data-filter="transit">In transit<span class="chip__count" data-tag-count="transit" data-of="#payout-rows">1</span></button><button class="chip" type="button" data-filter="paid">Paid<span class="chip__count" data-tag-count="paid" data-of="#payout-rows">25</span></button><button class="chip" type="button" data-filter="failed">Failed<span class="chip__count" data-tag-count="failed" data-of="#payout-rows">1</span></button></div>
+          <div class="toolbar__chips" data-filter-group="#payout-rows"><button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="chip__count" data-mcount="all">28</span></button><button class="chip" type="button" data-filter="scheduled">Scheduled<span class="chip__count" data-mcount="scheduled">1</span></button><button class="chip" type="button" data-filter="transit">In transit<span class="chip__count" data-mcount="transit">1</span></button><button class="chip" type="button" data-filter="paid">Paid<span class="chip__count" data-mcount="paid">25</span></button><button class="chip" type="button" data-filter="failed">Failed<span class="chip__count" data-mcount="failed">1</span></button></div>
           <div class="toolbar__filters">
             <label class="input" style="width:260px"><span class="icon i-search icon--flip-x" aria-hidden="true"></span><input class="input__control" type="search" placeholder="Search payout ID" aria-label="Search payout ID" data-search="#payout-rows"></label>
-            <div style="width:190px"><select class="input select" aria-label="Filter by destination" data-filter-attr="dest" data-target="#payout-rows"><option value="all">All destinations</option><option value="dbbl-4417">Dutch-Bangla Bank ··4417</option><option value="old-0932">Old account ··0932</option></select></div><div style="width:190px"><select class="input select" aria-label="Filter by payout date" data-filter-attr="month" data-target="#payout-rows"><option value="all">1 – 30 Nov 2026</option><option value="dec">December 2026</option><option value="nov">November 2026</option><option value="oct">October 2026</option></select></div>
+            <div style="width:190px"><select class="input select" aria-label="Filter by destination" data-filter-attr="dest" data-target="#payout-rows"><option value="all">All destinations</option><option value="dbbl-4417">Dutch-Bangla Bank ··4417</option><option value="old-0932">Old account ··0932</option></select></div><div style="width:190px"><select class="input select" aria-label="Filter by payout date" data-filter-attr="month" data-target="#payout-rows"><option value="all">1 – 30 Nov 2026</option><option value="dec">December 2026</option><option value="nov">November 2026</option><option value="oct">October 2026</option><option value="sep">September 2026</option><option value="aug">August 2026</option><option value="jul">July 2026</option><option value="jun">June 2026</option><option value="may">May 2026</option></select></div>
           </div>
         </div>
         <div>
           <div class="bulk-bar" data-bulk-bar hidden role="region" aria-label="Bulk actions">
             <span data-selected-count data-format="{n} selected">0 selected</span>
             <span class="bulk-bar__divider" aria-hidden="true"></span>
-            <button class="btn btn--primary btn--sm" type="button" data-bulk-do data-bulk-toast="Statements for {n} downloaded">Download statements</button><button class="btn btn--ghost btn--sm" type="button" data-bulk-do data-bulk-toast="{n} exported to CSV">Export</button>
+            <button class="btn btn--primary btn--sm" type="button" data-payout-bulk>Download statements</button><button class="btn btn--ghost btn--sm" type="button" data-export-table="#payout-rows" data-export-name="payouts.csv" data-export-picked>Export</button>
             <span class="bulk-bar__spacer"></span>
             <button class="btn btn--ghost btn--sm" type="button" data-bulk-clear>Clear</button>
           </div>
           <table class="table table--roomy table--payouts">
             <colgroup><col style="width:52px"><col style="width:170px"><col><col style="width:200px"><col style="width:130px"><col style="width:140px"><col style="width:100px"><col style="width:52px"></colgroup>
-            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all payouts"></th><th>Payout</th><th>Destination</th><th>Period</th><th>Status</th><th>Fees</th><th>Net amount</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <thead><tr><th><input class="checkbox checkbox--ink" type="checkbox" data-select-all aria-label="Select all payouts"></th><th>Payout</th><th>Destination</th><th>Period</th><th>Status</th><th>Fees</th><th>Net amount</th><th data-export=""><span class="visually-hidden">Actions</span></th></tr></thead>
             <tbody id="payout-rows">
-            <tr id="row-po-0112" data-row data-tags="scheduled" data-month="dec" data-dest="dbbl-4417" data-id="PO-0112" data-net="$2,310.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0112"></td>
-              <td>PO-0112<span class="table__sub">Fri 4 Dec</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>23 – 29 Nov<span class="table__sub">41 transactions</span></td>
-              <td><span class="badge badge--attention" data-status>Scheduled</span></td>
-              <td><span class="badge">Fees $67.00</span></td>
-              <td>$2,310.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0112"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-action="now">Pay out now</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0112 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0111" data-row data-tags="transit" data-month="nov" data-dest="dbbl-4417" data-id="PO-0111" data-net="$2,480.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0111"></td>
-              <td>PO-0111<span class="table__sub">Fri 27 Nov</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>16 – 22 Nov<span class="table__sub">47 transactions</span></td>
-              <td><span class="badge badge--info" data-status>In transit</span></td>
-              <td><span class="badge">Fees $72.00</span></td>
-              <td>$2,480.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0111"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0111 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0110" data-row data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-id="PO-0110" data-net="$2,640.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0110"></td>
-              <td>PO-0110<span class="table__sub">Fri 20 Nov</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>9 – 15 Nov<span class="table__sub">52 transactions</span></td>
-              <td><span class="badge badge--success" data-status>Paid</span></td>
-              <td><span class="badge">Fees $77.00</span></td>
-              <td>$2,640.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0110"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0110 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0109" data-row data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-id="PO-0109" data-net="$2,310.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0109"></td>
-              <td>PO-0109<span class="table__sub">Fri 13 Nov</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>2 – 8 Nov<span class="table__sub">44 transactions</span></td>
-              <td><span class="badge badge--success" data-status>Paid</span></td>
-              <td><span class="badge">Fees $68.00</span></td>
-              <td>$2,310.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0109"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0109 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0108" data-row data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-id="PO-0108" data-net="$2,430.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0108"></td>
-              <td>PO-0108<span class="table__sub">Fri 6 Nov</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>26 Oct – 1 Nov<span class="table__sub">49 transactions</span></td>
-              <td><span class="badge badge--success" data-status>Paid</span></td>
-              <td><span class="badge">Fees $71.00</span></td>
-              <td>$2,430.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0108"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0108 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0107" data-row data-tags="paid" data-month="oct" data-dest="dbbl-4417" data-id="PO-0107" data-net="$1,980.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0107"></td>
-              <td>PO-0107<span class="table__sub">Fri 30 Oct</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>19 – 25 Oct<span class="table__sub">38 transactions</span></td>
-              <td><span class="badge badge--success" data-status>Paid</span></td>
-              <td><span class="badge">Fees $58.00</span></td>
-              <td>$1,980.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0107"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0107 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0106" data-row data-tags="paid" data-month="oct" data-dest="dbbl-4417" data-id="PO-0106" data-net="$2,260.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0106"></td>
-              <td>PO-0106<span class="table__sub">Fri 23 Oct</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td>
-              <td>12 – 18 Oct<span class="table__sub">45 transactions</span></td>
-              <td><span class="badge badge--success" data-status>Paid</span></td>
-              <td><span class="badge">Fees $66.00</span></td>
-              <td>$2,260.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0106"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0106 downloaded">Download statement</button></div></div></td>
-            </tr>
-            <tr id="row-po-0105" data-row data-tags="failed" data-month="oct" data-dest="old-0932" data-id="PO-0105" data-net="$1,870.00">
-              <td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0105"></td>
-              <td>PO-0105<span class="table__sub">Fri 16 Oct</span></td>
-              <td><div class="cell-person"><span class="avatar avatar--initials avatar--neutral">BK</span><div><span>Old account</span><span class="table__sub">Account ending 0932</span></div></div></td>
-              <td>5 – 11 Oct<span class="table__sub">36 transactions</span></td>
-              <td><span class="badge badge--danger" data-status>Failed</span></td>
-              <td><span class="badge">Fees $0.00</span></td>
-              <td>$1,870.00</td>
-              <td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0105"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-action="retry">Retry payout</button><button class="dropdown__item" role="menuitem" type="button" data-toast="Bank details: choose a new destination account for PO-0105">Update bank details</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-toast="Statement for PO-0105 downloaded">Download statement</button></div></div></td>
-            </tr>
-              <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No payouts match these filters.</td></tr>
-            </tbody>
+            <tr id="row-po-0112" data-row data-kind="po" data-id="PO-0112" data-href="mn-09-payouts.html?id=PO-0112" data-tags="scheduled" data-month="dec" data-dest="dbbl-4417" data-net="$2,310.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0112"></td><td>PO-0112<span class="table__sub">Fri 4 Dec</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>23 – 29 Nov<span class="table__sub">41 transactions</span></td><td><span class="badge badge--attention" data-status>Scheduled</span></td><td><span class="badge">Fees $67.00</span></td><td>$2,310.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0112"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-action="now">Pay out now</button><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0112">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0111" data-row data-kind="po" data-id="PO-0111" data-href="mn-09-payouts.html?id=PO-0111" data-tags="transit" data-month="nov" data-dest="dbbl-4417" data-net="$2,480.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0111"></td><td>PO-0111<span class="table__sub">Fri 27 Nov</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>16 – 22 Nov<span class="table__sub">47 transactions</span></td><td><span class="badge badge--info" data-status>In transit</span></td><td><span class="badge">Fees $72.00</span></td><td>$2,480.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0111"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0111">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0110" data-row data-kind="po" data-id="PO-0110" data-href="mn-09-payouts.html?id=PO-0110" data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-net="$2,640.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0110"></td><td>PO-0110<span class="table__sub">Fri 20 Nov</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>9 – 15 Nov<span class="table__sub">52 transactions</span></td><td><span class="badge badge--success" data-status>Paid</span></td><td><span class="badge">Fees $77.00</span></td><td>$2,640.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0110"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0110">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0109" data-row data-kind="po" data-id="PO-0109" data-href="mn-09-payouts.html?id=PO-0109" data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-net="$2,310.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0109"></td><td>PO-0109<span class="table__sub">Fri 13 Nov</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>2 – 8 Nov<span class="table__sub">44 transactions</span></td><td><span class="badge badge--success" data-status>Paid</span></td><td><span class="badge">Fees $68.00</span></td><td>$2,310.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0109"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0109">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0108" data-row data-kind="po" data-id="PO-0108" data-href="mn-09-payouts.html?id=PO-0108" data-tags="paid" data-month="nov" data-dest="dbbl-4417" data-net="$2,430.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0108"></td><td>PO-0108<span class="table__sub">Fri 6 Nov</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>26 Oct – 1 Nov<span class="table__sub">49 transactions</span></td><td><span class="badge badge--success" data-status>Paid</span></td><td><span class="badge">Fees $71.00</span></td><td>$2,430.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0108"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0108">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0107" data-row data-kind="po" data-id="PO-0107" data-href="mn-09-payouts.html?id=PO-0107" data-tags="paid" data-month="oct" data-dest="dbbl-4417" data-net="$1,980.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0107"></td><td>PO-0107<span class="table__sub">Fri 30 Oct</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>19 – 25 Oct<span class="table__sub">38 transactions</span></td><td><span class="badge badge--success" data-status>Paid</span></td><td><span class="badge">Fees $58.00</span></td><td>$1,980.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0107"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0107">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0106" data-row data-kind="po" data-id="PO-0106" data-href="mn-09-payouts.html?id=PO-0106" data-tags="paid" data-month="oct" data-dest="dbbl-4417" data-net="$2,260.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0106"></td><td>PO-0106<span class="table__sub">Fri 23 Oct</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--green">DB</span><div><span>Dutch-Bangla Bank</span><span class="table__sub">Account ending 4417</span></div></div></td><td>12 – 18 Oct<span class="table__sub">45 transactions</span></td><td><span class="badge badge--success" data-status>Paid</span></td><td><span class="badge">Fees $66.00</span></td><td>$2,260.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0106"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0106">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr id="row-po-0105" data-row data-kind="po" data-id="PO-0105" data-href="mn-09-payouts.html?id=PO-0105" data-tags="failed" data-month="oct" data-dest="old-0932" data-net="$1,870.00"><td><input class="checkbox checkbox--ink" type="checkbox" data-select-row aria-label="Select PO-0105"></td><td>PO-0105<span class="table__sub">Fri 16 Oct</span></td><td><div class="cell-person"><span class="avatar avatar--initials avatar--neutral">BK</span><div><span>Old account</span><span class="table__sub">Account ending 0932</span></div></div></td><td>5 – 11 Oct<span class="table__sub">36 transactions</span></td><td><span class="badge badge--danger" data-status>Failed</span></td><td><span class="badge">Fees $0.00</span></td><td>$1,870.00</td><td class="text-right"><div class="dropdown" data-dropdown><button class="icon-btn icon-btn--32 icon-btn--surface" type="button" data-dropdown-trigger aria-label="Actions for PO-0105"><span class="icon i-more" aria-hidden="true"></span></button><div class="dropdown__menu" role="menu"><button class="dropdown__item" role="menuitem" type="button" data-payout-action="retry">Retry payout</button><button class="dropdown__item" role="menuitem" type="button" data-payout-settings>Update bank details</button><button class="dropdown__item" role="menuitem" type="button" data-payout-open>View payout</button><a class="dropdown__item" role="menuitem" href="mn-02-transactions.html?payout=PO-0105">View transactions</a><button class="dropdown__item" role="menuitem" type="button" data-payout-statement>Download statement</button></div></div></td></tr>
+            <tr data-filter-empty hidden><td colspan="8" class="filter-empty">No payouts match these filters.</td></tr>
+          </tbody>
           </table>
         </div>
-        <div class="pagination">
-          <span class="t-body-s c-muted">Showing 1 – <span data-shown-count="#payout-rows">8</span> of 28</span>
-          <div class="pagination__pages">
-            <button class="btn btn--ghost btn--md" type="button" data-toast="You are on the first page">Previous</button>
-            <button class="btn btn--ghost btn--md is-current" type="button" aria-current="page">1</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">2</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 3 loads from the server">3</button>
-            <span class="btn btn--ghost btn--md" aria-hidden="true">…</span>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 10 loads from the server">10</button>
-            <button class="btn btn--ghost btn--md" type="button" data-toast="Page 2 loads from the server">Next</button>
-          </div>
-        </div>
+        <div class="pagination" data-pager="#payout-rows" data-page-size="8"><span class="t-body-s c-muted" data-pager-info></span><div class="pagination__pages"></div></div>
       </section>
     </div>
   </main>
 </div>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

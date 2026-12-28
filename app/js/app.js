@@ -210,6 +210,30 @@
     if (closer) { e.preventDefault(); App.closeDialog(closer.closest("dialog")); }
   });
 
+  /* App.makeDialog({ id, title, desc, icon: "i-package-26", tone: "lilac", wide: true, body: html, actions: [["Cancel"], ["Save", "primary", fn]] })
+     Builds a dialog from the standard parts, opens it and removes it when it closes. fn(dlg) returning
+     false keeps it open; an action without fn just closes. title and desc are plain text, body is HTML. */
+  App.makeDialog = function (o) {
+    var old = document.getElementById(o.id); if (old) old.remove();
+    var opener = document.activeElement, dd = opener && opener.closest && opener.closest("[data-dropdown]");
+    if (dd) { dd.classList.remove("is-open"); opener = $("[data-dropdown-trigger]", dd); opener.setAttribute("aria-expanded", "false"); }
+    var dlg = document.createElement("dialog"), html = "";
+    dlg.className = "dialog" + (o.wide ? " dialog--wide" : ""); dlg.id = o.id; dlg.setAttribute("aria-labelledby", o.id + "-title");
+    if (o.icon) html += '<span class="dialog__icon' + (o.tone ? " dialog__icon--" + o.tone : "") + '"><span class="icon ' + o.icon + ' icon--26" aria-hidden="true"></span></span>';
+    html += '<div class="dialog__text"><h2 class="t-title-m" id="' + o.id + '-title"></h2><p class="dialog__desc"></p></div>' + (o.body || "") + '<div class="dialog__actions"></div>';
+    dlg.innerHTML = html;
+    $("h2", dlg).textContent = o.title; $(".dialog__desc", dlg).textContent = o.desc || ""; if (!o.desc) $(".dialog__desc", dlg).remove();
+    (o.actions || [["Close"]]).forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn btn--" + (a[1] || "white"); b.textContent = a[0];
+      b.addEventListener("click", function () { if (!a[2] || a[2](dlg) !== false) App.closeDialog(dlg); });
+      $(".dialog__actions", dlg).appendChild(b);
+    });
+    document.body.appendChild(dlg); App.init(dlg);
+    dlg.addEventListener("close", function () { setTimeout(function () { dlg.remove(); }, 0); });
+    App.openDialog(o.id, opener);
+    return dlg;
+  };
+
   /* ---- Tooltips ----------------------------------------------------------- */
   var tip;
   function showTip(el) {
@@ -315,7 +339,7 @@
     var el = e.target.closest("[data-copy]");
     if (!el) return;
     var text = el.getAttribute("data-copy");
-    var done = function () { App.toast("Link copied"); };
+    var done = function () { App.toast(el.getAttribute("data-copy-toast") || "Link copied"); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, done);
     else {
       var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -673,7 +697,7 @@
           }
         }, 1000);
       }
-      $$("[data-countdown-restart]", wrap).forEach(function (b) { b.addEventListener("click", function () { start(); App.toast("We sent you a new code"); }); });
+      $$("[data-countdown-restart]", wrap).forEach(function (b) { b.addEventListener("click", function () { start(); App.toast(b.getAttribute("data-sent") || "New codes send once text messages and email are connected"); }); });
       start();
     });
   };
@@ -709,10 +733,10 @@
      Only visible rows count. The row (<tr> or [data-row]) gets .is-selected. */
   App.updateSelection = function (scope) {
     var rows = $$("[data-select-row]", scope).filter(function (c) { var r = c.closest("tr, [data-row]"); return !(r && r.hidden); });
-    var n = rows.filter(function (c) { return c.checked; }).length;
+    var n = rows.filter(function (c) { return c.checked; }).length, here = rows.filter(function (c) { return !c.closest(".is-off-page"); }), nHere = here.filter(function (c) { return c.checked; }).length;
     $$("[data-select-row]", scope).forEach(function (c) { var r = c.closest("tr, [data-row]"); if (r) r.classList.toggle("is-selected", c.checked); });
     var all = $("[data-select-all]", scope);
-    if (all) { all.checked = n > 0 && n === rows.length; all.indeterminate = n > 0 && n < rows.length; }
+    if (all) { all.checked = nHere > 0 && nHere === here.length; all.indeterminate = nHere > 0 && nHere < here.length; }
     $$("[data-selected-count]", scope).forEach(function (el) { el.textContent = (el.getAttribute("data-format") || "{n} selected").replace("{n}", n); });
     $$("[data-bulk-bar]", scope).forEach(function (b) { b.hidden = n === 0; });
     $$("[data-bulk-hide]", scope).forEach(function (b) { b.hidden = n > 0; });
@@ -724,7 +748,7 @@
       scope.addEventListener("change", function (e) {
         if (e.target.matches("[data-select-all]")) {
           var on = e.target.checked;
-          $$("[data-select-row]", scope).forEach(function (c) { var r = c.closest("tr, [data-row]"); if (!(r && r.hidden)) c.checked = on; });
+          $$("[data-select-row]", scope).forEach(function (c) { var r = c.closest("tr, [data-row]"); if (!(r && (r.hidden || r.classList.contains("is-off-page")))) c.checked = on; });
         }
         if (e.target.matches("[data-select-all], [data-select-row]")) App.updateSelection(scope);
       });
@@ -732,7 +756,7 @@
         var act = e.target.closest("[data-bulk-action]");
         var clear = e.target.closest("[data-bulk-clear]");
         if (!act && !clear) return;
-        var picked = $$("[data-select-row]", scope).filter(function (c) { return c.checked; });
+        var picked = $$("[data-select-row]", scope).filter(function (c) { var r = c.closest("tr, [data-row]"); return c.checked && (clear || !(r && r.hidden)); });
         if (act) {
           var status = act.getAttribute("data-bulk-action");
           picked.forEach(function (c) {
@@ -1211,7 +1235,7 @@
     out("dates", endOn && !endOn.checked ? "From " + short(get("#d-start")) : short(get("#d-start")) + " – " + short(get("#d-end")));
     var reach = { "Everyone": "About 1,240 customers", "Returning customers": "About 610 customers", "First-time customers": "About 630 customers", "Members only": "About 85 customers" };
     out("reach", reach[get("#d-customers")] || "–");
-    var sub = 82, save = 0;
+    var sub = window.AllinaxAccount && AllinaxAccount.real ? 100 : 82, save = 0;
     if (type === "Percentage off" && n > 0) save = Math.min(sub, sub * n / 100);
     if (type === "Fixed amount off" && n > 0) save = Math.min(sub, n);
     if (type === "Buy X get Y") save = 0;
@@ -1222,7 +1246,7 @@
   document.addEventListener("change", function (e) { var f = e.target.closest && e.target.closest("[data-discount-form]"); if (f) App.updateDiscount(f); });
   document.addEventListener("click", function (e) {
     var g = e.target.closest("[data-generate-code]"); if (!g) return;
-    var input = $(g.getAttribute("data-generate-code")), words = ["GLOW", "BLOOM", "RADIANT", "SILK", "DEWY"];
+    var input = $(g.getAttribute("data-generate-code")), words = window.AllinaxAccount && AllinaxAccount.real ? ["SAVE", "HELLO", "THANKS", "TREAT", "ENJOY"] : ["GLOW", "BLOOM", "RADIANT", "SILK", "DEWY"];
     input.value = words[Math.floor(Math.random() * words.length)] + (10 + Math.floor(Math.random() * 40));
     input.dispatchEvent(new Event("input", { bubbles: true }));
     App.toast("New code: " + input.value);
@@ -1367,8 +1391,165 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   };
+  /* ---- Files -----------------------------------------------------------------------
+     App.downloadFile(name, text|bytes, mime)
+     App.downloadPDF("INV-2041.pdf", { title, subtitle, from, meta: [["Issued", "20 Nov"]],
+       columns: ["Item", "Qty", "Amount"], rows: [[...]], totals: [["Total", "$640.00"]], notes: [".."] })
+       A real one-column A4 PDF (standard Helvetica, no library). The last column is right aligned.
+     App.downloadICS("booking.ics", { uid, title, place, notes, date: "2026-12-02", start: "10:30", end: "11:30" })
+     App.exportTable("file.csv", "#rows", { picked: true })  the rows that match the filters (all pages),
+       or only the ticked ones. Uses the table header; cells can override with data-export="text".
+       Returns the number of rows (0 = nothing downloaded).
+     [data-export-table="#rows"][data-export-name="file.csv"] does that from a button.      */
+  App.downloadFile = function (name, data, mime) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: mime || "application/octet-stream" })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  var WIN = { "€": 128, "‚": 130, "„": 132, "…": 133, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "™": 153, "−": 45, "×": 215 };
+  var NARROW = { " ": 278, ".": 278, ",": 278, ":": 278, ";": 278, "'": 191, "|": 260, "!": 278, "/": 278, "(": 333, ")": 333, "-": 333, i: 222, j: 222, l: 222, t: 278, f: 278, r: 333, I: 278, m: 833, w: 722, M: 833, W: 944, "%": 889, "@": 1015, "·": 278 };
+  function textWidth(t, size) { var n = 0; for (var i = 0; i < t.length; i++) n += NARROW[t[i]] || (/[A-Z&]/.test(t[i]) ? 690 : /[csxyzkvJ]/.test(t[i]) ? 500 : 556); return n * size / 1000; }
+  function pdfText(t) {
+    return String(t).replace(/[\s\S]/g, function (c) {
+      var n = WIN[c] || c.charCodeAt(0);
+      if (n > 255) { var base = c.normalize("NFD").charCodeAt(0); n = base < 256 ? base : 63; }
+      return c === "(" || c === ")" || c === "\\" ? "\\" + c : n < 32 ? " " : n > 126 ? "\\" + n.toString(8) : String.fromCharCode(n);
+    });
+  }
+  function wrap(t, size, width) {
+    var out = [], line = "";
+    String(t == null ? "" : t).split(/\s+/).forEach(function (w) {
+      while (textWidth(w, size) > width && w.length > 1) { var k = w.length - 1; while (k > 1 && textWidth(w.slice(0, k), size) > width) k--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, k)); w = w.slice(k); }
+      if (line && textWidth(line + " " + w, size) > width) { out.push(line); line = w; } else line = line ? line + " " + w : w;
+    });
+    out.push(line); return out;
+  }
+  App.makePDF = function (doc) {
+    var L = 56, R = 539, y = 780, pages = [], cur = [];
+    function put(t, x, size, bold, grey) { cur.push("BT /F" + (bold ? 2 : 1) + " " + size + " Tf " + (grey ? "0.4 g" : "0.08 g") + " " + x.toFixed(1) + " " + y.toFixed(1) + " Td (" + pdfText(t) + ") Tj ET"); }
+    function right(t, size, bold, grey) { put(t, R - textWidth(String(t), size) * (bold ? 1.04 : 1), size, bold, grey); }
+    function rule() { cur.push("0.85 G 0.7 w " + L + " " + y.toFixed(1) + " m " + R + " " + y.toFixed(1) + " l S"); }
+    function room(h) { if (y - h < 56) { pages.push(cur); cur = []; y = 780; } }
+    [].concat(doc).forEach(function (doc, at) {                   // an array makes one file, each document on its own page
+    if (at) { pages.push(cur); cur = []; y = 780; }
+    put(doc.from || (window.AllinaxAccount && AllinaxAccount.real ? AllinaxAccount.me().business || "Your business" : "Bloom Studio"), L, 11, true); y -= 36;
+    wrap(doc.title, 22, R - L).forEach(function (t) { put(t, L, 22, true); y -= 26; });
+    if (doc.subtitle) wrap(doc.subtitle, 11, R - L).forEach(function (t) { put(t, L, 11, false, true); y -= 16; });
+    y -= 12;
+    (doc.meta || []).forEach(function (m) { room(18); put(m[0], L, 10, false, true); wrap(m[1], 10, R - L - 140).forEach(function (t, i) { if (i) { y -= 14; room(14); } put(t, L + 140, 10); }); y -= 18; });
+    if (doc.rows && doc.rows.length) {
+      var n = doc.rows[0].length, first = n > 1 ? (R - L) * (n === 2 ? 0.7 : 0.4) : R - L, step = n > 1 ? (R - L - first) / (n - 1) : 0;
+      var draw = function (row, bold, grey) {
+        var cells = row.map(function (c, i) { return wrap(c, 10, (i ? step : first) - 8); }), h = Math.max.apply(null, cells.map(function (c) { return c.length; }));
+        room(h * 13 + 14);
+        var top = y;
+        cells.forEach(function (c, i) { y = top; c.forEach(function (t) { if (i && i === n - 1) right(t, 10, bold, grey); else put(t, i ? L + first + (i - 1) * step : L, 10, bold, grey); y -= 13; }); });
+        y = top - h * 13 + 5; rule(); y -= 17;
+      };
+      y -= 14; if (doc.columns) draw(doc.columns, true, true);
+      doc.rows.forEach(function (r) { draw(r); });
+    }
+    (doc.totals || []).forEach(function (t, i, all) { var b = i === all.length - 1; room(20); put(t[0], L + (R - L) * 0.55, b ? 12 : 10, b, !b); right(t[1], b ? 12 : 10, b); y -= 20; });
+    if (doc.notes && doc.notes.length) { y -= 12; doc.notes.forEach(function (x) { wrap(x, 10, R - L).forEach(function (t) { room(14); put(t, L, 10, false, true); y -= 14; }); y -= 4; }); }
+    });
+    pages.push(cur);
+    var objs = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"], kids = [];
+    pages.forEach(function (c) {
+      var body = c.join("\n"), id = objs.length + 1; kids.push(id + " 0 R");
+      objs.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + (id + 1) + " 0 R >>", "<< /Length " + body.length + " >>\nstream\n" + body + "\nendstream");
+    });
+    objs[1] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>";
+    var out = "%PDF-1.4\n", at = [];
+    objs.forEach(function (o, i) { at.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
+    var x = out.length;
+    out += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n" + at.map(function (n) { return ("000000000" + n).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<< /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + x + "\n%%EOF";
+    return out;                                                   // ASCII only, so string length = byte length
+  };
+  App.downloadPDF = function (name, doc) { App.downloadFile(name, App.makePDF(doc), "application/pdf"); };
+  /* App.makeZIP([{ name, data: text|Uint8Array }]) -> Uint8Array (stored, no compression); App.downloadZIP(name, files) */
+  App.makeZIP = function (files) {
+    var enc = new TextEncoder(), parts = [], dir = [], at = 0;
+    function crc(b) { for (var c = -1, i = 0; i < b.length; i++) { c ^= b[i]; for (var k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; }
+    function rec(sizes, vals) { var o = []; vals.forEach(function (v, i) { for (var k = 0; k < sizes[i]; k++) o.push(v / Math.pow(256, k) & 255); }); return new Uint8Array(o); }
+    function add(list, b) { list.push(b); return b.length; }
+    files.forEach(function (f) {
+      var n = enc.encode(f.name), d = typeof f.data === "string" ? enc.encode(f.data) : f.data, c = crc(d), from = at;
+      at += add(parts, rec([4, 2, 2, 2, 2, 2, 4, 4, 4, 2, 2], [0x04034b50, 20, 0x800, 0, 0, 0x5D8A, c, d.length, d.length, n.length, 0])) + add(parts, n) + add(parts, d);
+      dir.push(rec([4, 2, 2, 2, 2, 2, 2, 4, 4, 4, 2, 2, 2, 2, 2, 4, 4], [0x02014b50, 20, 20, 0x800, 0, 0, 0x5D8A, c, d.length, d.length, n.length, 0, 0, 0, 0, 0, from]), n);
+    });
+    var size = dir.reduce(function (t, b) { return t + b.length; }, 0);
+    parts = parts.concat(dir, [rec([4, 2, 2, 2, 2, 4, 4, 2], [0x06054b50, 0, 0, files.length, files.length, size, at, 0])]);
+    var out = new Uint8Array(at + size + 22), o = 0;
+    parts.forEach(function (b) { out.set(b, o); o += b.length; });
+    return out;
+  };
+  App.downloadZIP = function (name, files) { App.downloadFile(name, App.makeZIP(files), "application/zip"); };
+  App.downloadICS = function (name, ev) {
+    function t(v) { return String(v || "").replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n"); }
+    function d(time) { return ev.date.replace(/-/g, "") + "T" + time.replace(":", "") + "00"; }
+    App.downloadFile(name, ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AllinaX//Bookings//EN", "BEGIN:VEVENT", "UID:" + (ev.uid || Date.now()) + "@allinax", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""),
+      "DTSTART:" + d(ev.start), "DTEND:" + d(ev.end), "SUMMARY:" + t(ev.title), "LOCATION:" + t(ev.place), "DESCRIPTION:" + t(ev.notes), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"), "text/calendar;charset=utf-8");
+  };
+  App.exportTable = function (name, target, opts) {
+    target = typeof target === "string" ? $(target) : target;
+    var table = target.closest("table"), rows = $$("tr[data-row], tr[data-tags]", target);
+    rows = rows.filter(function (r) { var c = $("[data-select-row]", r); return opts && opts.picked ? c && c.checked : !r.hidden; });
+    if (!rows.length) return 0;
+    var clean = function (el) {
+      if (el.hasAttribute("data-export")) return el.getAttribute("data-export");
+      var c = el.cloneNode(true); $$(".dropdown, .avatar, script", c).forEach(function (x) { x.remove(); });
+      $$(".table__sub", c).forEach(function (x) { x.insertAdjacentText("beforebegin", " · "); });
+      return c.textContent.replace(/\s+/g, " ").replace(/^[ ·]+|[ ·]+$/g, "");
+    };
+    var head = $$("thead th", table), use = head.map(function (h, i) { return clean(h) && !$("input, .visually-hidden", h) ? i : -1; }).filter(function (i) { return i > -1; });
+    App.downloadCSV(name, [use.map(function (i) { return clean(head[i]); })].concat(rows.map(function (r) { return use.map(function (i) { return r.cells[i] ? clean(r.cells[i]) : ""; }); })));
+    return rows.length;
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-export-table]"); if (!b) return;
+    var file = b.getAttribute("data-export-name") || "export.csv", n = App.exportTable(file, b.getAttribute("data-export-table"), { picked: b.hasAttribute("data-export-picked") });
+    App.toast(n ? n + (n === 1 ? " row" : " rows") + " exported to " + file : "Nothing to export. Clear the filters first.");
+  });
+
+  /* ---- Pagination --------------------------------------------------------------------
+     <div class="pagination" data-pager="#rows" data-page-size="8">
+       <span data-pager-info data-noun="bookings"></span><div class="pagination__pages"></div></div>
+     Every row lives in #rows; rows outside the page get .is-off-page (display: none). It follows
+     the chips, search and selects because App.refreshList / App.removeRow call App.repage. */
+  App.repage = function (target, page) {
+    var bar = target && target.id && $('[data-pager="#' + target.id + '"]');
+    if (!bar) return;
+    var size = +bar.getAttribute("data-page-size") || 8, rows = $$("[data-tags], [data-row]", target).filter(function (r) { return !r.hidden; });
+    var pages = Math.max(1, Math.ceil(rows.length / size)); page = Math.min(pages, Math.max(1, page || bar._page || 1)); bar._page = page;
+    $$(".is-off-page", target).forEach(function (r) { r.classList.remove("is-off-page"); });
+    rows.forEach(function (r, i) { if (i < (page - 1) * size || i >= page * size) r.classList.add("is-off-page"); });
+    var info = $("[data-pager-info]", bar), n = rows.length;
+    if (info) info.textContent = n ? "Showing " + ((page - 1) * size + 1) + " – " + Math.min(n, page * size) + " of " + n + (info.hasAttribute("data-noun") ? " " + info.getAttribute("data-noun") : "") : "Nothing to show";
+    var box = $(".pagination__pages", bar), list = [], had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.getAttribute("data-pager-key") : null;
+    for (var i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= (page < 3 || page > pages - 2 ? 2 : 1)) { if (list.length && i - list[list.length - 1] > 1) list.push(0); list.push(i); }
+    function btn(to, label, key, off, cur) { return '<button class="btn btn--' + bar._btn + ' btn--md' + (cur ? " is-current" : "") + '" type="button" data-pager-to="' + to + '" data-pager-key="' + key + '"' + (off ? " disabled" : "") + (cur ? ' aria-current="page"' : "") + (+label ? ' aria-label="Page ' + label + '"' : "") + ">" + label + "</button>"; }
+    if (!bar._btn) bar._btn = $(".btn--white", box) ? "white" : "ghost";   // keeps the look the page was designed with
+    box.removeAttribute("data-chip-group");
+    box.innerHTML = btn(page - 1, "Previous", "prev", page === 1) + list.map(function (p) { return p ? btn(p, p, "p" + p, false, p === page) : '<span class="c-muted" aria-hidden="true">…</span>'; }).join("") + btn(page + 1, "Next", "next", page === pages);
+    if (had) { var f = $('[data-pager-key="' + had + '"]', box); if (!f || f.disabled) f = $(".is-current", box); f.focus(); }
+    var scope = target.closest("[data-select-scope]"); if (scope) App.updateSelection(scope);
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pager-to]"); if (!b) return;
+    App.repage($(b.closest("[data-pager]").getAttribute("data-pager")), +b.getAttribute("data-pager-to"));
+  });
+  var refreshList = App.refreshList;
+  App.refreshList = function (target) {
+    var bar = target && target.id && $('[data-pager="#' + target.id + '"]'), key = target && target.getAttribute("data-filter-value");
+    var n = refreshList(target);
+    if (bar) { var sig = key + "|" + $$("[data-search],[data-filter-attr]").map(function (x) { return x.value; }).join("|"); App.repage(target, bar._sig != null && bar._sig !== sig ? 1 : 0); bar._sig = sig; }
+    return n;
+  };
+  document.addEventListener("DOMContentLoaded", function () { $$("[data-pager]").forEach(function (b) { App.refreshList($(b.getAttribute("data-pager"))); }); });
+
   App.pickedRows = function (scope) {
-    return $$("[data-select-row]", scope).filter(function (c) { return c.checked; }).map(function (c) { return c.closest("tr, [data-row]"); });
+    return $$("[data-select-row]", scope).filter(function (c) { return c.checked; }).map(function (c) { return c.closest("tr, [data-row]"); }).filter(function (r) { return !r.hidden; });
   };
   App.removeRows = function (rows, msg) {
     if (!rows.length) return;
@@ -1471,6 +1652,7 @@
     cells[6].textContent = "$0.00";
     var cb = $("[data-select-row]", row); cb.checked = false;
     var dd = $("[data-dropdown]", row); if (dd) { dd._init = false; dd.classList.remove("is-open"); }
+    $$('a[href^="cu-02-customer.html"]', row).forEach(function (a) { a.href = "cu-02-customer.html?id=" + id; });
     writeCustomer(row, d);
     list.insertBefore(row, list.firstElementChild);
     App.initDropdowns(row);
@@ -1524,7 +1706,8 @@
       if (row) { writeCustomer(row, d); App.toast("Changes saved for " + row.getAttribute("data-name")); return; }
       var added = App.addCustomer(d);
       var who = (d.first + " " + d.last).trim();
-      App.toast(who + " added" + (ctrl(dlg, "welcome").checked && d.email ? " · welcome email sent" : ""), added ? { action: "View", onAction: function () { window.location.href = "cu-02-customer.html"; } } : {});
+      if (added && App.customerAdded && App.customerAdded(added)) return;   // js/customers.js
+      App.toast(who + " added" + (!(window.AllinaxAccount && AllinaxAccount.real) && ctrl(dlg, "welcome").checked && d.email ? ". The welcome email sends once email is connected." : ""), added ? { action: "View", duration: 5000, onAction: function () { window.location.href = "cu-02-customer.html?id=" + added.getAttribute("data-id"); } } : {});
     });
   });
   document.addEventListener("click", function (e) {
@@ -1613,16 +1796,23 @@
   });
 
   /* ---- Messages ------------------------------------------------------------------
-     form[data-message-form] inside a dialog: sends (toast) to [data-fill="first"];
+     form[data-message-form] inside a dialog: keeps the message for [data-fill="first"] in
+     "ax-message-drafts" (nothing can be sent before email is connected);
      when opened from the bulk bar it clears that selection afterwards.     */
   $$("[data-message-form]").forEach(function (form) {
     var dlg = form.closest("dialog");
     form.addEventListener("app:submit", function (e) {
       e.preventDefault();
       var who = ($('[data-fill="first"]', dlg) || {}).textContent || "customer";
+      var bulk = dlg._bulk, to = bulk ? bulk.msg.replace(/^.*? to /, "") : who, row = !bulk && App.dialogRow, ok = true;
+      try {
+        var box = JSON.parse(localStorage.getItem("ax-message-drafts")), l = box && box.v === 1 && box.d || [];
+        l.unshift({ to: row && row.getAttribute("data-name") || dlg.getAttribute("data-to") || (bulk ? App.pickedRows(bulk.scope).map(function (r) { return r.getAttribute("data-name"); }).join(", ").slice(0, 2000) : who), text: $("textarea", form).value.trim().slice(0, 4000), at: new Date().toISOString().slice(0, 16) });
+        localStorage.setItem("ax-message-drafts", JSON.stringify({ v: 1, d: l.slice(0, 100) }));
+      } catch (err) { ok = false; }
       App.closeDialog(dlg);
-      if (dlg._bulk) { App.toast(dlg._bulk.msg.replace("drafted", "sent")); $$("[data-select-row]", dlg._bulk.scope).forEach(function (c) { c.checked = false; }); App.updateSelection(dlg._bulk.scope); }
-      else App.toast("Message sent to " + who);
+      App.toast(ok ? "Message for " + to + " saved. It sends once email is connected." : "This browser can't save the message. Check its storage settings.", { duration: 5000 });
+      if (dlg._bulk) { $$("[data-select-row]", dlg._bulk.scope).forEach(function (c) { c.checked = false; }); App.updateSelection(dlg._bulk.scope); }
       form.reset(); form._tried = false;
     });
     dlg.addEventListener("close", function () { dlg._bulk = null; form.reset(); form._tried = false; $$(".field textarea", form).forEach(function (c) { showFieldError(c, ""); }); });
@@ -1639,7 +1829,7 @@
       var seg = SEGMENTS[s.getAttribute("data-set-segment")];
       setBadge($("[data-profile-segment]"), seg[0], seg[1]); setBadge($("[data-profile-seg-badge]"), seg[0], seg[1]);
       $("[data-profile-segment]").setAttribute("aria-label", "Segment: " + seg[0] + ". Change segment");
-      App.toast("Daniel moved to " + seg[0]);
+      if (App.customerChanged) App.customerChanged({ seg: s.getAttribute("data-set-segment") }, " moved to " + seg[0]);   // js/customers.js
       return;
     }
     var m = e.target.closest("[data-profile-mkt]");
@@ -1650,11 +1840,11 @@
         [m, $("[data-profile-mkt-badge]")].forEach(function (b) { setBadge(b, v ? "Subscribed" : "Unsubscribed", v ? "success" : "neutral"); });
       };
       apply(on);
-      App.toast(on ? "Daniel subscribed to marketing" : "Daniel unsubscribed from marketing", { action: "Undo", onAction: function () { apply(!on); } });
+      if (App.customerChanged) App.customerChanged({ subscribed: on }, on ? " subscribed to marketing" : " unsubscribed from marketing", function () { apply(!on); });
     }
   });
   $$("textarea[data-autosave]").forEach(function (t) {
-    t.addEventListener("change", function () { App.toast(t.getAttribute("data-autosave")); });
+    t.addEventListener("change", function () { if (App.customerChanged) App.customerChanged({ notes: t.value.trim() }, null, null, t.getAttribute("data-autosave")); });
   });
 
   App.init = function (root) {
@@ -1681,4 +1871,9 @@
   s.src = base + "js/motion.js"; s.async = false; s.setAttribute("data-motion", "");
   s.onerror = function () { document.documentElement.classList.remove("mo-pending"); }; // charts never stay hidden
   document.head.appendChild(s);
+
+  /* An amount that still says $0.00 is selected when you click into it, so typing replaces it */
+  document.addEventListener("click", function (e) {
+    var i = e.target; if (i.tagName === "INPUT" && !i.readOnly && /^(text|)$/.test(i.getAttribute("type") || "") && /^[^\d]?0([.,]0+)?$/.test(i.value.trim()) && i.selectionStart === i.selectionEnd) i.select();
+  });
 })();

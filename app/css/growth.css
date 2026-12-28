@@ -170,3 +170,23 @@
 /* Figma GR-14: unselected profile rows have no border (66px tall, text at 14px); hover shows the ring without shifting */
 .profile-opt[aria-checked="false"] { border-width: 0; }
 .profile-opt[aria-checked="false"]:hover { box-shadow: inset 0 0 0 2px var(--color-blue-200); }
+
+/* --- Added behaviour: day and month views, saved photos, editor content ----- */
+.bc-grid[hidden], .bc-month[hidden], .gr-thumbs[hidden], .review__answer[hidden] { display: none; }
+.bc-grid--day .bc-head, .bc-grid--day .bc-body { grid-template-columns: 74px minmax(0, 1fr); }
+.bc-grid--day [data-head]:not([data-head="0"]), .bc-grid--day .bc-col:not([data-col="0"]) { display: none; }
+.bc-grid--day .bc-post { width: calc(100% - 6px); }
+.bc-post--tiny { padding: 4px 10px; gap: 0; overflow: hidden; }
+.bc-post__title { overflow: hidden; text-overflow: ellipsis; }
+.bc-month { overflow-x: auto; }
+.bc-month > * { min-width: 660px; }
+.bc-month .badge { max-width: 100%; overflow: hidden; }
+.bc-month .badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-thumbs { display: flex; flex-wrap: wrap; gap: 12px; }
+.gr-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gr-thumb img { width: 88px; height: 88px; object-fit: cover; border-radius: var(--radius-lg); }
+textarea.gr-lines { min-height: 200px; }
+.editor-body img { max-width: 100%; border-radius: var(--radius-lg); }
+
+/* Real accounts: three buttons per review need their own line on small screens */
+@media (max-width: 767px) { .is-real .review__head { flex-wrap: wrap; } .is-real .review__who { flex: 1 1 100%; } }

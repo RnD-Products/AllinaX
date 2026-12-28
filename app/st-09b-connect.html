@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -20,7 +21,7 @@
     <header class="page-header">
       <h1 class="page-header__title t-display">Store</h1>
       <div class="page-header__actions">
-        <a class="btn btn--secondary btn--icon-left" href="st-06-shipping.html"><span class="icon i-download" aria-hidden="true"></span>Shipping rules</a><button class="btn btn--primary btn--icon-left" type="button" data-toast="Pick a courier below and select Connect"><span class="icon i-plus" aria-hidden="true"></span>Add courier</button>
+        <a class="btn btn--secondary btn--icon-left" href="st-06-shipping.html"><span class="icon i-download" aria-hidden="true"></span>Shipping rules</a><button class="btn btn--primary btn--icon-left" type="button" data-courier-add><span class="icon i-plus" aria-hidden="true"></span>Add courier</button>
       </div>
     </header>
 
@@ -32,7 +33,7 @@
           <article class="courier-card" data-row data-courier id="courier-u-4" data-name="USPS">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--lilac">U</span><div><span class="t-title-s">USPS</span><span class="t-body-s c-muted">Domestic and international mail</span></div><span class="badge badge--success" data-courier-status>Connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Services</span><span>Ground Advantage, Priority</span></div><div class="kv"><span>Labels this month</span><span>38</span></div><div class="kv"><span>Last label</span><span>Today, 09:42</span></div></div>
-            <div class="courier-card__actions" data-when="connected"><button class="btn btn--ghost btn--icon-left" type="button" data-toast="USPS settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available" hidden><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
+            <div class="courier-card__actions" data-when="connected"><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available" hidden><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
           </article>
         </div>
       </section>
@@ -42,32 +43,32 @@
           <article class="courier-card" data-row data-courier id="courier-u-3" data-name="UPS">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--yellow">U</span><div><span class="t-title-s">UPS</span><span class="t-body-s c-muted">Ground, 2nd Day and Next Day</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Yes</span></div><div class="kv"><span>Label printing</span><span>Yes</span></div><div class="kv"><span>Tracking</span><span>Automatic</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="UPS settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
           </article>
           <article class="courier-card" data-row data-courier id="courier-f-5" data-name="FedEx">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--orange">F</span><div><span class="t-title-s">FedEx</span><span class="t-body-s c-muted">Home delivery and Express</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Yes</span></div><div class="kv"><span>Label printing</span><span>Yes</span></div><div class="kv"><span>Tracking</span><span>Automatic</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="FedEx settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
           </article>
           <article class="courier-card" data-row data-courier id="courier-de-11" data-name="DHL Express">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--yellow">DE</span><div><span class="t-title-s">DHL Express</span><span class="t-body-s c-muted">International delivery</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Yes</span></div><div class="kv"><span>Label printing</span><span>Yes</span></div><div class="kv"><span>Tracking</span><span>Automatic</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="DHL Express settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
           </article>
           <article class="courier-card" data-row data-courier id="courier-cp-11" data-name="Canada Post">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--green">CP</span><div><span class="t-title-s">Canada Post</span><span class="t-body-s c-muted">Domestic and cross-border</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Yes</span></div><div class="kv"><span>Label printing</span><span>Yes</span></div><div class="kv"><span>Tracking</span><span>Automatic</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="Canada Post settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--primary btn--icon-left" type="button" data-row-dialog="connect-dialog"><span class="icon i-plus" aria-hidden="true"></span>Connect</button></div>
           </article>
           <article class="courier-card" data-row data-courier id="courier-lc-13" data-name="Local courier">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--lilac">LC</span><div><span class="t-title-s">Local courier</span><span class="t-body-s c-muted">Hand-delivered orders</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Manual</span></div><div class="kv"><span>Label printing</span><span>No</span></div><div class="kv"><span>Tracking</span><span>Add manually</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="Local courier settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--ghost btn--icon-left" type="button" data-toast="Local delivery is set up in Shipping"><span class="icon i-plus" aria-hidden="true"></span>Set up</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-plus" aria-hidden="true"></span>Set up</button></div>
           </article>
           <article class="courier-card" data-row data-courier id="courier-oc-13" data-name="Other courier">
             <div class="courier-card__head"><span class="courier-logo avatar--initials avatar--green">OC</span><div><span class="t-title-s">Other courier</span><span class="t-body-s c-muted">Any tracking provider</span></div><span class="badge badge--neutral" data-courier-status>Not connected</span></div>
             <div class="courier-card__list"><div class="kv"><span>Live rates</span><span>Manual</span></div><div class="kv"><span>Label printing</span><span>No</span></div><div class="kv"><span>Tracking</span><span>Link only</span></div></div>
-            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-toast="Other courier settings open in a later release"><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-disconnect>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--ghost btn--icon-left" type="button" data-toast="Add the courier name and tracking link on the order"><span class="icon i-plus" aria-hidden="true"></span>Add details</button></div>
+            <div class="courier-card__actions" data-when="connected" hidden><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-settings" aria-hidden="true"></span>Manage</button><button class="btn btn--ghost" type="button" data-courier-off>Disconnect</button></div><div class="courier-card__actions" data-when="available"><button class="btn btn--ghost btn--icon-left" type="button" data-courier-manage><span class="icon i-plus" aria-hidden="true"></span>Add details</button></div>
           </article>
         </div>
       </section>
@@ -85,10 +86,12 @@
   <label class="toggle-row"><input class="toggle" type="checkbox" aria-label="Make this the default courier"><span class="toggle-row__text"><span class="toggle-row__title">Make <span data-fill="name">UPS</span> the default courier</span><span class="toggle-row__sub">Used first when printing labels</span></span></label>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-    <button class="btn btn--primary btn--icon-left" type="button" data-connect-confirm><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span><span>Connect <span data-fill="name">UPS</span></span></button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-courier-connect><span class="icon i-arrow-right icon--arrow-r" aria-hidden="true"></span><span>Connect <span data-fill="name">UPS</span></span></button>
   </div>
 </dialog>
 <script src="js/shell.js"></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/store.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

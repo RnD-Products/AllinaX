@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/home.css">
   <style>
@@ -50,7 +51,7 @@
               <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Brand kit ready</span><span class="t-body-s c-muted">Logo, colours and fonts set</span></span></li>
               <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Add your first service</span><span class="t-body-s c-muted">Hydra facial · 60 min</span></span></li>
               <li class="step step--done"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span><span class="visually-hidden">Done:</span></span><span class="step__text"><span class="t-body-m-medium">Set your availability</span><span class="t-body-s c-muted">Mon to Sat, 9 am to 6 pm</span></span></li>
-              <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Add your first product</span><span class="t-body-s c-muted">Sell skincare online or in person</span></span><a class="btn btn--dark btn--md" href="st-02-product.html">Add product</a></li>
+              <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Add your first product</span><span class="t-body-s c-muted">Sell skincare online or in person</span></span><a class="btn btn--dark btn--md" href="st-02-product.html?new=1">Add product</a></li>
               <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Set up payments</span><span class="t-body-s c-muted">Get paid by card and bank transfer</span></span><a class="btn btn--dark btn--md" href="se-04-payments.html">Set up</a></li>
               <li class="step"><span class="step__dot"><span class="icon icon--14 i-check-14" aria-hidden="true"></span></span><span class="step__text"><span class="t-body-m-medium">Publish your business page</span><span class="t-body-s c-muted">Share your link and start taking bookings</span></span><button class="btn btn--dark btn--md" type="button" data-dialog-open="publish-dialog">Publish</button></li>
           </ol>
@@ -105,11 +106,17 @@
   </div>
   <div class="dialog__actions">
     <button class="btn btn--white" type="button" data-dialog-close>Cancel</button>
-    <button class="btn btn--primary btn--icon-left" type="button" data-dialog-close data-toast="Business page published"><span class="icon i-check" aria-hidden="true"></span>Publish</button>
+    <button class="btn btn--primary btn--icon-left" type="button" data-home-publish><span class="icon i-check" aria-hidden="true"></span>Publish</button>
   </div>
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/home.js"></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/home-live.js" defer></script>
+<script src="js/home-real.js" defer></script>
 </body>
 </html>

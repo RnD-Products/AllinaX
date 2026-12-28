@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/business.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -45,14 +46,14 @@
         <section class="card bp-card" aria-labelledby="status-title">
           <div class="card__header"><div class="card__title-group"><h2 class="card__title" id="status-title">Connection status</h2><p class="card__subtitle" data-bp-checked>Checked a few minutes ago</p></div><span class="badge-count">3</span></div>
           <div class="list">
-            <button class="list-item" type="button" data-toast="SSL certificate is active and renews automatically"><span class="icon icon--20 i-shield-20 icon--flip-y list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">SSL certificate</span><span class="list-item__meta">Active · your page is secure</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
+            <button class="list-item" type="button" data-bp-ssl><span class="icon icon--20 i-shield-20 icon--flip-y list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">SSL certificate</span><span class="list-item__meta">Active · your page is secure</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
             <button class="list-item" type="button" data-bp-dns-row><span class="icon icon--20 i-settings-integrations-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">DNS records</span><span class="list-item__meta"><span data-bp-dns>Verified for bloomstudio.site</span></span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
             <button class="list-item" type="button" data-bp-recheck><span class="icon icon--20 i-clock-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Last checked</span><span class="list-item__meta"><span data-bp-last>Today, 9:42 AM</span></span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></button>
           </div>
         </section>
         <section class="card bp-card" aria-labelledby="help-title">
           <div class="card__title-group"><h2 class="card__title" id="help-title">Need help?</h2><p class="card__subtitle">Setup takes about 10 minutes</p></div>
-          <div class="list list--bordered-last"><a class="list-item" href="au-10-help.html"><span class="icon icon--20 i-book-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Domain setup guide</span><span class="list-item__meta">Step by step instructions</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div>
+          <div class="list list--bordered-last"><a class="list-item" href="au-10-help.html?guide=domain"><span class="icon icon--20 i-book-20 list-item__icon" aria-hidden="true"></span><span class="list-item__text"><span class="list-item__title">Domain setup guide</span><span class="list-item__meta">Step by step instructions</span></span><span class="icon i-arrow-right icon--arrow-r list-item__chevron" aria-hidden="true"></span></a></div>
         </section>
       </div>
     </div>
@@ -67,6 +68,7 @@
   </form>
 </dialog>
 <script src="js/shell.js"></script>
+<script src="js/business-data.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/business.js" defer></script>
 </body>

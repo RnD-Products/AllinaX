@@ -3,28 +3,55 @@
    Everything is wired by data attributes; each block exits early when its
    markup is not on the page.
 
+   Saved work ............ localStorage "ax-growth" {v:1, seo, keywords, prompts, replies, requests, auto,
+                           listings, gbp, photos, hours, posts, work}. Nothing saved = the Figma content.
+                           Blog posts live in js/growth-blog.js (list, calendar and editor share one record per post).
    Stat graphics ......... [data-dot-cols][data-tip], [data-heat-grid], [data-score-bar]
    Cross-page toast ...... ?gr_toast=Message shows a toast once, then is removed
-   GR-01 ................. [data-gr-scan]
+   GR-01 ................. [data-gr-scan], page scores follow saved SEO
    GR-02 ................. form[data-gr-seo]: live Google preview [data-serp], counters
                            [data-count-for][data-max], checks [data-check], score
-   GR-03 / GR-12 ......... [data-gr-suggest-add], [data-gr-track], form[data-gr-add-keywords]
-   GR-04 ................. [data-gr-runcheck], [data-gr-answer]
-   GR-05 / GR-11 ......... [data-gr-chart] + [data-gr-period] dropdown (7/14/28 days)
-   GR-06 / GR-13 ......... [data-gr-reply], [data-gr-rating] filters, form[data-gr-request]
-   GR-07 / GR-14 ......... [data-gr-listing], [data-gr-sync], [data-gr-profile], [data-gr-gbp-connect]
-   GR-08 ................. [data-gr-cal] week navigation, filters, [data-post] -> #schedule-dialog
-   GR-09 ................. [data-gr-import], edits saved by GR-10 (sessionStorage "gr-post")
-   GR-10 ................. form[data-gr-post]: toolbar [data-cmd], status, score, image
+   GR-03 / GR-12 ......... [data-gr-suggest-add], [data-gr-track], [data-gr-untrack], form[data-gr-add-keywords],
+                           [data-gr-export="keywords"]
+   GR-04 ................. [data-gr-runcheck], [data-gr-answer], [data-gr-prompts]
+   GR-05 / GR-11 ......... [data-gr-chart] + [data-gr-period] dropdown (7/14/28 days), [data-gr-export="search|blog"]
+   GR-06 / GR-13 ......... [data-gr-reply], [data-gr-replied], [data-gr-rating] filters, form[data-gr-request]
+   GR-07 / GR-14 ......... [data-gr-listing], [data-gr-sync], [data-gr-profile], [data-gr-gbp-connect], [data-gr-photos]
    ========================================================================== */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function toast(msg, opts) { if (window.App && App.toast) App.toast(msg, opts); }
+  // A real account's Undo puts a whole saved list back, so only the newest one stays on offer
+  function toast(msg, opts) { if (REAL && opts && opts.action) $$(".toast__action").forEach(function (b) { b.remove(); }); if (window.App && App.toast) App.toast(msg, opts); }
   function go(href, msg) { window.location.href = href + (msg ? (href.indexOf("?") > -1 ? "&" : "?") + "gr_toast=" + encodeURIComponent(msg) : ""); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var params = new URLSearchParams(window.location.search);
+
+  var ACC = window.AllinaxAccount, REAL = !!(ACC && ACC.real);   // a real account's pages are drawn by js/growth-live.js
+
+  /* ---- Saved work -------------------------------------------------------- */
+  var KEY = "ax-growth", S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; if (S.v !== 1) S = {}; } catch (e) { S = {}; }
+  S.v = 1;
+  function keep() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+    catch (e) { toast("This browser’s storage is full, so the change was not kept. Try smaller images."); return false; }
+  }
+  function settings() { try { return JSON.parse(localStorage.getItem("ax-settings")) || {}; } catch (e) { return {}; } }
+  function today() { var d = new Date(); return d.getDate() + " " + MONTHS[d.getMonth()]; }
+  // One dialog per id, built from the shared dialog component
+  function dialog(id, title, body, actions, opener) {
+    var d = document.getElementById(id);
+    if (!d) { d = document.createElement("dialog"); d.id = id; d.className = "dialog dialog--wide dialog--gr"; d.setAttribute("aria-labelledby", id + "-title"); document.body.appendChild(d); App.init(d); }
+    d.innerHTML = '<div class="dialog__text"><h2 class="t-title-m" id="' + id + '-title">' + esc(title) + "</h2></div>" + body + '<div class="dialog__actions">' + actions + "</div>";
+    App.openDialog(id, opener); return d;
+  }
+  function ask(title, text, label, yes, opener) {
+    var d = dialog("gr-ask", title, '<p class="dialog__desc">' + esc(text) + "</p>", '<button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="button" data-gr-yes>' + esc(label) + "</button>", opener);
+    $("[data-gr-yes]", d).addEventListener("click", function () { App.closeDialog(d); yes(); });
+  }
+  window.Growth = { $: $, $$: $$, S: S, keep: keep, toast: toast, esc: esc, go: go, dialog: dialog, ask: ask, params: params, REAL: REAL, settings: settings };
 
   /* ---- Stat graphics --------------------------------------------------- */
   var DOTS = [4, 6, 5, 7, 6, 9, 8, 7, 9, 11, 9, 8, 10, 11];
@@ -54,26 +81,55 @@
   /* ---- GR-01 Run new scan ---------------------------------------------- */
   function initScan() {
     var b = $("[data-gr-scan]"); if (!b) return;
-    b.addEventListener("click", function () {
-      var label = b.lastChild.textContent;
-      b.classList.add("is-busy"); b.lastChild.textContent = "Scanning…";
-      setTimeout(function () { b.classList.remove("is-busy"); b.lastChild.textContent = label; toast("Scan complete. 18 pages checked, 9 fixes open."); }, 1400);
+    b.addEventListener("click", function () { toast("A new scan starts once the scan service is connected. Scores here follow the SEO changes you save."); });
+    var seo = S.seo || {}, missing = Object.keys(PAGES).filter(function (n) { return !pageData(n).desc; }).length;
+    $$(".gr-scores > div").forEach(function (row) {
+      var n = $(".row-table__name", row).textContent, p = seo[n]; if (!p) return;
+      var sc = seoScore(n, p), g = grade(sc), bar = $(".score-bar", row), fill = $(".score-bar__fill", row), badge = $(".badge", row);
+      bar.className = "score-bar" + (g[0] === "Fair" ? " score-bar--fair" : g[0] === "Poor" ? " score-bar--poor" : "");
+      fill.style.width = sc + "%"; fill.textContent = sc + "% " + g[0]; bar.setAttribute("aria-label", n + ": " + sc + "% " + g[0]);
+      badge.className = "badge badge--" + (p.index === false ? "neutral" : g[1]); badge.textContent = p.index === false ? "Hidden from Google" : sc + " / 100";
     });
+    var left = 4 - (3 - missing), main = $("[data-gr-fixes] .row-table__main"), tip = $(".tip-card h2");
+    if (missing < 3 && main) {
+      var t = left + (left === 1 ? " page" : " pages"); main.textContent = "Add meta descriptions to " + t; tip.textContent = "Your fastest win: add meta descriptions to " + t;
+      var next = Object.keys(PAGES).filter(function (n) { return !pageData(n).desc; })[0];
+      if (next) { $("[data-gr-fixes] a").href = "gr-02-page.html?page=" + next; $(".tip-card a").href = "gr-02-page.html?page=" + next + "&ai=1"; }
+    }
   }
 
   /* ---- GR-02 Page SEO editor ------------------------------------------- */
   // Services is the designed page; the others are example content (not in Figma).
   var PAGES = {
-    Home: { title: "AllinaX Studio | Skincare studio in Austin", desc: "Facials, peels and organic skincare in Austin. Book a visit or shop our face oils online.", url: "allinax.studio", kw: "skincare studio Austin", share: "AllinaX Studio" },
-    Services: { title: "Skincare treatments and facials | AllinaX Studio", desc: "Gentle facials, peels and skincare plans in Austin. Book online in under a minute.", url: "allinax.studio/services", kw: "facial in Austin", share: "Skincare treatments and facials" },
-    Shop: { title: "Shop organic face oil and skincare | AllinaX Studio", desc: "", url: "allinax.studio/shop", kw: "organic face oil", share: "Shop AllinaX skincare" },
-    About: { title: "About AllinaX Studio", desc: "", url: "allinax.studio/about", kw: "skincare studio Austin", share: "About AllinaX Studio" },
-    Contact: { title: "Contact", desc: "", url: "allinax.studio/contact", kw: "facial in Austin", share: "Contact AllinaX Studio" }
+    Home: { title: "AllinaX Studio | Skincare studio in Austin", desc: "Facials, peels and organic skincare in Austin. Book a visit or shop our face oils online.", url: "allinax.studio", kw: "skincare studio Austin", share: "AllinaX Studio", base: 88, sug: "Calm, caring skincare in Austin. Book a facial or shop our face oils online." },
+    Services: { title: "Skincare treatments and facials | AllinaX Studio", desc: "Gentle facials, peels and skincare plans in Austin. Book online in under a minute.", url: "allinax.studio/services", kw: "facial in Austin", share: "Skincare treatments and facials", base: 74, sug: "Gentle facials, peels and skincare plans in Austin. Book online in under a minute and visit our calm studio." },
+    Shop: { title: "Shop organic face oil and skincare | AllinaX Studio", desc: "", url: "allinax.studio/shop", kw: "organic face oil", share: "Shop AllinaX skincare", base: 61, sug: "Shop organic face oils and gentle skincare, made for every skin type. Free shipping over $50." },
+    About: { title: "About AllinaX Studio", desc: "", url: "allinax.studio/about", kw: "skincare studio Austin", share: "About AllinaX Studio", base: 52, sug: "Meet the team behind AllinaX Studio, a calm skincare studio on Willow Street in Austin." },
+    Contact: { title: "Contact", desc: "", url: "allinax.studio/contact", kw: "facial in Austin", share: "Contact AllinaX Studio", base: 38, sug: "Find AllinaX Studio in Austin. See opening hours, directions, phone and email, or book online." }
   };
+  if (REAL) Object.keys(PAGES).forEach(function (n) { PAGES[n] = { title: "", desc: "", url: "", kw: "", share: "", base: 0, sug: "" }; });
+  function pageData(n) { return Object.assign({}, PAGES[n], (S.seo || {})[n]); }
+  function grade(n) { return n >= 70 ? ["Good", "success"] : n >= 50 ? ["Fair", "attention"] : ["Poor", "danger"]; }
+  // The three checks that can run in the browser: title length, description length, keyword in title
+  function seoChecks(d) {
+    var tl = d.title.trim().length, dl = d.desc.trim().length, t = d.title.toLowerCase(), words = d.kw.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 3; });
+    return {
+      "title-len": tl >= 30 && tl <= 60 ? ["success", "Good"] : tl === 0 ? ["danger", "Missing"] : ["attention", tl < 30 ? "Too short" : "Too long"],
+      "desc-len": dl >= 50 && dl <= 160 ? ["success", "Good"] : dl === 0 ? ["danger", "Missing"] : ["attention", dl < 50 ? "Too short" : "Too long"],
+      "kw-title": words.length && words.some(function (w) { return t.indexOf(w) > -1; }) ? ["success", "Good"] : ["attention", "Missing"]
+    };
+  }
+  function passed(d) { var c = seoChecks(d); return Object.keys(c).filter(function (k) { return c[k][0] === "success"; }).length; }
+  function seoScore(n, d) { return Math.max(0, Math.min(100, PAGES[n].base + 9 * (passed(d) - passed(PAGES[n])))); }
   function initSeo() {
     var form = $("form[data-gr-seo]"); if (!form) return;
     var f = { page: $("#seo-page"), title: $("#seo-title"), desc: $("#seo-desc"), url: $("#seo-url"), kw: $("#seo-kw"), share: $("#seo-share") };
-    var extra = { "kw-para": "Missing", alt: "2 missing", links: "Missing" };
+    var idx = $("#seo-index"), extra = { "kw-para": "Missing", alt: "2 missing", links: "Missing" };
+    if (REAL) {
+      ["kw-para", "alt", "links"].forEach(function (k) { $('[data-check="' + k + '"]', form).parentNode.remove(); });
+      f.url.required = f.desc.required = false; form.querySelectorAll("input, textarea").forEach(function (x) { if (x.type !== "checkbox" && x.type !== "file") x.value = x.defaultValue = ""; }); f.url.placeholder = "yourname.com/page"; f.url.closest(".field").insertAdjacentHTML("beforeend", '<p class="field__hint">Leave it empty until your page is published.</p>');
+      $(".t-title-s", $("[data-score-badge]").closest(".card")).textContent = "Page checks"; if (!params.get("page")) f.page.value = "Home";
+    }
     function setBadge(el, kind, text) { el.className = "badge badge--" + kind; el.textContent = text; }
     function update() {
       $$("[data-count-for]", form).forEach(function (c) {
@@ -81,45 +137,42 @@
         c.textContent = inp.value.length + " / " + max; c.classList.toggle("is-over", inp.value.length > max);
       });
       var url = f.url.value.trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
-      $('[data-serp="url"]').textContent = url.split("/").join(" › ") || "allinax.studio";
+      $('[data-serp="url"]').textContent = url.split("/").join(" › ") || (REAL ? "Not published yet" : "allinax.studio");
       $('[data-serp="title"]').textContent = f.title.value.trim() || "Add a page title";
       $('[data-serp="desc"]').textContent = f.desc.value.trim() || "Google will pick text from your page. Add a description to control what people see.";
-      var tl = f.title.value.trim().length, dl = f.desc.value.trim().length;
-      var words = f.kw.value.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 3; });
-      var t = f.title.value.toLowerCase();
-      var res = {
-        "title-len": tl >= 30 && tl <= 60 ? ["success", "Good"] : tl === 0 ? ["danger", "Missing"] : ["attention", tl < 30 ? "Too short" : "Too long"],
-        "desc-len": dl >= 50 && dl <= 160 ? ["success", "Good"] : dl === 0 ? ["danger", "Missing"] : ["attention", dl < 50 ? "Too short" : "Too long"],
-        "kw-title": words.length && words.some(function (w) { return t.indexOf(w) > -1; }) ? ["success", "Good"] : ["attention", "Missing"],
-        "kw-para": ["attention", extra["kw-para"]], alt: ["attention", extra.alt], links: ["danger", extra.links]
-      };
+      var now = { title: f.title.value, desc: f.desc.value, kw: f.kw.value }, res = seoChecks(now);
+      if (!REAL) res["kw-para"] = ["attention", extra["kw-para"]]; if (!REAL) { res.alt = ["attention", extra.alt]; res.links = ["danger", extra.links]; }
       var good = 0;
       Object.keys(res).forEach(function (k) { var el = $('[data-check="' + k + '"]', form); setBadge(el, res[k][0], res[k][1]); if (res[k][0] === "success") good++; });
-      var score = Math.min(100, 47 + 9 * good), left = 6 - good;
-      var grade = score >= 70 ? "Good" : score >= 50 ? "Fair" : "Poor";
-      setBadge($("[data-score-badge]"), score >= 70 ? "success" : score >= 50 ? "attention" : "danger", score + " / 100");
-      $("[data-score-text]").textContent = grade + ", " + (left ? left + (left === 1 ? " check" : " checks") + " left." : "all checks pass.");
+      if (REAL) { setBadge($("[data-score-badge]"), good === 3 ? "success" : "attention", good + " of 3"); $("[data-score-text]").textContent = good === 3 ? "All checks pass." : (3 - good) + (good === 2 ? " check" : " checks") + " left."; return; }
+      var score = seoScore(f.page.value, now), left = 6 - good, gr = grade(score);
+      setBadge($("[data-score-badge]"), gr[1], score + " / 100");
+      $("[data-score-text]").textContent = gr[0] + ", " + (left ? left + (left === 1 ? " check" : " checks") + " left." : "all checks pass.");
     }
     function load(name) {
-      var d = PAGES[name]; if (!d) return;
+      if (!PAGES[name]) return;
+      var d = pageData(name); idx.checked = d.index !== false;
       f.title.value = d.title; f.desc.value = d.desc; f.url.value = d.url; f.kw.value = d.kw; f.share.value = d.share;
       form._dirty = false; update();
     }
     form.addEventListener("input", function () { form._dirty = true; update(); });
     f.page.addEventListener("change", function () {
-      if (form._dirty && !window.confirm("Discard unsaved changes to this page?")) { f.page.value = form._page; return; }
-      form._page = f.page.value; load(f.page.value);
+      var next = f.page.value, move = function () { f.page.value = form._page = next; load(next); };
+      if (!form._dirty) return move();
+      f.page.value = form._page; ask("Discard your changes?", "The changes to " + form._page + " have not been saved.", "Discard changes", move, f.page);
     });
     var want = params.get("page");
-    if (want && PAGES[want]) { f.page.value = want; load(want); }
-    form._page = f.page.value;
-    if (params.get("ai")) {
+    if (want && PAGES[want]) f.page.value = want;
+    form._page = f.page.value; if (REAL || want && PAGES[want] || (S.seo || {})[form._page]) load(form._page);
+    var leave = $("[data-gr-discard]");
+    leave.addEventListener("click", function (e) { if (!form._dirty) return; e.preventDefault(); ask("Discard your changes?", "The changes to " + form._page + " have not been saved.", "Discard changes", function () { window.location.href = leave.href; }, leave); });
+    if (params.get("ai") && !REAL) {
       setTimeout(function () {
         if (!f.desc.value.trim() || f.page.value === "Services") {
           var old = f.desc.value;
-          f.desc.value = "Gentle facials, peels and skincare plans in Austin. Book online in under a minute and visit our calm studio.";
+          f.desc.value = PAGES[f.page.value].sug;
           form._dirty = true; update(); f.desc.focus();
-          toast("AI wrote a meta description", { action: "Undo", onAction: function () { f.desc.value = old; update(); } });
+          toast("Sample description added. AI writing starts once the AI service is connected.", { action: "Undo", onAction: function () { f.desc.value = old; update(); } });
         }
       }, 300);
     }
@@ -127,11 +180,13 @@
       e.preventDefault();
       var bad = null;
       [f.title, f.desc, f.url].forEach(function (c) {
-        var msg = c.value.trim() ? "" : c.getAttribute("data-label") + " is required.";
+        var msg = c.value.trim() || REAL && c !== f.title ? "" : c.getAttribute("data-label") + " is required.";
         App.fieldError(c, msg); if (msg && !bad) bad = c;
       });
       if (bad) { bad.focus(); return; }
-      go("gr-01-seo.html", "SEO saved for " + f.page.value);
+      S.seo = S.seo || {};
+      S.seo[f.page.value] = { title: f.title.value.trim(), desc: f.desc.value.trim(), url: f.url.value.trim(), kw: f.kw.value.trim(), share: f.share.value.trim(), index: idx.checked };
+      if (keep()) go("gr-01-seo.html", "SEO saved for " + f.page.value);
     });
     update();
   }
@@ -139,16 +194,23 @@
   /* ---- GR-03 Keywords / GR-12 Add keywords ------------------------------ */
   function initKeywords() {
     var tracked = $("#tracked-list"); if (!tracked) return;
-    var countEl = $("[data-gr-tracked]"), sugList = $("#suggested-list");
+    var countEl = $("[data-gr-tracked]"), total = 24, sugList = $("#suggested-list");
+    // Totals start from the sample numbers, not the page text: the number may still be counting up
     function setCount(n) {
+      total = n;
       countEl.textContent = n;
       var tip = $(".dot-cols__tip", countEl.closest(".stat-card")); if (tip) tip.textContent = n;
     }
     function has(k) { return $$("[data-keyword]", tracked).some(function (r) { return r.getAttribute("data-keyword").toLowerCase() === k.toLowerCase(); }); }
+    var K = S.keywords = S.keywords || { added: [], daily: [] };
+    function store(k, vol, page, loc) { K.added = K.added.filter(function (x) { return x.k !== k; }); K.added.push({ k: k, vol: vol || null, page: page || null, loc: loc || null }); keep(); }
+    function forget(k) { K.added = K.added.filter(function (x) { return x.k !== k; }); keep(); }
+    function sugRow(k) { return $$("[data-suggestion]", sugList).filter(function (x) { return x.getAttribute("data-suggestion").toLowerCase() === k.toLowerCase(); })[0]; }
+    function paintDaily(b) { var on = K.daily.indexOf(b.closest("[data-keyword]").getAttribute("data-keyword")) > -1; b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Tracking" : "Track"; }
     function addRow(k, vol) {
       var row = document.createElement("div");
       row.setAttribute("data-keyword", k); row.className = "is-new";
-      row.innerHTML = '<span class="row-table__main">' + esc(k) + '</span><span class="row-table__meta">' + (vol ? esc(vol) + " / month" : "Checking volume") + '</span><span class="row-table__meta">Position –</span><span class="badge badge--neutral">New</span><button class="btn btn--white btn--md" type="button" data-gr-track>Track</button>';
+      row.innerHTML = '<span class="row-table__main">' + esc(k) + '</span><span class="row-table__meta">' + (vol ? esc(vol) + " / month" : "Volume pending") + '</span><span class="row-table__meta">Position –</span><span class="badge badge--neutral">New</span><button class="btn btn--white btn--md" type="button" data-gr-untrack aria-label="Stop tracking ' + esc(k) + '">Remove</button>';
       tracked.insertBefore(row, tracked.firstChild);
       return row;
     }
@@ -158,16 +220,37 @@
       if (add) {
         var srow = add.closest("[data-suggestion]"), k = srow.getAttribute("data-suggestion");
         var row = addRow(k, srow.getAttribute("data-volume")); srow.hidden = true; syncSugEmpty();
-        setCount(+countEl.textContent + 1);
-        toast("“" + k + "” is now tracked", { action: "Undo", onAction: function () { row.remove(); srow.hidden = false; syncSugEmpty(); setCount(+countEl.textContent - 1); } });
+        setCount(total + 1); store(k, srow.getAttribute("data-volume"));
+        toast("“" + k + "” is now tracked", { action: "Undo", onAction: function () { row.remove(); forget(k); srow.hidden = false; syncSugEmpty(); setCount(total - 1); } });
         return;
       }
       var tr = e.target.closest("[data-gr-track]");
       if (tr) {
-        var name = tr.closest("[data-keyword]").getAttribute("data-keyword");
-        toast("Daily rank checks on for “" + name + "”", { action: "View", onAction: function () { window.location.href = "gr-05-search.html"; } });
+        var name = tr.closest("[data-keyword]").getAttribute("data-keyword"), on = K.daily.indexOf(name) > -1;
+        K.daily = on ? K.daily.filter(function (x) { return x !== name; }) : K.daily.concat(name);
+        if (keep()) { paintDaily(tr); toast(on ? "Daily rank checks off for “" + name + "”" : "“" + name + "” is set for daily rank checks. They start once search data is connected."); }
+        return;
+      }
+      var un = e.target.closest("[data-gr-untrack]");
+      if (un) {
+        var urow = un.closest("[data-keyword]"), kw = urow.getAttribute("data-keyword"), was = K.added.filter(function (x) { return x.k === kw; })[0], sg = sugRow(kw), nextRow = urow.nextSibling;
+        urow.remove(); forget(kw); if (sg) sg.hidden = false; syncSugEmpty(); setCount(total - 1);
+        toast("“" + kw + "” is no longer tracked", { action: "Undo", onAction: function () { tracked.insertBefore(urow, nextRow); K.added.push(was); keep(); if (sg) sg.hidden = true; syncSugEmpty(); setCount(total + 1); } });
+        return;
+      }
+      var ex = e.target.closest('[data-gr-export="keywords"]');
+      if (ex) {
+        var rows = $$("[data-keyword]", tracked).map(function (x) {
+          var k = x.getAttribute("data-keyword"), m = $$(".row-table__meta", x), a = K.added.filter(function (y) { return y.k === k; })[0];
+          return [k, /\d/.test(m[0].textContent) ? m[0].textContent.replace(/[^\d]/g, "") : "", m[1].textContent.replace(/[^\d]/g, ""), $(".badge", x).textContent, a && a.page || "", a && a.loc || "Austin, United States", a || K.daily.indexOf(k) > -1 ? "Yes" : "No"];
+        });
+        App.downloadCSV("keywords.csv", [["Keyword", "Searches a month", "Position", "Change", "Page", "Location", "Daily checks"]].concat(rows));
+        toast("Downloaded keywords.csv · " + rows.length + " keywords");
       }
     });
+    K.added.forEach(function (x) { if (has(x.k)) return; addRow(x.k, x.vol).classList.remove("is-new"); var sr = sugRow(x.k); if (sr) sr.hidden = true; setCount(total + 1); });
+    $$("[data-gr-track]", tracked).forEach(function (b) { if (K.daily.length) paintDaily(b); });
+    syncSugEmpty();
     var form = $("form[data-gr-add-keywords]"); if (!form) return;
     var ta = $("#kw-lines", form), label = $("[data-gr-add-label]", form);
     function lines() {
@@ -189,35 +272,72 @@
         if (has(k)) { skipped++; return; }
         var s = $$("[data-suggestion]", sugList).filter(function (r) { return r.getAttribute("data-suggestion").toLowerCase() === k.toLowerCase(); })[0];
         if (s) s.hidden = true;
-        var row = addRow(k, s && s.getAttribute("data-volume")); row.setAttribute("data-page", $("#kw-page", form).value);
+        var row = addRow(k, s && s.getAttribute("data-volume")); row.setAttribute("data-page", $("#kw-page", form).value); store(k, s && s.getAttribute("data-volume"), $("#kw-page", form).value, $("#kw-loc", form).value);
         added.push({ row: row, sug: s });
       });
       syncSugEmpty();
-      setCount(+countEl.textContent + added.length);
+      // "Suggest related keywords": bring suggestions that share a word with the new ones to the top
+      if (form.elements.suggest.checked && added.length) {
+        var words = added.map(function (a) { return a.row.getAttribute("data-keyword").toLowerCase(); }).join(" ").split(" ").filter(function (w) { return w.length > 3; });
+        $$("[data-suggestion]", sugList).filter(function (x) { return words.some(function (w) { return x.getAttribute("data-suggestion").toLowerCase().indexOf(w) > -1; }); }).reverse().forEach(function (x) { sugList.insertBefore(x, sugList.firstChild); });
+      }
+      setCount(total + added.length);
       App.closeDialog(form.closest("dialog"));
       var msg = added.length ? added.length + (added.length === 1 ? " keyword" : " keywords") + " added to " + $("#kw-page", form).value : "No new keywords";
       if (skipped) msg += ". " + skipped + (skipped === 1 ? " was" : " were") + " already tracked";
       toast(msg + ".", added.length ? { action: "Undo", onAction: function () {
-        added.forEach(function (a) { a.row.remove(); if (a.sug) a.sug.hidden = false; }); syncSugEmpty(); setCount(+countEl.textContent - added.length);
+        added.forEach(function (a) { a.row.remove(); forget(a.row.getAttribute("data-keyword")); if (a.sug) a.sug.hidden = false; }); syncSugEmpty(); setCount(total - added.length);
       } } : null);
     });
     upd();
   }
 
   /* ---- GR-04 AI visibility --------------------------------------------- */
+  // Stored sample answers for the five designed prompts. Real ones come from the AI services.
+  var ANSWERS = {
+    "Best facial in Austin": ["ChatGPT", "For a relaxing facial in Austin, people often recommend Glow Lab Austin for advanced treatments and AllinaX Studio on Willow Street for gentle facials in a calm setting. Both take bookings online."],
+    "Gentle skincare studio near me": ["Gemini", "If you prefer gentle treatments, AllinaX Studio in Austin focuses on fragrance-free products and short routines. Skin Theory is another option with longer sessions."],
+    "Where to buy organic face oil online": ["ChatGPT", "You can buy organic face oil from larger skincare shops and marketplaces. Look for cold-pressed oils, clear ingredient lists and small bottles that stay fresh."],
+    "Affordable chemical peel Austin": ["Perplexity", "Glow Lab Austin and Skin Theory both list chemical peels with prices on their websites. Ask for a skin check first and compare aftercare advice."],
+    "Skincare routine for sensitive skin": ["Perplexity", "Keep it short: a cream cleanser, a light fragrance-free serum and SPF in the morning. Add new products one at a time. Source: allinax.studio/blog/gentle-routine"]
+  };
   function initAi() {
-    var run = $("[data-gr-runcheck]");
-    if (run) run.addEventListener("click", function () {
-      run.classList.add("is-busy"); run.textContent = "Checking…";
-      setTimeout(function () {
-        run.classList.remove("is-busy"); run.textContent = "Run check";
-        var c = $("[data-gr-lastrun]"); if (c) c.textContent = "Last run just now";
-        toast("Check complete. 20 prompts asked across 5 AI assistants.");
-      }, 1600);
-    });
+    var run = $("[data-gr-runcheck]"); if (!run) return;
+    var list = $("[data-gr-answer]").closest(".row-table"), count = $("[data-gr-lastrun]").previousElementSibling, first = $$("[data-gr-answer]", list).map(function (b) { return b.getAttribute("data-gr-answer"); });
+    var asDrawn = list.innerHTML, total = 20;
+    function paint() {
+      list.innerHTML = asDrawn; count.textContent = total;
+      if (!S.prompts) return;
+      var old = {}; $$("[data-gr-answer]", list).forEach(function (b) { old[b.getAttribute("data-gr-answer")] = b.parentNode; });
+      list.textContent = "";
+      S.prompts.forEach(function (p) {
+        var row = old[p]; if (!row) { row = document.createElement("div"); row.innerHTML = '<span class="row-table__main">' + esc(p) + '</span><span class="badge badge--neutral">Not checked yet</span><button class="btn btn--white btn--md" type="button" data-gr-answer="' + esc(p) + '" data-gr-status="Not checked yet">View answer</button>'; }
+        list.appendChild(row);
+      });
+      count.textContent = total + S.prompts.length - first.length;
+    }
+    paint();
+    run.addEventListener("click", function () { toast("Checks start once the AI assistants are connected. Results here are samples."); });
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-gr-answer]"); if (!b) return;
-      toast("Answer preview for “" + b.getAttribute("data-gr-answer") + "” (" + b.getAttribute("data-gr-status").toLowerCase() + ") is not designed yet");
+      var b = e.target.closest("[data-gr-answer]");
+      if (b) {
+        var q = b.getAttribute("data-gr-answer"), st = b.getAttribute("data-gr-status"), a = ANSWERS[q], cls = { Mentioned: "success", Cited: "info", "Not mentioned": "danger" }[st] || "neutral";
+        dialog("answer-dialog", q, '<div class="btn-row"><span class="badge badge--' + cls + '">' + esc(st) + "</span>" + (a ? '<span class="badge badge--neutral">Sample answer · ' + a[0] + "</span>" : "") + '</div><div class="inset-box"><p class="t-body-m">' + (a ? esc(a[1]) : "No answer yet. This question is asked the first time a check runs.") + '</p></div><p class="dialog__desc">' + (a ? "This is stored example text. Real answers show here once the AI assistants are connected." : "Checks start once the AI assistants are connected.") + "</p>",
+          (st === "Not mentioned" ? '<a class="btn btn--white" href="gr-10-blog.html?new=' + encodeURIComponent(q) + '">Write a post on this</a>' : "") + '<button class="btn btn--dark" type="button" data-dialog-close>Close</button>', b);
+        return;
+      }
+      var ed = e.target.closest("[data-gr-prompts]"); if (!ed) return;
+      var d = dialog("prompts-dialog", "Change prompts", '<form class="col gap-9" novalidate id="prompts-form"><p class="dialog__desc">Questions your customers may ask an AI assistant. One per line, up to 20.</p><div class="field"><label class="field__label" for="prompt-lines">Prompts</label><textarea class="input gr-lines" id="prompt-lines" data-label="Prompts">' + esc((S.prompts || first).join("\n")) + "</textarea></div></form>",
+        (S.prompts ? '<button class="btn btn--white" type="button" data-gr-prompts-reset>Reset</button>' : "") + '<button class="btn btn--white" type="button" data-dialog-close>Cancel</button><button class="btn btn--dark" type="submit" form="prompts-form">Save prompts</button>', ed);
+      var ta = $("#prompt-lines", d);
+      function set(v, msg) { var prev = S.prompts; if (v) S.prompts = v; else delete S.prompts; if (!keep()) return; paint(); App.closeDialog(d); toast(msg, { action: "Undo", onAction: function () { if (prev) S.prompts = prev; else delete S.prompts; keep(); paint(); } }); }
+      $("form", d).addEventListener("submit", function (ev) {
+        ev.preventDefault(); var seen = {}, l = ta.value.split("\n").map(function (x) { return x.trim().replace(/\s+/g, " "); }).filter(function (x) { var k = x.toLowerCase(); if (!x || seen[k]) return false; seen[k] = 1; return true; });
+        var bad = !l.length ? "Add at least one prompt." : l.length > 20 ? "Keep it to 20 prompts. You have " + l.length + "." : l.some(function (x) { return x.length > 120; }) ? "Keep each prompt under 120 characters." : "";
+        App.fieldError(ta, bad); if (bad) { ta.focus(); return; }
+        set(l, l.length + (l.length === 1 ? " prompt saved" : " prompts saved"));
+      });
+      var rs = $("[data-gr-prompts-reset]", d); if (rs) rs.addEventListener("click", function () { set(null, "Prompts are back to the original list"); });
     });
   }
 
@@ -287,6 +407,15 @@
       var dd = $("[data-gr-period]");
       if (dd) dd.addEventListener("app:select", function (e) { period = +e.detail.value; draw(); toast("Showing the last " + period + " days"); });
       draw();
+      var ex = $("[data-gr-export]");
+      if (ex) ex.addEventListener("click", function () {
+        var names = $$(".line-chart__legend > span", ch).map(function (x) { return x.textContent.trim(); }), rows = [["Date"].concat(names)];
+        for (var i = 28 - period; i < 28; i++) { var d = new Date(2026, 10, 9 + i), row = [d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2)]; SERIES.slice(0, names.length).forEach(function (se) { row.push(Math.round(se[i] * mult)); }); rows.push(row); }
+        $$(".card .row-table").forEach(function (t) { rows.push([], [$(".t-title-s", t.closest(".card")).textContent, "Total"]); $$(":scope > div", t).forEach(function (x) { rows.push([$(".row-table__main", x).textContent, $(".row-table__meta", x).textContent]); }); });
+        $$(".card .hbars").forEach(function (t) { rows.push([], [$(".t-title-s", t.closest(".card")).textContent, "Share"]); $$(".hbar__label", t).forEach(function (x) { rows.push([x.firstElementChild.textContent, x.lastElementChild.textContent]); }); });
+        var file = ex.getAttribute("data-gr-export") === "blog" ? "blog-analytics.csv" : "search-performance.csv";
+        App.downloadCSV(file, rows); toast("Downloaded " + file + " · last " + period + " days");
+      });
     });
   }
 
@@ -294,36 +423,50 @@
   function initReviews() {
     var list = $("#review-list"); if (!list) return;
     var awaiting = $("[data-gr-awaiting]");
+    var OLD = { "Hannah K.": { t: "Thank you, Hannah! We are glad the reminder helped. See you next time.", d: "2 Dec" } };
+    S.replies = S.replies || {};
+    function answer(art, r, mine) {
+      var a = $(".review__answer", art); if (!a) { a = document.createElement("div"); a.className = "review__answer"; art.appendChild(a); }
+      a.innerHTML = "<span>Your reply · " + esc(r.d) + (mine ? " · not posted yet" : "") + "</span><span>" + esc(r.t) + "</span>";
+    }
+    function markReplied(art, r) {
+      var btn = $(".review__head button", art);
+      answer(art, r, true); btn.className = "btn btn--white btn--md"; btn.textContent = "Edit reply"; btn.setAttribute("data-gr-reply", "");
+      if (/awaiting/.test(art.getAttribute("data-tags"))) { art.setAttribute("data-tags", art.getAttribute("data-tags").replace("awaiting", "replied")); awaiting.textContent = $$('article[data-tags*="awaiting"]', list).length; }
+    }
+    function closeBox(art) { var bx = $(".review__reply", art); if (bx) bx.remove(); var a = $(".review__answer", art); if (a) a.hidden = false; }
+    $$("article", list).forEach(function (art) { var r = S.replies[art.getAttribute("data-name")]; if (r) markReplied(art, r); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-gr-reply]");
       if (b) {
-        var art = b.closest("article");
+        var art = b.closest("article"), full = art.getAttribute("data-name"), name = full.split(" ")[0];
         if ($(".review__reply", art)) { $("textarea", art).focus(); return; }
-        var name = art.getAttribute("data-name").split(" ")[0];
-        var box = document.createElement("form");
+        var had = S.replies[full], box = document.createElement("form"), a0 = $(".review__answer", art);
+        if (a0) a0.hidden = true;
         box.className = "review__reply"; box.noValidate = true;
-        box.innerHTML = '<div class="field"><label class="field__label" for="reply-' + name + '">Your reply</label><textarea class="input" id="reply-' + name + '" data-label="Reply">Thank you, ' + esc(name) + '! We are glad you enjoyed your visit.</textarea></div><div class="review__reply-actions"><button class="btn btn--white btn--md" type="button" data-reply-cancel>Cancel</button><button class="btn btn--dark btn--md" type="submit">Post reply</button></div>';
+        box.innerHTML = '<div class="field"><label class="field__label" for="reply-' + name + '">Your reply</label><textarea class="input" id="reply-' + name + '" data-label="Reply">' + esc(had ? had.t : "Thank you, " + name + "! We are glad you enjoyed your visit.") + '</textarea></div><div class="review__reply-actions"><button class="btn btn--white btn--md" type="button" data-reply-cancel>Cancel</button><button class="btn btn--dark btn--md" type="submit">Save reply</button></div>';
         art.appendChild(box); b.setAttribute("aria-expanded", "true");
         var ta = $("textarea", box); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
         return;
       }
       var c = e.target.closest("[data-reply-cancel]");
-      if (c) { var a = c.closest("article"); c.closest("form").remove(); $("[data-gr-reply]", a).focus(); }
+      if (c) { var a = c.closest("article"); closeBox(a); $("[data-gr-reply]", a).removeAttribute("aria-expanded"); $("[data-gr-reply]", a).focus(); return; }
+      var rp = e.target.closest("[data-gr-replied]");
+      if (rp) {
+        var ar = rp.closest("article"), an = $(".review__answer", ar), open = !an || an.hidden;
+        if (open) { answer(ar, OLD[ar.getAttribute("data-name")], false); $(".review__answer", ar).hidden = false; } else an.hidden = true;
+        rp.setAttribute("aria-expanded", open ? "true" : "false");
+      }
     });
     document.addEventListener("submit", function (e) {
       var box = e.target.closest(".review__reply"); if (!box) return;
       e.preventDefault();
-      var ta = $("textarea", box), txt = ta.value.trim();
-      if (txt.length < 2) { App.fieldError(ta, "Write a reply before posting."); ta.focus(); return; }
-      var art = box.closest("article"), btn = $("[data-gr-reply]", art);
-      box.remove();
-      var ans = document.createElement("div"); ans.className = "review__answer";
-      ans.innerHTML = "<span>Your reply · just now</span><span>" + esc(txt) + "</span>";
-      art.appendChild(ans);
-      btn.className = "btn btn--white btn--md"; btn.textContent = "Replied"; btn.removeAttribute("data-gr-reply"); btn.removeAttribute("aria-expanded"); btn.setAttribute("data-toast", "Reply posted just now");
-      art.setAttribute("data-tags", art.getAttribute("data-tags").replace("awaiting", "replied"));
-      if (awaiting) awaiting.textContent = Math.max(0, +awaiting.textContent - 1);
-      toast("Reply posted to " + (art.querySelector(".review__who span:last-child").textContent.split("· ")[1] || "Google"));
+      var ta = $("textarea", box), txt = ta.value.trim(), art = box.closest("article"), site = art.querySelector(".review__who span:last-child").textContent.split("· ")[1];
+      if (txt.length < 2) { App.fieldError(ta, "Write a reply before saving."); ta.focus(); return; }
+      var r = S.replies[art.getAttribute("data-name")] = { t: txt, d: today() };
+      if (!keep()) return;
+      closeBox(art); markReplied(art, r); $("[data-gr-reply]", art).removeAttribute("aria-expanded"); $("[data-gr-reply]", art).focus();
+      toast("Reply saved. It posts once your " + (site === "Google" ? "Google account" : "business page") + " is connected.");
     });
     // Rating breakdown rows filter the list
     var ratings = $("[data-gr-ratings]"), sub = $("[data-gr-review-sub]"), subText = sub ? sub.textContent : "";
@@ -338,7 +481,15 @@
     ratings.addEventListener("keydown", function (e) { var r = e.target.closest("[data-gr-rating]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); filter(r); } });
     document.addEventListener("click", function (e) { if (e.target.closest("[data-gr-rating-clear]")) filter(null); });
     var auto = $("[data-gr-auto-reviews]");
-    if (auto) auto.addEventListener("change", function () { toast(auto.checked ? "Review requests go out 2 hours after each booking" : "Automatic review requests are off"); });
+    // Same switch as Settings > Notifications > Review requests ("c-review", off there by default)
+    function setAuto(on) {
+      S.auto = on; keep();
+      try { var st = settings(); st.v = st.v || 1; st.fields = st.fields || {}; if (on) st.fields["c-review"] = true; else delete st.fields["c-review"]; localStorage.setItem("ax-settings", JSON.stringify(st)); } catch (err) { /* storage unavailable */ }
+    }
+    if (auto) {
+      if ((settings().fields || {})["c-review"]) auto.checked = true; else if (S.auto !== undefined) auto.checked = S.auto;
+      auto.addEventListener("change", function () { setAuto(auto.checked); toast(auto.checked ? "Saved. Requests go out after each visit once email is connected." : "Automatic review requests are off"); });
+    }
 
     var form = $("form[data-gr-request]"); if (!form) return;
     var to = $("[data-gr-req-to]", form), custom = $("[data-gr-req-custom]", form), emails = $("#req-emails", form), label = $("[data-gr-req-label]", form);
@@ -366,18 +517,33 @@
       e.preventDefault(); form._tried = true;
       if (!validate()) { var f = $(".field--error textarea, .field--error input", form); if (f) f.focus(); return; }
       var n = count(), a = $("[data-gr-req-auto]", form);
-      if (auto && a && a.checked) auto.checked = true;
-      App.closeDialog(form.closest("dialog"));
-      toast(n + " review " + (n === 1 ? "request" : "requests") + " sent by " + $("#req-by", form).value.toLowerCase());
+      S.requests = (S.requests || []).concat({ n: n, by: $("#req-by", form).value, d: today() }).slice(-20);
+      if (!keep()) return;
+      if (auto && a && a.checked) { auto.checked = true; setAuto(true); }
+      App.closeDialog(form.closest("dialog")); waiting();
+      var by = $("#req-by", form).value, svc = by === "Email only" ? "email is" : by === "SMS only" ? "SMS is" : "email and SMS are";
+      toast(n + " review " + (n === 1 ? "request" : "requests") + " saved. They send once " + svc + " connected.");
     });
     form.closest("dialog").addEventListener("close", function () { form._tried = false; App.fieldError(emails, ""); });
-    upd();
+    function waiting() {
+      if (!S.requests || !S.requests.length) return;
+      var p = $("[data-gr-req-waiting]", form), n = S.requests.reduce(function (t, x) { return t + x.n; }, 0);
+      if (!p) { p = document.createElement("p"); p.className = "dialog__desc"; p.setAttribute("data-gr-req-waiting", ""); $(".dialog__text", form).appendChild(p); }
+      p.textContent = n + (n === 1 ? " request is" : " requests are") + " saved and waiting for email and SMS to be connected.";
+    }
+    waiting(); upd();
   }
 
   /* ---- GR-07 Listings / GR-14 Connect GBP -------------------------------- */
   function initListings() {
     var box = $("[data-gr-listings]"); if (!box) return;
-    var MSG = { Yelp: "Yelp updated with your phone number", Facebook: "Facebook page claimed", TripAdvisor: "TripAdvisor listing created" };
+    var INFO = {
+      "Google Maps": ["https://www.google.com/maps", "Google Maps"], "Apple Maps": ["https://maps.apple.com", "Apple Maps"], "Bing Places": ["https://www.bingplaces.com", "Bing Places"],
+      Yelp: ["https://biz.yelp.com", "Yelp for Business", "Sign in on Yelp, open Business information and change the phone number to the one shown here."],
+      Facebook: ["https://www.facebook.com/business", "Facebook", "Open your page on Facebook, choose Claim, and follow the steps to prove it is yours."],
+      TripAdvisor: ["https://www.tripadvisor.com/Owners", "TripAdvisor", "Create a free listing on TripAdvisor with the details shown here."]
+    };
+    S.listings = S.listings || {};
     // Figma shows "4 of 6" while only 3 rows read Correct; count changes relative to that.
     function okRows() { return $$("[data-listing]", box).filter(function (r) { return r.querySelector(".badge--success"); }).length; }
     var base = okRows();
@@ -388,45 +554,65 @@
       var b = $("[data-gr-correct-badge]"); b.textContent = ok + " of " + n + " correct"; b.className = "badge badge--" + (ok === n ? "success" : "attention");
       var tip = $(".dot-cols__tip", $("[data-gr-correct]").closest(".stat-card")); if (tip) tip.textContent = ok + " of";
     }
-    function fix(row) {
-      var name = row.getAttribute("data-listing"), badge = $(".badge", row), btn = $("button", row);
-      var old = { cls: badge.className, txt: badge.textContent };
-      badge.className = "badge badge--success"; badge.textContent = "Correct";
-      btn.textContent = "View"; btn.setAttribute("data-gr-listing", "view"); recount();
-      toast(MSG[name] || name + " fixed", { action: "Undo", onAction: function () { badge.className = old.cls; badge.textContent = old.txt; btn.textContent = "Fix"; btn.setAttribute("data-gr-listing", "fix"); recount(); } });
+    $$("[data-listing]", box).forEach(function (row) { var b = $(".badge", row); row._old = { cls: b.className, txt: b.textContent, btn: $("button", row).getAttribute("data-gr-listing") }; });
+    function paint(row) {
+      var ok = S.listings[row.getAttribute("data-listing")] === "ok", o = row._old, b = $(".badge", row), btn = $("button", row), view = ok || o.btn === "view";
+      b.className = ok ? "badge badge--success" : o.cls; b.textContent = ok ? "Correct" : o.txt; btn.textContent = view ? "View" : "Fix"; btn.setAttribute("data-gr-listing", view ? "view" : "fix");
     }
+    function setOk(row, ok) { var n = row.getAttribute("data-listing"); if (ok) S.listings[n] = "ok"; else delete S.listings[n]; if (keep()) { paint(row); recount(); } }
+    // Details + a public link; the change itself happens on the other site, then it is ticked off here
+    function details(row, opener) {
+      var n = row.getAttribute("data-listing"), i = INFO[n], f = settings().fields || {}, todo = $("button", row).getAttribute("data-gr-listing") === "fix", ticked = S.listings[n] === "ok";
+      var kv = [["Business name", f["business-name"] || "AllinaX Studio"], ["Address", f.street ? f.street + (f.city ? ", " + f.city : "") : "214 Willow Street, Austin"], ["Phone", f["biz-phone"] || "+1 512 555 0142"], ["Status", $(".badge", row).textContent]];
+      var d = dialog("listing-dialog", todo ? "Fix your " + n + " listing" : n + " listing", '<p class="dialog__desc">' + (todo ? esc(i[2]) + " Then mark it as fixed here." : "Your saved details. Live checks start once listings are connected.") + '</p><div class="inset-box inset-box--col">' + kv.map(function (x) { return "<div class=\"kv\"><span>" + x[0] + "</span><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>",
+        (ticked ? '<button class="btn btn--white" type="button" data-gr-mark="0">Needs fixing</button>' : "") + '<a class="btn btn--' + (todo ? "white" : "dark") + '" href="' + i[0] + '" target="_blank" rel="noopener noreferrer">Open ' + i[1] + "</a>" + (todo ? '<button class="btn btn--dark" type="button" data-gr-mark="1">Mark as fixed</button>' : '<button class="btn btn--white" type="button" data-dialog-close>Close</button>'), opener);
+      var m = $("[data-gr-mark]", d);
+      if (m) m.addEventListener("click", function () { var on = m.getAttribute("data-gr-mark") === "1"; setOk(row, on); App.closeDialog(d); toast(on ? n + " marked as correct" : n + " needs fixing again", { action: "Undo", onAction: function () { setOk(row, !on); } }); });
+    }
+    if (Object.keys(S.listings).length) { $$("[data-listing]", box).forEach(paint); recount(); }
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-gr-listing]");
       if (b) {
         var row = b.closest("[data-listing]");
-        if (b.getAttribute("data-gr-listing") === "fix") fix(row); else toast("Opening your " + row.getAttribute("data-listing") + " listing");
+        details(row, b);
         return;
       }
       if (e.target.closest("[data-gr-fix-yelp]")) {
-        var y = $('[data-listing="Yelp"]', box);
-        if ($(".badge--success", y)) toast("Your Yelp phone number already matches"); else fix(y);
+        details($('[data-listing="Yelp"]', box), e.target.closest("[data-gr-fix-yelp]"));
         return;
       }
       if (e.target.closest("[data-gr-sync]")) {
-        var s = e.target.closest("[data-gr-sync]"); s.classList.add("is-busy");
-        setTimeout(function () { s.classList.remove("is-busy"); var bad = 6 - parseInt($("[data-gr-correct]").textContent, 10); toast("Synced 6 listings." + (bad ? " " + bad + " still need fixing." : "")); }, 1200);
-        return;
+        var bad = $$("[data-listing]", box).length - Math.min(6, 4 + okRows() - base);
+        toast("Syncing starts once your listings are connected." + (bad ? " " + bad + (bad === 1 ? " still needs" : " still need") + " fixing." : "")); return;
       }
       if (e.target.closest("[data-gr-photos]")) { $("[data-gr-photo-input]").click(); return; }
       var opt = e.target.closest("[data-gr-profile]");
       if (opt) { $$("[data-gr-profile]").forEach(function (o) { o.setAttribute("aria-checked", o === opt ? "true" : "false"); }); return; }
-      if (e.target.closest("[data-gr-gbp-switch]")) { toast("Google account switching opens a Google sign-in window"); return; }
+      if (e.target.closest("[data-gr-gbp-switch]")) { toast("Google sign-in is not connected yet, so the account can’t be switched. This one is a sample."); return; }
       if (e.target.closest("[data-gr-gbp-connect]")) {
-        var sel = $('[data-gr-profile][aria-checked="true"]'), verified = sel.getAttribute("data-verified") === "true";
-        var gb = $("[data-gr-gbp-badge]"), nm = $("[data-gr-gbp-name]"), prev = { cls: gb.className, txt: gb.textContent, name: nm.textContent };
-        gb.className = "badge badge--" + (verified ? "success" : "attention"); gb.textContent = verified ? "Connected" : "Needs verification";
-        nm.textContent = sel.getAttribute("data-gr-profile");
-        App.closeDialog("connect-dialog");
-        var sync = $("[data-gr-gbp-sync]").checked;
-        toast((verified ? "Connected to " : "Linked, verification needed for ") + sel.getAttribute("data-gr-profile") + (sync ? ". Hours and photos will sync." : ""), {
-          action: "Undo", onAction: function () { gb.className = prev.cls; gb.textContent = prev.txt; nm.textContent = prev.name; } });
+        var sel = $('[data-gr-profile][aria-checked="true"]'), before = S.gbp;
+        S.gbp = { name: sel.getAttribute("data-gr-profile"), sync: $("[data-gr-gbp-sync]").checked };
+        if (!keep()) return;
+        App.closeDialog("connect-dialog"); paintGbp();
+        toast("Profile chosen. It links once Google sign-in is connected.", { action: "Undo", onAction: function () { if (before) S.gbp = before; else delete S.gbp; keep(); paintGbp(); } });
       }
+      var rm = e.target.closest("[data-gr-photo-remove]");
+      if (rm) { var at = +rm.getAttribute("data-gr-photo-remove"), gone = S.photos.splice(at, 1)[0]; keep(); paintPhotos(); toast("Photo removed", { action: "Undo", onAction: function () { S.photos.splice(at, 0, gone); keep(); paintPhotos(); } }); }
     });
+    var gb = $("[data-gr-gbp-badge]"), nm = $("[data-gr-gbp-name]"), g0 = { cls: gb.className, txt: gb.textContent, name: nm.textContent };
+    function paintGbp() {
+      var g = S.gbp; gb.className = g ? "badge badge--attention" : g0.cls; gb.textContent = g ? "Waiting for sign-in" : g0.txt; nm.textContent = g ? g.name : g0.name;
+      $$("[data-gr-profile]").forEach(function (o) { o.setAttribute("aria-checked", o.getAttribute("data-gr-profile") === (g ? g.name : g0.name) ? "true" : "false"); }); $("[data-gr-gbp-sync]").checked = !g || g.sync;
+    }
+    if (S.gbp) paintGbp();
+    var pstat = $$(".stat-card").filter(function (c) { return /Photos added/.test(c.textContent); })[0], p0 = 12, c0 = $(".stat-card__caption", pstat).textContent;
+    function paintPhotos() {
+      var l = S.photos || [], w = $("[data-gr-thumbs]"), n = p0 + l.length;
+      if (!w && l.length) { w = document.createElement("div"); w.className = "gr-thumbs"; w.setAttribute("data-gr-thumbs", ""); $("[data-gr-photos]").parentNode.after(w); }
+      if (w) { w.hidden = !l.length; w.innerHTML = l.map(function (p, i) { return '<span class="gr-thumb"><img src="' + esc(p.src) + '" alt="' + esc(p.name) + '"><button class="btn btn--ghost btn--sm" type="button" data-gr-photo-remove="' + i + '" aria-label="Remove ' + esc(p.name) + '">Remove</button></span>'; }).join(""); }
+      $(".t-num-l", pstat).textContent = n; $(".stat-card__caption", pstat).textContent = l.length ? (n < 20 ? "Add " + (20 - n) + " more" : "All 20 added") : c0;
+    }
+    if (S.photos && S.photos.length) paintPhotos();
     var opts = $(".profile-opts");
     if (opts) opts.addEventListener("keydown", function (e) {
       if (["ArrowDown", "ArrowUp"].indexOf(e.key) < 0) return;
@@ -434,236 +620,39 @@
       var n = all[(i + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length]; n.click(); n.focus();
     });
     var pi = $("[data-gr-photo-input]");
-    if (pi) pi.addEventListener("change", function () { if (pi.files.length) toast(pi.files.length + (pi.files.length === 1 ? " photo" : " photos") + " added to your Google profile"); pi.value = ""; });
+    if (pi) pi.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(pi.files), room = 8 - (S.photos || []).length; pi.value = "";
+      if (!files.length) return;
+      if (room <= 0) { toast("You can keep 8 photos here until Google is connected."); return; }
+      Promise.all(files.slice(0, room).map(function (f) { return shrink(f, 320).then(function (src) { return { name: f.name, src: src }; }, function () { return null; }); })).then(function (l) {
+        l = l.filter(Boolean); if (!l.length) { toast("That file is not an image we can read."); return; }
+        var old = S.photos || []; S.photos = old.concat(l);
+        if (!keep()) { S.photos = old; return; }
+        paintPhotos(); toast(l.length + (l.length === 1 ? " photo" : " photos") + " saved here. Uploads start once Google is connected.");
+      });
+    });
     var hs = $("[data-gr-hours-sync]");
-    if (hs) hs.addEventListener("change", function () { toast(hs.checked ? "Hours now update every connected listing" : "Hours update Google only"); });
-  }
-
-  /* ---- GR-08 Blog calendar ------------------------------------------------ */
-  var MONTHS_L = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function initCalendar() {
-    var cal = $("[data-gr-cal]"); if (!cal) return;
-    var BASE = new Date(2026, 11, 7), TODAY = new Date(2026, 11, 12), offset = 0;
-    var posts = $$("[data-post]", cal), filt = { status: "all", author: "all" };
-    posts.forEach(function (p) { p._week = 0; });
-    function fmtRange(a, b) {
-      return a.getMonth() === b.getMonth() ? a.getDate() + " – " + b.getDate() + " " + MONTHS_L[a.getMonth()] + " " + a.getFullYear()
-        : a.getDate() + " " + MONTHS_L[a.getMonth()].slice(0, 3) + " – " + b.getDate() + " " + MONTHS_L[b.getMonth()].slice(0, 3) + " " + b.getFullYear();
-    }
-    function render() {
-      var start = new Date(BASE); start.setDate(start.getDate() + offset * 7);
-      var end = new Date(start); end.setDate(end.getDate() + 6);
-      $("[data-cal-range]", cal).textContent = fmtRange(start, end);
-      var mid = new Date(start); mid.setDate(mid.getDate() + 3);
-      $("[data-cal-month]", cal).textContent = MONTHS_L[mid.getMonth()] + " " + mid.getFullYear();
-      $$("[data-head]", cal).forEach(function (h, i) {
-        var d = new Date(start); d.setDate(d.getDate() + i);
-        $(".bc-head__num", h).textContent = d.getDate();
-        var today = d.getTime() === TODAY.getTime();
-        h.classList.toggle("is-today", today); $$(".bc-col", cal)[i].classList.toggle("is-today", today);
-      });
-      var n = 0;
-      posts.forEach(function (p) {
-        var vis = p._week === offset && (filt.status === "all" || p.getAttribute("data-status") === filt.status) &&
-          (filt.author === "all" || (" " + p.getAttribute("data-authors") + " ").indexOf(" " + filt.author + " ") > -1);
-        p.hidden = !vis; if (p._week === offset) n++;
-      });
-      var b = $("[data-cal-count]", cal); b.textContent = n + " this week";
-    }
-    cal.addEventListener("click", function (e) {
-      var nav = e.target.closest("[data-cal-nav]");
-      if (nav) { offset += +nav.getAttribute("data-cal-nav"); render(); return; }
-      if (e.target.closest("[data-cal-today]")) { offset = 0; render(); return; }
-      var v = e.target.closest("[data-cal-view]");
-      if (v && v.getAttribute("data-cal-view") !== "week") { toast(v.textContent + " view is not designed yet. Showing the week."); return; }
-      var p = e.target.closest("[data-post]"); if (p) openSchedule(p);
-    });
-    var sd = $("[data-gr-cal-status]"), ad = $("[data-gr-cal-author]");
-    if (sd) sd.addEventListener("app:select", function (e) { filt.status = e.detail.value; $("[data-dropdown-label]", sd).textContent = filt.status === "all" ? "Status" : e.detail.item.textContent; render(); });
-    if (ad) ad.addEventListener("app:select", function (e) { filt.author = e.detail.value; render(); });
-    var mv = $("[data-cal-month-view]");
-    if (mv) mv.addEventListener("click", function () { toast("Month view is not designed yet. Showing the week."); });
-
-    // Drag-free scheduling: post -> dialog with day / time / status
-    var dlg = $("#schedule-dialog"), form = $("form[data-gr-schedule]"), cur = null;
-    function mins(t) { var a = t.split(":"); return +a[0] * 60 + +a[1]; }
-    function hhmm(m) { return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + m % 60).slice(-2); }
-    function openSchedule(p) {
-      cur = p;
-      $("[data-sched-title]", dlg).textContent = "Move “" + p.getAttribute("data-title") + "”";
-      $("[data-sched-day]", dlg).value = p.getAttribute("data-day");
-      var st = $("[data-sched-time]", dlg); st.value = p.getAttribute("data-start");
-      if (st.value !== p.getAttribute("data-start")) st.selectedIndex = 0;
-      $("[data-sched-status]", dlg).value = p.getAttribute("data-status");
-      $("[data-sched-open]", dlg).href = "gr-10-blog.html?post=" + encodeURIComponent(p.getAttribute("data-title"));
-      App.openDialog("schedule-dialog", p);
-    }
-    function apply(p, day, start, status) {
-      var len = mins(p.getAttribute("data-end")) - mins(p.getAttribute("data-start"));
-      p.setAttribute("data-day", day); p.setAttribute("data-start", start); p.setAttribute("data-end", hhmm(mins(start) + len));
-      p.setAttribute("data-status", status);
-      p.classList.remove("bc-post--published", "bc-post--draft", "bc-post--idea");
-      if (status !== "scheduled") p.classList.add("bc-post--" + status);
-      $(".bc-post__time", p).textContent = start + " – " + p.getAttribute("data-end");
-      p.style.top = Math.round((mins(start) - 480) / 60 * 88 + 2) + "px";
-      $$(".bc-col", cal)[day].appendChild(p);
-    }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault(); if (!cur) return;
-      var p = cur, prev = [p.getAttribute("data-day"), p.getAttribute("data-start"), p.getAttribute("data-status"), p.style.top];
-      var day = +$("[data-sched-day]", form).value, time = $("[data-sched-time]", form).value, status = $("[data-sched-status]", form).value;
-      apply(p, day, time, status);
-      App.closeDialog(dlg); render();
-      var dname = $$("[data-head]", cal)[day].textContent.replace(/(\D+)(\d+)/, "$1 $2");
-      toast("“" + p.getAttribute("data-title") + "” moved to " + dname + ", " + time, { action: "Undo", onAction: function () { apply(p, +prev[0], prev[1], prev[2]); p.style.top = prev[3]; render(); } });
-    });
-    render();
-  }
-
-  /* ---- GR-09 Blog posts ---------------------------------------------------- */
-  function initPosts() {
-    var list = $("#post-list"); if (!list) return;
-    var BK = { published: ["success", "Published"], scheduled: ["info", "Scheduled"], draft: ["attention", "Draft"] };
-    try {
-      var saved = JSON.parse(sessionStorage.getItem("gr-post") || "null");
-      if (saved) {
-        var row = $$("[data-post-title]", list).filter(function (r) { return r.getAttribute("data-post-title") === saved.original; })[0];
-        if (!row) {
-          row = document.createElement("div");
-          row.innerHTML = '<span class="row-table__stack"><span></span><span></span></span><span class="badge"></span><a class="btn btn--secondary btn--md">Edit</a>';
-          list.insertBefore(row, list.firstChild);
-        }
-        row.setAttribute("data-post-title", saved.title); row.setAttribute("data-tags", saved.status);
-        var sp = $$(".row-table__stack span", row); sp[0].textContent = saved.title;
-        sp[1].textContent = saved.author + " · " + (saved.status === "draft" ? (saved.date ? saved.date.split(",")[0].replace(/ 20\d\d/, "") : "Not scheduled") : saved.date.split(",")[0].replace(/ 20\d\d/, ""));
-        var b = $(".badge", row); b.className = "badge badge--" + BK[saved.status][0]; b.textContent = BK[saved.status][1];
-        $("a", row).href = "gr-10-blog.html?post=" + encodeURIComponent(saved.title);
-        row.classList.add("is-new");
-        sessionStorage.removeItem("gr-post");
-      }
-    } catch (err) { /* storage unavailable */ }
-    var imp = $("[data-gr-import]"), inp = $("[data-gr-import-input]");
-    if (imp && inp) {
-      imp.addEventListener("click", function () { inp.click(); });
-      inp.addEventListener("change", function () { if (inp.files[0]) toast("Importing posts from " + inp.files[0].name + ". New drafts appear here when ready."); inp.value = ""; });
+    if (hs) {
+      if (S.hours === false) hs.checked = false;
+      hs.addEventListener("change", function () { S.hours = hs.checked; keep(); toast(hs.checked ? "Saved. Hours reach every listing once they are connected." : "Saved. Hour changes will go to Google only."); });
     }
   }
-
-  /* ---- GR-10 Blog post editor ---------------------------------------------- */
-  var POSTS = {
-    "Gentle skincare routine guide": { status: "published", date: "3 Dec 2026, 9:00 AM", author: "Maya Chen", kw: "gentle skincare routine" },
-    "Winter skin care checklist": { status: "scheduled", date: "8 Dec 2026, 9:00 AM", author: "Maya Chen", kw: "winter skin care" },
-    "Face oil 101": { status: "draft", date: "10 Dec 2026, 9:00 AM", author: "Sofia Lindqvist", kw: "organic face oil" },
-    "Peel FAQ": { status: "scheduled", date: "15 Dec 2026, 9:00 AM", author: "Maya Chen", kw: "chemical peel" },
-    "Holiday gift ideas": { status: "scheduled", date: "17 Dec 2026, 9:00 AM", author: "Sofia Lindqvist", kw: "skincare gift" },
-    "Year in review": { status: "draft", date: "", author: "Maya Chen", kw: "" }
-  };
-  var DATE_RE = /^\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20\d\d, \d{1,2}:\d\d (AM|PM)$/;
-  function initEditor() {
-    var form = $("form[data-gr-post]"); if (!form) return;
-    var title = $("#post-title"), status = $("[data-post-status]"), date = $("#post-date"), kw = $("#post-kw"), desc = $("#post-desc"), body = $("[data-post-body]");
-    var heading = $("[data-post-heading]"), meta = $("[data-post-meta]"), badge = $("[data-post-badge]"), score = $("[data-post-score]"), publish = $("[data-post-publish]");
-    var original = title.value, savedOnce = false;
-    var name = params.get("post"), fresh = params.get("new");
-    if (name && POSTS[name]) {
-      var d = POSTS[name]; title.value = original = name; status.value = d.status; date.value = d.date; $("#post-author").value = d.author; kw.value = d.kw;
-      if (name !== "Winter skin care checklist") { desc.value = ""; body.innerHTML = "<p>Start writing your post here.</p>"; }
-    } else if (fresh) {
-      original = "";
-      title.value = fresh === "1" ? "" : fresh; status.value = "draft"; date.value = ""; kw.value = params.get("keyword") || ""; desc.value = "";
-      body.innerHTML = "<p>Start writing your post here.</p>";
-      meta.textContent = "New draft · not saved yet";
-    }
-    if (params.get("keyword") && !fresh) { kw.value = params.get("keyword"); }
-    function setBadge(el, k, t) { el.className = "badge badge--" + k; el.textContent = t; }
-    function upd() {
-      heading.textContent = title.value.trim() || "Untitled post";
-      var st = status.value;
-      setBadge(badge, st === "published" ? "success" : st === "scheduled" && savedOnce ? "info" : "attention", st === "published" ? "Published" : st === "scheduled" && savedOnce ? "Scheduled" : "Draft");
-      publish.textContent = st === "scheduled" ? "Schedule" : st === "draft" ? "Publish" : "Update";
-      if (st === "scheduled" && !savedOnce && !fresh) publish.textContent = "Publish";
-      // Search and AI score: keyword in title, in body, meta length, title length
-      var k = kw.value.trim().toLowerCase(), t = title.value.toLowerCase(), b = body.textContent.toLowerCase(), dl = desc.value.trim().length, tl = title.value.trim().length;
-      var s = 46 + (k ? 10 : 0) + (k && t.indexOf(k) > -1 ? 15 : 0) + (k && b.indexOf(k.split(" ")[0]) > -1 ? 6 : 0) + (dl >= 50 && dl <= 160 ? 10 : dl ? 4 : 0) + (tl >= 20 && tl <= 60 ? 0 : -6);
-      s = Math.max(0, Math.min(100, s));
-      setBadge(score, s >= 70 ? "success" : s >= 50 ? "attention" : "danger", s + " / 100");
-    }
-    form.addEventListener("input", upd); status.addEventListener("change", upd);
-    // Toolbar
-    var tools = $(".editor-tools"), imgIn = $("[data-gr-inline-image]");
-    tools.addEventListener("mousedown", function (e) { if (e.target.closest("[data-cmd]")) e.preventDefault(); });
-    tools.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-cmd]"); if (!b) return;
-      var c = b.getAttribute("data-cmd");
-      if (c !== "ai" && c !== "image" && !body.contains(window.getSelection().anchorNode)) { body.focus(); }
-      if (c === "bold") document.execCommand("bold");
-      else if (c === "italic") document.execCommand("italic");
-      else if (c === "h2") document.execCommand("formatBlock", false, "h2");
-      else if (c === "list") document.execCommand("insertUnorderedList");
-      else if (c === "link") {
-        var sel = window.getSelection();
-        if (!sel.toString()) { toast("Select some text first, then add a link"); return; }
-        var url = window.prompt("Link address", "https://allinax.studio/services");
-        if (url) document.execCommand("createLink", false, url);
-      } else if (c === "image") imgIn.click();
-      else if (c === "ai") {
-        var p = document.createElement("p");
-        var topic = (kw.value.trim() || title.value.trim() || "your routine").toLowerCase();
-        p.textContent = "Finish with a richer moisturiser at night. Look for ceramides and squalane, and keep " + topic + " simple: cleanse, hydrate, protect.";
-        body.appendChild(p); upd();
-        toast("AI added a paragraph", { action: "Undo", onAction: function () { p.remove(); upd(); } });
-      }
-      upd();
+  // Reads an image file and returns a small copy that fits in browser storage
+  function shrink(file, max) {
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onload = function () { var k = Math.min(1, max / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.8)); };
+      i.onerror = function () { URL.revokeObjectURL(u); no(); }; i.src = u;
     });
-    imgIn.addEventListener("change", function () {
-      var f = imgIn.files[0]; if (!f) return;
-      var fig = document.createElement("p"); var im = document.createElement("img");
-      im.src = URL.createObjectURL(f); im.alt = f.name; im.style.maxWidth = "100%"; im.style.borderRadius = "12px";
-      fig.appendChild(im); body.appendChild(fig); imgIn.value = ""; toast("Image added to the post");
-    });
-    // Featured image
-    var choose = $("[data-post-choose]"), file = $("[data-post-file]"), img = $("[data-post-image]");
-    choose.addEventListener("click", function () { file.click(); });
-    file.addEventListener("change", function () {
-      var f = file.files[0]; if (!f) return;
-      var old = img.src, oldCls = img.className;
-      img.src = URL.createObjectURL(f); img.className = "is-user"; img.alt = "Featured image: " + f.name;
-      toast("Featured image updated", { action: "Undo", onAction: function () { img.src = old; img.className = oldCls; } });
-      file.value = "";
-    });
-    function store(st) {
-      try { sessionStorage.setItem("gr-post", JSON.stringify({ original: original, title: title.value.trim(), status: st, date: date.value.trim(), author: $("#post-author").value })); } catch (err) { /* ignore */ }
-    }
-    function validTitle() {
-      var m = title.value.trim() ? "" : "Add a title before saving."; App.fieldError(title, m); if (m) title.focus(); return !m;
-    }
-    $("[data-post-save]").addEventListener("click", function () {
-      if (!validTitle()) return;
-      store("draft");
-      go("gr-09-blog.html", "Draft saved: " + title.value.trim());
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validTitle()) return;
-      var st = status.value === "draft" ? "published" : status.value;
-      if (st === "scheduled") {
-        var v = date.value.trim(), m = !v ? "Pick a publish date to schedule this post." : DATE_RE.test(v) ? "" : "Use a date like 8 Dec 2026, 9:00 AM.";
-        App.fieldError(date, m); if (m) { date.focus(); return; }
-      }
-      if (st === "published" && !date.value.trim()) date.value = "10 Dec 2026, 9:00 AM";
-      store(st); savedOnce = true;
-      go("gr-09-blog.html", st === "scheduled" ? "“" + title.value.trim() + "” scheduled for " + date.value.trim() : "“" + title.value.trim() + "” published");
-    });
-    if (params.get("ai")) setTimeout(function () { $('[data-cmd="ai"]').click(); }, 300);
-    upd();
   }
+  Object.assign(window.Growth, { shrink: shrink, PAGES: Object.keys(PAGES), pageData: pageData, seoChecks: seoChecks });
 
   /* ---- Boot ------------------------------------------------------------------ */
   function boot() {
     $$("[data-dot-cols]").forEach(renderDots);
     $$("[data-heat-grid]").forEach(renderHeat);
     $$("[data-score-bar]").forEach(renderHatch);
-    initScan(); initSeo(); initKeywords(); initAi(); initCharts(); initReviews(); initListings(); initCalendar(); initPosts(); initEditor();
+    if (REAL) initSeo(); else { initScan(); initSeo(); initKeywords(); initAi(); initCharts(); initReviews(); initListings(); }
     var msg = params.get("gr_toast");
     if (msg) {
       setTimeout(function () { toast(msg); }, 150);

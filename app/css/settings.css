@@ -36,6 +36,9 @@
 /* Photo row (SE-01): 64 avatar + name + "Change photo" */
 .photo-row { display: flex; align-items: center; gap: 16px; }
 .photo-row__avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; background: var(--color-inset); }
+.photo-row__avatar.avatar--initials { background: var(--color-lilac); font-size: 20px; line-height: 24px; }
+#member-list .cell-customer, #member-list .cell-customer > .stack { min-width: 0; }
+.is-real #member-list .t-body-s { white-space: normal; overflow-wrap: anywhere; }
 .photo-row__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
 
 /* Summary line (label 14 muted / value 14 medium ink). --body: label in body colour */
@@ -122,3 +125,10 @@
 /* ---- Visual QA overrides (Figma Final Pages) ----
  * Proposed shared change: Figma renders Bricolage with auto optical size; app.css pins opsz 14, which makes headings ~2-5% too wide. Move to app.css when free. */
 .t-display, .t-num-2xl, .t-num-xl, .t-num-l, .t-title-l, .t-title-m, .t-title-s, .card__heading { font-optical-sizing: auto; font-variation-settings: "wdth" 100; }
+/* Manage roles dialog */
+.role-can { border: 0; padding: 0; margin: 0; min-width: 0; }
+.role-can__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding-top: 8px; }
+.role-can__item { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--color-ink); cursor: pointer; }
+.role-list__row[data-custom-role] { white-space: normal; }
+.role-list__row[data-custom-role] > :last-child { text-align: right; }
+#roles-custom .kv > :first-child { min-width: 0; overflow-wrap: anywhere; }

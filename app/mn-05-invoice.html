@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/money.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -31,7 +32,7 @@
         <div class="col">
           <section class="card card--p24 gap-9" aria-label="Customer and details">
             <div class="card-head"><div class="row gap-6"><span class="step-num">1</span><div class="card-head__text"><h2 class="t-title-s">Customer and details</h2><p class="card-head__sub">Who you are billing and when it is due</p></div></div></div>
-            <div class="field"><label class="field__label" for="invoice-form-customer">Customer</label><select class="input select" id="invoice-form-customer" data-doc-customer data-msg-required="Choose who this invoice is for."><option value="">Choose a customer</option><option value="Sofia Lindqvist" data-name="Sofia Lindqvist" data-email="sofia.l@mail.com" selected>Sofia Lindqvist · sofia.l@mail.com</option><option value="Daniel Okafor" data-name="Daniel Okafor" data-email="daniel.okafor@mail.com">Daniel Okafor · daniel.okafor@mail.com</option><option value="Priya Nair" data-name="Priya Nair" data-email="priya.nair@mail.com">Priya Nair · priya.nair@mail.com</option><option value="Tomás Ruiz" data-name="Tomás Ruiz" data-email="tomas.ruiz@mail.com">Tomás Ruiz · tomas.ruiz@mail.com</option><option value="Lucas Meyer" data-name="Lucas Meyer" data-email="lucas.meyer@mail.com">Lucas Meyer · lucas.meyer@mail.com</option><option value="Amina Rahman" data-name="Amina Rahman" data-email="amina.rahman@mail.com">Amina Rahman · amina.rahman@mail.com</option><option value="Marcus Bell" data-name="Marcus Bell" data-email="marcus.bell@mail.com">Marcus Bell · marcus.bell@mail.com</option><option value="Hana Sato" data-name="Hana Sato" data-email="hana.sato@mail.com">Hana Sato · hana.sato@mail.com</option></select></div>
+            <div class="field"><label class="field__label" for="invoice-form-customer">Customer</label><select class="input select" id="invoice-form-customer" data-doc-customer data-msg-required="Choose who this invoice is for."><option value="">Choose a customer</option><option value="Sofia Lindqvist" data-name="Sofia Lindqvist" data-email="sofia.l@mail.com" selected>Sofia Lindqvist · sofia.l@mail.com</option><option value="Daniel Okafor" data-name="Daniel Okafor" data-email="daniel.okafor@mail.com">Daniel Okafor · daniel.okafor@mail.com</option><option value="Priya Nair" data-name="Priya Nair" data-email="priya.nair@mail.com">Priya Nair · priya.nair@mail.com</option><option value="Tomás Ruiz" data-name="Tomás Ruiz" data-email="tomas.ruiz@mail.com">Tomás Ruiz · tomas.ruiz@mail.com</option><option value="Lucas Meyer" data-name="Lucas Meyer" data-email="lucas.m@mail.com">Lucas Meyer · lucas.m@mail.com</option><option value="Amina Rahman" data-name="Amina Rahman" data-email="amina.r@mail.com">Amina Rahman · amina.r@mail.com</option><option value="Marcus Bell" data-name="Marcus Bell" data-email="marcus.bell@mail.com">Marcus Bell · marcus.bell@mail.com</option><option value="Hana Sato" data-name="Hana Sato" data-email="hana.sato@mail.com">Hana Sato · hana.sato@mail.com</option></select></div>
             <div class="form-row">
               <div class="field"><label class="field__label" for="invoice-form-number">Invoice number</label><input class="input" id="invoice-form-number" type="text" value="INV-2047" data-doc-number></div>
               <div class="field"><label class="field__label" for="invoice-form-currency">Currency</label><select class="input select" id="invoice-form-currency" data-doc-currency><option data-sym="$" selected>USD · US dollar</option><option data-sym="€">EUR · Euro</option><option data-sym="£">GBP · British pound</option></select></div>
@@ -94,7 +95,7 @@
               <div class="divider"></div>
               <div class="doc-paper__total"><span class="t-body-s-medium">Amount due</span><span class="doc-paper__amount" data-doc-out="total">$1,310.00</span></div>
               <div data-doc-view-only="customer"><span class="doc-paper__pay" data-doc-pay>Pay invoice</span></div>
-              <div class="doc-paper__owner" data-doc-view-only="owner" hidden><div class="kv"><span>Status</span><span>Draft</span></div><div class="kv"><span>Payment link</span><span>allinax.app/pay/inv-2047</span></div><div class="kv"><span>Reminders</span><span>3 days before due · 1 day after</span></div></div>
+              <div class="doc-paper__owner" data-doc-view-only="owner" hidden><div class="kv"><span>Status</span><span>Draft</span></div><div class="kv"><span>Payment link</span><span data-doc-out="paylink">allinax.app/pay/inv-2047</span></div><div class="kv"><span>Reminders</span><span>3 days before due · 1 day after</span></div></div>
             </div>
           </section>
           <section class="card card--p24 gap-8" aria-label="Brand kit">
@@ -129,7 +130,7 @@
     <h2 class="t-title-m" id="send-title">Send invoice <span data-doc-out="number">INV-2047</span></h2>
     <p class="dialog__desc"><span data-doc-out="first">Sofia</span> gets an email with the invoice and a secure payment link.</p>
   </div>
-  <form class="stack dialog__form" data-validate data-success="mn-06-invoice.html?sent=1" novalidate>
+  <form class="stack dialog__form" data-validate novalidate>
     <div class="field"><label class="field__label" for="send-to">To</label><input class="input" id="send-to" type="email" value="sofia.l@mail.com" required data-label="Email" data-msg-required="Add the email to send this invoice to." data-doc-out="email"></div>
     <div class="field"><label class="field__label" for="send-subject">Subject</label><select class="input select" id="send-subject" data-send-subject><option>Invoice INV-2047 from AllinaX · $1,310.00 due 9 Dec</option><option>Your invoice INV-2047 from AllinaX</option><option>AllinaX · invoice INV-2047</option></select></div>
     <label class="toggle-row"><input class="toggle" type="checkbox" checked aria-label="Attach PDF copy"><span class="toggle-row__text"><span class="toggle-row__title">Attach PDF copy</span><span class="toggle-row__sub">Adds a PDF of the invoice to the email</span></span></label>
@@ -142,6 +143,10 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/bookings-data.js" defer></script>
+<script src="js/store-data.js" defer></script>
+<script src="js/money-data.js" defer></script>
+<script src="js/money-real.js" defer></script>
 <script src="js/money.js" defer></script>
 </body>
 </html>

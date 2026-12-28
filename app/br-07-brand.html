@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <script src="js/sync.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -37,7 +38,7 @@
               <div class="guide-page" data-guide-page="colours"><span class="t-title-m">Colours</span><span class="guide-page__bar" style="--c:var(--color-ink)"></span><span class="guide-page__bar" style="--c:var(--color-yellow)"></span><span class="guide-page__bar" style="--c:var(--color-orange)"></span><span class="guide-page__bar" style="--c:var(--color-lilac)"></span><span class="guide-page__bar" style="--c:var(--color-green)"></span></div>
               <div class="guide-page" data-guide-page="colours"><span class="t-title-m">Typography</span><span class="t-num-xl">Aa</span><span class="t-body-m-medium">Bricolage Grotesque</span><span class="t-body-m guide-page__body">Geist</span></div>
             </div>
-            <div class="line line--center"><span>Pages 1 to 3 of <span data-guide-pages>12</span></span><button class="btn btn--white btn--md" type="button" data-toast="Full preview opens as a PDF once exported">Open full preview</button></div>
+            <div class="line line--center"><span>Pages 1 to 3 of <span data-guide-pages>12</span></span><button class="btn btn--white btn--md" type="button" data-guide-preview>Open full preview</button></div>
           </section>
         </div>
         <div class="col">
@@ -50,7 +51,7 @@
           <section class="card card--lg" aria-label="Share your guide">
             <div class="card-head"><div class="card-head__text card-head__text--loose"><h2 class="t-title-s">Share your guide</h2><p class="card-head__sub">Anyone with the link can view it.</p></div></div>
             <div class="field"><label class="field__label" for="gd-link">Share link</label><input class="input" id="gd-link" value="allinax.studio/brand" readonly></div>
-            <div class="dialog__actions"><button class="btn btn--white" type="button" data-copy="https://allinax.studio/brand">Copy link</button></div>
+            <div class="dialog__actions"><button class="btn btn--white" type="button" data-guide-link>Copy link</button></div>
           </section>
         </div>
       </div>
@@ -87,6 +88,7 @@
 </dialog>
 <script src="js/shell.js"></script>
 <script src="js/app.js" defer></script>
+<script src="js/brand-assets.js" defer></script>
 <script src="js/brand.js" defer></script>
 </body>
 </html>
